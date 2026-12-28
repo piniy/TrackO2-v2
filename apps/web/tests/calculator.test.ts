@@ -35,3 +35,12 @@ test("each game round has the answer the studies support", () => {
   assert.deepEqual(waterRounds.map((round) => outcomeOf(round).answer), [1, 0, 2, 1, 2]);
   near(outcomeOf(waterRounds[2]).values.reduce((sum, value) => sum + value), 391.84);
 });
+
+test("CarbsCulator restores the homepage scenario, including model-specific lengths", async () => {
+  const { scenarioFrom } = await import("../src/lib/science/calculator.ts");
+  const query = { model: "gpt-4", length: "medium", count: "27", country: "USA" };
+  assert.deepEqual(scenarioFrom(query), { ...query, count: 27 });
+  for (const invalid of [{ count: "0" }, { model: ["gpt-4"] }, { country: "?" }, { length: "long" }]) {
+    assert.equal(scenarioFrom({ ...query, ...invalid }), null);
+  }
+});

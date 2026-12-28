@@ -1,5 +1,6 @@
 {
   "intro": "Estimate the energy and electricity emissions of using AI.",
+  "submit": "See results",
   "model": "Model",
   "ownServer": "DeepSeek servers",
   "length": "Request length",
@@ -17,12 +18,8 @@
   "energy": "Energy",
   "carbon": "Electricity emissions",
   "none": "Cannot be calculated yet",
-  "perRequest": "{energy} per request",
-  "perRequestStd": "{energy} ± {std} per request",
-  "method": "How it is calculated",
-  "stepEnergy": "{count} requests × {each} = {total}",
-  "stepCarbon": "{energy} × {factor} = {total}",
-  "compare": "Energy per request by length",
+  "method": "Where this number comes from",
+  "compare": "Change one choice",
   "estimated": "Estimated",
   "reported": "Reported by the provider",
   "jegham": "Jegham et al. 2025, Table 4",
@@ -30,5 +27,41 @@
   "google": "Google 2025",
   "limitsTitle": "Limits of the estimate",
   "limits": "The figures come from research, not from measuring your requests. Model training, hardware manufacturing, internet networks and water are not included. Electricity factors are 2025 country averages from Ember.",
-  "lab": "Compare two scenarios"
+  "lab": "Compare two scenarios",
+  "fewer": "One request fewer",
+  "more": "One request more",
+  "requests": "Requests",
+  "electricity": "Electricity",
+  "emissions": "Emissions",
+  "play": "Play explanation",
+  "pause": "Pause explanation",
+  "requestsText": "One request to {model} uses about {each} of electricity in the data center.",
+  "range": "The real figure could be anywhere from {low} to {high}.",
+  "noRange": "This source gives no uncertainty range.",
+  "emissionsText": "Each kWh of electricity in {country} causes this much emission. The same electricity elsewhere gives a different result.",
+  "phone": "phone charge",
+  "lamp": "of light from a 10 W LED",
+  "epa": "EPA, 19 Wh per phone charge",
+  "by": {
+    "length": "Length",
+    "model": "Model",
+    "country": "Country"
+  },
+  "current": "Your choice",
+  "note": {
+    "length": "Model, number of requests and country stay the same.",
+    "model": "Only models from the same study. Lower energy does not mean equally good answers.",
+    "country": "A scenario only. Picking a country here does not move the server."
+  },
+  "finding": {
+    "length": "A {high} request uses {ratio}× the energy of a {low} one.",
+    "model": "{high} uses {ratio}× the energy of {low}.",
+    "country": "The energy is the same, but emissions in {high} are {ratio}× those in {low}."
+  },
+  "reference": "Reference",
+  "tokenCount": "{count} tokens",
+  "read": "read",
+  "written": "written",
+  "server": "at the server",
+  "times": "You chose {count} requests, so this is multiplied by {count}."
 }

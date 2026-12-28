@@ -35,3 +35,14 @@ export function calculate({ model: id, length, count, country: code }: Input) {
   const energy = perRequest * count;
   return { model, country, perRequest, std: model.std?.[length] ?? null, energy, carbon: (energy / 1000) * country.cif };
 }
+
+export const defaultScenario: Input = { model: "gpt-4o", length: "short", count: 10, country: "IDN" };
+
+export function scenarioFrom(query: Record<string, string | string[] | undefined>): Input | null {
+  const model = models.find((item) => item.id === query.model);
+  const country = countries.find((item) => item.code === query.country);
+  const count = typeof query.count === "string" ? Number(query.count) : NaN;
+  const length = model && lengthsOf(model).find((item) => item === query.length);
+  if (!model || !country || !length || !isCount(count)) return null;
+  return { model: model.id, country: country.code, count, length };
+}

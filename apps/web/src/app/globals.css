@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./calculator.css";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -26,10 +27,15 @@
   --ring: #547947;
 
   /* Footer and other dark panels */
+  --scene-deep: #071d1b;
   --night: #0b3934;
   --night-foreground: #f3f7f2;
   --night-muted: #c0d3c9;
   --highlight: #e5f28c;
+
+  /* Learning illustrations and progress */
+  --learn-aqua: #82e3d5;
+  --learn-sun: #ffda68;
 
   /* Lesson activities */
   --water: #e2f3f3;
