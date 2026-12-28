@@ -1,4 +1,10 @@
 export const educationChinese = {
+  "Pemrograman": "编程",
+  "Desain kreatif": "创意设计",
+  "Riset": "研究",
+  "Tutup foto": "关闭照片",
+  "Foto sebelumnya": "上一张照片",
+  "Foto berikutnya": "下一张照片",
   "Kata sandi belum sama.": "两次输入的密码不一致。",
   "Pembaruan otomatis aktif": "已开启自动更新",
   "Menghubungkan kembali… menampilkan data terakhir": "正在重新连接…显示最近收到的数据",

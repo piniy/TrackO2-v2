@@ -1,0 +1,75 @@
+<Chapter id="perjalanan">
+
+校园广播站把鸟鸣录音发送到云端 AI 服务。设备通过网络上传音频，服务器运行模型预测物种，再把结果发回设备。
+
+<Check id="perjalanan" prompt="服务器已经收到录音。这个例子中的推理在哪里进行？" options={["麦克风","AI 服务的服务器","网线"]} correct={1} success="服务器负责运行模型。其他应用也可以直接在设备上运行模型。" retry="区分录音、传输和计算。" />
+
+</Chapter>
+
+<Chapter id="pusat-data">
+
+声音识别服务靠什么运行？探索数据中心的五个部分并完成故障诊断。实验室徽章也计入本课程。
+
+<Lab />
+
+</Chapter>
+
+<Chapter id="prosesor">
+
+有 12 段可独立处理的录音。通用 CPU 能处理多种指令，GPU 适合并行执行大量相似操作。两者都能并行工作。
+
+本模拟中每个通道每轮处理一段录音，每行代表一轮。忽略传输时间和录音长短差异。
+
+<Experiment name="parallel" />
+
+<Check id="prosesor" prompt="为什么五个通道仍需三轮？" options={["必须重复处理全部录音。","GPU 只有五个核心。","两轮只能处理十段录音。"]} correct={2} success="还剩两段。仅凭轮数无法确定耗电量。" retry="设为五个通道，数一数前两行。" />
+
+</Chapter>
+
+<Chapter id="daya">
+
+示例服务器的平均功率为 500 瓦。功率表示消耗能量的速率。平均功率乘以小时数得到瓦时。
+
+<Experiment name="energy" />
+
+<Check id="daya" prompt="另一台服务器平均功率为 300 W，运行 30 分钟。耗电量是多少？" options={["150 Wh","300 Wh","9 000 Wh"]} correct={0} success="半小时 × 300 W = 150 Wh，即 0.15 kWh。这里只计算服务器。" retry="先将分钟数除以 60。" />
+
+</Chapter>
+
+<Chapter id="panas">
+
+芯片工作时，大部分电能最终转化为热。假设机房持续接收 4 kW 热量。调整散热功率。模型忽略其他热传递，不预测温度。
+
+<Experiment name="heat" />
+
+<Check id="panas" prompt="若以 3 kW 的功率散热一小时，储存的能量增加多少？" options={["7 kWh","1 kWh","3 kWh"]} correct={1} success="功率差 1 kW，持续一小时增加 1 kWh。" retry="用输入功率减去输出功率。" />
+
+</Chapter>
+
+<Chapter id="pendingin">
+
+机架排出的热空气经过换热器。在谷歌的一种设计中，热量传给管道中的水，再通过冷却塔排出。一部分水蒸发，其余水循环使用。不同设施的设计会有差异。
+
+<Check id="pendingin" prompt="选择两个有依据的结论。" options={["热量从空气传给水。","管道中的水一次就全部消耗。","仅凭循环水量无法得知蒸发量。"]} correct={[0,2]} success="估算耗水量时要了解系统中损失的水量。" retry="分别追踪回流水和蒸发的水。" />
+
+[Google · How does Google design its data centers? (EN)](https://datacenters.google/discovering-data-centers/how-does-google-design-its-data-centers/)
+
+</Chapter>
+
+<Chapter id="perangkat">
+
+制造服务器需要材料和能源。假设生产新机增加 200 kg CO₂e，完成相同工作时每年可减少 50 kg CO₂e 运行排放。比较立即更换和继续使用旧机，忽略运输及报废。
+
+<Experiment name="lifetime" />
+
+<Check id="perangkat" prompt="第四年末的比较结果是什么？" options={["新服务器没有排放。","旧服务器一定损坏。","累计排放差为零。"]} correct={2} success="四年的减排抵消生产排放。实际决策还应考虑维修和电子废弃物。" retry="比较 4 × 50 与 200。" />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+学校声音实验室用六个通道处理 24 段独立录音，每个通道每轮处理一段。服务器平均功率 600 W，运行 20 分钟。本地处理完成，但网络中断。冷却功率未知。
+
+<Check id="tantangan" prompt="选出所有正确的技术记录。" options={["处理需要四轮。","整个设施耗电恰好 200 Wh。","服务器耗电 200 Wh。","重新计算前先检查网络连接。"]} correct={[0,2,3]} success="24 ÷ 6 = 4 轮。600 W × ⅓ 小时 = 200 Wh。服务器、冷却和网络需分开核算。" retry="检查每轮容量、时长和测量范围。哪个部分中断了？" />
+
+</Chapter>

@@ -1,3 +1,4 @@
+import { createControl } from '../lib/controls.js';
 import './kalkulator.css';
 import { profiles, estimateImpact, calculatePublishedReference } from '../science/carbsculator.js';
 import waterProfiles from '../science/water-profiles.json' with { type: 'json' };
@@ -13,7 +14,7 @@ const error = byId('water-error');
 const format = new Intl.NumberFormat('id-ID', { maximumSignificantDigits: 6 });
 
 function element(tag, text = '') {
-  const node = document.createElement(tag);
+  const node = tag === 'label' ? createControl(tag) : document.createElement(tag);
   node.textContent = text;
   return node;
 }
@@ -29,7 +30,7 @@ const mix = ['Batu bara', 'Gas alam', 'Nuklir', 'Hidroelektrik', 'Surya', 'Angin
   row.className = 'science-grid';
   const inputs = ['Bobot listrik', 'Intensitas (L/kWh)'].map(label => {
     const wrapper = element('label', source + ' · ' + label);
-    const input = Object.assign(element('input'), { type: 'number', min: '0', step: 'any' });
+    const input = Object.assign(createControl('input'), { type: 'number', min: '0', step: 'any' });
     wrapper.append(input);
     row.append(wrapper);
     return input;

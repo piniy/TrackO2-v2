@@ -1,0 +1,87 @@
+<Chapter id="kenali">
+
+Two garden cameras work automatically. Camera A takes a photo at seven every morning. Camera B flags possible birds using patterns learned from labeled photos.
+
+AI systems can produce predictions, recommendations and content from inputs. This course explores one approach to AI called **machine learning**.
+
+<Check id="kenali" prompt="Which system learns patterns from data?" options={["A light on a fixed timer.","An app that recognizes bird calls from sample recordings.","A calculator adding up sightings."]} correct={1} success="Past recordings help the app recognize new sounds. Its predictions can still be wrong." retry="Look for examples used to assess new input." />
+
+</Chapter>
+
+<Chapter id="contoh">
+
+Every training photo of a bird shows a tree. All the photos without birds show open sky. Could a model be using the background as a shortcut?
+
+Compare two simple rules on the same test images.
+
+<Example name="patterns" />
+
+<Check id="contoh" prompt="Which photo can distinguish the rules?" options={["A bird in a tree.","An empty sky.","A bird flying across the sky."]} correct={2} success="A bird appears without a tree, so the rules disagree." retry="Separate the presence of trees from the presence of birds." />
+
+</Chapter>
+
+<Chapter id="generatif">
+
+You have 12 birdwatching notes. A search tool can retrieve entries containing “sparrow”. A generative model can compose a new story from the notes.
+
+One app can combine both steps. Distinguishing them helps you decide what to verify.
+
+<Check id="generatif" prompt="Choose two tasks that require new writing." options={["Draft an introduction.","Retrieve the original May 3 entry.","Rewrite the report for fourth graders."]} correct={[0,2]} success="Both drafts need checking against the original notes." retry="Are you retrieving an existing record or composing new sentences?" />
+
+</Chapter>
+
+<Chapter id="token">
+
+Before a language model processes text, a tokenizer splits it into units called **tokens**. A token can contain part of a word or punctuation. Spaces can be part of tokens too.
+
+Switch dictionaries in this invented example. ␣ represents a space.
+
+<Example name="tokens" />
+
+<Check id="token" prompt="Why can the same text have different token counts?" options={["The splitting rules and dictionaries differ.","The word count changes each time you read it.","Every letter always counts twice."]} correct={0} success="Check the tokenizer before comparing counts." retry="Watch the boundaries between boxes. Does the sentence change?" />
+
+</Chapter>
+
+<Chapter id="prediksi">
+
+“On the branch there is a …” has several possible endings. A language model estimates probabilities for the next token from context. Each selected token joins the context for the next step.
+
+Change the clue and compare these illustrative probabilities.
+
+<Example name="prediction" />
+
+<Check id="prediksi" prompt="What does an 80% probability for “bird” mean?" options={["There are 80 birds in the garden.","The model verified a garden photo.","In this simulation “bird” is more likely than the other choices."]} correct={2} success="Token probabilities describe possible text. Check actual garden conditions by observation." retry="What is the model predicting about the sentence?" />
+
+[3Blue1Brown · LLMs explained briefly (EN)](https://www.youtube.com/watch?v=LPZh9BOjkQs&t=41s)
+
+</Chapter>
+
+<Chapter id="inferensi">
+
+During **training**, a system adjusts model parameters using examples. During **inference**, a trained model processes new inputs.
+
+Identifying birds in five photos requires inference. The photos may be processed together or separately. The count alone cannot tell us how much electricity was used.
+
+<Check id="inferensi" prompt="Select two examples of inference." options={["A trained model labels a new photo.","A team updates parameters using thousands of examples.","A model writes a caption for a selected photo."]} correct={[0,2]} success="The first and third tasks use an existing model. Updating parameters is training." retry="Which tasks use the model without adjusting parameters?" />
+
+</Chapter>
+
+<Chapter id="kesalahan">
+
+The May 3 log lists **12 sightings**. The same bird may appear several times. An AI summary says “There were 12 distinct birds in the garden.”
+
+The sentence sounds plausible but changes what was counted. Language models can generate unsupported claims.
+
+<Check id="kesalahan" prompt="Which revision preserves the evidence?" options={["At least 12 birds live in the garden.","Observers recorded 12 sightings on May 3.","There were 12 species on May 3."]} correct={1} success="The date, number and unit match. The number of individuals is unknown." retry="Did the observers identify every individual?" />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+The school radio team uses a trained model to draft a story from a sensor log. Monday’s log contains **18 audio recordings**, including repeats. Nobody has identified the species yet.
+
+The draft reads “Our sensor discovered 18 new species on Monday!”
+
+<Check id="tantangan" prompt="Select all defensible editorial decisions." options={["Classify drafting as inference.","Keep “18 species” because the number matches.","Report “The sensor saved 18 recordings on Monday.”","Identify the calls before reporting a species count.","Convert 18 recordings into emissions without power or time data."]} correct={[0,2,3]} success="The model drafts the story. The evidence determines what can go on air." retry="Check the model’s task, the unit in the log and the evidence needed to count species." />
+
+</Chapter>

@@ -1,0 +1,115 @@
+<Chapter id="energi">
+
+Sebuah server contoh mengolah rekaman dengan daya rata-rata 500 W. Geser durasi. Energi dalam Wh adalah daya dikali waktu dalam jam. Bagi 1.000 untuk mengubah Wh ke kWh.
+
+<Experiment name="energy" />
+
+<Check id="energi" prompt="Berapa energi server selama 90 menit?" options={["0,5 kWh","0,75 kWh","45 kWh"]} correct={1} success="500 W × 1,5 jam = 750 Wh. Pendingin belum dihitung." retry="Ubah menit ke jam sebelum mengalikan." />
+
+</Chapter>
+
+<Chapter id="tugas">
+
+Untuk poster sekolah, kamu bisa membuat teks atau gambar. Studi Luccioni dan rekan membandingkan tugas pada sejumlah model dan konfigurasi. Perhatikan penyebut sebelum menarik kesimpulan.
+
+<Compare name="tasks" caption="Energi rata-rata per 1.000 inferensi pada konfigurasi yang diuji." />
+
+<Check id="tugas" prompt="Apa yang didukung grafik?" options={["Setiap gambar selalu memakai energi yang sama.","Rata-rata gambar lebih tinggi dalam pengujian ini.","Grafik mengukur emisi seluruh fasilitas."]} correct={1} success="Tugas dan konfigurasi memengaruhi hasil. Angka ini tidak menetapkan biaya setiap gambar." retry="Perhatikan kata rata-rata dan jumlah inferensi." />
+
+</Chapter>
+
+<Chapter id="karbon">
+
+Dua fasilitas masing-masing menggunakan 2 kWh. Intensitas listrik menyatakan emisi per kWh. Ubah faktor ilustratif di bawah untuk melihat emisi listrik operasional.
+
+<Experiment name="intensity" />
+
+<Check id="karbon" prompt="Jika intensitas turun separuh dengan energi tetap, apa yang terjadi?" options={["Energi pasti turun separuh.","Emisi produksi cip turun separuh.","Emisi listrik turun separuh."]} correct={2} success="Perkalian ini hanya mencakup listrik selama operasi." retry="Variabel mana yang berubah saat penggeser dipindah?" />
+
+</Chapter>
+
+<Chapter id="lokasi">
+
+Dengan listrik yang sama, Jakarta memiliki estimasi emisi lebih tinggi pada data ini. Bisakah hasilnya berbalik? Ubah pemakaian listrik fasilitas dalam grafik.
+
+<Grid />
+
+<Check id="lokasi" prompt="Jakarta memakai 0,5 kWh dan Singapura 1 kWh. Mana yang lebih rendah?" options={["Jakarta","Singapura","Sama"]} correct={0} success="Jakarta sekitar 280,28 g CO₂e, Singapura 366,85 g CO₂e. Energi dan faktor jaringan sama-sama penting." retry="Bandingkan 0,5 × 560,55 dengan 1 × 366,85." />
+
+</Chapter>
+
+<Chapter id="waktu">
+
+Campuran pembangkit listrik dapat berubah sepanjang hari. Dalam jadwal fiktif ini, satu pekerjaan berdurasi satu jam memakai 3 kWh. Coba tiga jam mulai berikut.
+
+<Experiment name="schedule" />
+
+<Check id="waktu" prompt="Jam berapa estimasi terendah pada simulasi ini?" options={["08.00","14.00","20.00"]} correct={1} success="Pukul 14.00 menghasilkan 600 g CO₂e. Penjadwalan nyata memerlukan data wilayah dan waktu setempat." retry="Cari faktor paling kecil pada tiga jam itu." />
+
+</Chapter>
+
+<Chapter id="air">
+
+Air bisa menguap saat pendinginan di lokasi. Penyediaan listrik juga bisa mengonsumsi air di tempat lain. Pastikan cakupan keduanya sebanding sebelum menjumlahkan.
+
+<Compare name="water" caption="Estimasi untuk seluruh pusat data AS pada 2023, termasuk layanan selain AI." />
+
+<Check id="air" prompt="Jika hanya konsumsi langsung tersedia, berapa total dua jalur?" options={["Sama dengan konsumsi langsung.","Belum diketahui.","Nol."]} correct={1} success="Nilai yang belum tersedia tidak boleh diasumsikan nol." retry="Jalur mana yang belum dilaporkan?" />
+
+</Chapter>
+
+<Chapter id="produksi">
+
+Simulasi penggantian server. Produksi unit baru menambah 200 kg CO₂e. Operasinya menghindari 50 kg CO₂e per tahun untuk pekerjaan yang sama dibanding unit lama. Selisih negatif berarti emisi kumulatif lebih rendah. Transportasi dan pembuangan belum dihitung.
+
+<Experiment name="lifetime" />
+
+<Check id="produksi" prompt="Kapan selisih pertama kali negatif dalam pilihan tahun penuh?" options={["Tahun ketiga","Tahun keempat","Tahun kelima"]} correct={2} success="Pada tahun keempat selisih nol. Tahun kelima mencapai −50 kg CO₂e." retry="Cari tahun pertama saat penghematan melebihi 200 kg." />
+
+</Chapter>
+
+<Chapter id="siklus">
+
+Tim sekolah membuat model pengenal suara. Mereka mencatat listrik pelatihan dan inferensi selama setahun. Sebelum menyebutnya jejak sepanjang daur hidup, periksa tahap yang belum masuk.
+
+<Check id="siklus" prompt="Pilih dua tahap yang belum tercakup." options={["Pembuatan perangkat","Menjalankan model selama tahun pengamatan","Pengolahan perangkat setelah pensiun"]} correct={[0,2]} success="Produksi dan akhir masa pakai perlu dipertimbangkan. Nyatakan batas dan cara membagi dampak perangkat bersama." retry="Cari tahap sebelum dan sesudah periode operasi." />
+
+</Chapter>
+
+<Chapter id="prompt">
+
+Dalam contoh fiktif ini, meter mencatat 200 Wh untuk satu sesi. Bagi rata ke seluruh permintaan dalam sesi. Penggeser mengubah asumsi jumlah permintaan dengan energi tetap, bukan memprediksi energi jika trafik berubah.
+
+<Experiment name="allocation" />
+
+<Check id="prompt" prompt="Apa arti 0,4 Wh saat ada 500 permintaan?" options={["Rata-rata alokasi energi sesi.","Hasil pengukuran tiap permintaan secara terpisah.","Energi pasti semua model AI."]} correct={0} success="Permintaan berbeda bisa memerlukan komputasi berbeda. Meter hanya mencatat total sesi." retry="Ingat apa yang sebenarnya diukur meter." />
+
+</Chapter>
+
+<Chapter id="klaim">
+
+Sebuah unggahan berbunyi “AI sudah memakai 950 TWh listrik pada 2030.” Bandingkan judul itu dengan grafik dan sumbernya.
+
+<Compare name="sector" caption="Listrik pusat data global. Angka 2025 berupa estimasi historis dan 2030 berupa proyeksi IEA." />
+
+<Check id="klaim" prompt="Pilih dua perbaikan yang diperlukan." options={["Ubah TWh menjadi liter.","Sebutkan seluruh sektor pusat data.","Nyatakan bahwa angka 2030 merupakan proyeksi."]} correct={[1,2]} success="Cakupan dan status data sama pentingnya dengan angka yang dikutip." retry="Periksa jenis fasilitas dan apakah angka itu sudah teramati." />
+
+</Chapter>
+
+<Chapter id="kalkulator">
+
+Bandingkan dua skenario pembuatan gambar dengan faktor prototipe yang sama. A berisi lima gambar dan B satu gambar. Anggap keduanya memenuhi kebutuhan poster.
+
+<Calculator />
+
+<Check id="kalkulator" prompt="Kesimpulan mana yang layak dilaporkan?" options={["Emisi nyata server telah diukur.","Estimasi A lima kali B dalam model linear ini.","Semua layanan gambar punya faktor yang sama."]} correct={1} success="Rasio mengikuti jumlah aktivitas karena faktor tetap. Angka penyedia sesungguhnya belum diketahui." retry="Periksa apakah kalkulator menerima jumlah aktivitas atau bacaan meter." />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+Dua lab menghasilkan transkrip dengan mutu setara. Lab A memakai 2 kWh listrik fasilitas pada 400 g CO₂e/kWh. Lab B memakai 3 kWh pada 200 g CO₂e/kWh. Keduanya hanya melaporkan air pendingin langsung. Semua angka ilustratif.
+
+<Check id="tantangan" prompt="Pilih semua temuan audit yang didukung data." options={["A memakai listrik lebih sedikit.","B pasti mengonsumsi air total lebih sedikit.","Emisi listrik B lebih rendah 200 g CO₂e.","Emisi produksi perangkat belum diketahui."]} correct={[0,2,3]} success="A menghasilkan 800 g dan B 600 g CO₂e dari listrik. Kesimpulan tentang air total dan produksi perlu data tambahan." retry="Hitung kedua hasil kali, lalu periksa batas data air dan perangkat." />
+
+</Chapter>

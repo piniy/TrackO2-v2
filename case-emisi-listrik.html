@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bandingkan estimasi emisi listrik Jakarta dan Singapura dengan data jaringan 2024.">
+  <title>Listrik sama, emisi sama? — TraCkO₂</title>
+  <script type="module" src="/src/pages/grid-case.js"></script>
+</head>
+<body data-page="education">
+  <!-- site:icons --><!-- site:header -->
+  <main id="main" class="container case-shell" data-i18n-ignore>
+    <a class="case-back" data-local-route href="./edukasi.html#course" data-copy="back">Katalog course</a>
+    <div class="case-layout">
+    <div class="grid-prompt">
+    <h1 data-copy="title">Listrik sama, emisi sama?</h1>
+    <p class="case-intro" data-copy="intro">Bandingkan Jakarta dan Singapura dengan data jaringan listrik Google Cloud tahun 2024.</p>
+    <form class="case-task" data-stage="practice" hidden>
+      <fieldset>
+        <legend data-copy="predict"></legend>
+        <div class="case-choices">
+          <label><input type="radio" name="practice" value="jakarta" required><span data-copy="jakarta"></span></label>
+          <label><input type="radio" name="practice" value="singapore"><span data-copy="singapore"></span></label>
+          <label><input type="radio" name="practice" value="equal"><span data-copy="equal"></span></label>
+        </div>
+      </fieldset>
+      <button class="ui-action" data-copy="compare"></button>
+    </form>
+    <button type="button" class="case-reset" data-copy="reset" hidden></button>
+    </div>
+    <div class="case-visual">
+    <!-- site:grid-scene -->
+    <section hidden class="case-chart" aria-labelledby="chart-title">
+      <h2 id="chart-title" data-copy="energy">Listrik fasilitas</h2>
+      <fieldset class="case-scale">
+        <legend data-copy="bothEnergy"></legend>
+        <input type="range" min="0.5" max="2" step="0.5" value="1" data-label="bothEnergy">
+        <input type="number" min="0.5" max="2" step="0.5" value="1" required data-label="bothEnergy"> kWh
+        <p role="alert" data-copy="invalid" hidden></p>
+      </fieldset>
+      <div class="case-row" data-location="jakarta">
+        <div><strong data-copy="jakarta">Jakarta</strong><span data-value>1 kWh</span></div>
+        <div class="case-track" aria-hidden="true"><span></span></div>
+        <p data-factor hidden></p>
+      </div>
+      <div class="case-row" data-location="singapore">
+        <div><strong data-copy="singapore">Singapura</strong><span data-value>1 kWh</span></div>
+        <div class="case-track" aria-hidden="true"><span></span></div>
+        <p data-factor hidden></p>
+      </div>
+      <p class="case-chart-note" data-copy="formula" hidden></p>
+      <p role="status" data-feedback="practice"></p>
+      <p role="status" class="case-sr-only" data-feedback="scale"></p>
+    </section>
+    </div></div>
+    <noscript><p>Aktifkan JavaScript untuk membandingkan estimasi. Untuk 1 kWh, faktor 2024 adalah 560,55 g CO₂e/kWh di Jakarta dan 366,85 g CO₂e/kWh di Singapura.</p></noscript>
+    <div class="case-sources">
+      <p data-copy="limits">Jumlah kWh adalah skenario pelajaran. Faktor jaringan berasal dari data Google Cloud 2024.</p>
+      <a data-case-source href="https://github.com/GoogleCloudPlatform/region-carbon-info/blob/main/data/yearly/2024.csv" data-copy="data">Data intensitas jaringan 2024</a>
+      <a href="https://www.iea.org/reports/energy-and-ai" data-copy="context">Laporan IEA tentang energi dan AI</a>
+    </div>
+    <section class="case-transfer" aria-labelledby="transfer-title" hidden>
+      <h2 id="transfer-title" data-copy="transfer"></h2>
+      <p data-copy="setup"></p>
+      <form class="case-task" data-stage="transfer" hidden>
+        <fieldset>
+          <legend data-copy="question"></legend>
+          <div class="case-choices case-reasons">
+            <label><input type="radio" name="transfer" value="jakarta" required><span data-copy="reasonJakarta"></span></label>
+            <label><input type="radio" name="transfer" value="singapore"><span data-copy="reasonSingapore"></span></label>
+            <label><input type="radio" name="transfer" value="equal"><span data-copy="reasonEqual"></span></label>
+          </div>
+        </fieldset>
+        <button class="ui-action" data-copy="check"></button>
+      </form>
+      <p role="status" data-feedback="transfer"></p>
+      <nav class="case-next" aria-label="Lanjut belajar" data-label="completion" hidden>
+        <a class="ui-action" data-local-route href="./course-jejak-karbon-air.html#pendinginan" data-copy="next"></a>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>

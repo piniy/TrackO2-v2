@@ -1,0 +1,29 @@
+<Chapter id="beri-konteks">
+Kamu mau membuat poster kelas dengan satu fakta dari Sensus Penduduk 2020. Di draf kelompok ada catatan sumber dan daftar nomor telepon anggota. AI hanya memerlukan bahan yang membantu mengerjakan poster.
+
+<Picture name="students" alt="Sekelompok siswa bekerja bersama di depan komputer." caption="Contoh kegiatan belajar bersama di depan komputer." />
+
+<Check id="privasi" prompt="Apa yang perlu kamu bagikan untuk menyusun paragraf poster?" options={['Tujuan poster dan ringkasan data publik dari BPS.', 'Tujuan poster, data BPS, dan semua nomor telepon anggota kelompok.', 'Nomor telepon anggota kelompok saja.']} correct={0} success="Tepat. Tujuan dan fakta publik sudah cukup. Nomor telepon tidak diperlukan untuk tugas ini." retry="Pisahkan bahan yang berguna untuk paragraf dari data pribadi yang tidak berkaitan." />
+</Chapter>
+
+<Chapter id="susun-instruksi">
+BPS melaporkan **270,20 juta jiwa** untuk **Indonesia pada September 2020**. Rilisnya terbit **21 Januari 2021**. Tanggal rilis dan periode yang diukur punya fungsi yang berbeda.
+
+[Sumber kasus · Badan Pusat Statistik](https://sensus.bps.go.id/berita_resmi/detail/sp2020/34/hasil-sensus-penduduk-sp2020-pada-september-2020-mencatat-jumlah-penduduk-sebesar-270-20-juta-jiwa)
+
+<Check id="prompt-bps" prompt="Pilih potongan yang akan digunakan untuk membangun permintaan." options={['Tulis satu kalimat untuk poster kelas.', 'Sebutkan 270,20 juta jiwa di Indonesia pada September 2020.', 'Cantumkan hasil Sensus Penduduk 2020 dari BPS sebagai sumber.', 'Anggap angka itu berlaku sampai sekarang.']} correct={[0, 1, 2]} build success="Instruksi sudah menentukan tujuan, periode, wilayah, dan sumber. Pratinjau menunjukkan potongan yang akan dipakai." retry="Cari tiga unsur yang diperlukan: format poster, fakta dengan periode, dan sumber. Buang asumsi tentang keadaan sekarang." />
+</Chapter>
+
+<Chapter id="periksa-klaim">
+Contoh jawaban simulasi berbunyi, **“Jumlah penduduk Indonesia sekarang 270,20 juta jiwa.”** Angkanya cocok dengan rilis yang dibaca, tetapi kata *sekarang* mengubah klaimnya.
+
+<Check id="revisi" prompt="Revisi mana yang didukung oleh sumber yang tersedia?" options={['Jumlah penduduk saat ini pasti 270,20 juta jiwa.', 'Sensus Penduduk 2020 mencatat 270,20 juta penduduk Indonesia pada September 2020.', 'Pada Januari 2021, BPS menghitung 270,20 juta penduduk Indonesia.']} correct={1} success="Ya. Kalimat ini menjaga angka dan periode yang diukur. Januari 2021 adalah waktu rilis." retry="Cari revisi yang menyebut September 2020 sebagai periode data. Tanggal penerbitan bukan waktu pengukuran." />
+</Chapter>
+
+<Chapter id="uji-kebiasaan">
+Saat mengerjakan tugas berikutnya, coba satu kebiasaan: sebelum memakai hasil AI, cocokkan setiap angka dengan sumber, satuan, dan periode. Catat bagian apa yang berubah setelah diperiksa.
+
+<Check id="uji-lanjut" prompt="Tantangan: ringkasan AI menulis proyeksi tahun depan sebagai hasil pengukuran. Apa revisi yang tepat?" options={['Tetap tulis hasil pengukuran karena angkanya sudah diterbitkan.', 'Tandai angka sebagai proyeksi, lalu cantumkan tahun dan sumbernya.', 'Hapus tahun agar angka tetap terlihat benar.']} correct={1} success="Tepat. Tahun dan jenis bukti perlu tetap terlihat agar pembaca dapat menafsirkan angka dengan benar." retry="Bedakan angka yang memperkirakan masa depan dari angka yang menjelaskan kondisi yang sudah terjadi." />
+
+[CarbsCulator](./kalkulator.html?lang=id) memberi perkiraan penggunaan. Jika kamu memakainya untuk membandingkan kebiasaan, catat kegiatan dan kebutuhan yang sama sebelum menafsirkan perbedaannya.
+</Chapter>

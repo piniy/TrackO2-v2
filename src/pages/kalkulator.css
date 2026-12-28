@@ -8,15 +8,7 @@
   margin-block: 1rem;
 }
 .science-panel label { display: grid; gap: .35rem; min-width: 0; }
-.science-panel input:not([type=checkbox]), .science-panel select {
-  width: 100%;
-  padding: .65rem;
-  border: 1px solid var(--line);
-  border-radius: .45rem;
-  background: #fff;
-  color: inherit;
-  font: inherit;
-}
+
 #water-form > label { margin-block: .75rem; }
 #water-form > button { margin-top: 1rem; }
 #water-advanced fieldset { grid-column: 1 / -1; min-width: 0; border: 1px solid var(--line); }

@@ -1,0 +1,57 @@
+.grid-hero {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--page-gutter);
+  align-items: center;
+  padding-block: var(--page-gutter);
+}
+.grid-hero h1, .grid-prompt h1 {
+  font: 700 var(--page-title)/1.04 var(--body);
+  letter-spacing: -.055em;
+  color: var(--forest);
+  text-wrap: balance;
+  margin: 0;
+}
+.grid-hero .grid-prompt > p { margin: 0 0 1rem; font-size: 1.1rem; }
+.grid-links { display: flex; flex-wrap: wrap; gap: .55rem; }
+.grid-links a, .return-study a {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .7rem 1rem;
+  min-height: var(--control-height);
+  background: var(--white);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  color: var(--forest);
+  font-weight: 600;
+  transition: background var(--motion-ui);
+}
+.grid-links a:is(:hover,:focus-visible), .return-study a:hover { background: var(--lime); }
+.return-study a { background: var(--surface-soft); flex-wrap: wrap; }
+.return-study svg { margin-left: auto; }
+.grid-scene {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  color: var(--on-dark);
+  background: var(--night);
+}
+.grid-scene > svg { display: block; width: 100%; height: auto; }
+.grid-labels { display: flex; position: absolute; inset: 80% 0 0; align-items: center; }
+.grid-labels div { width: 50%; display: flex; align-items: center; justify-content: center; gap: .6rem; font-weight: 600; }
+.grid-labels div + div { border-left: 1px solid var(--skyline); }
+.grid-labels strong { color: var(--lime); }
+@media (prefers-reduced-motion: no-preference) {
+  .grid-current { animation: transmit 2s linear 2; }
+  @keyframes transmit { to { stroke-dashoffset: -55; } }
+}
+@media (max-width: 52rem) {
+  .grid-hero { grid-template-columns: 1fr; gap: 1rem; }
+
+  .grid-links a { flex: 1 1 100%; justify-content: space-between; }
+}
+@media (max-width: 30rem) {
+  .grid-labels { position: static; padding-bottom: .85rem; margin-top: -8%; font-size: .82rem; }
+  .grid-labels div { flex-direction: column; gap: 0; }
+}

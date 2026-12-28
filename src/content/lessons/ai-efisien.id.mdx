@@ -1,0 +1,73 @@
+<Chapter id="hasil">
+
+Panitia meminta bantuan membuat pengumuman kerja bakti. Prompt awalnya hanya berbunyi “Buat tulisan tentang lingkungan.” Kamu perlu pesan yang membantu warga bersiap sebelum berangkat.
+
+<Check id="hasil" prompt="Instruksi mana yang menjelaskan hasil dan pembacanya?" options={["Buat sesuatu yang bagus.","Tulis pengumuman untuk warga agar tahu kapan hadir dan apa yang dibawa.","Tulis sepanjang mungkin tentang sampah."]} correct={1} success="Kini hasil bisa diperiksa dengan dua pertanyaan. Kapan harus datang dan apa yang perlu dibawa?" retry="Cari penerima pesan dan tindakan yang harus bisa ia lakukan." />
+
+</Chapter>
+
+<Chapter id="konteks">
+
+Catatan rapat memuat jadwal, daftar kontak pribadi, perlengkapan, dan rencana jika hujan. Pilih bahan untuk pengumuman publik. Informasi yang belum ditetapkan perlu tetap ditandai.
+
+<Check id="konteks" prompt="Apa yang masuk ke konteks prompt?" options={["Minggu pukul 07.00 di taman.","Nomor pribadi seluruh warga.","Bawa sarung tangan.","Lokasi saat hujan belum ditentukan.","Riwayat pembangunan taman."]} correct={[0,2,3]} success="Jadwal dan perlengkapan membantu warga bersiap. Status rencana hujan mencegah tebakan." retry="Pertahankan informasi untuk hadir, termasuk hal yang belum pasti. Singkirkan kontak dan sejarah taman." />
+
+</Chapter>
+
+<Chapter id="format">
+
+Pesan akan dibaca di ponsel. Warga perlu menemukan jadwal, perlengkapan, dan rencana hujan dengan cepat. Panitia meminta tiga butir, satu topik per butir.
+
+<Check id="format" prompt="Instruksi format mana yang bisa langsung diperiksa?" options={["Buat menarik dan lengkap.","Gunakan gaya profesional.","Tulis tiga butir terpisah untuk jadwal, perlengkapan, dan hujan."]} correct={2} success="Jumlah dan isi tiap butir bisa dibandingkan dengan kebutuhan panitia." retry="Cari batas yang bisa dihitung dan topik yang bisa dicocokkan." />
+
+</Chapter>
+
+<Chapter id="rakit">
+
+Gabungkan tujuan, fakta, batas informasi, dan format. Bandingkan pratinjau dengan catatan asli. Contoh respons diambil dari simulasi lokal.
+
+<Playground scenario="cleanup" />
+
+</Chapter>
+
+<Chapter id="riwayat">
+
+Percakapan sebelumnya membahas kerja bakti. Sekarang kamu ingin membuat pengumuman donor buku. Jika riwayat lama ikut dikirim, lokasi taman bisa terbawa ke draf baru. Mulai dengan ringkasan yang cukup untuk tugas sekarang.
+
+<Check id="riwayat" prompt="Pilih dua bagian untuk ringkasan baru." options={["Semua pesan kerja bakti.","Tujuan pengumpulan buku dan penerimanya.","Jadwal serta lokasi donasi yang sudah dikonfirmasi.","Alamat taman sebagai lokasi cadangan tanpa konfirmasi."]} correct={[1,2]} success="Konteks yang dipilih menjaga fakta kegiatan baru tetap jelas. Cara aplikasi menyertakan riwayat bisa berbeda." retry="Pisahkan fakta donasi dari kegiatan sebelumnya." />
+
+</Chapter>
+
+<Chapter id="revisi">
+
+Draf sudah sesuai kecuali jam tutup tertulis 17.00. Pengumuman resmi menyebut 16.00. Kamu bisa menyunting langsung. Menghasilkan ulang seluruh draf juga dapat mengubah bagian yang sudah benar.
+
+<Check id="revisi" prompt="Apa langkah paling sederhana?" options={["Ganti 17.00 menjadi 16.00 dan cek hasil akhir.","Buat lima versi lalu pilih jam yang paling sering muncul.","Tambahkan instruksi agar AI lebih kreatif."]} correct={0} success="Satu koreksi menyelesaikan masalah. Untuk perubahan lebih luas, sebutkan bagian yang harus dipertahankan." retry="Sumber sudah memberi jam yang benar. Bagian mana yang masih butuh bantuan?" />
+
+</Chapter>
+
+<Chapter id="verifikasi">
+
+Catatan panitia menyebut 80 buku **diterima** pada Senin. Pemeriksaan kondisi buku belum selesai. Draf menulis “Semua 80 buku sudah dibagikan kepada 80 siswa.”
+
+<Check id="verifikasi" prompt="Pilih dua pernyataan untuk versi yang dapat diterbitkan." options={["Panitia menerima 80 buku pada Senin.","Sebanyak 80 siswa masing-masing menerima satu buku.","Pemeriksaan kondisi buku masih berjalan.","Semua buku layak dibagikan."]} correct={[0,2]} success="Angka yang sama bisa merujuk pada hal berbeda. Catatan hanya mendukung jumlah yang diterima dan status pemeriksaan." retry="Bedakan penerimaan, pemeriksaan, dan pembagian buku." />
+
+</Chapter>
+
+<Chapter id="alur">
+
+Dua alur menghasilkan laporan dengan mutu akhir setara. Dalam simulasi fiktif satu batch, A memakai 120 Wh ditambah 60 Wh per revisi. B memakai 210 Wh termasuk revisi. Angka ini bukan pengukuran layanan AI. Ubah jumlah revisi A.
+
+<Experiment name="retries" />
+
+<Check id="alur" prompt="Mulai revisi ke berapa energi total A melebihi B?" options={["Pertama","Kedua","Keempat"]} correct={1} success="Satu revisi menghasilkan 180 Wh dan dua revisi 240 Wh. Bandingkan seluruh proses dengan mutu setara." retry="Cari titik pertama ketika 120 + 60 × revisi melampaui 210." />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+Kali ini perpustakaan meminta pesan yang bisa langsung dibagikan. Ada lebih dari satu susunan yang valid. Gunakan hanya fakta dari catatan berikut.
+
+<Playground scenario="library" />
+
+</Chapter>

@@ -1,0 +1,115 @@
+<Chapter id="energi">
+
+示例服务器以平均 500 W 的功率处理音频。调整时长。瓦数乘以小时数得到 Wh，再除以 1000 得到 kWh。
+
+<Experiment name="energy" />
+
+<Check id="energi" prompt="90 分钟耗电多少？" options={["0.5 kWh","0.75 kWh","45 kWh"]} correct={1} success="500 W × 1.5 小时 = 750 Wh，未计入冷却。" retry="先把分钟换成小时。" />
+
+</Chapter>
+
+<Chapter id="tugas">
+
+学校海报需要文字和图像。Luccioni 等人比较了不同模型和配置的任务。先看清比较单位。
+
+<Compare name="tasks" caption="测试配置下每 1000 次推理的平均能耗。" />
+
+<Check id="tugas" prompt="图表支持哪项结论？" options={["每张图像耗能相同。","本次测试中图像平均耗能更高。","图表测量了整座设施的排放。"]} correct={1} success="结果取决于任务和配置，无法推断每张图像的固定耗能。" retry="注意平均值和推理次数。" />
+
+</Chapter>
+
+<Chapter id="karbon">
+
+两座设施各使用 2 kWh。电网碳强度表示每千瓦时的排放。调整示例系数，观察运行用电排放。
+
+<Experiment name="intensity" />
+
+<Check id="karbon" prompt="用电量不变，碳强度减半，什么会减半？" options={["用电量。","芯片制造排放。","用电排放。"]} correct={2} success="这里仅计算运行用电。" retry="滑块改变了哪个输入量？" />
+
+</Chapter>
+
+<Chapter id="lokasi">
+
+在这组数据中，相同用电量下雅加达的估算排放更高。改变设施用电量能否逆转结果？
+
+<Grid />
+
+<Check id="lokasi" prompt="雅加达用 0.5 kWh，新加坡用 1 kWh。哪一方排放更低？" options={["雅加达","新加坡","相同"]} correct={0} success="雅加达约 280.28 g CO₂e，新加坡为 366.85 g CO₂e。两个因素都重要。" retry="比较 0.5 × 560.55 和 1 × 366.85。" />
+
+</Chapter>
+
+<Chapter id="waktu">
+
+发电结构可能随时间变化。在这个虚构日程中，一小时的任务用电 3 kWh。试试以下三个时间。
+
+<Experiment name="schedule" />
+
+<Check id="waktu" prompt="哪个时段估算排放最低？" options={["08:00","14:00","20:00"]} correct={1} success="14:00 的结果是 600 g CO₂e。实际安排需要当地分时数据。" retry="比较三个时段的系数。" />
+
+</Chapter>
+
+<Chapter id="air">
+
+现场冷却可能导致水蒸发。发电也可能在其他地方耗水。相加前先核对统计范围。
+
+<Compare name="water" caption="2023 年美国数据中心估算值，包含非 AI 服务。" />
+
+<Check id="air" prompt="报告只有现场耗水量。两条途径合计是多少？" options={["等于现场用水。","未知。","零。"]} correct={1} success="不能把缺失值当作零。" retry="缺少哪条途径的数据？" />
+
+</Chapter>
+
+<Chapter id="produksi">
+
+在更换模拟中，新机制造增加 200 kg CO₂e，完成相同工作时每年减少 50 kg CO₂e 运行排放。负值代表累计排放更低。未计运输和处置。
+
+<Experiment name="lifetime" />
+
+<Check id="produksi" prompt="哪一年末首次出现负值？" options={["第三年","第四年","第五年"]} correct={2} success="第四年持平，第五年为 −50 kg CO₂e。" retry="什么时候减排超过 200 kg？" />
+
+</Chapter>
+
+<Chapter id="siklus">
+
+学校记录了一年内训练和推理的用电。称其为全生命周期足迹之前，先检查遗漏。
+
+<Check id="siklus" prompt="选择尚未包含的两个阶段。" options={["设备制造","当年模型运行","设备退役处理"]} correct={[0,2]} success="还需考虑制造与退役，说明范围以及共享设备影响如何分配。" retry="考虑运行之前和之后的阶段。" />
+
+</Chapter>
+
+<Chapter id="prompt">
+
+假设电表记录一次会话共 200 Wh。将能耗平均分配给所有请求。滑块保持总能耗固定，只改变假设的请求数，不能预测流量变化造成的能耗变化。
+
+<Experiment name="allocation" />
+
+<Check id="prompt" prompt="500 次请求时，0.4 Wh 表示什么？" options={["每次请求分摊的平均能耗。","逐次测得的实际能耗。","所有模型的固定能耗。"]} correct={0} success="不同请求需要的计算量可能不同。电表只记录了会话总量。" retry="电表实际测量了什么？" />
+
+</Chapter>
+
+<Chapter id="klaim">
+
+一条帖子称“2030 年 AI 已经消耗了 950 TWh 电力”。对照图表和来源。
+
+<Compare name="sector" caption="全球数据中心用电。IEA 的 2025 年数据为历史估算，2030 年数据为预测。" />
+
+<Check id="klaim" prompt="选出两项必要的修正。" options={["将 TWh 换成升。","说明范围是整个数据中心行业。","说明 2030 年数值是预测。"]} correct={[1,2]} success="数据范围和性质与数字本身同样重要。" retry="检查设施范围和数据是否已经观测到。" />
+
+</Chapter>
+
+<Chapter id="kalkulator">
+
+用同一原型系数比较两种制图方案。A 生成五张，B 生成一张。假设都满足海报要求。
+
+<Calculator />
+
+<Check id="kalkulator" prompt="哪种结论合理？" options={["已测量真实服务器排放。","在线性模型中 A 的估算值为 B 的五倍。","所有服务商系数相同。"]} correct={1} success="固定系数下比例取决于活动次数。服务商实际数据未知。" retry="计算器接收的是活动次数还是电表读数？" />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+两间实验室提供同等质量的转录。A 用电 2 kWh，系数为 400 g CO₂e/kWh。B 用电 3 kWh，系数为 200 g CO₂e/kWh。两者只报告现场冷却耗水量。数值均为示例。
+
+<Check id="tantangan" prompt="选择所有有依据的审计结论。" options={["A 用电更少。","B 总耗水量一定更少。","B 的用电排放少 200 g CO₂e。","设备制造排放仍未知。"]} correct={[0,2,3]} success="用电排放 A 为 800 g、B 为 600 g CO₂e。总耗水和制造排放还需要其他数据。" retry="计算两组乘积，再检查耗水和设备的统计范围。" />
+
+</Chapter>

@@ -1,2 +1,67 @@
 @import '../styles/team.css';
 @import './game.css';
+
+.education-preview.section { padding-block:clamp(2rem,5vw,4rem); }
+.education-preview .container {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:clamp(1.5rem,3vw,2rem);
+  align-items:center;
+}
+.education-preview-intro h2 {
+  color:var(--forest);
+  font-size:clamp(1.6rem,3vw,2.25rem);
+  letter-spacing:-.035em;
+  line-height:1.15;
+  text-wrap:balance;
+}
+.education-preview-intro p, .education-preview-concept p {
+  color:var(--muted);
+  font-size:clamp(.875rem,1.4vw,1rem);
+  line-height:1.5;
+  margin:.4rem 0 0;
+}
+.education-preview-flow {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(1rem,2.25vw,2rem);
+}
+.education-preview .education-preview-concept {
+  padding:0;
+  border:0;
+  box-shadow:none;
+  background:none;
+  transform:none;
+}
+.education-preview-art {
+  aspect-ratio:2/1;
+  overflow:hidden;
+  border-radius:var(--radius);
+}
+.education-preview-art img { display:block; width:100%; height:100%; object-fit:cover; }
+.education-preview-concept h3 {
+  color:var(--forest);
+  font-size:clamp(1.05rem,1.85vw,1.3rem);
+  line-height:1.2;
+  margin:1rem 0 0;
+}
+@media (width >= 980px) {
+  .education-preview-action { grid-area:1/2; }
+}
+@media (width < 980px) {
+  .education-preview .container { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:760px) {
+  .education-preview.section { padding-block:2rem; }
+  .education-preview-intro h2 { font-size:clamp(1.45rem,5vw,1.85rem); }
+  .education-preview-flow { grid-template-columns:1fr; }
+  .education-preview .education-preview-concept {
+    display:grid;
+    grid-template-columns:clamp(4.5rem,23vw,7rem) 1fr;
+    align-items:center;
+    gap:1rem;
+  }
+  .education-preview-art { aspect-ratio:1; }
+  .education-preview-concept h3 { margin:0; }
+}

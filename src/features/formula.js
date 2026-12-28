@@ -2,7 +2,7 @@ import { activities } from '../content/activities.js';
 import { estimate } from './calculation.js';
 
 let mathRuntime;
-const loadMath = () => mathRuntime ??= import('katex').then(module => module.default);
+export const loadMath = () => mathRuntime ??= import('katex').then(module => module.default);
 const sampleCounts = () => ({ chat: 10, summary: 3, longText: 1, image: 2 });
 const mathNumber = (number, digits, locale) => new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'id-ID', {
   minimumFractionDigits: digits, maximumFractionDigits: digits, useGrouping: false

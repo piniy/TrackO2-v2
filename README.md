@@ -2,6 +2,8 @@
 
 Website edukasi bilingual Indonesia/Inggris tentang jejak lingkungan AI. Struktur beranda: Home, Layanan, Edukasi, CarbsCulator, Games, dan About Team. Tampilan utama, palet warna, dan animasi scroll sinematik dipertahankan. Hero memakai foto pusat data yang diberikan pengguna, dengan layout dua kolom sebelumnya.
 
+Untuk pengembangan kampanye Edukasi, mulai dari [panduan proyek](AGENTS.md) dan [status terkini](PROGRESS.md). [Rancangan course](docs/education/PRODUCT.md) menjelaskan arah pengembangan berikutnya. Daftar halaman di bawah menjelaskan implementasi yang sudah ada.
+
 ## Menjalankan dan memeriksa
 
 Gunakan Node.js 22.12 atau lebih baru. Dari folder proyek:
@@ -16,19 +18,17 @@ npm.cmd run preview
 
 Server pengembangan: http://127.0.0.1:5173/. Pratinjau hasil produksi: http://127.0.0.1:4173/. Sumber HTML menggunakan fragmen yang diproses Vite; untuk hosting statis gunakan isi `dist/` setelah build.
 
+Untuk akun Edukasi di `akses-akun.html`, lihat [konfigurasi Supabase hosted dan Vercel](docs/education/ACCOUNT.md#konfigurasi-dan-verifikasi).
+
 ## Akun dan koneksi Android
 
-Akun online memakai PostgreSQL dan Edge Function Supabase pada proyek TraCkO2 (jvvfskotiwgzgovxsvpb). Vercel meneruskan /auth/* dan /v1/* melalui vercel.json. Kredensial server tetap di Edge Function, tidak disertakan pada website atau APK.
+Tracker memakai Supabase Auth pada proyek TraCkO₂ (jvvfskotiwgzgovxsvpb). Edukasi tetap memakai proyek dan sesi OTP sendiri. Isi `.env.local` dengan `VITE_TRACKER_SUPABASE_URL` dan `VITE_TRACKER_SUPABASE_PUBLISHABLE_KEY`. Hanya kunci publishable yang boleh masuk ke build web.
 
-Buka https://track-o2-project.vercel.app/login.html, buat akun, lalu buka Dashboard dan buat kode koneksi. Di aplikasi Android 0.4.0, buka Settings → Connect an account dan masukkan kode tersebut; alamat cloud sudah terisi. USB atau komputer yang terus menyala tidak diperlukan.
-
-Dashboard web dan tab Account Android menampilkan data akun yang sama dari semua ponsel terhubung. Keduanya menyediakan halaman riwayat dan ekspor seluruh metadata. Riwayat lokal Android tetap terpisah agar data ponsel lain tidak diunggah ulang. Tinjauan/koreksi dilakukan pada ponsel asal, lalu diunggah otomatis. Pemutusan ponsel dari web menghapus unggahannya dan mencabut aksesnya.
-
-Cookie sesi cloud bersifat HttpOnly, Secure, SameSite=Lax dan berlaku 30 hari. Dashboard web serta tab Account Android memperbarui data setiap lima detik saat terlihat. Android mengunggah setelah perubahan dan saat aplikasi dibuka, dengan JobScheduler untuk percobaan ulang. Koneksi terputus mempertahankan catatan lokal dan halaman akun yang terakhir diunduh. Android dapat menunda pekerjaan latar belakang; sinkronisasi memerlukan internet.
-
-Backend SQLite pada ../TrackO2Android/backend/ tetap tersedia untuk pengembangan lokal. Vite meneruskan API ke port 8787 secara default. Untuk memakai cloud saat menjalankan Vite, gunakan TRACKO2_API_TARGET=https://jvvfskotiwgzgovxsvpb.supabase.co/functions/v1/tracko2. Akun lokal tidak dipindahkan otomatis ke cloud: buat akun online dan pasangkan ponsel untuk mengunggah riwayatnya.
-
-Implementasi ini dibuat tanpa menjalankan tes, QA atau verifikasi atas permintaan pengguna. Build APK dan build deployment hanya untuk menghasilkan artefak yang dapat dipasang/dipublikasikan.
+- Daftar dan masuk lewat `login.html`. Untuk lupa kata sandi, minta tautan email dan buka di browser serta profil yang sama. SDK Supabase menukar kode PKCE dan memperbarui kata sandi. Tidak ada kode pemulihan dari operator.
+- Alamat balik yang diizinkan di Supabase adalah `http://127.0.0.1:4192/login.html`, `http://127.0.0.1:4173/login.html` dan `http://127.0.0.1:5173/login.html`. Tambahkan URL HTTPS situs sebelum rilis. Pengirim bawaan hanya untuk tim proyek. Siapkan [SMTP khusus](https://supabase.com/docs/guides/auth/auth-smtp) sebelum membuka pendaftaran umum.
+- Untuk data aktivitas lokal, jalankan `npm run accounts:local` dengan Node 24. Vite meneruskan `/v1/` ke port 8787. Skrip memakai `../Iostc undip 2026/TrackO2Android/backend/` atau `TRACKO2_BACKEND_DIR`. Gunakan versi backend yang mendukung `verifyUser`. SQLite menyimpan aktivitas dan pasangan perangkat. Token pengguna diverifikasi melalui Supabase.
+- Pengguna lama yang hanya terdaftar di SQLite perlu mendaftar di Supabase. Riwayat lama tidak dipindahkan berdasarkan kesamaan alamat email. Verifikasi kepemilikan sebelum migrasi. Perangkat dapat dipasangkan ulang melalui Dashboard.
+- Sebelum rilis bersama, tinjau fungsi SQL `public.tracko2_cloud` pada `TrackO2Android/supabase/schema.sql` dan Edge Function `tracko2`. Terapkan perubahan fungsi dengan migrasi terkoordinasi, jangan menjalankan ulang seluruh skema di basis data lama. Siapkan variabel Tracker pada hosting. Versi Edge Function lama tidak mengenali sesi Supabase Auth.
 
 ## Halaman
 

@@ -1,26 +1,61 @@
 :root {
   /* Logo greens anchor the identity; lime is reserved for highlights. */
-  --brand-leaf: #579f3f;
+  --brand-leaf: #5c8b42;
   --brand-slate: #6d7889;
-  --forest: #103f35;
-  --forest-hover: #1b5948;
-  --green: #397b2d;
-  --lime: #b9ef78;
-  --mint: #e7f2df;
-  --water: #e8edf2;
-  --paper: #f5f6f7;
-  --surface-soft: #eef1f0;
-  --ink: #202b2a;
-  --muted: #5f6b75;
-  --line: #dce3df;
-  --white: #ffffff;
-  --orange: #f2efdf;
-  --purple: #edf0f3;
+  --sky: #c3e7dc;
+  --sky-deep: #78baac;
+  --skyline: #338579;
+  --night: #0b3934;
+  --sun: #f6fdac;
+  --forest: #164c3d;
+  --forest-hover: #285643;
+  --green: #52753e;
+  --lime: #e5f28c;
+  --mint: #e9ecdd;
+  --water: #e2f3f3;
+  --paper: #f7f4e9;
+  --surface-soft: #edf2df;
+  --ink: #26342e;
+  --muted: #5e675e;
+  --line: #e1ddd2;
+  --white: #fffdf8;
+  --orange: #fff0d8;
+  --purple: #eee7ff;
   --on-dark: #f3f7f2;
   --muted-on-dark: #c0d3c9;
-  --focus: #397b2d;
+  --focus: #547947;
   --body: 'Inter', sans-serif;
   --display: var(--body);
-  --radius: 22px;
-  --shadow: 0 18px 55px #103f350d;
+  --radius: 16px;
+  --radius-control: 9px;
+  --shadow: 0 8px 22px #2d352811;
+  --ui-shadow: 0 14px 34px #24432d21;
+  --ui-shadow-strong: 0 16px 34px #2d352821;
+  --control-height: 44px;
+  --site-width: 75rem;
+  --page-gutter: clamp(1rem, 4vw, 3rem);
+  --page-title: clamp(2.1rem, 5vw, 4.4rem);
+  --section-title: clamp(1.4rem, 3vw, 2rem);
+  --motion-ui: 180ms ease;
+}
+
+/* shadcn/ui semantic roles */
+:root {
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--white);
+  --card-foreground: var(--ink);
+  --popover: var(--white);
+  --popover-foreground: var(--ink);
+  --primary: var(--forest);
+  --primary-foreground: var(--white);
+  --secondary: var(--mint);
+  --secondary-foreground: var(--forest);
+  --muted-foreground: var(--muted);
+  --accent: var(--surface-soft);
+  --accent-foreground: var(--forest);
+  --destructive: #ad2828;
+  --border: var(--line);
+  --input: var(--brand-slate);
+  --ring: var(--focus);
 }

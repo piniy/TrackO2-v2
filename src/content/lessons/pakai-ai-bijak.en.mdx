@@ -1,0 +1,29 @@
+<Chapter id="beri-konteks">
+You want to make a class poster with one fact from Indonesia's 2020 census. The group draft contains public source notes and a list of members’ phone numbers. The AI only needs material that helps it write the poster.
+
+<Picture name="students" alt="A group of students working at a computer." caption="An example of students learning together at a computer." />
+
+<Check id="privasi" prompt="What should you share to draft the poster paragraph?" options={['The poster’s goal and a summary of the public BPS data.', 'The poster’s goal, BPS data, and every group member’s phone number.', 'Only the phone numbers of the group members.']} correct={0} success="Exactly. The goal and public facts are enough. Phone numbers are irrelevant to the task." retry="Separate information that helps write the paragraph from unrelated personal information." />
+</Chapter>
+
+<Chapter id="susun-instruksi">
+Statistics Indonesia (BPS) reported **270.20 million people** in **Indonesia in September 2020**. The release was published on **21 January 2021**. The release date and the period described serve different purposes.
+
+[Case source · Statistics Indonesia](https://sensus.bps.go.id/berita_resmi/detail/sp2020/34/hasil-sensus-penduduk-sp2020-pada-september-2020-mencatat-jumlah-penduduk-sebesar-270-20-juta-jiwa)
+
+<Check id="prompt-bps" prompt="Choose the pieces that belong in your request." options={['Write one sentence for a class poster.', 'Mention 270.20 million people in Indonesia in September 2020.', 'Cite the 2020 Population Census results from BPS.', 'Assume the figure still applies today.']} correct={[0, 1, 2]} build success="The instructions now include a goal, period, place and source. The preview shows the selected pieces." retry="Find the poster format, the dated fact, and its source. Leave out the assumption about today." />
+</Chapter>
+
+<Chapter id="periksa-klaim">
+A simulated AI answer reads, **“Indonesia currently has a population of 270.20 million.”** The number matches the release, but the word *currently* changes the claim.
+
+<Check id="revisi" prompt="Which revision is supported by the available source?" options={['The current population is definitely 270.20 million.', 'The 2020 census reported 270.20 million people in Indonesia in September 2020.', 'In January 2021, BPS counted a population of 270.20 million.']} correct={1} success="Yes. This keeps both the number and its reference period. January 2021 was the release date." retry="Look for the revision that preserves September 2020 as the period described. Publication and measurement dates differ." />
+</Chapter>
+
+<Chapter id="uji-kebiasaan">
+Try one habit on your next task: before using an AI answer, match every number to its source, unit and period. Note what changed after checking it.
+
+<Check id="uji-lanjut" prompt="Challenge: an AI summary describes a projection for next year as a measurement. How should you revise it?" options={['Keep calling it a measurement because the figure is published.', 'Label it as a projection and include the year and source.', 'Remove the year so the number still looks right.']} correct={1} success="Right. The year and the kind of evidence help the reader interpret the figure." retry="Distinguish a figure about the future from a figure describing a period that has already happened." />
+
+[CarbsCulator](./kalkulator.html?lang=en) provides use estimates. If you use it to compare habits, record the same activity and task requirements before interpreting the difference.
+</Chapter>

@@ -3,26 +3,25 @@ import assert from 'node:assert/strict';
 import { accountApi, accountStore } from '../src/services/account.js';
 import { activityDashboard } from '../src/features/account.js';
 
-test('account requests use same-origin cookies and preserve authentication errors', async t => {
-  t.mock.method(globalThis, 'fetch', async (path, options) => {
-    assert.equal(path, '/auth/session');
-    assert.equal(options.credentials, 'same-origin');
-    assert.equal(options.cache, 'no-store');
-    assert.equal(options.headers.Authorization, undefined);
-    return { ok: false, status: 401, json: async () => ({ error: 'Session expired or revoked' }) };
+test('dashboard API uses the Supabase bearer without legacy cookies', async t => {
+  const client={auth:{getSession:async()=>({data:{session:{access_token:'test-token'}}})}};
+  t.mock.method(globalThis,'fetch',async(path,options)=>{
+    assert.equal(path,'/v1/dashboard');
+    assert.equal(options.credentials,'omit');
+    assert.equal(options.headers.Authorization,'Bearer test-token');
+    return {ok:false,status:401,json:async()=>({error:'Expired'})};
   });
-  await assert.rejects(accountApi('/auth/session'), error => error.status === 401);
-  const store = accountStore(); store.user = { email: 'old@example.com' };
-  await store.restore();
-  assert.equal(store.user, null); assert.equal(store.ready, true);
+  await assert.rejects(accountApi('/v1/dashboard','GET',undefined,client),e=>e.status===401);
+  await assert.rejects(accountApi('https://example.org','GET',undefined,client));
 });
 
-test('temporary service failure keeps known identity and reports an actionable error', async t => {
-  t.mock.method(globalThis, 'fetch', async () => { throw new TypeError('Failed to fetch'); });
-  const store = accountStore(), user = { email: 'local@example.com' }; store.user = user;
-  await store.restore();
-  assert.equal(store.user, user); assert.equal(store.ready, true);
-  assert.match(store.error, /Koneksi terputus/);
+test('account state follows the provider session', () => {
+  let emit;
+  const store=accountStore({auth:{onAuthStateChange:fn=>{emit=fn}}});
+  store.init();
+  emit('INITIAL_SESSION',{user:{id:'u'}});
+  assert.equal(store.user.id,'u');
+  assert.equal(store.ready,true);
 });
 
 test('dashboard retains last received data on failure and clears it when the session expires', async t => {
@@ -33,7 +32,7 @@ test('dashboard retains last received data on failure and clears it when the ses
   t.after(() => { globalThis.document = oldDocument; globalThis.location = oldLocation; delete globalThis.window; });
   let code = 503;
   t.mock.method(globalThis, 'fetch', async () => ({ok:false,status:code,json:async()=>({error:'Unavailable'})}));
-  const dashboard = activityDashboard(); dashboard.$store = { account: {user:{email:'local@example.com'}} };
+  const dashboard = activityDashboard(()=>accountApi('/v1/dashboard','GET',undefined,{auth:{getSession:async()=>({data:{session:{access_token:'stub'}}})}})); dashboard.$store = { account: {user:{email:'local@example.com'}} };
   const last = { confirmed_count: 3 }; dashboard.data = last;
   await dashboard.refresh();
   assert.equal(dashboard.data, last); assert.equal(dashboard.connection, 'offline');

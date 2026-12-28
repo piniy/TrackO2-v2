@@ -1,27 +1,48 @@
 <!doctype html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103f35"><meta name="robots" content="noindex"><meta name="description" content="Masuk ke TraCkO₂ dan hubungkan aktivitas AI dari ponselmu."><title>Masuk — TraCkO₂</title><script type="module" src="/src/pages/login.js"></script></head>
 <body data-page="login"><!-- site:icons --><!-- site:header -->
-<main id="main" class="container account-page" x-data="loginForm">
-  <div class="login-layout">
-    <aside class="account-story account-device" aria-label="Pratinjau aplikasi TraCkO₂">
-      <div class="android-mockup-frame">
-        <span class="android-mockup-side android-mockup-side-left" aria-hidden="true"></span><span class="android-mockup-side android-mockup-side-right" aria-hidden="true"></span>
-        <div class="android-mockup-screen login-splash">
-          <div class="android-mockup-status" aria-hidden="true"><span>9:41</span><span class="android-mockup-camera"></span><svg viewBox="0 0 48 14"><path d="M1 12V9h3v3zm5 0V6h3v6zm5 0V3h3v9z" fill="currentColor"/><path d="M19 5q6-6 12 0m-10 3q4-4 8 0m-6 3q2-2 4 0" stroke="currentColor" stroke-width="1.5" fill="none"/><rect x="35" y="3" width="11" height="8" rx="2" stroke="currentColor" fill="none"/><path d="M47 5v4" stroke="currentColor"/><rect x="37" y="5" width="7" height="4" rx="1" fill="currentColor"/></svg></div>
-          <img class="login-splash-logo" src="/apple-touch-icon.png" alt="TraCkO₂" width="180" height="180">
-          <div class="android-mockup-home" aria-hidden="true"></div>
-        </div>
+<main id="main" class="account-page login-page" x-data="loginForm">
+  <section class="login-panel" aria-labelledby="login-title" x-cloak>
+    <h1 id="login-title" x-text="mode === 'forgot' ? $t('Lupa kata sandi?') : mode === 'reset' ? $t('Atur ulang kata sandi') : mode === 'register' ? $t('Buat akunmu') : $t('Selamat datang kembali')"></h1>
+    <form @submit.prevent="submit" class="account-form">
+      <div x-show="mode !== 'reset'">
+        <label for="account-email">Email</label>
+        <input id="account-email" name="email" type="email" autocomplete="username" maxlength="254" x-model="email" :disabled="mode === 'reset'" required>
       </div>
-    </aside>
-    <section class="login-panel" aria-labelledby="login-title">
-      <div class="auth-tabs" role="group" aria-label="Pilihan akun"><button type="button" :aria-pressed="mode === 'login'" @click="setMode('login')" x-text="$t('Masuk')">Masuk</button><button type="button" :aria-pressed="mode === 'register'" @click="setMode('register')" x-text="$t('Daftar')">Daftar</button></div>
-      <h2 id="login-title" x-text="mode === 'register' ? $t('Buat akunmu') : $t('Selamat datang kembali')"></h2><p class="muted" x-text="mode === 'register' ? $t('Mulai hubungkan aktivitas AI-mu.') : $t('Masuk untuk melihat aktivitas dari ponselmu.')"></p>
-      <form @submit.prevent="submit" class="account-form">
-        <label for="account-email">Email</label><input id="account-email" name="email" type="email" autocomplete="username" maxlength="254" x-model="email" required>
-        <label for="account-password" x-text="$t('Kata sandi')">Kata sandi</label><div class="password-field"><input id="account-password" name="password" :type="showPassword ? 'text' : 'password'" :autocomplete="mode === 'register' ? 'new-password' : 'current-password'" minlength="12" maxlength="256" x-model="password" aria-describedby="password-help" required><button type="button" @click="showPassword = !showPassword" :aria-pressed="showPassword" x-text="showPassword ? $t('Sembunyikan') : $t('Tampilkan')"></button></div><p id="password-help" class="small muted" x-text="$t('Minimal 12 karakter')">Minimal 12 karakter</p>
-        <template x-if="mode === 'register'"><div class="confirm-field"><label for="confirm-password" x-text="$t('Ulangi kata sandi')">Ulangi kata sandi</label><input id="confirm-password" name="confirmPassword" :type="showPassword ? 'text' : 'password'" autocomplete="new-password" x-model="confirmPassword" required></div></template>
-        <p class="account-error" role="alert" x-show="error" x-text="$t(error)" x-cloak></p><button class="button" type="submit" :disabled="busy" x-text="busy ? $t('Menghubungkan…') : mode === 'register' ? $t('Buat akun') : $t('Masuk')"></button>
-      </form>
-    </section>
-  </div><noscript><p>Aktifkan JavaScript untuk masuk ke akun TraCkO₂.</p></noscript>
+      <div x-show="mode !== 'forgot'">
+        <div class="password-row">
+          <label for="account-password" x-text="mode === 'reset' ? $t('Kata sandi baru') : $t('Kata sandi')"></label>
+          <button class="text-link" type="button" x-show="mode === 'login'" :disabled="busy"
+            @click="setMode('forgot'); $nextTick(() => document.getElementById('account-email').focus())"
+            x-text="$t('Lupa kata sandi?')"></button>
+        </div>
+        <div class="password-field">
+          <input id="account-password" name="password" type="password" :type="showPassword ? 'text' : 'password'"
+            :autocomplete="mode !== 'login' ? 'new-password' : 'current-password'" minlength="8" maxlength="256"
+            x-model="password" :disabled="mode === 'forgot'" :aria-describedby="mode !== 'login' ? 'password-help' : null" required>
+          <button type="button" @click="showPassword = !showPassword"
+            :aria-label="showPassword ? $t('Sembunyikan kata sandi') : $t('Tampilkan kata sandi')">
+            <span x-show="!showPassword"><!-- login:eye --></span>
+            <span x-show="showPassword"><!-- login:eye-off --></span>
+          </button>
+        </div>
+        <p id="password-help" class="muted" x-show="mode !== 'login'" x-text="$t('Minimal 8 karakter')"></p>
+      </div>
+      <template x-if="mode === 'register' || mode === 'reset'">
+        <div>
+          <label for="confirm-password" x-text="$t('Ulangi kata sandi')">Ulangi kata sandi</label>
+          <input id="confirm-password" name="confirmPassword" type="password" :type="showPassword ? 'text' : 'password'"
+            autocomplete="new-password" x-model="confirmPassword" required>
+        </div>
+      </template>
+      <p role="status" x-show="message" x-text="$t(message)"></p>
+      <p class="account-error" role="alert" x-show="error" x-text="$t(error)" x-cloak></p>
+      <button class="button" type="submit" :disabled="busy" x-text="busy ? $t('Menghubungkan…') : mode === 'forgot' ? $t('Kirim tautan pemulihan') : mode === 'reset' ? $t('Simpan kata sandi') : mode === 'register' ? $t('Buat akun') : $t('Masuk')"></button>
+    </form>
+    <p class="login-switch">
+      <span x-show="mode === 'login' || mode === 'register'" x-text="mode === 'register' ? $t('Sudah punya akun?') : $t('Belum punya akun?')"></span>
+      <button type="button" class="text-link" :disabled="busy" @click="mode === 'login' ? setMode('register') : backToLogin()" x-text="mode === 'forgot' || mode === 'reset' ? $t('Kembali ke halaman masuk') : mode === 'register' ? $t('Masuk') : $t('Daftar')"></button>
+    </p>
+  </section>
+  <noscript><p>Aktifkan JavaScript untuk masuk ke akun TraCkO₂.</p></noscript>
 </main><!-- site:footer --></body></html>

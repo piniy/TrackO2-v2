@@ -1,0 +1,25 @@
+@import './tokens.css';
+
+.ui-languages { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem; }
+.ui-languages :is(button, a) { min-width: var(--control-height); }
+.ui-languages :is([aria-pressed="true"], [aria-current="true"]) {
+  background: var(--mint);
+  color: var(--forest);
+}
+.learning-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .25rem 1rem;
+  min-height: 68px;
+  padding-block: .4rem;
+  border-bottom: 1px solid var(--line);
+}
+.learning-brand { display: inline-flex; align-items: center; min-height: var(--control-height); }
+.learning-brand img { display: block; width: clamp(7rem, 18vw, 9.5rem); height: auto; }
+.learning-topbar [hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .button, .ui-action { transition: none; }
+}

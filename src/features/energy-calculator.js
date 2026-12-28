@@ -1,3 +1,4 @@
+import { loadMath } from './formula.js';
 import { energyModels, calculateEnergy, requestCategories, countryFactors, calculateCountryCarbon } from '../science/v2/energy-calculation.js';
 
 const providers = ['OpenAI', 'Anthropic', 'Google', 'DeepSeek', 'Meta', 'xAI', 'Moonshot AI'];
@@ -29,14 +30,25 @@ export default () => ({
   },
   get availableCategories() { return this.categories.filter(item => this.model?.energy[item.id] != null); },
   get dirty() { return this.result && (this.result.model.id !== this.modelId || this.result.category !== this.category || this.result.requests !== Number(this.requests)); },
+  mathNumber(value, digits) {
+    return this.format(value, digits).replaceAll(',', '{,}');
+  },
+  async renderMath(element, expression) {
+    try {
+      const katex = await loadMath();
+      katex.render(expression, element, { output: 'htmlAndMathml', trust: false });
+    } catch {
+      element.textContent = expression;
+    }
+  },
   get stages() {
     if (!this.result) return [];
     const { requests, perRequestWh, totalWh, totalKwh } = this.result;
     return [
-      { label: 'Energi per permintaan', expression: 'Eₚ = ' + this.format(perRequestWh, 3) + ' Wh' },
-      { label: 'Kalikan dengan jumlah permintaan', expression: 'E = ' + this.format(requests, 0) + ' × ' + this.format(perRequestWh, 3) + ' Wh' },
-      { label: 'Total energi', expression: 'E = ' + this.format(totalWh, 3) + ' Wh' },
-      { label: 'Konversi ke kWh', expression: 'E = ' + this.format(totalKwh, 6) + ' kWh' }
+      { label: 'Energi per permintaan', expression: String.raw`E_{\mathrm{query}}=${this.mathNumber(perRequestWh, 3)}\,\mathrm{Wh}` },
+      { label: 'Kalikan dengan jumlah permintaan', expression: String.raw`E=${this.mathNumber(requests, 0)}\times ${this.mathNumber(perRequestWh, 3)}\,\mathrm{Wh}` },
+      { label: 'Total energi', expression: String.raw`E=${this.mathNumber(totalWh, 3)}\,\mathrm{Wh}` },
+      { label: 'Konversi ke kWh', expression: String.raw`E=${this.mathNumber(totalKwh, 6)}\,\mathrm{kWh}` }
     ];
   },
   get carbonStages() {
@@ -44,10 +56,10 @@ export default () => ({
     const { perRequestWh, requests } = this.result;
     const { country, carbonPerRequestG, carbonTotalG } = this.carbon;
     return [
-      { label: 'Ubah energi per permintaan ke kWh', expression: 'Eₚ = ' + this.format(perRequestWh, 3) + ' ÷ 1.000 = ' + this.format(perRequestWh / 1000, 6) + ' kWh' },
-      { label: 'Kalikan dengan faktor emisi negara', expression: 'Cₚ = ' + this.format(perRequestWh / 1000, 6) + ' × ' + this.format(country.cif, 2) + ' = ' + this.format(carbonPerRequestG, 6) + ' g CO₂e' },
-      { label: 'Kalikan dengan jumlah permintaan', expression: 'C = ' + this.format(carbonPerRequestG, 6) + ' × ' + this.format(requests, 0) + ' = ' + this.format(carbonTotalG, 6) + ' g CO₂e' },
-      { label: 'Hasil emisi dalam gram', expression: 'C = ' + this.format(carbonTotalG, 4) + ' g CO₂e' }
+      { label: 'Ubah energi per permintaan ke kWh', expression: String.raw`E_{\mathrm{query}}=\frac{${this.mathNumber(perRequestWh, 3)}}{1000}=${this.mathNumber(perRequestWh / 1000, 6)}\,\mathrm{kWh}` },
+      { label: 'Kalikan dengan faktor emisi negara', expression: String.raw`C_{\mathrm{query}}=${this.mathNumber(perRequestWh / 1000, 6)}\times ${this.mathNumber(country.cif, 2)}=${this.mathNumber(carbonPerRequestG, 6)}\,\mathrm{g\,CO_2e}` },
+      { label: 'Kalikan dengan jumlah permintaan', expression: String.raw`C=${this.mathNumber(carbonPerRequestG, 6)}\times ${this.mathNumber(requests, 0)}=${this.mathNumber(carbonTotalG, 6)}\,\mathrm{g\,CO_2e}` },
+      { label: 'Hasil emisi dalam gram', expression: String.raw`C=${this.mathNumber(carbonTotalG, 4)}\,\mathrm{g\,CO_2e}` }
     ];
   },
   get comparison() {

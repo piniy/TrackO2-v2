@@ -1,0 +1,44 @@
+.course-layout article > section + section {margin:0;padding:0;border:0}
+.course-layout {margin-top:1rem}
+.course-layout:has(article[hidden]) {grid-template-columns:1fr}
+.course-chapters a[aria-current] {background:var(--mint);font-weight:700}
+[data-earned-lesson]::after {content:"✓";margin-inline-start:auto;padding-inline-start:.5rem;color:var(--forest)}
+[data-earned] {font-size:.875rem;color:var(--forest)}
+[data-example] button { margin:.2rem }
+[data-example] button[aria-pressed=true] {background:var(--forest);color:var(--white)}
+[data-example] [role=status] {margin-top:1rem}
+[data-example] code {display:inline-block;background:var(--sky);padding:.3rem;margin:.1rem;border-radius:var(--radius-control)}
+[data-example] code:nth-child(even){background:var(--sun)}
+[data-example] code+strong {display:block;margin-top:.5rem}
+[data-example] p {display:flex;justify-content:space-between;gap:.5rem}
+.course-shell .lesson-next {overflow-wrap:anywhere}
+[data-experiment] input {display:block;width:100%;height:var(--control-height);accent-color:var(--forest);margin:0}
+[data-experiment] output {display:block;font-weight:700;color:var(--forest);margin-top:.5rem}
+[data-experiment="parallel"] div {display:grid;gap:.2rem}
+[data-experiment="parallel"] span {background:var(--forest);color:var(--white);border-radius:var(--radius-control);font-size:.875rem;text-align:center}
+.decision {justify-items:stretch}
+.lesson-check.decision label {display:grid;min-width:0;padding:0;border:none;font-weight:700}
+.decision select {min-width:0;width:100%;min-height:var(--control-height);font:inherit;font-weight:400;color:var(--ink);background:var(--white);border:1px solid var(--muted);border-radius:var(--radius-control);padding:.4rem}
+.decision button {justify-self:start}
+[data-playground] blockquote {margin:0;padding:1rem;background:var(--surface-soft);border-radius:var(--radius-control)}
+[data-playground] [data-sample] p {margin:.35rem 0}
+[data-journal] table {width:100%;margin-block:.75rem;border-collapse:collapse;text-align:left;font-size:.9rem}
+[data-journal] td {padding:.25rem .15rem}
+[data-journal] tbody tr:nth-child(4) {border-top:2px solid var(--forest)}
+
+[data-journal] input {width:4rem}
+
+[data-journal] [aria-pressed=true] {background:var(--forest);color:var(--white)}
+[data-journal] output {display:block;white-space:pre-line;font-weight:700}
+[data-journal] [data-incomplete] {background:var(--orange)}
+.listen {background:var(--mint);color:var(--forest);border:none;border-radius:var(--radius-control);min-height:var(--control-height);font:inherit;padding:.5rem 1rem;cursor:pointer}
+.lesson-reading, .image-trial { --lesson-space: min(1rem, var(--page-gutter)) }
+.lesson-reading { margin-block: var(--lesson-space); overflow-wrap: anywhere }
+.lesson-reading details { border-block-start: 1px solid var(--line) }
+.lesson-reading details[open] { padding-bottom: var(--lesson-space) }
+.lesson-reading summary { padding-block: var(--lesson-space); color: var(--forest); cursor: pointer; font-weight: 700 }
+.lesson-reading small { color: var(--muted) }
+.lesson-reading a, .image-trial a, .lesson-chart-rows a { color: var(--forest); text-decoration: underline }
+.image-trial { display: grid; gap: calc(var(--lesson-space) / 2); margin-top: var(--lesson-space); border-top: 1px solid var(--line); padding-top: var(--lesson-space) }
+.image-trial input { display: block; width: 100%; margin: 0; height: var(--control-height); accent-color: var(--forest) }
+.image-trial output { font-weight: 700; color: var(--forest) }

@@ -1,0 +1,25 @@
+<Chapter id="pilih-cara">
+你明天要参加活动，但两条消息写了不同的开始时间。你需要找到最新安排，再决定何时到达。
+
+<Check id="jadwal" prompt="首先应该做什么？" options={['问 AI 活动几点开始。', '查看主办方发布的最新公告。', '选出现次数最多的时间。']} correct={1} success="选得合适。确认公告由谁发布，以及最后更新时间。找到安排后，可以请 AI 帮忙整理内容。" retry="找出有权确定活动时间，并能提供最新更新的来源。" />
+
+加总价格时，计算器能给出可以复核的结果。整理长篇笔记时，AI 可以帮助起草摘要，之后由你检查。先想清楚任务需要的是准确计算、最新消息，还是文本处理。
+</Chapter>
+
+<Chapter id="setelah-kirim">
+使用云端 AI 服务时，设备通过网络发送请求。数据中心的计算机运行模型，再将回答传回设备。用训练好的模型处理请求称为**推理**。
+
+<Picture name="servers" alt="NERSC 设施中成排的服务器机架。" caption="NERSC 的服务器机架，展示数据中心可能使用的计算设备。" />
+
+<Check id="urutan" prompt="哪一个顺序符合上面的云服务示例？" options={['发送请求 → 模型处理 → 返回回答。', '重新训练模型 → 返回回答 → 发送请求。', '返回回答 → 模型处理 → 发送请求。']} correct={0} success="正确。让模型生成回答属于推理。训练发生在另一个阶段。" retry="从用户设备上的操作开始，再跟随请求到处理它的计算机。" />
+
+[3Blue1Brown：语言模型简介（英语，从 0:41 开始）](https://www.youtube.com/watch?v=LPZh9BOjkQs&t=41s)
+</Chapter>
+
+<Chapter id="cek-hasil">
+AI 有时会很自信地给出错误回答。价格、姓名和日期可以对照来源核对。建议本身则需要你判断。
+
+<Check id="tugas-baru" prompt="挑战：你想整理活动筹委会现有的笔记。哪种做法合适？" options={['请 AI 总结，再用原始笔记核对姓名、数字和日期。', '请 AI 补上笔记没有写明的时间，让摘要完整。', '用计算器总结文本。']} correct={0} success="合适。AI 帮忙写摘要，筹委会笔记仍然是事实依据。" retry="选择一种能帮助处理文本，同时保留事实核对来源的方法。" />
+
+[NIST · 生成式 AI 输出错误的风险](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
+</Chapter>

@@ -1,2 +1,2 @@
-import '../main.js';
+import '../site.js';
 import './game.css';

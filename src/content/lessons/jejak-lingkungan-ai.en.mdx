@@ -1,0 +1,115 @@
+<Chapter id="energi">
+
+An example server processes audio at an average 500 W. Vary the duration. Multiply watts by hours for Wh, then divide by 1,000 for kWh.
+
+<Experiment name="energy" />
+
+<Check id="energi" prompt="How much energy does the server use in 90 minutes?" options={["0.5 kWh","0.75 kWh","45 kWh"]} correct={1} success="500 W × 1.5 hours = 750 Wh. Cooling is excluded." retry="Convert minutes to hours first." />
+
+</Chapter>
+
+<Chapter id="tugas">
+
+A school poster needs words and images. Luccioni and colleagues compared tasks across models and configurations. Look at the denominator before interpreting the chart.
+
+<Compare name="tasks" caption="Mean energy per 1,000 inferences in the tested configurations." />
+
+<Check id="tugas" prompt="Which conclusion is supported?" options={["Every image uses identical energy.","Images averaged more energy in this study.","The chart measures total facility emissions."]} correct={1} success="Task and configuration matter. No fixed cost per image follows from this study." retry="Check the mean and the number of inferences." />
+
+</Chapter>
+
+<Chapter id="karbon">
+
+Two facilities each use 2 kWh. Grid intensity expresses emissions per kWh. Vary the illustrative factor to see operational electricity emissions.
+
+<Experiment name="intensity" />
+
+<Check id="karbon" prompt="What halves if intensity halves at constant energy?" options={["Electricity used.","Chip manufacturing emissions.","Electricity-related emissions."]} correct={2} success="The calculation covers operating electricity alone." retry="Which input changes with the slider?" />
+
+</Chapter>
+
+<Chapter id="lokasi">
+
+At equal electricity use Jakarta has higher estimated emissions in these data. Can you reverse the result? Change the facility energy scenario.
+
+<Grid />
+
+<Check id="lokasi" prompt="Jakarta uses 0.5 kWh and Singapore 1 kWh. Which estimate is lower?" options={["Jakarta","Singapore","Equal"]} correct={0} success="Jakarta is about 280.28 g CO₂e versus Singapore at 366.85 g CO₂e. Both inputs matter." retry="Compare 0.5 × 560.55 with 1 × 366.85." />
+
+</Chapter>
+
+<Chapter id="waktu">
+
+The electricity mix can change during the day. In this fictional schedule a one-hour job uses 3 kWh. Try the three start times.
+
+<Experiment name="schedule" />
+
+<Check id="waktu" prompt="Which gives the lowest estimate here?" options={["08:00","14:00","20:00"]} correct={1} success="14:00 gives 600 g CO₂e. Real scheduling requires local time-specific data." retry="Find the smallest factor among those times." />
+
+</Chapter>
+
+<Chapter id="air">
+
+Water can evaporate during onsite cooling. Generating electricity can also consume water elsewhere. Check that the boundaries match before adding them.
+
+<Compare name="water" caption="Estimates for US data centers in 2023, including non-AI services." />
+
+<Check id="air" prompt="Only onsite consumption is reported. What is the two-path total?" options={["Equal to onsite use.","Unknown.","Zero."]} correct={1} success="Missing data cannot be assumed to be zero." retry="Which pathway is missing?" />
+
+</Chapter>
+
+<Chapter id="produksi">
+
+In this replacement simulation manufacturing adds 200 kg CO₂e. Operating the new server avoids 50 kg CO₂e annually for equal work versus the old one. Negative change means lower cumulative emissions. Transport and disposal are excluded.
+
+<Experiment name="lifetime" />
+
+<Check id="produksi" prompt="Which full year first shows a negative change?" options={["Third","Fourth","Fifth"]} correct={2} success="Year four breaks even. Year five reaches −50 kg CO₂e." retry="When do savings exceed 200 kg?" />
+
+</Chapter>
+
+<Chapter id="siklus">
+
+A school team records electricity for training and inference over a year. Before calling it a lifecycle footprint, check what is missing.
+
+<Check id="siklus" prompt="Select two missing stages." options={["Hardware production","Running the model during the study year","End-of-life treatment"]} correct={[0,2]} success="Manufacturing and retirement matter. State the boundaries and how shared hardware impacts are allocated." retry="Look before and after operation." />
+
+</Chapter>
+
+<Chapter id="prompt">
+
+In this fictional example a meter records 200 Wh for one session. Divide it equally among requests. The slider changes the assumed count at fixed energy. It does not predict how traffic changes energy use.
+
+<Experiment name="allocation" />
+
+<Check id="prompt" prompt="What does 0.4 Wh mean at 500 requests?" options={["Average allocated session energy per request.","An individual reading for each request.","A constant for every model."]} correct={0} success="Requests can require different computation. The meter recorded only the session total." retry="What did the meter actually measure?" />
+
+</Chapter>
+
+<Chapter id="klaim">
+
+A post says “AI already used 950 TWh of electricity in 2030.” Compare it with the chart and source.
+
+<Compare name="sector" caption="Global data center electricity. The IEA figures are a historical estimate for 2025 and a projection for 2030." />
+
+<Check id="klaim" prompt="Choose two necessary corrections." options={["Convert TWh to liters.","Refer to the entire data center sector.","Identify the 2030 figure as a projection."]} correct={[1,2]} success="Scope and evidence status matter as much as the number." retry="Check the facilities covered and whether the figure was observed." />
+
+</Chapter>
+
+<Chapter id="kalkulator">
+
+Compare image generation using the same prototype factor. A creates five images and B one. Assume both meet the poster brief.
+
+<Calculator />
+
+<Check id="kalkulator" prompt="Which conclusion is defensible?" options={["Real server emissions were measured.","A is estimated at five times B in this linear model.","Every provider has the same factor."]} correct={1} success="The ratio follows the activity count at fixed factors. Actual provider figures are unknown." retry="Does the calculator receive counts or meter readings?" />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+Two labs deliver transcripts of equal quality. A uses 2 kWh of facility electricity at 400 g CO₂e/kWh. B uses 3 kWh at 200 g CO₂e/kWh. Both report only direct cooling water. All figures are illustrative.
+
+<Check id="tantangan" prompt="Select every supported audit finding." options={["A uses less electricity.","B definitely consumes less total water.","B emits 200 g CO₂e less from electricity.","Hardware production emissions remain unknown."]} correct={[0,2,3]} success="A yields 800 g and B 600 g CO₂e from electricity. Total water and manufacturing require more data." retry="Calculate both products and check water and hardware boundaries." />
+
+</Chapter>

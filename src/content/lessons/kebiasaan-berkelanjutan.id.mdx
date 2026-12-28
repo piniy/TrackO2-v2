@@ -1,0 +1,108 @@
+<Chapter id="inventaris">
+
+Selama tiga hari, Rani membuat dua poster dan enam ringkasan. Ia mencatat delapan percobaan untuk poster dan dua belas untuk ringkasan. Kalau hanya melihat total, ringkasan terlihat lebih sering dicoba.
+
+<Check id="inventaris" prompt="Tugas mana yang membutuhkan lebih banyak percobaan per hasil?" options={["Ringkasan","Poster","Keduanya sama"]} correct={1} success="Poster rata-rata empat percobaan per hasil, ringkasan dua. Perbedaan ini memberi petunjuk untuk ditelusuri, belum menjelaskan penyebabnya." retry="Bagi jumlah percobaan dengan jumlah hasil untuk setiap jenis tugas." />
+
+</Chapter>
+
+<Chapter id="tracker">
+
+Contoh tampilan Tracker. Senin ada 12 aktivitas terkonfirmasi dan Selasa ada 8. Sebagian aktivitas Selasa belum dicatat. Angka emisi di dashboard merupakan estimasi edukatif berdasarkan aktivitas tercatat. Jika punya akun, kamu bisa melihat riwayatmu secara terpisah.
+
+[Buka Tracker · perlu akun](./dashboard.html?lang=id)
+
+<Check id="tracker" prompt="Apa yang dapat disimpulkan?" options={["Catatan Selasa berisi empat aktivitas terkonfirmasi lebih sedikit.","Emisi nyata pasti turun sepertiga.","Kelengkapan pencatatan perlu diperiksa sebelum membandingkan hari."]} correct={[0,2]} success="Selisih catatan bisa dihitung. Perubahan perilaku dan emisi nyata belum diketahui." retry="Pisahkan aktivitas tercatat dari aktivitas yang benar-benar terjadi." />
+
+</Chapter>
+
+<Chapter id="pengulangan">
+
+Rani meminta tiga versi poster karena guru ingin membandingkan gaya. Pada tugas lain ia mengulang dua kali karena lupa menyebut ukuran dan tanggal. Alasan percobaan membantu membedakan eksplorasi yang direncanakan dari perbaikan yang bisa dicegah.
+
+<Check id="pengulangan" prompt="Pilih tindakan yang mempertahankan mutu tugas." options={["Catat alasan mengulang.","Hapus semua alternatif walau diminta guru.","Cantumkan ukuran dan tanggal yang sudah dikonfirmasi sejak awal."]} correct={[0,2]} success="Alternatif yang diminta tetap dibuat. Informasi yang sudah tersedia bisa diberikan lebih awal." retry="Apakah pengulangan itu memenuhi syarat tugas atau memperbaiki informasi yang terlupa?" />
+
+</Chapter>
+
+<Chapter id="target">
+
+Saat ini setiap ringkasan membutuhkan rata-rata tiga percobaan. Syarat mutu adalah memuat dua gagasan utama tanpa menambahkan fakta. Rani ingin mencoba menulis kriteria sebelum meminta draf.
+
+<Check id="target" prompt="Target mana yang bisa diuji selama tujuh hari?" options={["Gunakan AI sebijak mungkin.","Berhenti setelah satu percobaan walau ada fakta keliru.","Usahakan rata-rata dua percobaan atau kurang sambil menjaga syarat mutu."]} correct={2} success="Target mencakup periode, satuan, dan batas mutu. Jika target belum tercapai, catat juga hasilnya." retry="Cari target yang bisa dihitung dan tetap memeriksa isi." />
+
+</Chapter>
+
+<Chapter id="jurnal">
+
+Gunakan contoh atau catat satu tugas sejenis per hari. Hari 1–3 gunakan cara lama. Hari 4–7 tulis kriteria sebelum mulai. Hitung percobaan pertama dan setiap revisi. Nilai hasil akhir dengan kriteria yang sama. Kosongkan hari tanpa tugas. Jurnal pribadi bersifat opsional.
+
+<Journal />
+
+<Check id="jurnal" prompt="Pada data contoh, berapa rata-rata percobaan sesudah perubahan?" options={["1","1,5","3"]} correct={1} success="Enam percobaan untuk empat tugas menghasilkan rata-rata 1,5. Tiga dari empat hasil memenuhi syarat." retry="Gunakan mode Contoh. Jumlahkan hari 4–7 lalu bagi empat." />
+
+</Chapter>
+
+<Chapter id="evaluasi">
+
+Dalam jurnal contoh, rata-rata turun dari 3 ke 1,5 percobaan per tugas. Hasil sesuai kriteria berubah dari 2/3 menjadi 3/4. Bahan bacaan pada periode kedua juga lebih pendek.
+
+<Check id="evaluasi" prompt="Pilih kesimpulan yang dapat dipertahankan." options={["Pada sampel ini rata-rata percobaan berkurang separuh.","Kebiasaan baru terbukti mengurangi emisi 50%.","Panjang bacaan mungkin ikut memengaruhi hasil."]} correct={[0,2]} success="Jumlah percobaan berbeda dari energi. Ulangi pengamatan pada bacaan yang lebih sebanding sebelum menyimpulkan penyebab." retry="Periksa apa yang benar-benar diukur dan apa lagi yang berubah." />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+Rancang percobaan tujuh hari. Pilih satu tugas dan satu perubahan. Tiga hari pertama menjadi pembanding, empat hari berikutnya untuk mencoba perubahan.
+
+<Decision id="habit-plan" steps={[
+  {
+    "prompt": "Tugas yang diulang",
+    "options": [
+      "Ringkasan bacaan",
+      "Pengumuman kelas",
+      "Campur semua tugas"
+    ],
+    "feedback": [
+      "",
+      "",
+      "Pilih satu jenis agar hasil lebih sebanding."
+    ]
+  },
+  {
+    "prompt": "Perubahan",
+    "options": [
+      "Tulis kriteria sebelum mulai",
+      "Periksa fakta sebelum meminta revisi",
+      "Ganti model dan tugas setiap hari"
+    ],
+    "feedback": [
+      "",
+      "",
+      "Jika banyak hal berubah, penyebabnya sulit dipisahkan."
+    ]
+  },
+  {
+    "prompt": "Catatan harian",
+    "options": [
+      "Percobaan dan mutu akhir",
+      "Jumlah percobaan saja"
+    ],
+    "feedback": [
+      "",
+      "Hasil lebih cepat bisa kehilangan fakta penting."
+    ]
+  },
+  {
+    "prompt": "Ukuran mutu",
+    "options": [
+      "Semua fakta wajib sesuai sumber",
+      "Selalu selesai sekali coba"
+    ],
+    "feedback": [
+      "",
+      "Satu percobaan bisa menghasilkan jawaban yang keliru."
+    ]
+  }
+]} success="Rencanamu siap dicoba. Lencana ini menandai keberhasilan menyusun rencana. Dampaknya baru bisa dinilai setelah pengamatan." />
+
+</Chapter>

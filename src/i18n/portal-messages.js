@@ -1,5 +1,11 @@
 // New portal copy. Imported into the shared catalogue before bindings are collected.
 export const portalMessages = [
+  ['Pemrograman', 'Programming'],
+  ['Desain kreatif', 'Creative design'],
+  ['Riset', 'Research'],
+  ['Tutup foto', 'Close photo'],
+  ['Foto sebelumnya', 'Previous photo'],
+  ['Foto berikutnya', 'Next photo'],
   ['Edukasi', 'Education'],
   ['Edukasi — TraCkO2', 'Education — TraCkO2'],
   ['Job desk', 'Role'],

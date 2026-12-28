@@ -1,1 +1,43 @@
-@import '../styles/device-mockup.css';
+.account-page.login-page {
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - 4.5rem);
+  padding: clamp(1.5rem, 5vh, 4rem) var(--page-gutter);
+  background: radial-gradient(ellipse at top, var(--mint), transparent 75%);
+}
+.login-panel {
+  width: min(100%, 28rem);
+  min-width: 0;
+  padding: clamp(1.35rem, 4vw, 2.5rem);
+  gap: 1.5rem;
+  box-shadow: var(--ui-shadow);
+  font-size: 1rem;
+}
+.login-panel h1 {
+  font-size: clamp(1.6rem, 4vw, 1.95rem);
+  letter-spacing: -.045em;
+  font-weight: 700;
+  color: var(--night);
+  text-align: center;
+  text-wrap: balance;
+}
+.account-form { display: grid; gap: 1.25rem; }
+.account-form label { margin-bottom: .4rem; font-size: .9rem; font-weight: 600; }
+.account-form input { min-height: 3rem; font-size: 1rem; padding-inline: .875rem; }
+.password-field { position: relative; }
+.password-field input { padding-right: 3rem; }
+.password-field button {
+  position: absolute;
+  inset: 2px 2px 2px auto;
+  width: var(--control-height);
+  color: var(--muted);
+}
+#password-help { font-size: .825rem; margin-top: .375rem; }
+.account-form [type="submit"] { font-size: 1rem; font-weight: 600; }
+.login-switch { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; color: var(--muted); font-size: .9rem; }
+.login-switch button { color: var(--forest); padding-inline: .4rem; font-size: inherit; font-weight: 700; }
+@media (max-width: 32rem) {
+  .account-page.login-page { align-items: start; }
+}
+.password-row { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.password-row button { font-size: .85rem; padding-inline: .25rem; }

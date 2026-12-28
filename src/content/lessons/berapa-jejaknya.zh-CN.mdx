@@ -1,0 +1,36 @@
+<Chapter id="listrik-dan-emisi">
+假设雅加达和新加坡的数据中心各使用 **1 kWh 设施用电**。先预测：由用电带来的运营排放会一样吗？打开图表查看 Google Cloud 的 2024 年电网因子。
+
+<Grid />
+
+在这个估算中，将设施用电量（kWh）乘以电网碳强度（g CO₂e/kWh）。用电量相同时，结果取决于电网因子。用电量不同时，要同时看两个变量。
+
+<Check id="banding-emisi" prompt="雅加达用电 0.5 kWh，新加坡用电 1 kWh。哪一方的估算更低？" options={['雅加达，因为 0.5 × 560.55 小于 1 × 366.85。', '新加坡，因为电网因子始终决定结果。', '两者相同，因为电网因子来自同一年。']} correct={0} success="雅加达约为 280.28 g CO₂e，新加坡为 366.85 g CO₂e。用电量的变化让结果反转。" retry="在图表中尝试 0.5 kWh 情景，比较两个变量相乘的结果。" />
+</Chapter>
+
+<Chapter id="energi-per-tugas">
+比较时要使用相同的分母。Luccioni 等人的基准研究报告了所测任务**每 1,000 次推理**的平均能耗。
+
+<Compare name="tasks" caption="基准研究中每 1,000 次推理的平均能耗。模型和配置不同，结果也会不同。表 2 报告的标准差为文本 0.03 kWh、图片 3.31 kWh。" />
+
+<Check id="benchmark" prompt="这张图支持哪个结论？" options={['每个图片生成器都恰好消耗 2.907 kWh。', '在这项基准研究中，生成图片的平均能耗高于生成文本。', '此图测量了所有数据中心的排放。']} correct={1} success="正确。单位是每 1,000 次推理的 kWh，结果只适用于所测配置。" retry="查看图注中的单位、平均值和基准研究的范围。" />
+</Chapter>
+
+<Chapter id="dua-jalur-air">
+设施本身会消耗水，例如冷却时水可能蒸发。提供电力的过程也可能在发电环节消耗水。阅读总量时，应先确认它包含哪些环节。
+
+<Picture name="cooling" alt="NERSC 的 Marley 冷却塔。" caption="NERSC 的冷却塔实例。照片无法说明耗水量。" />
+<Compare name="water" caption="2023 年美国数据中心耗水量估算，区分设施直接耗水与供电相关耗水。" />
+
+<Check id="air-hilang" prompt="如果报告只给出设施直接耗水量，两条途径的总量是多少？" options={['总量等于直接耗水量。', '总量未知，因为缺少供电途径的耗水量。', '供电环节耗水量一定为零。']} correct={1} success="正确。缺失数据不能当成零。" retry="要给出两条途径的总量，先找齐范围相符的数据。" />
+</Chapter>
+
+<Chapter id="skala-estimasi">
+单位和统计范围决定数字能否比较。图表覆盖**全球数据中心行业**的用电量，其中包括非 AI 工作负载。
+
+<Compare name="sector" caption="全球数据中心用电量。2025 年是历史估算，2030 年是 IEA 预测，单位均为 TWh。" />
+
+<Check id="skala" prompt="挑战：哪个数值可能随着对未来数据中心的假设变化而改变？" options={['2030 年的 950 TWh。', '两个数字都可能变化，因为它们是单次请求数据。', '两个数字都来自直接测量，不会变化。']} correct={0} success="正确。950 TWh 是 2030 年的预测。这些数字都无法说明单次请求的排放量。" retry="看看哪一年属于未来，并核对柱形标签。" />
+
+[打开 CarbsCulator](./kalkulator.html?lang=zh-CN)，试算基于活动的估算。使用一致的参数比较情景，并阅读结果所附的方法说明。
+</Chapter>

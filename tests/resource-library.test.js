@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { resourceLibrary } from '../src/features/resource-library.js';
+
+test('one library filters articles, research and interactive destinations', () => {
+  const lib = resourceLibrary();
+  lib.$store = { i18n: {locale:'en'} };
+  assert.equal(lib.visibleCount,34);
+  lib.query='  JEgham ';
+  assert.equal(lib.count('research'),1);
+  assert.equal(lib.resultText,'1 result');
+  lib.category='article';
+  assert.equal(lib.visibleCount,0);
+  assert.match(lib.resultText,/No results/);
+  lib.clear();
+  lib.query='CarbsCulator';
+  assert.equal(lib.count('tool'),2);
+  lib.clear();
+  assert.equal(lib.count('article'),6);
+  assert.equal(lib.count('research'),21);
+  assert.equal(lib.count('experiment'),4);
+  assert.equal(lib.count('game'),1);
+  lib.$store.i18n.locale='zh-CN';
+  lib.query='数据中心';
+  assert.ok(lib.matches('lab'));
+  assert.equal(lib.href('./game.html'),'./game.html?lang=zh-CN');
+  assert.equal(lib.href('#eksperimen-energi'),'#eksperimen-energi');
+  lib.clear();
+  lib.topic='air';
+  assert.ok(lib.matches('jejak-air'));
+  assert.ok(!lib.matches('jejak-karbon'));
+});

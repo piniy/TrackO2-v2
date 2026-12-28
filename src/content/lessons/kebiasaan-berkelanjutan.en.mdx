@@ -1,0 +1,108 @@
+<Chapter id="inventaris">
+
+Over three days Rani makes two posters and six summaries. She records eight attempts for the posters and twelve for the summaries. The totals make summaries look more demanding.
+
+<Check id="inventaris" prompt="Which task took more attempts per result?" options={["Summaries","Posters","Both equal"]} correct={1} success="Posters averaged four attempts per result and summaries two. The difference warrants investigation but does not explain the cause." retry="Divide attempts by completed outputs for each type of task." />
+
+</Chapter>
+
+<Chapter id="tracker">
+
+Example Tracker view. Monday has 12 confirmed activities and Tuesday has 8. Some Tuesday activity has yet to be logged. Dashboard emissions are educational estimates based on recorded activity. Account holders can review their own history separately.
+
+[Open Tracker · account required](./dashboard.html?lang=en)
+
+<Check id="tracker" prompt="What can you conclude?" options={["Tuesday has four fewer confirmed entries.","Actual emissions definitely fell by a third.","Check logging coverage before comparing days."]} correct={[0,2]} success="You can count the difference in records. Actual behavior and emissions remain uncertain." retry="Separate recorded activities from everything that happened." />
+
+</Chapter>
+
+<Chapter id="pengulangan">
+
+Rani makes three poster versions because her teacher wants a style comparison. Another time she repeats the task twice after forgetting the dimensions and date. Reasons distinguish planned exploration from avoidable rework.
+
+<Check id="pengulangan" prompt="Choose actions that preserve task quality." options={["Record the reason for retrying.","Skip every alternative despite the assignment.","Include confirmed dimensions and dates upfront."]} correct={[0,2]} success="Keep requested alternatives and provide known details early." retry="Did the repeat meet a requirement or fix a missing detail?" />
+
+</Chapter>
+
+<Chapter id="target">
+
+Summaries currently average three attempts. Each must include two main ideas without introducing facts. Rani will try writing the criteria before drafting.
+
+<Check id="target" prompt="Which goal can be evaluated over seven days?" options={["Use AI as wisely as possible.","Stop after one attempt even when facts are wrong.","Aim for two attempts or fewer on average while preserving quality."]} correct={2} success="The goal has a period, a unit and a quality check. Record missed targets too." retry="Look for a measurable goal that still checks content." />
+
+</Chapter>
+
+<Chapter id="jurnal">
+
+Use the example or record one similar task per day. Use your usual approach on days 1–3. Write down criteria before starting on days 4–7. Count the initial attempt and every revision. Judge final quality consistently. Leave days without a task blank. Personal logging is optional.
+
+<Journal />
+
+<Check id="jurnal" prompt="In the example, what is the average after the change?" options={["1","1.5","3"]} correct={1} success="Six attempts across four tasks average 1.5. Three of four results meet the criteria." retry="Switch to Example. Add days 4–7 and divide by four." />
+
+</Chapter>
+
+<Chapter id="evaluasi">
+
+In the sample journal attempts per task fell from 3 to 1.5. Quality passes changed from 2/3 to 3/4. The later readings were also shorter.
+
+<Check id="evaluasi" prompt="Choose defensible conclusions." options={["Average attempts halved in this sample.","The habit proved a 50% emissions reduction.","Reading length might also affect results."]} correct={[0,2]} success="Attempts differ from energy. Repeat with comparable readings before making causal claims." retry="What was measured and what else changed?" />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+Plan a seven-day trial. Choose one task and one change. Use the first three days as a baseline and test the change for four days.
+
+<Decision id="habit-plan" steps={[
+  {
+    "prompt": "Repeated task",
+    "options": [
+      "Reading summaries",
+      "Class announcements",
+      "Mix all tasks"
+    ],
+    "feedback": [
+      "",
+      "",
+      "Keep the task type consistent."
+    ]
+  },
+  {
+    "prompt": "Change",
+    "options": [
+      "Write criteria first",
+      "Check facts before revising",
+      "Switch task and model daily"
+    ],
+    "feedback": [
+      "",
+      "",
+      "Changing multiple factors makes interpretation difficult."
+    ]
+  },
+  {
+    "prompt": "Daily record",
+    "options": [
+      "Attempts and final quality",
+      "Attempts only"
+    ],
+    "feedback": [
+      "",
+      "A faster result can miss key facts."
+    ]
+  },
+  {
+    "prompt": "Quality criterion",
+    "options": [
+      "Required facts match the source",
+      "Always finish in one try"
+    ],
+    "feedback": [
+      "",
+      "One try may still be wrong."
+    ]
+  }
+]} success="Your plan is ready. The badge recognizes planning. Evaluating impact requires observation." />
+
+</Chapter>

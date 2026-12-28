@@ -1,0 +1,40 @@
+<div class="grid-scene">
+  <svg viewBox="0 0 600 330" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="horizon" x2="0" y2="1">
+        <stop stop-color="var(--sky)"/><stop offset="1" stop-color="var(--sun)"/>
+      </linearGradient>
+      <pattern id="windows" width="10" height="12" patternUnits="userSpaceOnUse">
+        <path d="M2 2h5v5H2z" fill="var(--sky)" opacity=".65"/>
+      </pattern>
+      <pattern id="levels" width="6" height="8" patternUnits="userSpaceOnUse">
+        <path d="M0 2h6" stroke="var(--sky-deep)" stroke-width="3"/>
+      </pattern>
+    </defs>
+    <path fill="url(#horizon)" d="M0 0h600v330H0z"/>
+    <circle cx="300" cy="151" r="92" fill="var(--sun)"/>
+    <g fill="none" stroke="var(--white)" stroke-width="2" opacity=".8">
+      <path d="M0 82h135m-75 9h129m208-28h170m-136 9h169"/>
+      <path d="M20 120h66m391-9h89"/>
+    </g>
+    <path fill="var(--sky-deep)" d="M0 195Q78 101 196 203T440 177T600 151V330H0Z"/>
+    <path fill="var(--skyline)" d="M0 149h36v49h18V125h31v91h15v-34h18v59h56v-49h30v25h17v-74l31 16v70h14v-30h17v43h65v-68h15v-18h18v81h97v-26h52v-91h24v82h12v-49h34v177H0Z"/>
+    <path fill="url(#windows)" d="M54 125h31v91H54zm168 42h30v60h-30zm308-42h24v80h-24z"/>
+    <g fill="var(--forest)">
+      <path d="M0 178h27v-58l21-10v155h20v-84h37v81h108v-66h29v70h48v-41h26v38h52v-48h18v51h123v-42h42v-44h49v150H0Z"/>
+      <path d="M113 248h74v-17h-74zm9-19h56l9-16h-74zm19-18h18l-5-111h-8zm-6-112h30l5-9h-40z"/>
+      <path fill="var(--green)" d="M144 88q-8-9 3-17l6-15q-1 13 6 19 5 7-3 13z"/>
+      <path d="M392 254l12-119h25l-4 119zm39 0 12-119h25l-4 119zm39 0 12-119h25l-4 119zM380 113q83 14 150-5l-16 22-112 6z"/>
+    </g>
+    <path fill="url(#levels)" d="M398 245l10-107h15v107zm39 0 10-107h15v107zm39 0 10-107h15v107zM72 183h28v79H72z"/>
+    <path fill="url(#windows)" d="M216 199h24v65h-24zm339-15h40v72h-40z"/>
+    <path fill="var(--night)" d="M0 254q12-32 37-10 14-19 39 8 36-17 62 6 36-25 70 1 32-15 60 5h78q42-27 69-4 44-24 70-2 20-38 48-9 30-32 67 1v80H0z"/>
+    <path d="M149 251Q301 150 451 251" stroke="var(--lime)" stroke-width="2" stroke-dasharray="5 6" fill="none" class="grid-current"/>
+    <circle cx="300" cy="201" r="25" fill="var(--lime)"/>
+    <path d="M303 184l-15 20h10l-2 14 16-21h-11z" fill="var(--night)"/>
+  </svg>
+  <div class="grid-labels">
+    <div><span data-copy="jakarta">Jakarta</span><strong>1 kWh</strong></div>
+    <div><span data-copy="singapore">Singapura</span><strong>1 kWh</strong></div>
+  </div>
+</div>

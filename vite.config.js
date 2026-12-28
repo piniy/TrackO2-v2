@@ -1,14 +1,22 @@
-import { defineConfig } from 'vite';
+import { dynamicControls, renderUI } from './src/build/ui.js';
+import tailwindcss from '@tailwindcss/vite';
+import { defineConfig, loadEnv } from 'vite';
 import { readFileSync } from 'node:fs';
 import { resolve, basename } from 'node:path';
 import { renderContent } from './src/build/content.js';
 import { loadingHead, loadingBody } from './src/build/loading.js';
 import { buildSharedMetadata } from './src/build/site-metadata.js';
 import { researchGallery } from './src/build/research-gallery.js';
+import { allCourses } from './src/content/courses.js';
+import { renderCourse } from './src/build/course-reader.js';
+import { renderLab } from './src/build/data-center.js';
 import scientificReferences from './src/science/scientific-references.json' with { type: 'json' };
 
-const routes = { index: 'home', home: 'home', kalkulator: 'calculator', 'kalkulator-edukasi': 'calculator', edukasi: 'education', referensi: 'references', game: 'game', android: 'android', login: 'login', dashboard: 'dashboard' };
-const fragments = new Set(['header', 'footer', 'icons', 'calculator', 'energy-v2', 'calculator-trial', 'team', 'journey', 'education', 'education-preview', 'education-concepts', 'education-principles', 'formula', 'calculation-formula', 'hero-app-preview', 'app-phone-preview', 'home-hero', 'home-services', 'home-calculator', 'home-games', 'science', 'footprint']);
+const routes = { index: 'home', home: 'home', kalkulator: 'calculator', 'kalkulator-edukasi': 'calculator', edukasi: 'education', 'susun-prompt': 'prompt-lesson', referensi: 'references', game: 'game', android: 'android', login: 'login', dashboard: 'dashboard', 'akses-akun': 'account-access' };
+routes['case-emisi-listrik'] = 'education';
+routes['inside-data-center'] = 'education';
+const courseRoutes = new Map(allCourses.filter(course => course.route).map(course => [course.route, course]));
+const fragments = new Set(['grid-scene', 'header', 'footer', 'icons', 'calculator', 'energy-v2', 'calculator-trial', 'team', 'journey', 'education', 'energy-experiment', 'environment-experiment', 'request-sequence', 'tool-decision', 'education-preview', 'education-concepts', 'education-principles', 'formula', 'calculation-formula', 'hero-app-preview', 'app-phone-preview', 'home-hero', 'home-services', 'home-calculator', 'home-games', 'science', 'footprint']);
 const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const referenceList = () => '<ol>' + scientificReferences.map(ref => {
   const [venue, kind] = ref.type.split(' · ');
@@ -16,17 +24,29 @@ const referenceList = () => '<ol>' + scientificReferences.map(ref => {
   return '<li><a href="' + escapeHtml(ref.url) + '">' + escapeHtml(ref.title) + '</a> · ' +
     escapeHtml([ref.author, ref.year].filter(Boolean).join(' · ')) + ' · ' + type + ' · <span>' + escapeHtml(ref.relevance) + '</span></li>';
 }).join('') + '</ol>';
-const apiProxy = Object.fromEntries(['/auth', '/v1'].map(path => [path, { target: process.env.TRACKO2_API_TARGET || 'http://127.0.0.1:8787', changeOrigin: Boolean(process.env.TRACKO2_API_TARGET) }]));
+const apiProxy = Object.fromEntries(['/v1'].map(path => [path, { target: process.env.TRACKO2_API_TARGET || 'http://127.0.0.1:8787', changeOrigin: Boolean(process.env.TRACKO2_API_TARGET) }]));
 
 export default defineConfig({
+  define: { 'import.meta.env.TRACKO2_UI': JSON.stringify(dynamicControls) },
   appType: 'mpa',
-  plugins: [{
+  resolve: { alias: { '@': resolve(import.meta.dirname, 'src') } },
+  plugins: [tailwindcss(), {
     name: 'tracko2-static-content',
+    configResolved({ mode, envDir }) {
+      const env = loadEnv(mode, envDir, 'VITE_EDUCATION_SUPABASE_');
+      const key = env.VITE_EDUCATION_SUPABASE_PUBLISHABLE_KEY;
+      if (key && !key.startsWith('sb_publishable_')) {
+        throw new Error('Use the Supabase publishable key for the Edukasi browser. Private keys must not enter a Vite build.');
+      }
+    },
     transformIndexHtml: {
       order: 'pre',
       handler(html, context) {
         if (basename(context.filename) === 'index.html') html = readFileSync(resolve(import.meta.dirname, 'home.html'), 'utf8');
         const page = routes[basename(context.filename, '.html')];
+        const course = courseRoutes.get(basename(context.filename, '.html'));
+        if (course) html = html.replace('<!-- site:course-reader -->', renderCourse(course));
+        if (basename(context.filename) === 'inside-data-center.html') html = html.replace('<!-- site:data-center -->', renderLab());
         const sharedMetadata = buildSharedMetadata({
           page: basename(context.filename),
           title: html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? 'TraCkO2',
@@ -44,10 +64,10 @@ export default defineConfig({
             : fragment;
           return expand(content, [...stack, name]).replace(/data-page="([^"]+)"/g, (match, key) => `${match}${page === key ? ' aria-current="page"' : ''}`);
         });
-        return expand(html
+        return renderUI(expand(html
           .replace('<head>', `<head>${loadingHead}`)
           .replace(/<body\b[^>]*>/, match => `${match}${loadingBody}`)
-          .replace('</head>', `${sharedMetadata}</head>`));
+          .replace('</head>', `<link rel="stylesheet" href="/src/styles/shadcn.css">${sharedMetadata}</head>`)));
       }
     }
   }],
@@ -55,6 +75,6 @@ export default defineConfig({
   preview: { port: 4173, strictPort: true, proxy: apiProxy },
   build: {
     target: 'es2022',
-    rolldownOptions: { input: Object.fromEntries(Object.keys(routes).map(name => [name, resolve(import.meta.dirname, `${name}.html`)])) }
+    rolldownOptions: { input: Object.fromEntries([...Object.keys(routes), ...courseRoutes.keys()].map(name => [name, resolve(import.meta.dirname, `${name}.html`)])) }
   }
 });

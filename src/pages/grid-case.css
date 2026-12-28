@@ -1,0 +1,74 @@
+.case-shell h1, .case-shell h2 { margin: 0; color: var(--forest); line-height: 1.12; }
+.case-shell h2 { font-size: var(--section-title); letter-spacing: -.025em; }
+.case-intro { max-width: 60ch; margin: 1rem 0 1.8rem; font-size: clamp(1rem, 2.1vw, 1.18rem); }
+.case-task fieldset { min-width: 0; padding: 0; margin: 0 0 .9rem; border: 0; }
+.case-task legend { padding: 0; margin-bottom: .6rem; font-weight: 700; }
+.case-choices { display: flex; flex-wrap: wrap; gap: .55rem; }
+.case-choices label {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  gap: .55rem;
+  padding: .45rem .8rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-control);
+  background: var(--white);
+  cursor: pointer;
+}
+.case-choices label:has(:checked) { background: var(--mint); border-color: var(--forest); }
+.case-choices input { flex: none; margin: 0; accent-color: var(--forest); }
+.case-chart {
+  margin-block: 1.5rem .95rem;
+  padding: clamp(1rem, 4vw, 2.3rem);
+  border-radius: var(--radius);
+  background: var(--forest);
+  color: var(--on-dark);
+}
+.case-chart h2 { color: var(--on-dark); }
+.case-scale { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; margin-top: .8rem; }
+.case-scale [type=number] { min-height: 44px; padding: .25rem .45rem; background: var(--white); color: var(--ink); font: inherit; border-radius: .4rem; }
+.case-chart :focus-visible { outline-color: var(--lime); }
+.case-row { margin-top: 1rem; }
+.case-row div:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem .6rem; }
+.case-row [data-value] { font-weight: 700; font-variant-numeric: tabular-nums; }
+.case-row [data-factor], .case-chart-note { color: var(--muted-on-dark); margin: .25rem 0 0; font-size: .9rem; }
+.case-chart-note { margin-top: 1rem; }
+.case-track { overflow: hidden; margin-top: .3rem; height: 1.1rem; border-radius: .25rem; background: var(--forest-hover); }
+.case-track span { display: block; block-size: 100%; inline-size: 100%; background: var(--lime); transition: inline-size 220ms cubic-bezier(.2,.75,.3,1); }
+.case-row + .case-row .case-track span { background: var(--mint); }
+[data-feedback]:empty { margin: 0; }
+[data-feedback]:not(:empty) { font-weight: 700; margin-block: .85rem 0; }
+
+.case-sources { font-size: .9rem; }
+.case-sources p { margin: 0 0 .3rem; max-width: 68ch; color: var(--muted); }
+.case-sources a { display: inline-block; padding-block: .4rem; margin-inline-end: .85rem; }
+.case-transfer { margin-top: 2rem; padding-top: 1.6rem; }
+.case-reasons { display: grid; }
+.case-next { margin-top: 1rem; }
+.case-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .case-track span { transition: none; }
+}
+[hidden] { display: none !important; }
+.case-shell { padding-block: 1.5rem var(--page-gutter); }
+.case-shell a:not(.ui-action), .case-reset { color: var(--forest); text-decoration: underline; text-underline-offset: .25em; }
+.case-reset { background: none; border: 0; min-height: var(--control-height); }
+.case-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: var(--page-gutter); align-items: center; padding-block: 2rem; }
+.case-layout > * { min-width: 0; }
+.case-chart { margin: 0; background: var(--night); }
+.case-scale { border: 0; padding: 0; min-width: 0; }
+.case-scale legend { padding: 0; }
+.case-scale input[type=range] { accent-color: var(--lime); flex: 1 1 6rem; min-height: var(--control-height); }
+.case-scale input[type=number] { width: 5rem; }
+.case-track { border-radius: var(--radius-control); }
+.case-sources { padding-top: 1rem; }
+.case-transfer { max-width: 48rem; }
+.case-choices label:hover { border-color: var(--forest); }
+@media(max-width: 52rem) {
+  .case-layout { grid-template-columns: 100%; gap: 1rem; padding-block: 1rem; }
+  .case-layout .grid-prompt { display: contents; }
+  .case-layout .case-visual { grid-row: 3; }
+  .case-layout .case-intro { margin: 0; font-size: 1rem; }
+  .case-choices label { flex: 1 1 100%; }
+}

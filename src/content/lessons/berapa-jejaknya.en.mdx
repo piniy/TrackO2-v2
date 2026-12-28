@@ -1,0 +1,36 @@
+<Chapter id="listrik-dan-emisi">
+Imagine data centres in Jakarta and Singapore each use **1 kWh of facility electricity**. Predict first: would their operational electricity emissions be equal? Open the chart to see Google Cloud’s 2024 grid factors.
+
+<Grid />
+
+For this estimate, multiply facility electricity (kWh) by grid carbon intensity (g CO₂e/kWh). With electricity fixed, the result follows the grid factor. When electricity use differs, check both inputs.
+
+<Check id="banding-emisi" prompt="Jakarta uses 0.5 kWh and Singapore uses 1 kWh. Which has the lower estimate?" options={['Jakarta, because 0.5 × 560.55 is less than 1 × 366.85.', 'Singapore, because its grid factor always determines the outcome.', 'They are equal because the grid data are from the same year.']} correct={0} success="Jakarta is about 280.28 g CO₂e and Singapore is 366.85 g CO₂e. Electricity use reverses the comparison." retry="Try the 0.5 kWh scenario in the chart. Compare the products of both inputs." />
+</Chapter>
+
+<Chapter id="energi-per-tugas">
+Compare figures that use the same denominator. Luccioni and colleagues reported mean energy per **1,000 inferences** for the tasks they benchmarked.
+
+<Compare name="tasks" caption="Mean energy per 1,000 inferences in the benchmark. Values vary across models and configurations. Table 2 also reports standard deviations of 0.03 kWh for text and 3.31 kWh for images." />
+
+<Check id="benchmark" prompt="What conclusion does this chart support?" options={['Every image generator uses exactly 2.907 kWh.', 'In this benchmark, mean energy was higher for images than for text.', 'The chart measures emissions from all data centres.']} correct={1} success="Right. The unit is kWh per 1,000 inferences and the results apply to the tested configurations." retry="Check the unit, the word mean, and the benchmark scope in the caption." />
+</Chapter>
+
+<Chapter id="dua-jalur-air">
+Water can be consumed at a facility, for example through evaporation during cooling. Supplying electricity can also involve water consumption at the generation source. Pay attention to what is included when reading a total.
+
+<Picture name="cooling" alt="Marley cooling towers at NERSC." caption="Example of a cooling tower at NERSC. The photograph does not show the volume of water consumed." />
+<Compare name="water" caption="Estimated US data centre water consumption in 2023. The chart distinguishes facility water from water associated with supplying electricity." />
+
+<Check id="air-hilang" prompt="A report gives only onsite water. What can you conclude about the two-pathway total?" options={['The total is equal to onsite water.', 'The total is unknown because the electricity pathway is missing.', 'Water from electricity is definitely zero.']} correct={1} success="Correct. A missing value cannot be counted as zero." retry="Check for data with comparable scope on both pathways before stating a total." />
+</Chapter>
+
+<Chapter id="skala-estimasi">
+Units and scope tell you which figures are comparable. This chart covers electricity for **the global data centre sector**, including workloads beyond AI.
+
+<Compare name="sector" caption="Global data centre electricity consumption. 2025 is a historical estimate and 2030 is an IEA projection, both in TWh." />
+
+<Check id="skala" prompt="Challenge: which figure can change because of assumptions about future data centres?" options={['950 TWh in 2030.', 'Both numbers, because they are per request.', 'Neither, because both were measured directly.']} correct={0} success="Yes. 950 TWh is a projection for 2030. Neither figure describes emissions from one request." retry="Identify the projected year and check the labels on the bars." />
+
+[Open CarbsCulator](./kalkulator.html?lang=en) to try an activity-based estimate. Keep parameters consistent across scenarios and read the method attached to the results.
+</Chapter>

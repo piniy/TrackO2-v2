@@ -1,0 +1,29 @@
+<Chapter id="beri-konteks">
+你要用 2020 年人口普查中的一条事实制作班级海报。小组草稿中有公开资料，也有组员电话号码。AI 只需要能帮助完成海报的材料。
+
+<Picture name="students" alt="几名学生一起在电脑前工作。" caption="学生一起使用电脑学习的场景。" />
+
+<Check id="privasi" prompt="为了撰写海报段落，应该分享什么？" options={['海报的目标和 BPS 公开数据的摘要。', '海报目标、BPS 数据和每位组员的电话号码。', '只分享组员的电话号码。']} correct={0} success="正确。目标和公开事实已经足够，这项任务不需要电话号码。" retry="区分能帮助编写段落的材料和与任务无关的个人信息。" />
+</Chapter>
+
+<Chapter id="susun-instruksi">
+印度尼西亚中央统计局（BPS）报告，**2020 年 9 月印度尼西亚**人口为 **2.702 亿人**。这份报告于 **2021 年 1 月 21 日**发布。发布日期和数据描述的时期有不同含义。
+
+[案例来源 · 印度尼西亚中央统计局](https://sensus.bps.go.id/berita_resmi/detail/sp2020/34/hasil-sensus-penduduk-sp2020-pada-september-2020-mencatat-jumlah-penduduk-sebesar-270-20-juta-jiwa)
+
+<Check id="prompt-bps" prompt="选出应该加入请求的指令片段。" options={['给班级海报写一句话。', '说明印度尼西亚在 2020 年 9 月有 2.702 亿人。', '把 BPS 的 2020 年人口普查结果列为来源。', '假定这个数字到今天仍然适用。']} correct={[0, 1, 2]} build success="指令包含目标、时期、地区和来源。预览显示了已选的指令片段。" retry="找出海报格式、带时期的事实以及资料来源。排除关于当前状况的假设。" />
+</Chapter>
+
+<Chapter id="periksa-klaim">
+一条模拟的 AI 回答写道：**“印度尼西亚现在有 2.702 亿人。”** 数字与发布资料相符，但“现在”改变了这句话的含义。
+
+<Check id="revisi" prompt="哪项修订有现有资料支持？" options={['现在的人口肯定是 2.702 亿。', '2020 年人口普查显示，印度尼西亚 2020 年 9 月有 2.702 亿人。', '2021 年 1 月，BPS 统计到印度尼西亚有 2.702 亿人口。']} correct={1} success="正确。这句话保留了数字与数据时期。2021 年 1 月是发布时间。" retry="找出以 2020 年 9 月为数据时期的说法。公布日期与统计时间不同。" />
+</Chapter>
+
+<Chapter id="uji-kebiasaan">
+下次使用 AI 输出时，先为每个数字核对来源、单位和时期。记录核对后修改了哪些内容。
+
+<Check id="uji-lanjut" prompt="挑战：AI 把明年的预测数字写成了测量结果。应该怎么改？" options={['数字已经发布，继续把它写成测量结果。', '标为预测，并注明年份和来源。', '删去年份，让数字看起来准确。']} correct={1} success="正确。写清年份和证据类型，读者才能正确理解数字。" retry="想一想这个数字是在描述尚未发生的情况，还是已经过去的时期。" />
+
+[CarbsCulator](./kalkulator.html?lang=zh-CN) 提供用量估算。比较习惯前，记录相同的活动和任务要求，再解读两种情景的差异。
+</Chapter>

@@ -1,0 +1,25 @@
+<Chapter id="pilih-cara">
+You plan to attend an event tomorrow. Two messages give different start times. You need the latest schedule before deciding when to arrive.
+
+<Check id="jadwal" prompt="What should you do first?" options={['Ask AI when the event begins.', 'Open the organiser’s latest announcement.', 'Use the time mentioned most often.']} correct={1} success="Good choice. Check who published the announcement and when it was updated. Once you have the schedule, AI can help summarise it." retry="Look for the source that sets the event time and can show its latest update." />
+
+A calculator gives you a repeatable total for a list of prices. AI can draft a summary of long notes that you then check. Start by identifying what your task needs: accurate arithmetic, timely information, or help working with text.
+</Chapter>
+
+<Chapter id="setelah-kirim">
+With a cloud AI service, your device sends a request over a network. Computers in a data centre run a model and send the reply back. Using a trained model to process a request is called **inference**.
+
+<Picture name="servers" alt="Rows of server racks at NERSC." caption="Server racks at NERSC illustrate the kind of computing equipment housed in a data centre." />
+
+<Check id="urutan" prompt="Which sequence matches the cloud service example?" options={['Send the request → the model processes it → the reply returns.', 'Retrain the model → the reply returns → send the request.', 'The reply returns → the model processes it → send the request.']} correct={0} success="Yes. Using a model to produce an answer is inference. Training is a separate stage." retry="Start at the user’s device, then follow the request to the computer that processes it." />
+
+[Introduction to language models, 3Blue1Brown (English, from 0:41)](https://www.youtube.com/watch?v=LPZh9BOjkQs&t=41s)
+</Chapter>
+
+<Chapter id="cek-hasil">
+AI can sound confident while being wrong. Identify the parts you can check, such as prices, names and dates, and evaluate suggestions on their own merits.
+
+<Check id="tugas-baru" prompt="Challenge: you want to summarise notes from an event committee. Which approach fits?" options={['Ask AI to summarise, then check names, numbers and dates against the notes.', 'Ask AI to fill in an unlisted start time to complete the summary.', 'Use a calculator to summarise the text.']} correct={0} success="That fits. AI helps write the summary, while the committee’s notes remain the source for facts." retry="Choose an approach that helps with the text and keeps a source for its factual details." />
+
+[NIST · risks of inaccurate generative AI output](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
+</Chapter>

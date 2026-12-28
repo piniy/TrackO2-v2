@@ -1,0 +1,55 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./tokens.css";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+@source "../components/ui";
+@source "../build/ui.js";
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: var(--body);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--surface-soft);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius-control);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  :where([data-slot]) { box-sizing: border-box; border-style: solid; border-width: 0; }
+  :where(a[data-slot="card"]) { text-decoration: none; }
+  :where([data-slot="button"], [data-slot="label"], [data-slot="accordion-trigger"]) { color: inherit; }
+  :where([data-slot="button"]) { cursor: pointer; text-decoration: none; font-family: var(--body); }
+  :where([data-slot="button"][data-variant="ghost"], [data-slot="button"][data-variant="link"]) { background: transparent; color: inherit; }
+  :where([data-slot="input"], [data-slot="native-select"]) { font-family: var(--body); color: var(--foreground); }
+  :where([data-slot="native-select"]) { min-height: var(--control-height); }
+  :where([data-slot="accordion-trigger"]) { cursor: pointer; }
+}
+[data-slot][hidden] { display: none !important; }
+[data-slot="native-select"] { appearance: auto; }
+
+[data-slot="alert"]:empty { display: none; }

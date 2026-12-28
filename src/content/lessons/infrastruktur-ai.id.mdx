@@ -1,0 +1,75 @@
+<Chapter id="perjalanan">
+
+Tim radio sekolah mengirim klip kicau ke layanan AI di cloud. Perangkat mengirim audio lewat jaringan. Server menjalankan model untuk memperkirakan jenis burung, lalu mengirim hasilnya kembali.
+
+<Check id="perjalanan" prompt="Server sudah menerima klip. Belum ada prediksi. Di mana inferensi berlangsung dalam contoh ini?" options={["Mikrofon","Server layanan AI","Kabel jaringan"]} correct={1} success="Server menjalankan model. Pada aplikasi lain, model juga bisa berjalan langsung di perangkat." retry="Bedakan alat perekam, jalur pengiriman, dan mesin yang menghitung." />
+
+</Chapter>
+
+<Chapter id="pusat-data">
+
+Apa yang membuat layanan pengenal suara tetap berjalan? Jelajahi lima komponen pusat data dan selesaikan misi diagnosis di lab. Lencana lab juga dihitung di course ini.
+
+<Lab />
+
+</Chapter>
+
+<Chapter id="prosesor">
+
+Bayangkan 12 klip yang bisa diperiksa secara terpisah. CPU serbaguna dapat menangani beragam instruksi. GPU dirancang untuk menjalankan banyak operasi serupa secara paralel. Keduanya bisa bekerja paralel.
+
+Pada simulasi sederhana ini, tiap jalur memproses satu klip per putaran. Setiap baris adalah satu putaran. Waktu transfer dan perbedaan ukuran klip diabaikan.
+
+<Experiment name="parallel" />
+
+<Check id="prosesor" prompt="Mengapa lima jalur masih butuh tiga putaran?" options={["Semua klip harus diulang.","GPU hanya punya lima inti.","Dua putaran baru menyelesaikan sepuluh klip."]} correct={2} success="Dua klip tersisa. Jumlah putaran saja belum menentukan konsumsi listrik." retry="Atur lima jalur dan hitung isi dua baris pertama." />
+
+</Chapter>
+
+<Chapter id="daya">
+
+Server contoh menarik daya rata-rata 500 watt. Watt menyatakan laju pemakaian energi. Untuk mendapatkan energi dalam watt-jam, kalikan daya rata-rata dengan waktu dalam jam.
+
+<Experiment name="energy" />
+
+<Check id="daya" prompt="Server lain memakai rata-rata 300 W selama 30 menit. Berapa energinya?" options={["150 Wh","300 Wh","9 000 Wh"]} correct={0} success="Setengah jam × 300 W = 150 Wh atau 0,15 kWh. Ini hanya energi server." retry="Bagi menit dengan 60 sebelum mengalikan." />
+
+</Chapter>
+
+<Chapter id="panas">
+
+Saat cip bekerja, sebagian besar energi listrik akhirnya menjadi panas. Bayangkan ruang server menerima panas 4 kW secara konstan. Ubah laju pembuangan panas. Simulasi mengabaikan perpindahan lain dan tidak memprediksi suhu.
+
+<Experiment name="heat" />
+
+<Check id="panas" prompt="Jika 3 kW dilepas selama satu jam, berapa energi yang bertambah?" options={["7 kWh","1 kWh","3 kWh"]} correct={1} success="Selisih daya 1 kW selama satu jam menghasilkan tambahan 1 kWh." retry="Kurangi daya keluar dari daya masuk." />
+
+</Chapter>
+
+<Chapter id="pendingin">
+
+Udara hangat dari rak melewati penukar panas. Pada salah satu desain Google, panas berpindah ke air dalam pipa lalu dilepas melalui menara pendingin. Sebagian air menguap. Air lain bersirkulasi kembali. Desain fasilitas bisa berbeda.
+
+<Check id="pendingin" prompt="Pilih dua kesimpulan yang didukung contoh ini." options={["Panas berpindah dari udara ke air.","Semua air dalam pipa habis sekali pakai.","Volume sirkulasi saja belum memberi tahu jumlah yang menguap."]} correct={[0,2]} success="Untuk menghitung konsumsi air, periksa air yang hilang dari sistem." retry="Ikuti air yang kembali dan air yang menguap secara terpisah." />
+
+[Google · How does Google design its data centers? (EN)](https://datacenters.google/discovering-data-centers/how-does-google-design-its-data-centers/)
+
+</Chapter>
+
+<Chapter id="perangkat">
+
+Membuat server baru memerlukan bahan dan energi. Dalam contoh fiktif, produksi menambah 200 kg CO₂e, sedangkan pemakaian server baru menghindari 50 kg CO₂e per tahun untuk pekerjaan yang sama. Bandingkan mengganti sekarang dengan mempertahankan server lama. Abaikan transportasi dan akhir masa pakai.
+
+<Experiment name="lifetime" />
+
+<Check id="perangkat" prompt="Pada akhir tahun keempat, apa hasil perbandingannya?" options={["Server baru tidak menghasilkan emisi.","Server lama pasti rusak.","Selisih emisi kumulatif mencapai nol."]} correct={2} success="Penghematan empat tahun mengimbangi produksi. Keputusan nyata juga perlu mempertimbangkan perbaikan dan limbah elektronik." retry="Bandingkan 4 × 50 dengan 200." />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+Lab suara sekolah memproses 24 klip independen dalam enam jalur. Setiap jalur menangani satu klip per putaran. Server rata-rata memakai 600 W selama 20 menit. Proses lokal selesai, tetapi sambungan internet putus. Daya pendingin belum dicatat.
+
+<Check id="tantangan" prompt="Pilih semua catatan teknis yang benar." options={["Pemrosesan butuh empat putaran.","Seluruh fasilitas pasti memakai tepat 200 Wh.","Energi server 200 Wh.","Periksa koneksi sebelum mengulang komputasi."]} correct={[0,2,3]} success="24 ÷ 6 = 4 putaran. 600 W × ⅓ jam = 200 Wh. Pisahkan kebutuhan server, pendingin, dan jaringan." retry="Periksa kapasitas tiap putaran, waktu dalam jam, dan batas pengukuran. Apa yang sebenarnya terputus?" />
+
+</Chapter>

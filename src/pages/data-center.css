@@ -1,0 +1,62 @@
+* { box-sizing:border-box }
+body { margin:auto; max-width:var(--site-width); padding:0 var(--page-gutter); font:1rem/1.55 var(--body); background:var(--paper); color:var(--night) }
+header,nav,footer { display:flex; align-items:center; gap:.5rem; flex-wrap:wrap; padding:1rem 0 }
+header { border-bottom:1px solid var(--line) }
+header a { margin-right:auto; font-weight:700; text-decoration:none }
+a {color:var(--forest)}
+
+button:disabled { opacity:.5 }
+button[aria-pressed=true] { background:var(--lime); color:var(--night) }
+#scene .hotspot {position:absolute;transform:translate(-50%,-50%);width:var(--control-height);border:0;border-radius:50%;background:transparent}
+#scene .hotspot:hover {outline:2px solid var(--forest)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible { outline:3px solid var(--focus); outline-offset:2px }
+nav button { flex:1; font-size:.875rem; border:0; background:transparent }
+nav [aria-current] { background:var(--forest); color:var(--white) }
+nav [aria-current]:hover { background:var(--forest-hover) }
+.layout { display:grid; grid-template-columns:1.2fr 1fr; gap:var(--page-gutter); align-items:start; padding-block:1rem }
+#scene { background:linear-gradient(var(--sky),var(--water)); overflow:hidden; border-radius:var(--radius); position:sticky; top:1rem }
+svg {display:block;width:100%}
+h2 { font-size:var(--section-title); line-height:1.15; letter-spacing:-.035em; margin:0; outline:none }
+#activity button {margin:.25rem .25rem .25rem 0}
+#feedback { font-weight:700 }
+footer { justify-content:space-between; border-top:1px solid var(--line) }
+label {display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-bottom:.5rem; justify-content:space-between}
+input,iframe { width:100%; accent-color:var(--forest) }
+iframe { aspect-ratio:16/9; border:none }
+table {width:100%; margin:1rem 0; border-spacing:0; background:var(--white); border-radius:var(--radius); overflow:hidden; font-variant-numeric:tabular-nums}
+td,th {padding:clamp(.4rem,2vw,1rem); text-align:right}
+th:first-child {text-align:left}
+thead {color:var(--muted);font-size:.875rem}
+thead th:last-child {white-space:nowrap}
+tbody tr:last-child {background:var(--forest);color:var(--white);font-weight:700}
+summary {cursor:pointer;line-height:var(--control-height);font-weight:700}
+#load {height:var(--control-height);margin:0}
+dialog { max-width:min(25rem,95vw); border:0; padding:2rem; border-radius:var(--radius); background:var(--paper); color:var(--night); text-align:center }
+dialog::backdrop { background:color-mix(in srgb,var(--night) 60%,transparent) }
+dialog form {margin-top:1rem}
+.medal {display:grid; place-items:center; margin:0 auto 1rem; width:6rem; aspect-ratio:1; border-radius:50%; background:var(--sun); border:.6rem double var(--forest); font-size:3rem}
+@media(prefers-reduced-motion:no-preference){
+  .flow {animation:flow 1s linear infinite}
+  .paused .flow {animation-play-state:paused}
+  .celebrate {animation:reveal .4s ease-out}
+}
+@keyframes flow {to {stroke-dashoffset:-40}}
+@keyframes reveal {from {transform:scale(.65) rotate(-12deg)}}
+.layout[data-mode="reading"],.layout[data-mode="video"] { display:block; margin:auto }
+.layout[data-mode="reading"] { max-width:40rem }
+.layout[data-mode="video"] { max-width:60rem }
+[data-video-slot] { margin:1rem 0; aspect-ratio:16/9; overflow:hidden; border-radius:var(--radius); background:var(--night) }
+[data-video-slot] iframe {display:block;width:100%;height:100%}
+[data-video-slot] button {display:grid;align-content:center;justify-items:center;gap:1rem;width:100%;height:100%;background:var(--night);color:var(--white);border:none}
+[data-video-slot] button::before {content:'';width:4rem;height:4rem;border-radius:50%;background:var(--lime) url('/assets/icons/play.svg') center/2rem no-repeat}
+[data-video-slot] button:hover {background:var(--forest)}
+[data-video-slot] button:focus-visible {outline:3px solid var(--lime);outline-offset:-5px}
+.layout[data-mode="video"] #activity {font-size:.875rem}
+@media(max-width:48rem){
+  .layout { grid-template-columns:1fr; padding:0; gap:1rem }
+  #scene {position:static; max-width:25rem; width:100%; margin:auto}
+  nav {display:grid; grid-template-columns:repeat(3,1fr); gap:.25rem}
+  header,nav {padding-block:.5rem}
+  header,nav button {font-size:.8rem}
+  button,select {padding:.4rem;max-width:100%}
+}

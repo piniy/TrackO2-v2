@@ -1,0 +1,25 @@
+<Chapter id="pilih-cara">
+Besok kamu mau datang ke sebuah acara. Ada dua pesan yang menyebut jam berbeda. Kamu perlu tahu jadwal yang terbaru agar tidak datang terlalu awal.
+
+<Check id="jadwal" prompt="Apa yang sebaiknya kamu lakukan dulu?" options={['Tanya AI jam berapa acaranya.', 'Buka pengumuman terbaru dari penyelenggara.', 'Pilih jam yang paling sering disebut.']} correct={1} success="Cocok. Cek tanggal pembaruan dan siapa yang menerbitkan pengumuman. Setelah jadwal diketahui, AI bisa membantu merangkum isinya." retry="Cari tempat yang berwenang menetapkan jam acara dan bisa menunjukkan pembaruan terakhir." />
+
+Untuk menjumlahkan harga, kalkulator memberi hasil yang bisa kamu ulangi. Untuk meringkas catatan yang panjang, AI bisa membantu membuat draf yang kemudian kamu periksa. Mulailah dari kebutuhan tugas: ketepatan angka, kabar terbaru, atau bantuan mengolah teks.
+</Chapter>
+
+<Chapter id="setelah-kirim">
+Pada layanan AI berbasis cloud, perangkat mengirim permintaan melalui jaringan. Komputer di pusat data menjalankan model, lalu jawaban kembali ke perangkat. Menjalankan model yang sudah dilatih untuk mengolah satu permintaan disebut **inferensi**.
+
+<Picture name="servers" alt="Deretan rak server di fasilitas NERSC." caption="Rak server NERSC sebagai contoh perangkat komputasi yang dapat ditempatkan di pusat data." />
+
+<Check id="urutan" prompt="Urutan mana yang sesuai dengan contoh layanan cloud tadi?" options={['Kirim permintaan → model memproses → jawaban kembali.', 'Model dilatih ulang → jawaban kembali → permintaan dikirim.', 'Jawaban kembali → model memproses → permintaan dikirim.']} correct={0} success="Ya. Pemakaian model untuk menghasilkan jawaban adalah inferensi. Pelatihan terjadi pada tahap terpisah." retry="Mulai dari tindakan di perangkat pengguna, lalu ikuti permintaan ke komputer yang memprosesnya." />
+
+[Pengenalan model bahasa, 3Blue1Brown (EN, mulai 0:41)](https://www.youtube.com/watch?v=LPZh9BOjkQs&t=41s)
+</Chapter>
+
+<Chapter id="cek-hasil">
+Jawaban AI bisa terdengar yakin meskipun keliru. Bedakan bagian yang bisa diperiksa, seperti harga, nama, dan tanggal, dari saran yang bisa kamu pertimbangkan sendiri.
+
+<Check id="tugas-baru" prompt="Tantangan: kamu ingin merangkum catatan panitia yang sudah ada. Pendekatan mana yang paling sesuai?" options={['Minta AI merangkum, lalu cek nama, angka, dan tanggal terhadap catatan.', 'Minta AI menambahkan waktu yang belum tercantum supaya ringkasan lengkap.', 'Gunakan kalkulator untuk meringkas teks.']} correct={0} success="Cocok. AI membantu menyusun ringkasan, dan catatan panitia tetap menjadi sumber untuk fakta." retry="Pilih cara yang membantu mengolah teks sambil mempertahankan sumber untuk bagian faktual." />
+
+[NIST · risiko jawaban keliru dalam AI generatif](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence)
+</Chapter>

@@ -1,0 +1,18 @@
+{
+  "id": "inside-data-center",
+  "version": 1,
+  "badge": "dc-explorer",
+  "sections": [
+    "predict",
+    "observe",
+    "explore",
+    "trace",
+    "operate",
+    "mission"
+  ],
+  "video": {
+    "id": "9IZ4qPAL-vA",
+    "start": 111,
+    "end": 146
+  }
+}

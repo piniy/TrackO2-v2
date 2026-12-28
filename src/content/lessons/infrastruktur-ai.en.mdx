@@ -1,0 +1,75 @@
+<Chapter id="perjalanan">
+
+The school radio team sends a bird call to a cloud AI service. The device uploads audio through the network. A server runs a model to predict the species and sends the result back.
+
+<Check id="perjalanan" prompt="The clip reached the server. Where does inference happen in this example?" options={["Microphone","AI service server","Network cable"]} correct={1} success="The server runs the model. Other apps can run models on the device itself." retry="Separate recording, transport and computation." />
+
+</Chapter>
+
+<Chapter id="pusat-data">
+
+What keeps the audio service running? Explore five components and diagnose a fault in the lab. Its badge also counts toward this course.
+
+<Lab />
+
+</Chapter>
+
+<Chapter id="prosesor">
+
+Imagine 12 independent audio clips. A general-purpose CPU handles diverse instructions. A GPU is designed for many similar operations in parallel. Both can work in parallel.
+
+In this toy model each lane handles one clip per round. Each row is one round. Transfer time and differences in clip length are ignored.
+
+<Experiment name="parallel" />
+
+<Check id="prosesor" prompt="Why do five lanes still need three rounds?" options={["All clips must be repeated.","GPUs only have five cores.","Two rounds finish only ten clips."]} correct={2} success="Two clips remain. Round count alone cannot determine energy use." retry="Set five lanes and count the first two rows." />
+
+</Chapter>
+
+<Chapter id="daya">
+
+Our example server draws 500 watts on average. Watts describe the rate of energy use. Multiply average power by hours to get watt-hours.
+
+<Experiment name="energy" />
+
+<Check id="daya" prompt="Another server averages 300 W for 30 minutes. How much energy does it use?" options={["150 Wh","300 Wh","9 000 Wh"]} correct={0} success="Half an hour × 300 W = 150 Wh or 0.15 kWh. This covers the server alone." retry="Divide minutes by 60 first." />
+
+</Chapter>
+
+<Chapter id="panas">
+
+As chips operate, most electrical energy eventually becomes heat. Imagine a server room receiving heat at a steady 4 kW. Change the removal rate. This model ignores other transfers and does not predict temperature.
+
+<Experiment name="heat" />
+
+<Check id="panas" prompt="If 3 kW is removed for one hour, how much energy accumulates?" options={["7 kWh","1 kWh","3 kWh"]} correct={1} success="The 1 kW imbalance adds 1 kWh over an hour." retry="Subtract outgoing power from incoming power." />
+
+</Chapter>
+
+<Chapter id="pendingin">
+
+Warm air from racks passes a heat exchanger. In one Google design, heat moves to water in pipes and leaves through a cooling tower. Some water evaporates. Other water recirculates. Facilities vary.
+
+<Check id="pendingin" prompt="Choose two conclusions supported by this example." options={["Heat moves from air to water.","All water in the pipes is consumed in one pass.","Circulating volume alone cannot tell us evaporation."]} correct={[0,2]} success="To estimate water consumption, investigate losses from the system." retry="Trace returning and evaporating water separately." />
+
+[Google · How does Google design its data centers? (EN)](https://datacenters.google/discovering-data-centers/how-does-google-design-its-data-centers/)
+
+</Chapter>
+
+<Chapter id="perangkat">
+
+Making a new server requires materials and energy. In this fictional case production adds 200 kg CO₂e, while operation avoids 50 kg CO₂e per year for equal work. Compare replacing now with keeping the old server. Exclude transport and disposal.
+
+<Experiment name="lifetime" />
+
+<Check id="perangkat" prompt="At the end of year four, what is the result?" options={["The new server has no emissions.","The old server must fail.","Cumulative emissions are equal."]} correct={2} success="Four years of savings offset production. Real decisions also involve repairs and electronic waste." retry="Compare 4 × 50 with 200." />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+A school sound lab processes 24 independent clips in six lanes, one clip per lane per round. The server averages 600 W for 20 minutes. Local work finishes but the internet link fails. Cooling power is unknown.
+
+<Check id="tantangan" prompt="Select all accurate technical notes." options={["Processing needs four rounds.","The entire facility used exactly 200 Wh.","The server used 200 Wh.","Check connectivity before repeating computation."]} correct={[0,2,3]} success="24 ÷ 6 = 4 rounds. 600 W × ⅓ hour = 200 Wh. Account separately for servers, cooling and networking." retry="Check capacity per round, hours and measurement boundaries. What failed?" />
+
+</Chapter>

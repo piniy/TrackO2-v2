@@ -1,0 +1,36 @@
+<Chapter id="listrik-dan-emisi">
+Bayangkan pusat data di Jakarta dan Singapura masing-masing memakai **1 kWh listrik fasilitas**. Prediksi dulu: apakah emisi operasional dari listriknya sama? Buka grafik untuk melihat faktor jaringan Google Cloud tahun 2024.
+
+<Grid />
+
+Untuk estimasi ini, kalikan energi fasilitas (kWh) dengan intensitas karbon jaringan (g CO₂e/kWh). Pada energi yang sama, hasilnya mengikuti faktor jaringan. Jika energinya berbeda, cek keduanya.
+
+<Check id="banding-emisi" prompt="Jakarta memakai 0,5 kWh dan Singapura 1 kWh. Mana yang punya estimasi lebih rendah?" options={['Jakarta, karena 0,5 × 560,55 lebih kecil dari 1 × 366,85.', 'Singapura, karena faktor jaringannya selalu menentukan hasil.', 'Sama, karena tahun data jaringannya sama.']} correct={0} success="Jakarta sekitar 280,28 g CO₂e dan Singapura 366,85 g CO₂e. Jumlah listrik yang berbeda membalik hasilnya." retry="Coba skenario 0,5 kWh di grafik. Bandingkan hasil perkalian, bukan hanya faktor jaringan." />
+</Chapter>
+
+<Chapter id="energi-per-tugas">
+Satu perbandingan bisa adil jika kedua angka punya penyebut yang sama. Studi Luccioni dan rekan melaporkan energi rata-rata per **1.000 inferensi** untuk tugas yang diuji.
+
+<Compare name="tasks" caption="Rata-rata energi per 1.000 inferensi dalam benchmark. Nilai berbeda antar model dan konfigurasi. Tabel 2 juga melaporkan simpangan baku 0,03 kWh untuk teks dan 3,31 kWh untuk gambar." />
+
+<Check id="benchmark" prompt="Apa kesimpulan yang didukung grafik ini?" options={['Setiap generator gambar pasti memakai tepat 2,907 kWh.', 'Pada benchmark itu, rata-rata untuk gambar lebih tinggi daripada untuk teks.', 'Grafik ini mengukur emisi seluruh pusat data.']} correct={1} success="Tepat. Satuannya kWh per 1.000 inferensi dan datanya terbatas pada konfigurasi yang diuji." retry="Periksa satuan, kata rata-rata, dan batas benchmark di keterangan grafik." />
+</Chapter>
+
+<Chapter id="dua-jalur-air">
+Air dapat dikonsumsi di fasilitas, misalnya ketika menguap dari pendinginan. Penyediaan listrik juga bisa melibatkan konsumsi air, termasuk di pembangkit. Keduanya perlu dibedakan ketika membaca satu angka total.
+
+<Picture name="cooling" alt="Menara pendingin Marley di fasilitas NERSC." caption="Contoh menara pendingin di NERSC. Volume air tidak bisa diketahui dari foto." />
+<Compare name="water" caption="Estimasi konsumsi air pusat data AS pada 2023. Grafik memisahkan konsumsi langsung di fasilitas dan jejak air terkait penyediaan listrik." />
+
+<Check id="air-hilang" prompt="Sebuah laporan hanya memberi angka air langsung. Apa yang bisa kamu simpulkan tentang total dua jalur?" options={['Total sama dengan angka langsung.', 'Total belum diketahui karena angka dari listrik belum ada.', 'Konsumsi dari listrik pasti nol.']} correct={1} success="Benar. Data yang tidak tersedia belum dapat diberi nilai nol." retry="Untuk menyatakan total dua jalur, cari data untuk keduanya pada cakupan yang cocok." />
+</Chapter>
+
+<Chapter id="skala-estimasi">
+Satuan dan cakupan menentukan angka mana yang bisa dibandingkan. Grafik ini membahas listrik untuk **seluruh sektor pusat data global**, termasuk beban yang bukan AI.
+
+<Compare name="sector" caption="Konsumsi listrik pusat data global. 2025 adalah estimasi historis dan 2030 adalah proyeksi IEA. Keduanya dalam TWh." />
+
+<Check id="skala" prompt="Tantangan: angka mana yang dapat berubah karena asumsi tentang pusat data mendatang?" options={['950 TWh pada 2030.', 'Kedua angka adalah angka per permintaan.', 'Keduanya sudah diukur langsung dan tidak dapat berubah.']} correct={0} success="Ya. 950 TWh adalah proyeksi 2030. Data 2025 dan proyeksi sektor tidak menunjukkan emisi satu permintaan." retry="Cari tahun yang belum terjadi dalam proyeksi dan perhatikan label pada batang." />
+
+[Buka CarbsCulator](./kalkulator.html?lang=id) untuk mencoba perkiraan berdasarkan aktivitas. Bandingkan skenario dengan parameter yang sama dan baca metode pada hasilnya.
+</Chapter>

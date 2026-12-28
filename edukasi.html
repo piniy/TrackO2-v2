@@ -2,26 +2,88 @@
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#103f35"><meta name="description" content="Pelajari proses di balik AI, jelajahi grafik riset Luccioni, dan pahami data konsumsi air model AI."><title>Edukasi — TraCkO2</title><script type="module" src="/src/pages/edukasi.js"></script></head>
 <body data-page="education" class="education-page"><!-- site:icons --><!-- site:header --><main id="main">
 
-<section class="education-intro section container" x-data="{}" aria-labelledby="education-heading">
-  <div class="education-intro-copy">
-    <span class="eyebrow">Belajar dengan rasa ingin tahu</span>
-    <h1 id="education-heading">Edukasi</h1>
-    <p class="education-tagline">Pakai AI, Pahami Jejaknya.</p>
-    <p class="education-intro-description">AI terasa cepat dan sederhana di layar. Di baliknya, ada server, listrik, dan sistem pendingin. Mari lihat apa yang sudah diketahui peneliti.</p>
-    <a class="button" href="#jejak-ai">Mulai menjelajah <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a>
+<section id="course" class="container education-catalog" x-data="library('educationCourses')" aria-labelledby="course-title">
+  <div x-data="educationEntry" @pageshow.window="refresh()" class="return-study" data-i18n-ignore>
+    <template x-if="resume"><a class="button button-quiet" :href="lessonHref"><span x-text="({'id':'Lanjut belajar',en:'Continue learning','zh-CN':'继续学习'})[$store.i18n.locale]"></span><strong x-text="$t(resume.title)"></strong><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a></template>
+  </div>
+<div id="path-home" data-i18n-ignore><h1>Sustainable AI</h1></div>  <div class="catalog-tools">
+  <h2 id="course-title">Katalog course</h2>
+  <label class="course-search" x-cloak>
+    <span>Cari course atau pelajaran</span>
+    <input type="search" x-model="query">
+  </label>
+  </div>
+  <ul class="featured-courses"><!-- site:featured-courses --></ul>
+  <details class="course-archive" :open="query.trim().length > 0">
+    <summary>Bacaan course sebelumnya</summary>
+    <ul class="course-results"><!-- site:courses --></ul>
+  </details>
+  <div x-show="visibleCount === 0" x-cloak>
+    <p role="status">Tidak ada course yang cocok.</p>
+    <button class="button button-quiet" type="button" @click="clear(); $nextTick(() => $root.querySelector('input').focus())">Hapus pencarian</button>
   </div>
 </section>
+<details id="explore" class="study-group">
+  <summary class="container" data-i18n-ignore x-data x-text="({id:'Cara kerja AI',en:'How AI works','zh-CN':'AI 如何运作'})[$store.i18n.locale]">Cara kerja AI</summary>
 <!-- site:journey -->
 <section class="education-understand" id="pahami" aria-labelledby="pahami-heading">
   <!-- site:education-principles -->
   <!-- site:education -->
 </section>
+</details>
+<details id="labs" class="study-group">
+  <summary class="container" data-i18n-ignore x-data x-text="({id:'Eksperimen dan permainan',en:'Experiments and games','zh-CN':'实验和游戏'})[$store.i18n.locale]">Eksperimen dan permainan</summary>
+  <nav class="container lab-links" x-data data-i18n-ignore aria-label="Labs">
+    <a :href="'./inside-data-center.html?lang='+$store.i18n.locale" x-text="({id:'Jelajahi pusat data',en:'Explore a data center','zh-CN':'探索数据中心'})[$store.i18n.locale]"></a>
+    <a :href="'./case-emisi-listrik.html?lang='+$store.i18n.locale" x-text="({id:'Bandingkan emisi',en:'Compare emissions','zh-CN':'比较排放'})[$store.i18n.locale]"></a>
+  </nav>
+<!-- site:energy-experiment -->
+<!-- site:environment-experiment -->
 <section class="container education-knowledge" id="pilih" aria-labelledby="pilih-heading">
   <div class="education-knowledge-copy"><h2 id="pilih-heading">Yuk, uji pemahamanmu.</h2><p>Sekarang kamu sudah mengenal hubungan AI dengan listrik, emisi, dan air. Uji pemahamanmu lewat tiga game: bandingkan energi, pilih cara yang sesuai, dan tebak estimasi air.</p><a class="button" href="./game.html">Yuk, mainkan tantangannya <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
   <img class="education-knowledge-art" src="/assets/images/services/puzzle.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
 </section>
-<section class="container section education-reading" x-data="library('articles')" aria-labelledby="reading-title"><h2 id="reading-title">Materi lanjutan</h2><p>Baca penjelasan tentang karbon, air, energi, dan kebiasaan penggunaan AI.</p><div class="library-toolbar"><div class="filter-tabs" role="group" aria-label="Filter topik materi"><button type="button" @click="topic = 'semua'" :class="{active: topic === 'semua'}" :aria-pressed="topic === 'semua'">Semua materi</button><button type="button" @click="topic = 'karbon'" :class="{active: topic === 'karbon'}" :aria-pressed="topic === 'karbon'">Karbon</button><button type="button" @click="topic = 'air'" :class="{active: topic === 'air'}" :aria-pressed="topic === 'air'">Air</button><button type="button" @click="topic = 'energi'" :class="{active: topic === 'energi'}" :aria-pressed="topic === 'energi'">Energi</button><button type="button" @click="topic = 'kebiasaan'" :class="{active: topic === 'kebiasaan'}" :aria-pressed="topic === 'kebiasaan'">Kebiasaan</button></div><label class="search-field"><img class="icon" src="/assets/icons/search.svg" alt="" aria-hidden="true"><span class="sr-only">Cari materi</span><input type="search" placeholder="Cari materi…" x-model="query"></label></div><p class="collection-count" role="status"><span x-text="visibleCount"><!-- site:article-count --></span> materi untuk dijelajahi</p><div class="article-grid"><!-- site:articles --></div><div class="empty-state" x-cloak x-show="visibleCount === 0"><h3>Materinya belum ditemukan.</h3><p>Coba kata lain atau tampilkan semua topik.</p><button type="button" class="button button-quiet" @click="clear">Tampilkan semua materi</button></div></section>
-<!-- site:research-gallery -->
+</details>
+<details id="library" class="study-group" x-data="resourceLibrary">
+  <summary class="container" data-i18n-ignore x-text="label(['Pustaka belajar','Learning library','学习资源库'])">Pustaka belajar</summary>
+  <div class="container resource-hub">
+    <div data-i18n-ignore>
+      <div class="resource-search">
+        <label class="search-field">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input type="search" x-model="query" :placeholder="label('search')" :aria-label="label('search')">
+        </label>
+        <select x-model="topic" :aria-label="label('semua')">
+          <template x-for="key in topics" :key="key"><option :value="key" x-text="label(key)"></option></template>
+        </select>
+      </div>
+      <div class="filter-tabs">
+        <template x-for="key in categories" :key="key">
+          <button type="button" :class="{active:category===key}" :aria-pressed="category===key" @click="category=key" x-text="label(key)"></button>
+        </template>
+      </div>
+      <div class="resource-count">
+        <span role="status" x-text="resultText"></span>
+        <button type="button" x-show="query || topic!=='semua' || category!=='all'" @click="clear(); $root.querySelector('input').focus()" x-text="label('reset')"></button>
+      </div>
+      <div class="resource-links">
+        <template x-for="item in destinations" :key="item.id">
+          <a x-show="matches(item.id)" :href="href(item.url)">
+            <span x-text="label(item.titles)"></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+        </template>
+      </div>
+    </div>
+    <section class="education-reading" x-show="count('article')" aria-labelledby="reading-title">
+      <h2 id="reading-title" data-i18n-ignore x-text="label('article')">Artikel</h2>
+      <div class="article-grid"><!-- site:articles --></div>
+    </section>
+    <!-- site:research-gallery -->
+  </div>
+</details>
+<details id="calculations" class="study-group">
+  <summary class="container" data-i18n-ignore x-data x-text="({id:'Kalkulator dan metode',en:'Calculator and methodology','zh-CN':'计算器与方法'})[$store.i18n.locale]">Kalkulator dan metode</summary>
 <section class="container section education-calculators" id="kalkulator-edukasi" aria-labelledby="education-calculator-heading">
   <div class="page-heading"><h2 id="education-calculator-heading">CarbsCulator</h2></div>
   <h3>CarbsCulator berdasarkan aktivitas</h3>
@@ -31,4 +93,5 @@
     <!-- site:formula -->
   </div>
 </section>
-</main><!-- site:footer --></body></html>
+</details>
+</main><!-- site:footer --><dialog id="path-dialog" data-i18n-ignore></dialog></body></html>

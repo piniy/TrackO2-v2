@@ -1,0 +1,263 @@
+<Chapter id="tujuan">
+
+The exhibition team asks for an AI waste report. Their real decision is which classroom needs another bin. You have daily waste volumes and bin capacities for each classroom.
+
+<Decision id="tujuan" steps={[
+  {
+    "prompt": "What do you need to identify first?",
+    "options": [
+      "Frequent overflows",
+      "A catchy headline",
+      "Poster counts"
+    ],
+    "feedback": [
+      "",
+      "Headlines can wait for the analysis.",
+      "Poster counts tell you nothing about capacity."
+    ]
+  },
+  {
+    "prompt": "Measure of success",
+    "options": [
+      "Report length",
+      "Days over capacity"
+    ],
+    "feedback": [
+      "A longer report may still miss the decision.",
+      ""
+    ]
+  }
+]} success="You have a measurable criterion. Compare classrooms over the same period." />
+
+</Chapter>
+
+<Chapter id="alat">
+
+Class A collected 14, 17 and 11 kg of paper. The team needs a total, the latest pickup time and ideas for a poster title. Match tools to tasks.
+
+<Decision id="alat" steps={[
+  {
+    "prompt": "Total weight",
+    "options": [
+      "Chatbot without arithmetic tools",
+      "Calculator"
+    ],
+    "feedback": [
+      "Choose a directly reproducible calculation.",
+      ""
+    ]
+  },
+  {
+    "prompt": "Latest schedule",
+    "options": [
+      "Official operator notice",
+      "Model memory"
+    ],
+    "feedback": [
+      "",
+      "Schedules can change after training."
+    ]
+  },
+  {
+    "prompt": "Title ideas",
+    "options": [
+      "Team brainstorm",
+      "AI brainstorming",
+      "Calculator"
+    ],
+    "feedback": [
+      "",
+      "",
+      "Calculators perform numerical operations."
+    ]
+  }
+]} success="The total is 42 kg. Either people or AI can suggest titles. Check any factual claims before printing." />
+
+</Chapter>
+
+<Chapter id="model">
+
+Two models process the same ten waste labels. A gets 8 right using 2 Wh. B gets 9 right using 5 Wh. These are simulated batch totals.
+
+<Decision id="model" steps={[
+  {
+    "prompt": "At least 9 correct",
+    "options": [
+      "Model A",
+      "Model B"
+    ],
+    "feedback": [
+      "A identified only 8 out of 10.",
+      ""
+    ]
+  },
+  {
+    "prompt": "At least 8 correct with least energy",
+    "options": [
+      "Model A",
+      "Model B"
+    ],
+    "feedback": [
+      "",
+      "Both qualify. Compare energy per batch."
+    ]
+  }
+]} success="The quality threshold changes the choice. Ten examples cannot establish performance on every waste type." />
+
+</Chapter>
+
+<Chapter id="akurasi">
+
+On Monday the organizers announced Friday pickup at 08:00. On Wednesday they moved it to Saturday at 09:00. The AI draft says Friday at 09:00.
+
+<Decision id="akurasi" steps={[
+  {
+    "prompt": "Schedule to print",
+    "options": [
+      "Friday 08:00",
+      "Friday 09:00",
+      "Saturday 09:00"
+    ],
+    "feedback": [
+      "That was before the revision.",
+      "New time, old day.",
+      ""
+    ]
+  },
+  {
+    "prompt": "Evidence to cite",
+    "options": [
+      "Wednesday notice",
+      "AI draft screenshot"
+    ],
+    "feedback": [
+      "",
+      "That draft contains the error you are investigating."
+    ]
+  }
+]} success="Use the day and time from the same revision. Keep a link or revision date so others can check." />
+
+</Chapter>
+
+<Chapter id="privasi">
+
+You are preparing a public poster. The organizer file contains the venue, hours, volunteers’ personal numbers and a preparation room access code. Choose what to use without entering real data.
+
+<Decision id="privasi" steps={[
+  {
+    "prompt": "Draft inputs",
+    "options": [
+      "The whole file",
+      "Public venue and hours"
+    ],
+    "feedback": [
+      "The raw file includes private numbers and an access code.",
+      ""
+    ]
+  },
+  {
+    "prompt": "Contact on poster",
+    "options": [
+      "Volunteer’s private number",
+      "Official public channel",
+      "Omit if unnecessary"
+    ],
+    "feedback": [
+      "The volunteer did not agree to publish their number.",
+      "",
+      ""
+    ]
+  }
+]} success="Limit information to the task. Keep access codes out of drafts and posters." />
+
+</Chapter>
+
+<Chapter id="prioritas">
+
+Finish a verified poster within 15 minutes. Simulated workflow A uses 2 Wh in 8 minutes without checks. B uses 4 Wh in 12 minutes including checks. C uses 3 Wh in 18 minutes including checks. Energy covers example computation only.
+
+<Decision id="prioritas" steps={[
+  {
+    "prompt": "15-minute deadline",
+    "options": [
+      "A",
+      "B",
+      "C"
+    ],
+    "feedback": [
+      "Facts remain unchecked.",
+      "",
+      "C is three minutes late."
+    ]
+  },
+  {
+    "prompt": "With 20 minutes, minimize energy while keeping verification.",
+    "options": [
+      "A",
+      "B",
+      "C"
+    ],
+    "feedback": [
+      "Verification is still required.",
+      "A verified option now uses 1 Wh less.",
+      ""
+    ]
+  }
+]} success="Filter by quality and deadline first. Compare energy among eligible workflows." />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+For another exhibition, announce the number of exhibits and venue. The private list includes names, contacts, 36 science exhibits and 24 art exhibits with no overlap. An old invitation says hall. The latest organizer notice moves the event to the library.
+
+<Decision id="tantangan" steps={[
+  {
+    "prompt": "Count exhibits",
+    "options": [
+      "60 by addition",
+      "62 from a chatbot draft"
+    ],
+    "feedback": [
+      "",
+      "Recalculate 36 + 24."
+    ]
+  },
+  {
+    "prompt": "Choose venue",
+    "options": [
+      "Hall",
+      "Library"
+    ],
+    "feedback": [
+      "Check the organizers’ update.",
+      ""
+    ]
+  },
+  {
+    "prompt": "Draft announcement",
+    "options": [
+      "Write from public facts",
+      "AI with public facts only",
+      "AI with full private list"
+    ],
+    "feedback": [
+      "",
+      "",
+      "Names and contacts are unnecessary for a total."
+    ]
+  },
+  {
+    "prompt": "Before release",
+    "options": [
+      "Ask AI to approve its draft",
+      "Check count and venue against sources"
+    ],
+    "feedback": [
+      "Use evidence independent of the draft.",
+      ""
+    ]
+  }
+]} success="Ready to publish. The library hosts 60 exhibits. Contacts stay private and both facts are checked." />
+
+</Chapter>

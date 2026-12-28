@@ -5,23 +5,42 @@
 .energy-v2 .page-heading { max-width: 720px; margin-bottom: 2rem; }
 .energy-v2 .page-heading h2 { font-family: var(--display); font-size: clamp(2rem, 4.2vw, 3.5rem); line-height: 1.1; margin: .8rem 0; }
 .energy-v2 .calculator-form h3 { font-size: 1.4rem; margin: 0; }
-.energy-fields { display: grid; gap: 1.2rem; margin-block: 1.7rem; }
-.energy-fields > label { display: grid; gap: .5rem; font-weight: 600; }
-.energy-fields select, .energy-fields input[type=number] { width: 100%; border: 1px solid #c8d9c6; border-radius: 10px; padding: .85rem 1rem; color: var(--forest); background: #fff; font: inherit; }
+.energy-v2 .calculator-form { container-type: inline-size; min-width: 0; padding: clamp(1rem, 2vw, 1.5rem); }
+.energy-v2 .panel-heading { margin: 0; }
+.energy-fields { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem; margin-block: 1rem; }
+.energy-fields > label { display: grid; align-content: end; min-width: 0; gap: .375rem; font-weight: 600; }
+.energy-fields :is(select, input[type=number]) { min-width: 0; width: 100%; min-height: var(--control-height); font-size: 1rem; text-overflow: ellipsis; }
+.energy-fields .energy-location, .energy-fields fieldset { grid-column: 1 / -1; }
 .energy-fields fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
-.energy-fields legend { font-weight: 600; margin-bottom: .65rem; }
-.energy-category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
-.energy-category { display: grid; align-content: start; gap: .3rem; min-height: 100px; padding: .85rem; border: 1px solid #cbdac8; border-radius: 12px; background: #f7faf6; cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
-.energy-category:hover:not(.unavailable) { transform: translateY(-2px); border-color: #6d9b71; }
-.energy-category.selected { border-color: #246b50; background: #e7f4e2; box-shadow: inset 0 0 0 1px #246b50; }
-.energy-category.unavailable { opacity: .5; cursor: not-allowed; }
+.energy-fields legend { font-weight: 600; margin-bottom: .375rem; }
+.energy-fields .energy-count { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; }
+.energy-count input[type=number] { width: min(45%, 10rem); }
+.energy-category-grid { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: .375rem; }
+.energy-category { position: relative; display: grid; place-content: center; text-align: center; min-height: var(--control-height); border: 1px solid var(--input); border-radius: var(--radius-control); background: var(--card); cursor: pointer; transition: background var(--motion-ui); }
+.energy-category:hover:not(.unavailable,.selected) { background: var(--accent); }
+.energy-category.selected { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+.energy-category.unavailable { color: var(--muted-foreground); cursor: not-allowed; }
 .energy-category input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.energy-category:focus-within { outline: 2px solid #246b50; outline-offset: 2px; }
-.energy-category small { line-height: 1.4; color: #526a56; }
+.energy-category:focus-within { outline: 2px solid var(--ring); outline-offset: 2px; }
+.energy-fields small { display: block; margin: 0; font-weight: 400; color: var(--muted-foreground); }
+.energy-fields .energy-tokens { margin-top: .375rem; }
 .energy-category em { font-size: .75rem; font-style: normal; }
+.energy-v2 .calculator-form .form-actions { display: flex; gap: .5rem; padding: 0; margin: 0; }
+.energy-v2 .form-actions .button { width: auto; min-height: var(--control-height); padding-inline: .75rem; }
+.energy-v2 .form-actions [type=submit] { flex: 1; }
+@container (width < 28rem) {
+  .energy-fields { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .energy-category { font-size: .8125rem; }
+  .energy-v2 .calculator-form h3 { font-size: 1.125rem; }
+}
+@container (width < 17rem) {
+  .energy-category-grid { gap: .125rem; }
+  .energy-category { font-size: .75rem; }
+  .energy-v2 .calculator-form .form-actions { flex-direction: column; }
+}
 .energy-v2 .result-panel { min-width: 0; }
 .energy-v2 .result-total strong { font-size: clamp(2.8rem, 5vw, 4rem); overflow-wrap: anywhere; }
-.energy-empty { margin-top: 2rem; color: #536c57; }
+.energy-empty { margin-top: .75rem; color: var(--muted-on-dark); }
 .energy-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin-block: 1.4rem; }
 .energy-metrics > div { display: grid; gap: .4rem; padding: .9rem; background: #fff; color: #103f35; border: 1px solid #d3dfce; border-radius: 12px; }
 .energy-metrics span { font-size: .82rem; color: #3c5c47; }
@@ -57,5 +76,12 @@
 .energy-method dl { display: grid; gap: .6rem; }
 .energy-method dl div { display: flex; justify-content: space-between; gap: .8rem; border-bottom: 1px solid #d3dfce; padding-bottom: .5rem; }
 .energy-method dd { margin: 0; text-align: right; }
-@media (max-width: 650px) { .energy-category-grid, .energy-metrics { grid-template-columns: 1fr; } .energy-category { min-height: 0; } .energy-bar-row { grid-template-columns: 4.5rem minmax(0, 1fr) 5rem; } .energy-formula-surface { min-height: 260px; padding-inline: 1rem; } }
+@media (max-width: 650px) { .energy-metrics { grid-template-columns: 1fr; } .energy-bar-row { grid-template-columns: 4.5rem minmax(0, 1fr) 5rem; } .energy-formula-surface { min-height: 260px; padding-inline: 1rem; } }
 @media (prefers-reduced-motion: reduce) { .energy-category, .energy-bar-track i, .energy-formula-progress span, .energy-frame-enter, .energy-frame-leave { transition: none !important; } }
+
+.energy-method-math { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.energy-formula-stage { grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
+.energy-formula-stage .katex { font-size: 1em; white-space: normal; line-height: 1.65; }
+.energy-formula-stage .energy-formula-equation { font-size: clamp(1rem, 3.8cqi, 2.75rem); }
+.energy-formula-stage .energy-formula-symbolic { font-size: clamp(1.5rem, 6cqi, 3.6rem); }
+.energy-formula-section .small [data-tex] { display: inline-block; margin-bottom: .5rem; font-size: 1rem; }

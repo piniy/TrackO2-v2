@@ -16,7 +16,11 @@ test('home preview is separate from complete education and preserves surrounding
   for (const asset of ['emissions-hero-current.webp', 'services/notebook.webp', 'services/calculator.webp', 'services/puzzle.webp']) assert.ok(homeAssets.includes(asset), asset);
   assert.ok(home.includes('site:team'));
   const education = read('edukasi.html');
-  const steps = ['id="education-heading"', 'site:journey', 'id="pahami"', 'site:education-principles', '<!-- site:education -->', 'id="pilih"', 'id="reading-title"'];
+  assert.match(education, /id="path-home"[\s\S]*id="course-title"[\s\S]*id="explore"/);
+  assert.doesNotMatch(education, /site:grid-scene|grid-hero|grid-links/);
+  assert.doesNotMatch(read('src/pages/edukasi.css'), /\.catalog-tools\s*\{[^}]*border-top/);
+  assert.doesNotMatch(education, /class="education-intro\b/);
+  const steps = ['id="explore"', 'site:journey', 'id="pahami"', 'site:education-principles', '<!-- site:education -->', 'id="pilih"', 'id="reading-title"'];
   let previous = -1;
   for (const step of steps) { const index = education.indexOf(step); assert.ok(index > previous, step); previous = index; }
   assert.equal((education.match(/<h1\b/g) || []).length, 1);
@@ -37,4 +41,10 @@ test('learning choices retain answer state while feedback translates', () => {
 
 test('calculator page retains its method section', () => {
   assert.match(read('kalkulator.html'), /id="metode"/);
+});
+
+test('Education groups resources and removes the two standalone exercises',()=>{
+ const html=read('edukasi.html');
+ assert.doesNotMatch(html,/site:(request-sequence|tool-decision)/);
+ for(const id of ['explore','labs','library','calculations']) assert.ok(html.includes('<details id="'+id+'"'));
 });

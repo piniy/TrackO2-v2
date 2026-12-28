@@ -1,0 +1,34 @@
+#path-home,.path-options,.path-main,#path-home button {display:grid;gap:1rem}
+#path-home {grid-template-columns:3fr 2fr;margin-block:1rem}
+.path-main,#path-home button,.diploma {padding:var(--page-gutter);border-radius:var(--radius)}
+.path-main {background:var(--night);color:var(--on-dark);align-content:center}
+.path-main h1 {font:700 var(--page-title)/1 var(--body);letter-spacing:-.055em;color:var(--sun)}
+.path-main :is(p,h1){margin:0}
+.path-main a,#path-dialog a{text-decoration:underline;text-underline-offset:.2em}
+.path-main a {color:var(--lime);font-weight:bold}
+#path-home button {text-align:left;align-content:center;justify-content:stretch;justify-items:start}
+
+
+#path-home strong {font-size:var(--section-title);line-height:1.1;letter-spacing:-.035em}
+#path-home progress,.featured-course progress {width:100%;height:.7rem;accent-color:var(--forest);grid-column:1/-1}
+#path-home progress {accent-color:var(--lime)}
+#path-dialog {width:min(94vw,42rem);max-height:90dvh;margin:auto;border:0;border-radius:var(--radius);background:var(--white);color:var(--ink);padding:var(--page-gutter)}
+#path-dialog::backdrop {background:color-mix(in srgb,var(--night) 65%,transparent)}
+#path-dialog fieldset {margin:1rem 0;padding:1rem;border:1px solid var(--line);min-width:0}
+#path-dialog legend,#path-dialog output {font-weight:bold;color:var(--forest)}
+#path-dialog label {display:block;padding:.7rem 0;cursor:pointer}
+#path-dialog button {padding:.75rem 1rem;border-radius:var(--radius-control)}
+#path-dialog [data-close] {position:sticky;top:0;float:right;background:var(--mint)}
+.diploma {text-align:center;border:double .5rem var(--forest);margin-block:1rem;clear:both;overflow-wrap:anywhere}
+.diploma input {width:100%;padding:.6rem;text-align:center}
+.diploma div {display:none}
+@media(max-width:48rem){#path-home{grid-template-columns:1fr}}
+@media print {
+ body:has(.diploma):has(dialog[open]) > :not(dialog),#path-dialog button,.diploma input{display:none!important}
+ #path-dialog[open]{position:static;max-height:none;width:100%;overflow:visible}
+ #path-dialog::backdrop{background:transparent}
+ .diploma div{display:block;font-size:var(--section-title)}
+}
+.path-flow {grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-evenly;background:var(--mint);border-radius:var(--radius);color:var(--forest);font-weight:bold}
+.path-flow a {padding:.8rem 1rem}
+.path-flow a:hover {text-decoration:underline;text-underline-offset:.2em}

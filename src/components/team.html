@@ -1,27 +1,87 @@
 <section class="team-section" id="tentang" aria-labelledby="team-heading" x-data="teamProfiles">
-  <div class="team-smoke" aria-hidden="true">
-    <span class="team-smoke-billow"></span>
-    <span class="team-smoke-billow"></span>
-    <span class="team-smoke-billow"></span>
-    <span class="team-smoke-billow"></span>
-    <span class="team-smoke-billow"></span>
-  </div>
-  <div class="container">
-    <div class="team-section-heading">
-      <h2 id="team-heading">About Team</h2>
-      <p>Kenali tim di balik TraCkO2.</p>
-    </div>
-    <div class="team-portraits" tabindex="0" role="region" aria-label="Anggota tim TraCkO2">
-      <template x-for="(member, index) in members" :key="member.id">
-        <button class="team-card" type="button" :class="{ 'is-active': activeIndex === index }" :aria-pressed="activeIndex === index" @click="activeIndex = activeIndex === index ? null : index">
-          <span class="team-profile-image">
-            <template x-if="member.photo"><img :src="member.photo" :style="{ '--portrait-scale': member.photoScale || 1, '--portrait-focus': member.photoFocus || '50% 30%' }" alt="" loading="lazy" width="480" height="600"></template>
-            <template x-if="!member.photo"><span class="team-profile-placeholder" aria-hidden="true" x-text="member.initials"></span></template>
-          </span>
-          <span class="team-profile-label" x-text="$t(member.name)"></span>
-          <span class="team-card-role" x-text="member.jobDesk"></span>
-        </button>
+  <div class="team-reel">
+    <div class="team-stage">
+      <div class="team-intro">
+        <svg aria-hidden="true" viewBox="0 0 1000 600" preserveAspectRatio="none">
+          <path pathLength="1" d="M-60 400 C320 770 308 5 85 145 S828 780 927 395 S539 34 770 168 Q893 230 1060 72"/>
+        </svg>
+        <h2 id="team-heading">Tim TraCkO2</h2>
+        <div class="team-fan" aria-hidden="true">
+          <template x-for="(member,i) in members" :key="member.id">
+            <img :src="member.photo" alt="" :style="{'--i': i - 2.5}" loading="lazy">
+          </template>
+        </div>
+      </div>
+    <div class="team-scenes">
+      <template x-for="group in divisions" :key="group.id">
+        <section class="team-scene" :class="'scene-' + group.id" :aria-labelledby="'division-' + group.id">
+          <div class="team-work">
+            <h3 :id="'division-' + group.id" x-text="$t(group.title)"></h3>
+            <div aria-hidden="true" class="team-art">
+              <template x-if="group.id === 'code'">
+                <div class="team-editor" data-i18n-ignore>
+                  <b>track.js</b>
+                  <code>const <em>track</em> = () =&gt; {</code>
+                  <code>  return <em>energy</em> * factor</code>
+                  <code>}</code>
+                </div>
+              </template>
+              <template x-if="group.id === 'design'">
+                <svg viewBox="0 0 300 160" fill="none" stroke="currentColor" stroke-width="2">
+                  <g class="leaf-sketch">
+                    <path d="M63 119 Q30 18 223 24 Q215 153 63 119Z" fill="var(--lime)"/>
+                    <path d="M37 140 Q105 76 192 45 M112 84 L116 58 M112 84 L153 91"/>
+                  </g>
+                  <path d="M63 119 L30 18 M223 24 L215 153" stroke-dasharray="4 4"/>
+                  <g fill="var(--white)"><circle cx="30" cy="18" r="5"/><circle cx="215" cy="153" r="5"/><rect x="58" y="114" width="10" height="10"/><rect x="218" y="19" width="10" height="10"/></g>
+                  <path class="team-pointer" d="M225 28l9 40 8-12 13 17 8-6-14-16 16-3Z" fill="currentColor"/>
+                </svg>
+              </template>
+              <template x-if="group.id === 'research'">
+                <svg viewBox="0 0 300 160" fill="none" stroke="currentColor">
+                  <path d="M12 30H279M12 70H279M12 110H279M12 150H279" opacity=".2" stroke-dasharray="4 4"/>
+                  <path class="team-trace" d="M12 133L65 77 117 99 193 54 240 73 282 28" stroke-width="4" pathLength="1"/>
+                  <g fill="var(--white)" stroke-width="3"><circle cx="65" cy="77" r="6"/><circle cx="117" cy="99" r="6"/><circle cx="193" cy="54" r="6"/><circle cx="240" cy="73" r="6"/></g>
+                  <g class="team-lens" stroke-width="7"><path d="M222 85L264 127" stroke-linecap="round"/><circle cx="193" cy="54" r="42"/><circle cx="193" cy="54" r="11" fill="var(--lime)" stroke-width="2"/></g>
+                </svg>
+              </template>
+            </div>
+          </div>
+          <template x-for="member in group.pair" :key="member.id">
+            <button type="button" class="team-print" @click="openPhoto(member)" aria-haspopup="dialog">
+              <span class="team-frame" :style="{ '--x': member.faceX + '%', '--y': member.faceY + '%', '--zoom': member.zoom }">
+                <img :src="member.photo" alt="" loading="lazy" width="450" height="600">
+              </span>
+              <strong x-text="member.name"></strong>
+              <span x-text="$t(member.jobDesk)"></span>
+            </button>
+          </template>
+        </section>
       </template>
     </div>
+    </div>
+  </div>
+  <div class="container">
+    <h3 class="team-collective">Anggota tim TraCkO2</h3>
+    <div class="team-portraits">
+      <template x-for="member in members" :key="member.id">
+        <button type="button" class="team-print" @click="openPhoto(member)" aria-haspopup="dialog">
+              <span class="team-frame" :style="{ '--x': member.faceX + '%', '--y': member.faceY + '%', '--zoom': member.zoom }">
+                <img :src="member.photo" alt="" loading="lazy" width="450" height="600">
+              </span>
+              <strong x-text="member.name"></strong>
+              <span x-text="$t(member.jobDesk)"></span>
+            </button>
+      </template>
+    </div>
+    <dialog class="team-viewer" x-ref="viewer" aria-labelledby="team-name" @keydown.left.prevent="step(-1)" @keydown.right.prevent="step(1)" @click.self="$el.close()">
+      <img :src="current.photo" alt="">
+      <div aria-live="polite"><strong id="team-name" x-text="current.name"></strong> · <span x-text="$t(current.jobDesk)"></span></div>
+      <nav>
+        <button type="button" :aria-label="$t('Foto sebelumnya')" @click="step(-1)"><img src="/assets/icons/arrow-right.svg" alt=""></button>
+        <button type="button" autofocus @click="$refs.viewer.close()" x-text="$t('Tutup foto')"></button>
+        <button type="button" :aria-label="$t('Foto berikutnya')" @click="step(1)"><img src="/assets/icons/arrow-right.svg" alt=""></button>
+      </nav>
+    </dialog>
   </div>
 </section>
