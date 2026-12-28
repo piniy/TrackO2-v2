@@ -1,87 +1,462 @@
 <Chapter id="kenali">
 
-A camera flagged **18 of 60 photos**. Nobody counted the birds. Send the note to draft a headline, then try both ways to fix it. This simulation uses a server model without caching.
+A camera in a park takes thousands of photos, and you want a program that flags the ones with birds. Writing the rules by hand is hard, because a bird can be small, large, close or half hidden by leaves. **Machine learning** turns this around: you give examples, and the computer finds the rule.
 
-<Example name="send" />
+## 1. A model is a function
+
+A model takes an **input**, calculates, and gives an **output**. The input is always numbers. A photo becomes the brightness of each pixel, and sound becomes a series of wave heights.
+
+The calculation uses **parameters**, numbers inside the model that can be adjusted. There are two kinds:
+
+- A **weight (w)** sets how strongly an input affects the result.
+- A **bias (b)** shifts the decision boundary.
+
+<Formula label="Score equals w one times x one, plus w two times x two, plus b">
+  <mtext>score</mtext><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mi>b</mi>
+</Formula>
+
+## 2. Tune your first model
+
+This model recognizes birds from two measurements: the size of the object and its speed. When the score is above zero, the model answers “bird”. Move the three parameters until all eight examples are correct.
+
+<Weigh />
+
+You have just done by hand what training does. The model’s code did not change. Only its three numbers did. The data above is illustrative.
+
+## 3. From one neuron to a network
+
+That calculation is called a **neuron**. One neuron can only draw one straight line. For more complicated patterns, many neurons are arranged in **layers**, and the output of one layer becomes the input of the next.
+
+Between layers there is an **activation function**, such as ReLU, which turns every negative value into zero. Without it, a stack of layers would still equal a single straight line.
+
+<Video id="aircAruvnKk" title="But what is a neural network?" start={162}>
+
+[3Blue1Brown · But what is a neural network?](https://www.youtube.com/watch?v=aircAruvnKk&t=162s) · from 2:42. Watch how a 28 × 28 pixel image of a digit becomes 784 inputs.
+
+</Video>
+
+## 4. Why the number of parameters matters
+
+In a fully connected layer, each neuron has one weight per input and one bias. The number of parameters is:
+
+<Formula label="Parameters in one layer equal inputs times neurons, plus neurons">
+  <mtext>parameters</mtext><mo>=</mo><mtext>inputs</mtext><mo>×</mo><mtext>neurons</mtext><mo>+</mo><mtext>neurons</mtext>
+</Formula>
+
+The digit network in the video has 13,002 parameters. The largest GPT-3 has 175 billion ([Brown et al. 2020](https://arxiv.org/abs/2005.14165)). Every parameter has to be stored in memory and used in the calculation, so the size of a model helps decide what machines and how much electricity it needs.
+
+## 5. Work it out
+
+A network takes 3 inputs. Its first layer has 4 neurons and its output layer has 2.
+
+<Solve prompt="How many parameters does it have in total?" unit="parameters" answer={26} traps={[{ value: 20, hint: "Those are only the weights. Add one bias for every neuron." }, { value: 16, hint: "That is only the first layer. The output layer has weights and biases too." }, { value: 9, hint: "That is the number of inputs and neurons. Count the connections between them." }]} success="First layer: 3 × 4 + 4 = 16. Output layer: 4 × 2 + 2 = 10. The total is 26. The same method gives 13,002 for the 784–16–16–10 network in the video." retry="Work out each layer separately: inputs × neurons, then add one bias per neuron." />
 
 </Chapter>
 
 <Chapter id="contoh">
 
-Every bird in the starting examples sits in a tree. Test the classifier, label another scene and retrain. This simulation chooses the rule that matches the most training labels.
+In the previous lesson you tuned three parameters by hand. That is impossible with billions. Training automates it with three repeated steps: guess, measure the error, then move the parameters a little.
+
+## 1. Measuring the error
+
+A **loss function** sums up all the model’s mistakes in one number. A common one is the average squared difference between the guess *ŷ* and the right answer *y*.
+
+<Formula label="L equals one over n times the sum of the squared differences between guesses and right answers">
+  <mi>L</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msup><mrow><mo>(</mo><msub><mover><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo>)</mo></mrow><mn>2</mn></msup>
+</Formula>
+
+Squaring keeps every difference positive and makes large mistakes count more. Training looks for the parameters with the lowest possible loss.
+
+## 2. Going downhill
+
+The **gradient** shows where the loss rises most steeply. To lower it, move the weight the opposite way. This method is called **gradient descent**.
+
+<Formula label="The new weight equals the old weight minus eta times the gradient of the loss">
+  <msub><mi>w</mi><mtext>new</mtext></msub><mo>=</mo><mi>w</mi><mo>−</mo><mi>η</mi><mo>·</mo><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><mi>w</mi></mrow></mfrac>
+</Formula>
+
+*η* is the **learning rate**, the size of each step. Run all three options below and compare them. The example predicts the number of photos from how long a camera was on.
+
+<Descent />
+
+The data is illustrative, but the loss and gradient are really computed. Large models do the same for all of their parameters. Finding all those gradients in a single backward pass is called **backpropagation**.
+
+<Video id="IHZwWFHWa-w" title="Gradient descent, how neural networks learn" start={181}>
+
+[3Blue1Brown · Gradient descent, how neural networks learn](https://www.youtube.com/watch?v=IHZwWFHWa-w&t=181s) · from 3:01. The part on the cost function and the slope runs until about minute 12.
+
+</Video>
+
+## 3. A low loss does not mean understanding
+
+A model can find a shortcut. If every example bird sits in a tree, the rule “there is a tree” has zero loss on the training data and is still wrong. Working well on new data is called **generalization**. That is why models are checked with **test data** that was not used in training.
+
+Fix this classifier, which has learned a shortcut.
 
 <Example name="patterns" />
+
+## 4. It happens with real cameras
+
+Researchers trained an animal classifier on camera trap photos. On cameras it already knew, 19% of its answers were wrong. At new locations the error rose to **41%**, although the animals were the same ([Beery et al. 2018](https://arxiv.org/abs/1807.04975), Table 1).
+
+The model had also learned each camera’s fixed background. Data that does not represent the real situation makes a model **biased**, however long it is trained.
+
+## 5. Work out one step
+
+The model is *ŷ* = *w* × *x* with *w* = 1. There is one example: *x* = 2 and *y* = 6. The gradient is 2 × *x* × (*ŷ* − *y*), and the learning rate is 0.05.
+
+<Solve prompt="What is the new weight?" unit="" answer={1.8} traps={[{ value: 0.2, hint: "The sign is reversed. The gradient is negative, so subtracting it makes the weight larger." }, { value: 17, hint: "Multiply the gradient by the learning rate before moving the weight." }, { value: 0.8, hint: "That is the size of the step. Add it to the old weight." }, { value: 1.4, hint: "Remember the 2 at the front of the gradient formula." }]} success="ŷ = 2, so the gradient is 2 × 2 × (2 − 6) = −16. The new weight is 1 − 0.05 × (−16) = 1.8. The guess moves from 2 to 3.6, closer to 6." retry="Find ŷ first, then the gradient, then w − 0.05 × gradient." />
 
 </Chapter>
 
 <Chapter id="generatif">
 
-A generative model composes new text. The May 3 log lists **12 sightings**, including repeat visits. Build a headline that keeps the date, count and unit.
+A bird classifier picks one answer from a list. ChatGPT writes sentences that never existed, and an image generator paints photos nobody took. Both are still functions with parameters. The difference is in what they learn.
 
-<Example name="editor" />
+## 1. Sorting and creating
+
+- A **discriminative model** learns the probability of a label for an input, written *P*(label | data). A spam filter is one.
+- A **generative model** learns the distribution of the data, written *P*(data). It can then draw new **samples** from that distribution.
+
+A distribution describes what appears often and what is rare. “Mom bought rice” is likely. “Rice bought mom” is close to zero.
+
+## 2. The smallest generative model
+
+A **bigram** model counts which word follows each word. The probability of a sentence is the product of all its links. Write a few sentences and see whether they are in the training data.
+
+<Bigram />
+
+New sentences appear because the model recombines links it has seen. It also has no idea whether the event took place. A large language model looks at thousands of earlier tokens instead of one word, but it still picks a continuation by probability.
+
+## 3. Pictures from noise
+
+Most image generators use **diffusion**. During training, a picture is gradually damaged with random noise *ε*:
+
+<Formula label="x t equals the square root of alpha bar t times x zero, plus the square root of one minus alpha bar t times epsilon">
+  <msub><mi>x</mi><mi>t</mi></msub><mo>=</mo><msqrt><msub><mover><mi>α</mi><mo>¯</mo></mover><mi>t</mi></msub></msqrt><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><msqrt><mrow><mn>1</mn><mo>−</mo><msub><mover><mi>α</mi><mo>¯</mo></mover><mi>t</mi></msub></mrow></msqrt><mi>ε</mi>
+</Formula>
+
+*x₀* is the original picture. *ᾱₜ* falls from 1 to 0, so the picture fades away. The model is trained to guess the noise that was added. To make a picture, it starts from pure noise and removes its guess little by little.
+
+<Diffusion />
+
+The damage above is computed with the formula. The way back is only a replay, because the original is already known. A real model has to guess it. The paper that established this method used 1,000 steps ([Ho et al. 2020](https://arxiv.org/abs/2006.11239)), and newer methods need far fewer.
+
+<Video id="iv-5mZ_9CPY" title="But how do AI images and videos actually work?" start={496}>
+
+[Welch Labs on 3Blue1Brown · But how do AI images and videos actually work?](https://www.youtube.com/watch?v=iv-5mZ_9CPY&t=496s) · from 8:16, where diffusion is explained.
+
+</Video>
+
+## 4. What this means for energy
+
+Each diffusion step runs the whole network once, and the network handles thousands of image points at a time. In tests of 1,000 requests, text classification used 0.002 kWh on average, text generation 0.047 kWh and image generation **2.907 kWh** ([Luccioni et al. 2024](https://arxiv.org/abs/2311.16863), Table 2). Image models varied widely, so this is not a figure for every service.
+
+## 5. Work it out
+
+Use the training data in section 2. The sentence “Dad bought bread today” is not in it.
+
+<Solve prompt="Starting from “Dad”, how likely is the model to write that sentence?" unit="%" answer={16.67} traps={[{ value: 0.1667, hint: "That is right as a fraction. Convert it to a percentage." }, { value: 33.33, hint: "That is the chance of “bread” after “bought”. Multiply by the other links too." }, { value: 50, hint: "That is only the chance of “bought” after “Dad”." }, { value: 25, hint: "Count again after “bought”. It appears three times and is followed by “bread” once." }]} success="½ × ⅓ × 1 = ⅙, or 16.7%. This tiny model can write a sentence that is not in its data, and you can calculate how likely that is." retry="Find the probability of three links: Dad → bought, bought → bread, bread → today. Multiply them." />
 
 </Chapter>
 
 <Chapter id="token">
 
-A tokenizer divides text into tokens. Rebuild the sentence with dictionary B, then compare it with A. ␣ marks a space. Both dictionaries are illustrative.
+Language models calculate in tokens, not words. The number of tokens decides how many passes are run, how much text fits, and on many services, what it costs. The same content can produce very different numbers of tokens.
 
-<Example name="tokens" />
+## 1. Why not words or letters?
+
+- **Whole words**: the vocabulary gets too large, and new words such as “screenshotted” are unknown.
+- **Single letters**: the vocabulary is small, but the text gets very long and each letter means almost nothing.
+
+The middle way is **pieces of words**. A common word becomes one token. A rare one is split into several parts.
+
+## 2. Byte pair encoding
+
+One way to build the vocabulary is **byte pair encoding** (BPE), brought to language models by [Sennrich et al. 2016](https://arxiv.org/abs/1508.07909):
+
+- Start with single letters.
+- Find the pair that appears side by side most often.
+- Join it into one new token.
+- Repeat until the vocabulary is large enough.
+
+Join pairs below until none of them repeats.
+
+<Merges />
+
+BPE only counts. The pieces sometimes look like prefixes and endings and sometimes do not, because the algorithm knows no grammar.
+
+<Video id="zduSFxRajkE" title="Let's build the GPT Tokenizer" start={1430}>
+
+[Andrej Karpathy · Let’s build the GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE&t=1430s) · from 23:50. Watch about 3 minutes to see BPE explained with an example.
+
+</Video>
+
+## 3. Tokens are not equal across languages
+
+The vocabulary is learned from training data. When most of that data is English, English words get whole tokens while other languages are split into more pieces.
+
+Researchers took the same sentences in 200 languages and counted the tokens. With the cl100k tokenizer used by GPT-4, Indonesian text needs **1.55 times** as many tokens as English. Shan needs 15 times as many ([Petrov et al. 2023](https://arxiv.org/abs/2305.15425), appendix). Newer models use different tokenizers, so the ratio may differ.
+
+## 4. The context window
+
+The **context window** is the largest number of tokens a model can process at once. The question, documents, chat history and answer all share it. When it is full, older parts have to be dropped or summarized. That is why a chatbot can forget the start of a long conversation.
+
+## 5. Work it out
+
+One page of English text is 500 tokens. You give a model with an 8,000-token window the Indonesian translation. Use the ratio 1.55.
+
+<Solve prompt="How many whole pages fit?" unit="pages" answer={10} traps={[{ value: 16, hint: "That is for English pages. First multiply the tokens per page by 1.55." }, { value: 24.8, hint: "Indonesian text uses more tokens, so fewer pages fit." }, { value: 11, hint: "11 pages need 8,525 tokens, which is more than the window." }]} success="500 × 1.55 = 775 tokens per page. 8,000 ÷ 775 = 10.3, so 10 whole pages. In English, 16 pages fit. And this leaves almost no room for the answer." retry="Find the tokens per Indonesian page, divide 8,000 by it and round down." />
 
 </Chapter>
 
 <Chapter id="prediksi">
 
-Predict the leading word after “On the branch I see a …” without a clue. Then change the context to make bird the top candidate. The probabilities are illustrative.
+When you press send, a language model does not open an archive of answers. It computes one piece of text, adds it to the end, then computes again until the answer is finished. That repeated computation is what uses electricity in a data center.
 
-<Example name="prediction" />
+<Video id="LPZh9BOjkQs" title="Large Language Models explained briefly">
+
+[3Blue1Brown · Large Language Models explained briefly](https://www.youtube.com/watch?v=LPZh9BOjkQs) · 8 minutes. Watch how a single next word is chosen over and over.
+
+</Video>
+
+## 1. Text becomes numbers
+
+Computers can only calculate with numbers, so the text has to be converted first. A **tokenizer** cuts text into tokens. A token can be a whole word, part of a word or a punctuation mark. Each one has a fixed number in the model’s vocabulary.
+
+A number alone carries no meaning. Each one is therefore swapped for an **embedding vector**, a list of numbers learned during training. Words used in similar contexts end up with vectors close together. In the largest GPT-3, one token is represented by 12,288 numbers ([Brown et al. 2020](https://arxiv.org/abs/2005.14165)).
+
+<Embedding />
+
+## 2. Tokens pay attention to each other
+
+The starting vector for “it” is the same in every sentence, yet its meaning depends on the words around it. **Attention** updates the vector by mixing in information from other tokens. Each token makes three vectors:
+
+- **Query**: the information this token is looking for.
+- **Key**: a label for the information this token holds.
+- **Value**: the content it shares when its key matches.
+
+One token’s query is multiplied with every token’s key. A large product means a good match. The scores are turned into weights that add up to 100%, which then mix the values.
+
+<Formula label="Attention equals softmax of Q times K transposed over the square root of d k, times V">
+  <mtext>Attention</mtext><mo>(</mo><mi>Q</mi><mo>,</mo><mi>K</mi><mo>,</mo><mi>V</mi><mo>)</mo><mo>=</mo><mtext>softmax</mtext><mrow><mo>(</mo><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mi>T</mi></msup></mrow><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></mfrac><mo>)</mo></mrow><mi>V</mi>
+</Formula>
+
+Dividing by √dₖ keeps the scores from growing too large when the vectors are long. The formula comes from [Attention Is All You Need](https://arxiv.org/abs/1706.03762) (2017), the paper behind the **transformer** architecture.
+
+Change the last word. Compare which word gets the most attention, then press other words. A token can only see itself and the tokens before it.
+
+<Attention />
+
+These weights are illustrative. A real model runs dozens of attention patterns at once in every layer, and they are often hard for people to interpret. The largest GPT-3 repeats this process across 96 layers.
+
+<Video id="eMlx5fFNoYc" title="Attention in transformers, step-by-step" start={99}>
+
+[3Blue1Brown · Attention in transformers](https://www.youtube.com/watch?v=eMlx5fFNoYc&t=99s) · from 1:39. A closer look at query, key and value, drawn as vectors.
+
+</Video>
+
+## 3. Scores become probabilities
+
+The last layer produces one score for every token in the vocabulary. The **softmax** function turns the scores *z* into probabilities. They are all positive and add up to 100%.
+
+<Formula label="The probability of token i equals e to the z i over T, divided by the sum of e to the z j over T">
+  <msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>/</mo><mi>T</mi></mrow></msup><mrow><munder><mo>∑</mo><mi>j</mi></munder><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>j</mi></msub><mo>/</mo><mi>T</mi></mrow></msup></mrow></mfrac>
+</Formula>
+
+*T* is the **temperature**. A low value widens the gaps, so the top token is chosen almost every time. A high value evens them out. The model then draws one token at random according to these probabilities.
+
+<Temperature />
+
+The scores are illustrative, but the softmax and the draws are really computed. Two things follow. The same question can get different answers. And a high probability means a common continuation, not a checked fact.
+
+## 4. One pass for every token
+
+The chosen token is added to the text, and every layer runs again for the next one. The work has two phases:
+
+- **Prefill** reads all the tokens of your question at once, in parallel.
+- **Decode** writes the answer one token per pass, because each token depends on the one before it.
+
+To avoid recomputing everything, the keys and values of earlier tokens are kept in memory. This store is called the **KV cache**. Each pass still has to read it and go through every layer.
+
+<Generation />
+
+## 5. Answer length and energy
+
+Researchers measured the energy of one A100 GPU using a 64-token question and answers of different lengths. The result is almost a straight line: about **1.72 joules for every answer token** ([arXiv 2512.01644](https://arxiv.org/abs/2512.01644), section 4.3.1).
+
+<Formula label="E equals 1.72 times the number of answer tokens minus 6.48 joules">
+  <mi>E</mi><mo>=</mo><mn>1.72</mn><mo>×</mo><mi>n</mi><mo>−</mo><mn>6.48</mn><mspace width="0.3em" /><mtext>joules</mtext>
+</Formula>
+
+A 50-token answer uses about 80 J. A 400-token answer uses about 682 J, or 0.19 Wh. By contrast, lengthening the question from 16 to 2,048 tokens hardly changed the total, which stayed near 440 J for a 256-token answer.
+
+Another study finds a similar pattern with different models.
+
+<Figure src="/images/papers/luccioni-2024-fig6.webp" width={1260} height={360} alt="Scatter plot. Emissions rise as answers get longer. The BLOOMz line is steeper than the Flan-T5 line.">
+
+Emissions per 1,000 summaries (vertical axis, grams of CO₂) by answer length (horizontal axis, tokens). Larger dots are larger models. The BLOOMz line is steeper because that model attends to the full sequence in every layer while writing. The range is only 8 to 14 tokens, so do not extend the line to answers of hundreds of tokens. Figure 6, [Luccioni, Jernite & Strubell 2024](https://arxiv.org/abs/2311.16863), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+</Figure>
+
+The 1.72 J figure only counts the extra power drawn by one GPU. A real service also runs processors, memory, spare servers and cooling.
+
+<Figure src="/images/papers/google-2025-fig3.webp" width={894} height={378} alt="Bar of energy per prompt: AI accelerators 58 percent, CPU and memory 24 percent, idle machines 10 percent, facility overhead 8 percent.">
+
+Energy breakdown for the median Gemini Apps text prompt in May 2025, 0.24 Wh in total. The AI chips account for only 58%. Figure 3, [Google 2025](https://arxiv.org/abs/2508.15734), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+</Figure>
+
+## 6. Work it out
+
+A teacher asks for 20 explanations of 300 tokens each. Use the formula in section 5 to estimate the GPU energy. Remember that 1 Wh is 3,600 J.
+
+<Solve prompt="How much energy in total?" unit="Wh" answer={2.83} traps={[{ value: 10190, hint: "That is the total in joules. Divide by 3,600 to get Wh." }, { value: 0.1415, hint: "That is the energy of one explanation. The teacher asked for 20." }, { value: 509.5, hint: "That is one explanation in joules. Multiply by 20, then convert to Wh." }]} success="(1.72 × 300 − 6.48) × 20 = 10,190 J, or about 2.83 Wh. If 150 tokens per explanation are enough, the total falls to about 1.4 Wh. That is why asking for only the length you need matters more than shortening the question." retry="First use the formula for one explanation, multiply by 20, then divide by 3,600." />
 
 </Chapter>
 
 <Chapter id="inferensi">
 
-Train on labelled examples. Process three photos separately with the same model. When new examples arrive, decide when to update the model’s parameters.
+A model goes through two stages. **Training** finds the values of its parameters. **Inference** uses those parameters to answer. Both use electricity, in very different patterns.
 
-<Example name="training" />
+## 1. Forward, backward, update
 
-<Reading title="Read article · Training a model and using it: what is the difference?">
+Inference only runs forward: the input passes through every layer and comes out as an answer. Training adds three jobs after that:
 
-Training changes a model’s parameters using data and computing. Inference runs a trained model to produce an output, such as a topic explanation or image caption. Sending a question does not mean retraining the whole model.
+- The **loss** compares the answer with the right one.
+- The **backward pass** computes a gradient for every parameter.
+- The **update** moves all the weights a little.
 
-Both need resources. To compare them, check the denominator: one training run, 1,000 test inferences, and one median prompt in a production service are different measures.
+<Passes />
 
-Resource requirements during use also depend on task, model, and configuration. Luccioni’s experiments do not establish one factor for every modern chatbot answer.
+The model’s parameters do not change while you chat. A chatbot can refer to earlier messages because their text is sent again, not because the model learned from them. A provider may still use chats for later training, so check its privacy settings.
 
-**Identify the process and denominator before comparing figures.**
+## 2. Large once, or small and repeated
 
-</Reading>
+Training GPT-3 used an estimated **1,287 MWh** ([Patterson et al. 2021](https://arxiv.org/abs/2104.10350)). One inference is far smaller, but it happens every time someone asks. The total is:
 
-<Reading title="Research paper · Power Hungry Processing: Watts Driving the Cost of AI Deployment?">
+<Formula label="E total equals E training plus n times E use">
+  <msub><mi>E</mi><mtext>total</mtext></msub><mo>=</mo><msub><mi>E</mi><mtext>training</mtext></msub><mo>+</mo><mi>n</mi><mo>×</mo><msub><mi>E</mi><mtext>use</mtext></msub>
+</Formula>
 
-A. S. Luccioni, Y. Jernite & E. Strubell · 2023 / 2024
+The point where use matches training is the **break-even point**: *n* = *E* training ÷ *E* use. Move the number of uses to find it for the model BLOOMz-7B.
 
-Compares energy use and emissions for 1,000 inferences across different tasks and models. Both task type and model affect the measurements.
+<Breakeven />
 
-Results apply to the configurations tested in the study. The paper does not establish one universal figure per prompt for all AI services.
+The data is from [Luccioni et al. 2024](https://arxiv.org/abs/2311.16863), Table 5. Training energy includes the original training and the fine-tuning. The break-even point is about 593 million inferences. A service with hundreds of millions of requests a day could reach that within days.
 
-[Open original source](https://arxiv.org/html/2311.16863v3)
+## 3. Reading the numbers
 
-</Reading>
+“Training AI used as much power as so many homes” and “one prompt uses so many Wh” measure different things. Before you compare, check three points:
+
+- **The stage**: training, fine-tuning or inference.
+- **The unit**: per model, per 1,000 requests or per prompt.
+- **The boundary**: only the GPU, or servers and cooling as well.
+
+## 4. Work it out
+
+BLOOMz-560M used 10,505 kWh for training and 543 kWh for fine-tuning. One inference uses 0.000054 kWh. An app runs it 2 million times a day.
+
+<Solve prompt="After how many days does use match training and fine-tuning?" unit="days" answer={102.3} traps={[{ value: 97.3, hint: "The 543 kWh of fine-tuning is missing." }, { value: 204.6, hint: "That is the number of inferences in millions. The app runs 2 million a day." }, { value: 204592592, hint: "That is the number of inferences. Divide it by 2 million a day." }]} success="(10,505 + 543) ÷ 0.000054 ≈ 204.6 million inferences. At 2 million a day, that takes about 102 days. After that, saving energy in use matters more than the training did." retry="Add the training and fine-tuning energy, divide by the energy of one inference, then divide by 2 million." />
 
 </Chapter>
 
 <Chapter id="kesalahan">
 
-Start with 1,000 inferences per task. Find the smallest multiple of 1,000 where total text energy exceeds image energy. [Luccioni et al., Table 2](https://arxiv.org/abs/2311.16863) reports averages for the tested models and hardware.
+Researchers asked a model for the birthday of one of their paper’s authors, and told it to answer only if it knew. In three attempts it gave three different dates. All of them were wrong ([Kalai et al. 2025](https://arxiv.org/abs/2509.04664)). An answer that sounds convincing but is false is called a **hallucination**.
 
-<Example name="energy" />
+## 1. Common is not the same as true
+
+A language model picks a continuation with a high probability. No step checks the facts. Mistakes have several causes:
+
+- **Rare facts.** An independence day appears thousands of times in the training data. A person’s birthday may appear once. There is no pattern to guess it from.
+- **Old data.** The parameters stop changing after training. Without a search tool, the model knows nothing that happened later.
+- **Wrong training data.** Mistakes that people often write are learned too.
+- **A wrong question.** The model often goes along with an assumption in your question.
+
+## 2. Why not say “I don’t know”?
+
+Many tests for models give 1 point for a right answer and 0 for anything else. Under that rule, guessing is never worse than admitting you do not know. A model trained to score well learns to guess.
+
+If a wrong answer costs *k* points and the chance of being right is *p*, the average score is:
+
+<Formula label="Score equals p minus, one minus p, times k">
+  <mtext>score</mtext><mo>=</mo><mi>p</mi><mo>−</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo><mo>×</mo><mi>k</mi>
+</Formula>
+
+<Guessing />
+
+With a penalty of 3 points, guessing only pays above 75% confidence. The authors suggest scoring like this so that models become more honest.
+
+<Video id="cfqtFvWOfg0" title="Why Large Language Models Hallucinate">
+
+[IBM Technology · Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) · 10 minutes. Look for the types of hallucination and the ways to reduce them.
+
+</Video>
+
+## 3. Does a model know when it is unsure?
+
+A model is **calibrated** when its confidence matches reality. Of all the answers it is 70% confident in, about 70% should be right.
+
+<Figure src="/images/papers/kadavath-2022-fig4.webp" width={694} height={466} alt="Calibration chart. The line of the largest model almost follows the dashed diagonal. The line of the smallest model falls far below it at high confidence.">
+
+The horizontal axis is the model’s confidence and the vertical axis is the share of right answers. The dashed line is perfect calibration. The largest model (yellow) comes close. The smallest (purple) is overconfident: at about 80% confidence, only half of its answers are right. The test used multiple choice, so it may not hold for long answers. Figure 4, [Kadavath et al. 2022](https://arxiv.org/abs/2207.05221), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+</Figure>
+
+This confidence is a probability inside the model. A tone such as “certainly” does not show it.
+
+## 4. Check the answer
+
+The May 3 log lists **12 sightings**, including birds that came back. The AI wrote “12 species seen on May 3”. Build a headline that matches the log.
+
+<Example name="editor" />
+
+A mistake like this slips through easily, because the number is right and only the unit is wrong. Match names, numbers, units and dates with the original source.
+
+## 5. Work it out
+
+A test gives 1 point for a right answer, −2 for a wrong one and 0 for “I don’t know”.
+
+<Solve prompt="Above what confidence should you answer?" unit="%" answer={66.67} traps={[{ value: 50, hint: "That is for a penalty of 1 point. Here the penalty is 2." }, { value: 33.33, hint: "That is the chance of being wrong you can accept. The question asks for the chance of being right." }, { value: 0.6667, hint: "That is right as a fraction. Convert it to a percentage." }, { value: 75, hint: "That is for a penalty of 3 points." }]} success="p − 2(1 − p) = 0 gives p = ⅔, or 66.7%. You can think the same way yourself: the more a wrong answer would cost, the more an AI answer needs checking." retry="Write p − (1 − p) × 2 = 0 and solve for p." />
 
 </Chapter>
 
 <Chapter id="tantangan">
 
-The first transcript arrived. The second upload failed. Recover the second clip and identify every event that used the model. Undo rewinds the simulation.
+You have studied the parts. Now follow one request from start to finish, find the fault, and estimate the energy.
+
+## 1. The path of one request
+
+Each stage fails in its own way. Knowing the stage helps you find the cause.
+
+- **Text becomes tokens.** Text beyond the context window is cut, so the answer ignores the start of a document.
+- **Tokens become vectors and pass through attention layers.** A word with two meanings can be linked to the wrong context.
+- **Scores become probabilities and one token is drawn.** The same question can get different answers.
+- **The passes repeat until the end.** A long answer takes more passes and more energy.
+- **The answer reaches you.** Nobody has checked whether it is true.
+
+For example, a chatbot fluently gives you last year’s library hours. Its attention and token choice worked normally. The problem is the data, so asking again does not help. Giving it the current schedule does.
+
+## 2. Recover the school broadcast
+
+An app turns recordings of a broadcast into text. The first transcript has arrived, but the second upload was cut off. Recover the second clip, then mark every event that ran the model.
 
 <Example name="pipeline" />
+
+The failed upload never reached the model. It cost time and network traffic but no extra inference. Asking again for an answer you already have always adds one.
+
+## 3. Estimate a whole class
+
+Combine two research results from the earlier lessons:
+
+- Indonesian text needs 1.55 times as many tokens as English.
+- GPU energy per answer: *E* = 1.72 × *n* − 6.48 joules, and 1 Wh = 3,600 J.
+
+An answer is worth 200 tokens in English. Thirty students each ask for one answer in Indonesian.
+
+<Solve prompt="How much GPU energy is that in total?" unit="Wh" answer={4.39} traps={[{ value: 2.81, hint: "That is for English answers. Convert the 200 tokens to Indonesian tokens first." }, { value: 15802, hint: "That is the total in joules. Divide by 3,600." }, { value: 0.1463, hint: "That is one answer. The class has 30 students." }, { value: 526.72, hint: "That is one answer in joules. Multiply by 30, then divide by 3,600." }]} success="200 × 1.55 = 310 tokens. (1.72 × 310 − 6.48) × 30 = 15,802 J, or about 4.39 Wh. In English it would be 2.81 Wh." retry="In order: Indonesian tokens, energy of one answer, times 30, divided by 3,600." />
+
+This is an exercise, not a measurement of any service. The two studies used different models, and the formula covers a single GPU. The next part, Machines and power, looks at the rest of the power a data center needs.
 
 </Chapter>

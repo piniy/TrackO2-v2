@@ -1,5 +1,6 @@
 {
   "intro": "估算使用 AI 的能耗和用电排放。",
+  "submit": "查看结果",
   "model": "模型",
   "ownServer": "DeepSeek 服务器",
   "length": "请求长度",
@@ -17,12 +18,8 @@
   "energy": "能耗",
   "carbon": "用电排放",
   "none": "暂时无法计算",
-  "perRequest": "每次请求 {energy}",
-  "perRequestStd": "每次请求 {energy} ± {std}",
-  "method": "计算方法",
-  "stepEnergy": "{count} 次请求 × {each} = {total}",
-  "stepCarbon": "{energy} × {factor} = {total}",
-  "compare": "不同长度的单次请求能耗",
+  "method": "这个数字从何而来",
+  "compare": "改变一个选项",
   "estimated": "估算值",
   "reported": "由服务商公布",
   "jegham": "Jegham 等，2025，表 4",
@@ -30,5 +27,41 @@
   "google": "Google 2025",
   "limitsTitle": "估算的局限",
   "limits": "数据来自研究，并非对你的请求的实测。未包含模型训练、设备制造、互联网传输和用水。电力排放因子为 Ember 发布的 2025 年各国平均值。",
-  "lab": "比较两个情景"
+  "lab": "比较两个情景",
+  "fewer": "减少一次请求",
+  "more": "增加一次请求",
+  "requests": "请求",
+  "electricity": "用电",
+  "emissions": "排放",
+  "play": "播放讲解",
+  "pause": "暂停讲解",
+  "requestsText": "向 {model} 发送一次请求，数据中心约耗电 {each}。",
+  "range": "真实数值可能在 {low} 到 {high} 之间。",
+  "noRange": "该来源没有给出不确定性范围。",
+  "emissionsText": "在{country}，每千瓦时电力会产生这么多排放。同样的用电量在其他国家结果不同。",
+  "phone": "手机充电",
+  "lamp": "10 W LED 灯照明",
+  "epa": "EPA，每次手机充电 19 Wh",
+  "by": {
+    "length": "长度",
+    "model": "模型",
+    "country": "国家或地区"
+  },
+  "current": "你的选择",
+  "note": {
+    "length": "模型、请求次数和国家保持不变。",
+    "model": "只比较同一项研究中的模型。能耗更低不代表回答同样好。",
+    "country": "仅为假设情景。在这里选择国家不会改变服务器位置。"
+  },
+  "finding": {
+    "length": "{high}请求的能耗是{low}请求的 {ratio} 倍。",
+    "model": "{high}的能耗是{low}的 {ratio} 倍。",
+    "country": "能耗相同，但{high}的排放是{low}的 {ratio} 倍。"
+  },
+  "reference": "参照",
+  "tokenCount": "{count} 个 token",
+  "read": "读取",
+  "written": "写出",
+  "server": "服务器耗电",
+  "times": "你选择了 {count} 次请求，因此这个数字要乘以 {count}。"
 }

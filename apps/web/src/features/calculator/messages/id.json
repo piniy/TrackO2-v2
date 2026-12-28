@@ -1,5 +1,6 @@
 {
   "intro": "Perkirakan energi dan emisi listrik dari pemakaian AI.",
+  "submit": "Lihat hasil",
   "model": "Model",
   "ownServer": "server DeepSeek",
   "length": "Panjang permintaan",
@@ -17,12 +18,8 @@
   "energy": "Energi",
   "carbon": "Emisi listrik",
   "none": "Belum bisa dihitung",
-  "perRequest": "{energy} per permintaan",
-  "perRequestStd": "{energy} ± {std} per permintaan",
-  "method": "Cara menghitung",
-  "stepEnergy": "{count} permintaan × {each} = {total}",
-  "stepCarbon": "{energy} × {factor} = {total}",
-  "compare": "Energi per permintaan menurut panjangnya",
+  "method": "Asal angka ini",
+  "compare": "Ubah satu pilihan",
   "estimated": "Diperkirakan",
   "reported": "Dilaporkan penyedia",
   "jegham": "Jegham dkk. 2025, Tabel 4",
@@ -30,5 +27,41 @@
   "google": "Google 2025",
   "limitsTitle": "Batas perkiraan",
   "limits": "Angka berasal dari penelitian, bukan pengukuran permintaanmu. Pelatihan model, pembuatan perangkat, jaringan internet, dan air belum termasuk. Faktor listrik adalah rata-rata negara tahun 2025 dari Ember.",
-  "lab": "Bandingkan dua skenario"
+  "lab": "Bandingkan dua skenario",
+  "fewer": "Kurangi satu permintaan",
+  "more": "Tambah satu permintaan",
+  "requests": "Permintaan",
+  "electricity": "Listrik",
+  "emissions": "Emisi",
+  "play": "Putar penjelasan",
+  "pause": "Jeda penjelasan",
+  "requestsText": "Satu permintaan ke {model} memakai sekitar {each} listrik di pusat data.",
+  "range": "Angka sebenarnya bisa berkisar dari {low} sampai {high}.",
+  "noRange": "Sumber ini tidak memberi rentang ketidakpastian.",
+  "emissionsText": "Setiap kWh listrik di {country} menghasilkan emisi sebanyak ini. Listrik yang sama di negara lain memberi hasil berbeda.",
+  "phone": "isi daya ponsel",
+  "lamp": "lampu LED 10 W menyala",
+  "epa": "EPA, 19 Wh per pengisian ponsel",
+  "by": {
+    "length": "Panjang",
+    "model": "Model",
+    "country": "Negara"
+  },
+  "current": "Pilihanmu",
+  "note": {
+    "length": "Model, jumlah permintaan, dan negara tetap sama.",
+    "model": "Hanya model dari penelitian yang sama. Energi lebih rendah tidak berarti jawabannya sama baik.",
+    "country": "Skenario saja. Memilih negara di sini tidak memindahkan server."
+  },
+  "finding": {
+    "length": "Permintaan {high} memakai {ratio}× energi permintaan {low}.",
+    "model": "{high} memakai {ratio}× energi {low}.",
+    "country": "Energinya sama, tetapi emisi di {high} {ratio}× emisi di {low}."
+  },
+  "reference": "Pembanding",
+  "tokenCount": "{count} token",
+  "read": "dibaca",
+  "written": "ditulis",
+  "server": "di server",
+  "times": "Kamu memilih {count} permintaan, jadi angka ini dikali {count}."
 }

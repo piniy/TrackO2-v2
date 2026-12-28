@@ -33,7 +33,7 @@ export function ListenButton() {
       .find((item) => item.localService && item.lang.startsWith(locale.split("-")[0]));
     if (!voice) return setState("noVoice");
 
-    const text = [...(button.closest("article")?.querySelectorAll<HTMLElement>("h1, p, li") ?? [])]
+    const text = [...(button.closest("article")?.querySelectorAll<HTMLElement>("h1, h2, p, li") ?? [])]
       .filter((element) => element.getClientRects().length && element.role !== "status")
       .map((element) => element.innerText)
       .join(". ");
@@ -46,12 +46,12 @@ export function ListenButton() {
   }
 
   return (
-    <div className="mt-4 flex flex-wrap items-center gap-3">
-      <Button variant="secondary" onClick={(event) => toggle(event.currentTarget)}>
+    <div className="flex flex-wrap items-center gap-3">
+      <Button variant="secondary" className="rounded-full bg-highlight text-night hover:bg-card" onClick={(event) => toggle(event.currentTarget)}>
         {state === "playing" ? <SquareIcon /> : <Volume2Icon />}
         {state === "playing" ? t("stop") : t("listen")}
       </Button>
-      <p role="status" className="text-sm text-muted-foreground">
+      <p role="status" className="text-sm text-night-foreground empty:hidden">
         {state === "noVoice" && t("noVoice")}
       </p>
     </div>

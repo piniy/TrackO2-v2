@@ -1,6 +1,7 @@
-import { AwardIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
+import { SignInLink } from "@/features/account/sign-in-link";
+import { MyAvatar } from "@/features/profile/avatar";
 import { Link } from "@/i18n/navigation";
 import { LanguageMenu } from "./language-menu";
 import { Logo } from "./logo";
@@ -19,12 +20,10 @@ export async function SiteHeader() {
           <LanguageMenu />
           <Button asChild variant="ghost" size="icon" className="hidden lg:inline-flex">
             <Link href="/profil" aria-label={t("profile")} title={t("profile")}>
-              <AwardIcon className="size-5" />
+              <MyAvatar className="size-8" />
             </Link>
           </Button>
-          <Button asChild className="hidden lg:inline-flex">
-            <Link href="/masuk">{t("signIn")}</Link>
-          </Button>
+          <SignInLink className="hidden lg:inline-flex">{t("signIn")}</SignInLink>
           <MobileMenu />
         </div>
       </div>

@@ -77,7 +77,7 @@ legacy/2026-10-25/   Original files, excluded from production
 
 ### Task 4: Verification and handoff
 
-**Files:** `README.md`, `docs/verification-2026-10-25.md`; screenshots stored in the adjacent `review-ui-2026-10-25/` directory.
+**Files:** `README.md`, `docs/verification/verification-2026-10-25.md`; screenshots stored in the adjacent `review-ui-2026-10-25/` directory.
 
 - [x] Run `npm.cmd test` and `npm.cmd run build` successfully.
 - [x] Serve built output and check all routes, console errors, links, media, keyboard controls, filter empty states, and narrow/short/mobile layouts.

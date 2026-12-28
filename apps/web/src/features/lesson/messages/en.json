@@ -38,6 +38,8 @@
     "dataLead": "Hide image generation to see the differences between the other tasks.",
     "average": "Average energy per request",
     "hide": "Hide image generation",
+    "log": "Logarithmic scale",
+    "logNote": "Each line marks a value 10 times larger. Equal distances mean equal ratios, so work out differences from the numbers, not from the bar lengths.",
     "measured": "Measured",
     "source": "Luccioni et al. 2024, Table 2",
     "measuredOrder": "Measured order",
@@ -294,6 +296,103 @@
       "3": "whether the number was measured or estimated."
     },
     "guessWrong": "Your guess: <b>{guess}</b>. The average estimate is actually higher for GPT-4o mini."
+  },
+  "water": {
+    "guesses": {
+      "1": {
+        "text": "Cooling at the data center"
+      },
+      "2": {
+        "text": "Generating its electricity"
+      },
+      "3": {
+        "text": "About the same"
+      }
+    },
+    "guessTitle": "Which water?",
+    "guessLead": "A data center in Indonesia processes one AI request. Some water evaporates to cool the servers. Some evaporates while their electricity is generated.",
+    "guessQuestion": "Which is estimated to consume more water?",
+    "sortTitle": "Separate the water paths",
+    "sortLead": "Where is each of these used?",
+    "placeFor": "Where it is used: {item}",
+    "choose": "Choose a place",
+    "places": {
+      "site": "At the data center",
+      "plant": "At a power plant",
+      "outside": "Somewhere else"
+    },
+    "items": {
+      "tower": {
+        "text": "Water evaporates in a tower that removes heat from the servers.",
+        "hint": "Server heat is removed where the servers are."
+      },
+      "steam": {
+        "text": "Water evaporates while cooling steam from a coal turbine.",
+        "hint": "That turbine makes electricity, long before it reaches a server."
+      },
+      "chip": {
+        "text": "Purified water rinses chips in a factory before a server is built.",
+        "hint": "This happens before the server exists. This lesson does not count it."
+      }
+    },
+    "match": "Correct.",
+    "compareTitle": "Add the power plants",
+    "compareLead": "Sweden looks far more water-efficient when only cooling is counted.",
+    "coolingOnly": "Cooling water per request",
+    "bothPaths": "Cooling and power plant water per request",
+    "include": "Count power plant water",
+    "indonesia": "Indonesia",
+    "sweden": "Sweden",
+    "india": "India",
+    "flipped": "The order reverses. In Sweden, almost all of the water comes from generating electricity.",
+    "yourGuess": "Your guess: <b>{guess}</b>. For Indonesia, the estimate is {cooling} mL for cooling and {power} mL for power plants.",
+    "estimated": "Estimated",
+    "source": "Li et al. 2025, Table 1",
+    "projection": "A medium request to GPT-3. Indonesia’s cooling figure is a projection for a data center still under construction in 2023.",
+    "ruleTitle": "Two paths, one total",
+    "rule": "total water = cooling water + power plant water",
+    "consumption": "These figures count water that is consumed, mostly by evaporating. Water returned to its source is not included.",
+    "factors": "Cooling water depends on the cooling system and the weather. Power plant water depends on how much electricity is used and how it is generated.",
+    "limits": "Making chips and training the model are not counted. These GPT-3 figures also do not apply to every AI service.",
+    "adTitle": "Check a “zero water” ad",
+    "adLead": "An ad for a data center in India says: “Our AI uses no water at all.”",
+    "adCase": "The ad is a made-up example. The figure is a projection for a data center still under construction in 2023.",
+    "adQuestion": "Which correction does the data support?",
+    "ads": {
+      "1": {
+        "text": "“Its cooling is projected to use no water, but generating its electricity still does.”",
+        "feedback": "Correct. With power plants included, the total is about {india} mL per request, almost the same as Indonesia ({indonesia} mL)."
+      },
+      "2": {
+        "text": "“0 mL must be wrong, because servers have to be cooled with water.”",
+        "feedback": "Servers can be cooled without evaporating water. The problem is what the ad leaves out."
+      },
+      "3": {
+        "text": "“This data center saves the most water, because its figure is 0 mL.”",
+        "feedback": "0 mL covers cooling only. Water from the other path is not shown yet."
+      }
+    },
+    "missingQuestion": "Another company reports 2 mL of cooling water per request. It has no data on power plant water. What is the total?",
+    "missing": {
+      "1": {
+        "text": "2 mL, because unreported power plant water counts as zero.",
+        "feedback": "Missing data is not zero. The electricity is still generated somewhere."
+      },
+      "2": {
+        "text": "About 14 mL, using Indonesia’s power plant figure.",
+        "feedback": "The location and electricity use are unknown, so Indonesia’s figure may not fit."
+      },
+      "3": {
+        "text": "Unknown. Only the 2 mL for cooling is known.",
+        "feedback": "Correct. State what is known and which data is missing."
+      }
+    },
+    "endLead": "When you read a water figure for AI, check:",
+    "points": {
+      "1": "whether power plant water is counted,",
+      "2": "whether it is an estimate or a projection,",
+      "3": "which data is missing."
+    }
   },
   "tasks": {
     "image": "Generating an image",

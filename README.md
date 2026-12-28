@@ -1,5 +1,7 @@
 # TraCkO2
 
+[Proposal PDF](public/assets/documents/tracko2-proposal.pdf) · [Materi edukasi](docs/education/) · [Desain game](docs/games/) · [Laporan verifikasi](docs/verification/)
+
 Website edukasi bilingual Indonesia/Inggris tentang jejak lingkungan AI. Struktur beranda: Home, Layanan, Edukasi, CarbsCulator, Games, dan About Team. Tampilan utama, palet warna, dan animasi scroll sinematik dipertahankan. Hero memakai foto pusat data yang diberikan pengguna, dengan layout dua kolom sebelumnya.
 
 Untuk pengembangan kampanye Edukasi, mulai dari [panduan proyek](AGENTS.md) dan [status terkini](PROGRESS.md). [Rancangan course](docs/education/PRODUCT.md) menjelaskan arah pengembangan berikutnya. Daftar halaman di bawah menjelaskan implementasi yang sudah ada.
@@ -98,8 +100,8 @@ Sumber primer:
 
 ## Verifikasi dan publikasi
 
-Catatan trial Home: `docs/verification-home-trial-2026-10-25.md`, mencakup 30 tes otomatis, build produksi, dialog, pemindahan input, ID/EN, dan responsif. Pemeriksaan rumus dan animasi sebelumnya ada di `docs/verification-equation-interaction-2026-10-25.md`.
+Catatan trial Home: `docs/verification/verification-home-trial-2026-10-25.md`, mencakup 30 tes otomatis, build produksi, dialog, pemindahan input, ID/EN, dan responsif. Pemeriksaan rumus dan animasi sebelumnya ada di `docs/verification/verification-equation-interaction-2026-10-25.md`.
 
-Pemeriksaan profil tim dan penamaan Edukasi dicatat di `docs/verification-home-trial-2026-10-25.md`. Pemilihan anggota membesarkan potret aktif dan mengganti detail selama 620 ms; perangkat mobile memakai baris yang bisa digeser. Arrow Left/Right, Home, dan End juga memilih profil. Reduced motion mematikan animasi.
+Pemeriksaan profil tim dan penamaan Edukasi dicatat di `docs/verification/verification-home-trial-2026-10-25.md`. Pemilihan anggota membesarkan potret aktif dan mengganti detail selama 620 ms; perangkat mobile memakai baris yang bisa digeser. Arrow Left/Right, Home, dan End juga memilih profil. Reduced motion mematikan animasi.
 
 Website aktif diterbitkan lewat Vercel. Rencana pengelolaan data pengguna ada di `docs/user-data-roadmap.md`. Kode arsip sebelum refaktor tersedia melalui riwayat Git.

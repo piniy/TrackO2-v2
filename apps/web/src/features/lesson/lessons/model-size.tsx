@@ -37,7 +37,7 @@ export function ModelSizeLesson() {
 
   const go = (to: number) => () => setStep(to);
   const next = { label: t("next"), onClick: go(step + 1) };
-  const shell = { step, total, onBack: step > 1 ? go(step - 1) : undefined };
+  const shell = { lesson: "prompt" as const, step, total, onBack: step > 1 ? go(step - 1) : undefined };
 
   if (step === 1) {
     return (
@@ -182,7 +182,6 @@ export function ModelSizeLesson() {
   return (
     <LessonEnd
       {...shell}
-      lesson="prompt"
       lead={copy("endLead")}
       points={Object.values(lessons.modelSize.points)}
     />

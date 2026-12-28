@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./home.css";
+@import "./calculator.css";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -26,10 +28,25 @@
   --ring: #547947;
 
   /* Footer and other dark panels */
+  --scene-deep: #071d1b;
+  --phone-glass: #fafbff;
+  --creative-sun: #ffbd84;
+  --research-sky: #86d8ce;
+  --signal-water: #87eadf;
+  --signal-heat: #ffca84;
+  --hero-brand: #84aa5a;
+  --hero-brand-chemical: #bdc9dc;
   --night: #0b3934;
   --night-foreground: #f3f7f2;
   --night-muted: #c0d3c9;
   --highlight: #e5f28c;
+
+  /* Learning illustrations and progress */
+  --learn-lime: #d9f56c;
+  --learn-aqua: #82e3d5;
+  --learn-apricot: #ffb478;
+  --learn-lavender: #c5b5ff;
+  --learn-sun: #ffda68;
 
   /* Lesson activities */
   --water: #e2f3f3;
@@ -91,6 +108,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-scene-deep: var(--scene-deep);
   --color-night: var(--night);
   --color-night-foreground: var(--night-foreground);
   --color-night-muted: var(--night-muted);

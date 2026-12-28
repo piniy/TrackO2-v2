@@ -9,13 +9,14 @@ const length = 3;
 export function Editor() {
   const t = useTranslations("Activity.editor");
   const shared = useTranslations("Activity.shared");
-  const { moves, act, set } = useMoves();
+  const { moves, act, set } = useMoves("editor");
   const pieces = t("pieces").split("|");
   const full = moves.length === length;
   const solved = headline(moves);
 
   return (
     <Activity
+      practice
       solved={solved}
       hint={full && t(solved ? "done" : moves.includes("3") ? "species" : "order")}
       onReset={moves.length ? () => set() : undefined}

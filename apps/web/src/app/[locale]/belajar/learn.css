@@ -1,0 +1,385 @@
+#main:has(.learn-page) {
+  padding-top: clamp(1rem, 3vw, 2.25rem);
+}
+
+.learn-page {
+  --panel-space: clamp(1.25rem, 3.5vw, 2.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.learn-intro,
+.learn-lab {
+  padding: var(--panel-space);
+  border-radius: calc(var(--radius-xl) * 1.5);
+}
+
+.learn-intro {
+  position: relative;
+  isolation: isolate;
+  color: var(--night-foreground);
+  background: radial-gradient(ellipse at top right, var(--series-a), transparent 60%), var(--night);
+}
+
+.learn-art {
+  position: absolute;
+  width: min(20%, 10rem);
+  right: 9%;
+  top: var(--panel-space);
+  user-select: none;
+}
+
+.learn-art::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: -65% -90%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--signal-water) 40%, transparent) 1px, transparent 1.5px) 0
+    0 / 1rem 1rem;
+  mask-image: radial-gradient(ellipse closest-side, var(--scene-deep) 45%, transparent);
+  rotate: -20deg;
+}
+
+.learn-art img,
+.learn-globe img {
+  filter: drop-shadow(0 0.65rem 0.55rem color-mix(in srgb, var(--scene-deep) 22%, transparent));
+}
+
+.learn-art > div {
+  position: relative;
+}
+
+.learn-art > div::before {
+  content: "";
+  position: absolute;
+  inset: -4% -12%;
+  border-radius: 50%;
+  background: var(--learn-lime);
+  rotate: -24deg;
+}
+
+.learn-star {
+  color: var(--learn-sun);
+  position: absolute;
+  width: 21%;
+  height: auto;
+  left: -24%;
+  top: 21%;
+}
+
+.learn-star:last-child {
+  width: 14%;
+  left: 104%;
+  top: 6%;
+  color: var(--night-foreground);
+}
+
+.learn-art img:first-child {
+  width: 93%;
+  margin-inline: auto;
+  rotate: -10deg;
+}
+
+.learn-art img:nth-child(2) {
+  position: absolute;
+  width: 70%;
+  right: -28%;
+  bottom: -12%;
+  rotate: 16deg;
+}
+
+.learn-intro h1 {
+  margin-bottom: 0.875rem;
+}
+
+.learn-intro legend,
+.learn-prompt {
+  margin-bottom: 1.5rem;
+  max-width: min(64%, 42rem);
+  font-size: clamp(1.125rem, 3.2vw, var(--text-title));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+@media (width >= 40rem) {
+  .learn-intro legend {
+    min-height: clamp(5rem, 12vw, 6.25rem);
+    align-content: center;
+  }
+  .learn-intro {
+    min-height: 16rem;
+  }
+}
+
+/* Keep the shared lesson question and its native radio keyboard behavior. */
+.learn-intro fieldset > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.learn-intro label {
+  margin: 0;
+  min-height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--card) 70%, var(--primary));
+  color: var(--night);
+  font-weight: 600;
+  transition:
+    background-color 150ms,
+    translate 150ms,
+    box-shadow 150ms;
+}
+
+.learn-intro input {
+  margin: 0;
+}
+
+.learn-intro label:hover {
+  background: var(--muted);
+  translate: 0 -2px;
+}
+
+.learn-intro label:active,
+.learn-intro label:has(:checked) {
+  box-shadow: 0 1px 0 var(--hero-brand);
+  translate: 0 3px;
+}
+
+.learn-intro label:has(:checked),
+.learn-intro .learn-action {
+  color: var(--night);
+  background: var(--learn-lime);
+}
+
+.learn-intro :is(label:has(:focus-visible), a:focus-visible) {
+  outline: 2px solid var(--highlight);
+  outline-offset: 3px;
+}
+
+.learn-intro .learn-action:hover {
+  background: var(--card);
+}
+
+.learn-intro [role="status"] + .learn-action {
+  margin-top: 1rem;
+}
+
+.learn-lab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--primary);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(115deg, var(--water), var(--learn-aqua));
+}
+
+.learn-globe {
+  position: relative;
+  flex: none;
+  width: min(27%, 10rem);
+  margin-right: 5%;
+}
+
+.learn-globe::before,
+.learn-globe::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 8% -32%;
+  border: 1.5px solid color-mix(in srgb, var(--primary) 30%, transparent);
+  border-radius: 50%;
+  rotate: -26deg;
+}
+.learn-globe::after {
+  rotate: 28deg;
+  border-style: dashed;
+}
+
+.learn-globe img:nth-child(2),
+.learn-globe img:nth-child(3) {
+  position: absolute;
+  left: -20%;
+  bottom: 4%;
+  width: 35%;
+  rotate: -16deg;
+}
+
+.learn-globe img:nth-child(3) {
+  top: -6%;
+  left: 80%;
+  rotate: 22deg;
+}
+
+.learn-globe img:last-child {
+  position: absolute;
+  right: -20%;
+  bottom: -6%;
+  width: 66%;
+}
+
+@media (width < 40rem) {
+  .learn-intro h1 {
+    min-height: clamp(4rem, 16vw, 5.5rem);
+    align-content: center;
+  }
+  .learn-art {
+    width: min(21%, 5.5rem);
+  }
+  .learn-intro legend,
+  .learn-prompt {
+    max-width: none;
+    margin-bottom: 1rem;
+  }
+  .learn-intro fieldset > div {
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+  }
+  .learn-intro label {
+    min-height: 3rem;
+    justify-content: start;
+  }
+}
+
+@media (width < 30rem) {
+  .learn-lab {
+    position: relative;
+    padding-right: 30%;
+  }
+  .learn-globe {
+    position: absolute;
+    top: 1.5rem;
+    right: 4%;
+    width: 21%;
+  }
+}
+
+@media (width >= 64rem) {
+  .learn-art {
+    width: 9rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .learn-art img:nth-child(2) {
+    animation: learn-float 2.2s ease-in-out 2;
+  }
+  .learn-intro:has(input:checked) .learn-star {
+    animation: learn-spark 450ms ease-out;
+  }
+  .learn-globe img:last-child {
+    transition: transform 240ms ease-out;
+  }
+  .learn-lab:is(:hover, :focus-within) .learn-globe img:last-child {
+    transform: translate(-20%, -18%) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learn-intro label:is(:hover, :active, :has(:checked)) {
+    transition: none;
+    translate: none;
+  }
+}
+
+@keyframes learn-float {
+  50% {
+    translate: 0 -9%;
+  }
+}
+
+@keyframes learn-spark {
+  50% {
+    transform: scale(1.45) rotate(45deg);
+  }
+}
+
+.learn-parts {
+  --number: clamp(2.25rem, 6vw, 3.25rem);
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.25rem);
+}
+.learn-parts > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--number) minmax(0, 1fr);
+  gap: clamp(0.75rem, 3vw, 1.75rem);
+}
+.learn-parts > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--number) / 2 - 1px);
+  top: var(--number);
+  bottom: calc(-1 * clamp(2rem, 5vw, 3.25rem));
+  border-left: 2px solid color-mix(in srgb, var(--primary) 20%, transparent);
+}
+.learn-number {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--number);
+  height: var(--number);
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--highlight);
+  font-size: var(--text-title);
+  font-weight: 700;
+}
+.learn-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border-radius: var(--radius-xl);
+  background: var(--card);
+}
+.learn-row > img {
+  width: clamp(3rem, 9vw, 5rem);
+  height: auto;
+}
+.learn-row summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--primary);
+}
+.learn-row details[open] summary svg {
+  rotate: 180deg;
+}
+.learn-row li a {
+  display: flex;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-lg);
+}
+.learn-row li a:hover {
+  background: var(--accent);
+}
+.learn-row :is(summary, li a):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+@media (width < 40rem) {
+  .learn-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .learn-row > a {
+    grid-column: 1 / -1;
+  }
+}

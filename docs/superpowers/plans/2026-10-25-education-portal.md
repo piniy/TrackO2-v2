@@ -30,4 +30,4 @@
 
 - Run `npm.cmd test` and `npm.cmd run build` after all feature modules are integrated.
 - Browse production preview at desktop, 390 px mobile, and short landscape. Check overflow, image loading, navigation and active sections, both languages, graph controls, water availability states, calculator validation/results/solutions, game completion/restart, source links, and reduced motion.
-- Record actual checks and limitations in `docs/verification-education-portal-2026-10-25.md`; inspect screenshots before claiming layout verified.
+- Record actual checks and limitations in `docs/verification/verification-education-portal-2026-10-25.md`; inspect screenshots before claiming layout verified.

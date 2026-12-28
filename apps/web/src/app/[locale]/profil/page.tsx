@@ -11,11 +11,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ProfilePage() {
   const locale = await getLocale();
-  const t = await getTranslations("Pages");
 
   return (
-    <>
-      <h1 className="text-heading font-bold tracking-tight">{t("profil")}</h1>
       <BadgeProfile
         badges={badgesFor(locale)}
         courses={courses.map(({ id, title, lessons }) => ({
@@ -24,6 +21,5 @@ export default async function ProfilePage() {
           lessons: lessons.map((lesson) => lesson.id),
         }))}
       />
-    </>
   );
 }

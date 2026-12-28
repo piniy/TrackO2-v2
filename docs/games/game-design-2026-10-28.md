@@ -29,4 +29,4 @@ Scores represent the scenario learning goals. Neither the island nor the score r
 - At 390 pixels, the initial mobile start button fits within an 844-pixel-high viewport. Questions outside the viewport scroll below the sticky navigation when advanced.
 - Motion follows `prefers-reduced-motion`. Browser checks used reduced motion; the original game illustration has only a subtle CSS float in the default preference.
 
-Screenshots and browser verification data are in [screenshots/game-2026-10-28](screenshots/game-2026-10-28/verification.json). The local verification script is `D:\Competitions\Iostc undip 2026\review-game-2026-10-28\verify-game.cjs`.
+Screenshots and browser verification data are in [screenshots/game-2026-10-28](../screenshots/game-2026-10-28/verification.json). The local verification script is `D:\Competitions\Iostc undip 2026\review-game-2026-10-28\verify-game.cjs`.

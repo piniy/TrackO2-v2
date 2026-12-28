@@ -23,6 +23,26 @@ export const taskSpread = { image: 3.31, text: 0.03 };
 // Google Cloud region data 2024, average grid intensity in g CO2e/kWh.
 export const grid = { jakarta: 560.55, singapore: 366.85 };
 
+// Li et al., arXiv 2304.03271v5, Table 1: water consumed by one medium GPT-3 request, assuming
+// 0.004 kWh of server energy. PUE and on-site factors for Indonesia and India are projections.
+const waterFactors = {
+  indonesia: { pue: 1.32, onsite: 1.9, offsite: 2.271 },
+  sweden: { pue: 1.16, onsite: 0.09, offsite: 6.019 },
+  india: { pue: 1.43, onsite: 0, offsite: 3.445 },
+};
+/** Millilitres per request. Power plants also supply the energy beyond the servers, hence the PUE. */
+function waterFor({ pue, onsite, offsite }: { pue: number; onsite: number; offsite: number }) {
+  const serverKwh = 0.004;
+  const cooling = serverKwh * onsite * 1000;
+  const power = serverKwh * pue * offsite * 1000;
+  return { cooling, power, total: cooling + power };
+}
+export const requestWater = {
+  indonesia: waterFor(waterFactors.indonesia),
+  sweden: waterFor(waterFactors.sweden),
+  india: waterFor(waterFactors.india),
+};
+
 export const exact = (value: number): Range => ({ mean: value, low: value, high: value });
 export const spread = (mean: number, deviation: number): Range => ({
   mean,

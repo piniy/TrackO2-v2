@@ -64,7 +64,7 @@ export function ThreeNumbersLesson() {
 
   const go = (to: number) => () => setStep(to);
   const next = { label: t("next"), onClick: go(step + 1) };
-  const shell = { step, total, onBack: step > 1 ? go(step - 1) : undefined };
+  const shell = { lesson: "klaim" as const, step, total, onBack: step > 1 ? go(step - 1) : undefined };
   const replace = <T,>(list: T[], index: number, value: T) => list.map((item, i) => (i === index ? value : item));
 
   if (step === 1) {
@@ -253,7 +253,6 @@ export function ThreeNumbersLesson() {
   return (
     <LessonEnd
       {...shell}
-      lesson="klaim"
       lead={copy("endLead")}
       points={Object.values(lessons.threeNumbers.points)}
     />

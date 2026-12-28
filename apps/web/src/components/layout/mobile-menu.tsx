@@ -11,6 +11,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { SignInLink } from "@/features/account/sign-in-link";
+import { MyAvatar } from "@/features/profile/avatar";
 import { Link } from "@/i18n/navigation";
 import { NavLinks } from "./nav-links";
 
@@ -38,14 +40,10 @@ export function MobileMenu() {
         <NavLinks className="flex-col" onNavigate={close} />
         <Button asChild variant="secondary">
           <Link href="/profil" onClick={close}>
-            {t("profile")}
+            <MyAvatar className="size-7" /> {t("profile")}
           </Link>
         </Button>
-        <Button asChild>
-          <Link href="/masuk" onClick={close}>
-            {t("signIn")}
-          </Link>
-        </Button>
+        <SignInLink onClick={close}>{t("signIn")}</SignInLink>
       </SheetContent>
     </Sheet>
   );

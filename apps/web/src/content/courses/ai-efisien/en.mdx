@@ -1,0 +1,93 @@
+<Chapter id="hasil">
+
+The cleanup team starts with “Write something about the environment.” Residents need a message that helps them prepare before leaving.
+
+<Check prompt="Which instruction specifies both outcome and audience?" options={["Make something good.","Write a notice telling residents when to arrive and what to bring.","Write as much as possible about waste."]} correct={1} success="You can now check whether readers know when to arrive and what to bring." retry="Look for a recipient and an action they should be able to take." />
+
+</Chapter>
+
+<Chapter id="konteks">
+
+The meeting notes contain a schedule, private contacts, supplies and a rain plan. Select material for a public notice and flag uncertain details.
+
+<Check prompt="What belongs in the prompt?" options={["Sunday at 7 a.m. in the park.","Everyone’s personal phone number.","Bring gloves.","The rainy-day location is undecided.","The park’s construction history."]} correct={[0,2,3]} success="The schedule and supplies help people prepare. Flagging uncertainty discourages invented details." retry="Keep visit details and uncertainty. Remove contacts and park history." />
+
+<Reading title="Read article · Start with a clearer question">
+
+Before opening an AI tool, define your goal: understanding a concept, checking a step, or developing an initial idea. Include the context, answer format, and constraints you need.
+
+Read and check the answer before repeating a request. For simple tasks, consider class notes, books, or a direct search. Choose tools based on what the task needs.
+
+Use AI output as material to think with. Check sources and do your own analysis. This is learning guidance; the site has not measured changes in behavior or actual emissions savings.
+
+**Define your goal, provide context, then check the result.**
+
+</Reading>
+
+</Chapter>
+
+<Chapter id="format">
+
+Residents will read on phones. They need the schedule, supplies and rain plan at a glance. Organizers want one bullet per topic.
+
+<Check prompt="Which format can you verify directly?" options={["Make it appealing and complete.","Use a professional style.","Write three bullets covering schedule, supplies and rain separately."]} correct={2} success="You can check both the number and contents of the bullets." retry="Find a count and topics you can check." />
+
+</Chapter>
+
+<Chapter id="rakit">
+
+Combine purpose, facts, uncertainty and format. Compare the preview to the original notes. The example response is simulated locally.
+
+<Playground scenario="cleanup" />
+
+[Google Workspace · Prompt writing guide](https://workspace.google.com/resources/ai/writing-effective-prompts/)
+
+</Chapter>
+
+<Chapter id="riwayat">
+
+The last conversation covered a cleanup. Now you need a book donation notice. If earlier messages are included, the park location could slip into the draft. Choose a compact brief for the current task.
+
+<Check prompt="Pick two items for the new brief." options={["All cleanup messages.","The donation purpose and recipients.","Confirmed donation time and place.","The park as an unconfirmed fallback."]} correct={[1,2]} success="Relevant context keeps event details distinct. Apps differ in how they include chat history." retry="Separate donation facts from the earlier event." />
+
+</Chapter>
+
+<Chapter id="revisi">
+
+The draft is correct except for a closing time of 17:00. The official notice says 16:00. You can edit directly. Regenerating the whole draft could change correct details too.
+
+<Check prompt="What is the simplest fix?" options={["Edit 17:00 to 16:00 and check the result.","Generate five versions and take the most frequent time.","Ask for more creativity."]} correct={0} success="One edit resolves the issue. For wider revisions specify what must stay unchanged." retry="The source already gives the closing time. What still needs work?" />
+
+</Chapter>
+
+<Chapter id="verifikasi">
+
+Statistics Indonesia (BPS) reported **270.20 million people** in **Indonesia in September 2020**. The release was published on **21 January 2021**. A sample AI draft says, **“Indonesia currently has a population of 270.20 million.”** The number matches, but the word *currently* changes the claim.
+
+[Case source · Statistics Indonesia (ID)](https://sensus.bps.go.id/berita_resmi/detail/sp2020/34/hasil-sensus-penduduk-sp2020-pada-september-2020-mencatat-jumlah-penduduk-sebesar-270-20-juta-jiwa)
+
+<Check practice="bps" prompt="Which revision is supported by the available source?" options={['The current population is definitely 270.20 million.', 'The 2020 census reported 270.20 million people in Indonesia in September 2020.', 'In January 2021, BPS counted a population of 270.20 million.']} correct={1} success="Yes. This keeps both the number and its reference period. January 2021 was the release date." retry="Look for the revision that preserves September 2020 as the period described. Publication and measurement dates differ." />
+
+Now check another draft. The log records 80 books **received** on Monday. Condition checks are ongoing. The draft says “All 80 books have been distributed to 80 students.”
+
+<Check prompt="Select two statements supported for publication." options={["The team received 80 books on Monday.","80 students each got one book.","Condition checks are still underway.","All books are fit to distribute."]} correct={[0,2]} success="The log supports receipt and the status of inspection. It does not establish distribution." retry="Distinguish receiving, inspecting and distributing." />
+
+</Chapter>
+
+<Chapter id="alur">
+
+Two workflows produce reports of equal final quality. In this fictional batch simulation A uses 120 Wh plus 60 Wh per revision. B uses 210 Wh including revisions. These are not measurements of an AI service. Vary A’s revision count.
+
+<Experiment name="retries" />
+
+<Check prompt="When does A first exceed B?" options={["First revision","Second revision","Fourth revision"]} correct={1} success="One revision gives 180 Wh and two give 240 Wh. Compare the complete process at equal quality." retry="Find the first count where 120 + 60 × revisions exceeds 210." />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+The library needs a message ready to share. More than one combination works. Use only the facts in these notes.
+
+<Playground scenario="library" />
+
+</Chapter>

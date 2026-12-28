@@ -1,0 +1,101 @@
+<Chapter id="energi">
+
+示例服务器以平均 500 W 的功率处理音频。调整时长。瓦数乘以小时数得到 Wh，再除以 1000 得到 kWh。
+
+<Experiment name="energy" />
+
+<Check prompt="90 分钟耗电多少？" options={["0.5 kWh","0.75 kWh","45 kWh"]} correct={1} success="500 W × 1.5 小时 = 750 Wh，未计入冷却。" retry="先把分钟换成小时。" />
+
+<Reading title="阅读文章 · 屏幕背后的电力">
+
+数据中心容纳服务器、存储设备、网络和辅助设备。国际能源署（IEA）的《Energy and AI》报告指出，服务器和冷却系统都是这类设施用电需求的一部分。
+
+数据中心的能源需求因设备、效率和运行的服务而异。整个数据中心的数据不能直接当作 AI 的数据。
+
+阅读用电需求预测时，请查看年份和情景。预测是基于假设的估算，并不是对未来的确定测量。
+
+**区分 AI 数据、数据中心数据和能源预测。**
+
+</Reading>
+
+</Chapter>
+
+<Chapter id="karbon">
+
+两座设施各使用 2 kWh。电网碳强度表示每千瓦时的排放。调整示例系数，观察运行用电排放。
+
+<Experiment name="intensity" />
+
+<Check prompt="用电量不变，碳强度减半，什么会减半？" options={["用电量。","芯片制造排放。","用电排放。"]} correct={2} success="这里仅计算运行用电。" retry="滑块改变了哪个输入量？" />
+
+<Reading title="阅读文章 · 数字答案，真实过程">
+
+你向 AI 发送请求时，计算机会运行模型来生成答案，这个过程称为推理。能耗和相关排放会因模型、任务、硬件和电力来源而不同。
+
+Luccioni 等人测量了特定模型和任务进行 1,000 次推理的能耗与排放。这种比较说明，不同 AI 任务所需的资源并不相同。
+
+**阅读估算值时，要同时查看单位、假设和来源。**
+
+</Reading>
+
+</Chapter>
+
+<Chapter id="waktu">
+
+发电结构可能随时间变化。在这个虚构日程中，一小时的任务用电 3 kWh。试试在 08:00、14:00 和 20:00 开始。
+
+<Experiment name="schedule" />
+
+<Check prompt="哪个时段估算排放最低？" options={["08:00","14:00","20:00"]} correct={1} success="14:00 的结果是 600 g CO₂e。实际安排需要当地分时数据。" retry="比较三个时段的系数。" />
+
+</Chapter>
+
+<Chapter id="produksi">
+
+在更换模拟中，新机制造增加 200 kg CO₂e，完成相同工作时每年减少 50 kg CO₂e 运行排放。负值代表累计排放更低。未计运输和处置。
+
+<Experiment name="lifetime" />
+
+<Check prompt="哪一年末首次出现负值？" options={["第三年","第四年","第五年"]} correct={2} success="第四年持平，第五年为 −50 kg CO₂e。" retry="什么时候减排超过 200 kg？" />
+
+</Chapter>
+
+<Chapter id="siklus">
+
+学校记录了一年内训练和推理的用电。称其为全生命周期足迹之前，先检查遗漏。
+
+<Check prompt="选择尚未包含的两个阶段。" options={["设备制造","当年模型运行","设备退役处理"]} correct={[0,2]} success="还需考虑制造与退役，说明范围以及共享设备影响如何分配。" retry="考虑运行之前和之后的阶段。" />
+
+<Reading title="阅读文章 · 训练模型和使用模型有什么区别？">
+
+训练使用数据和计算来改变模型的参数。推理则运行训练好的模型来生成输出，例如讲解知识点或描述图片。发送一个问题并不意味着重新训练整个模型。
+
+两者都需要资源。比较时要看清分母：一次训练、1,000 次测试推理，以及线上服务中一次中位数提示，是不同的度量。
+
+使用时的资源需求还取决于任务、模型和配置。Luccioni 等人的实验并未给出适用于所有现代聊天机器人回答的统一系数。
+
+**比较数字之前，先明确过程和分母。**
+
+</Reading>
+
+</Chapter>
+
+<Chapter id="kalkulator">
+
+CarbsCulator 用 Jegham 等人（2025）研究中的单次请求能耗乘以请求数，再乘以 Ember（2025）的国家电网碳强度。本例使用 GPT-4o、中等长度的提示词和印度尼西亚的电力。B 只请求一次。调整 A 的请求数。
+
+<Experiment name="requests" />
+
+[在 CarbsCulator 中打开 A 的五次请求](/zh-CN/kalkulator?model=gpt-4o&length=medium&count=5&country=IDN)
+
+<Check prompt="A 请求了五次。哪种结论合理？" options={["已测量真实服务器排放。","A 的估算值为 B 的五倍。","所有模型的单次请求能耗相同。"]} correct={1} success="模型、提示词长度和国家都相同，因此比例取决于请求数。服务器的实际排放并未测量。" retry="计算器接收的是请求数还是电表读数？" />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+两间实验室提供同等质量的转录。A 用电 2 kWh，系数为 400 g CO₂e/kWh。B 用电 3 kWh，系数为 200 g CO₂e/kWh。两者只报告现场冷却耗水量。数值均为示例。
+
+<Check prompt="选择所有有依据的审计结论。" options={["A 用电更少。","B 总耗水量一定更少。","B 的用电排放少 200 g CO₂e。","设备制造排放仍未知。"]} correct={[0,2,3]} success="用电排放 A 为 800 g、B 为 600 g CO₂e。总耗水和制造排放还需要其他数据。" retry="计算两组乘积，再检查耗水和设备的统计范围。" />
+
+</Chapter>

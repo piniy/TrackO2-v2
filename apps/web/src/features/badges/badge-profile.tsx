@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { Button } from "@/components/ui/button";
 import type { Badge } from "@/content/badges";
 import { CourseLink } from "@/features/course/course-link";
+import { PlayerCard } from "@/features/profile/player-card";
 import { readItem, subscribe } from "@/lib/browser-storage";
 import { BadgeArt } from "./badge-art";
 import { countSteps, earnedKey, parseEarned } from "./badges";
@@ -52,26 +53,35 @@ export function BadgeProfile({ badges, courses }: { badges: Badge[]; courses: Co
     .sort((a, b) => b.done / b.steps.length - a.done / a.steps.length)[0];
   const nextCourse = next && courses.find(({ id }) => id === next.id);
   const selected = items.find(({ id }) => id === open);
+  const won = items.filter(({ earned }) => earned);
+  const latest = won.toSorted((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))[0];
+  const courseItems = items.filter(({ kind }) => kind === "course");
+  const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
 
   return (
     <div ref={list}>
-      <p className="mt-2 text-muted-foreground">
-        {t("count", { done: items.filter(({ earned }) => earned).length, total: items.length })}. {t("local")}
-      </p>
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto]">
+        <PlayerCard
+          lessons={{ done: sum(courseItems.map(({ done }) => done)), total: sum(courseItems.map(({ steps }) => steps.length)) }}
+          courses={{ done: courseItems.filter(({ earned }) => earned).length, total: courseItems.length }}
+          badges={{ done: won.length, total: items.length }}
+          latest={latest}
+        />
 
-      {next && nextCourse && (
-        <div className="mt-6 flex flex-wrap items-center gap-5 rounded-xl border bg-card p-5">
-          <BadgeArt id={next.id} earned={false} className="size-22 shrink-0" />
-          <div className="min-w-48 flex-1">
-            <h2 className="text-lg font-bold">{next.name}</h2>
-            <div className="my-2 h-2.5 overflow-hidden rounded-full bg-secondary" aria-hidden>
-              <div className="h-full rounded-full bg-primary" style={{ width: `${(next.done / next.steps.length) * 100}%` }} />
+        {next && nextCourse && (
+          <div className="flex flex-wrap items-center gap-5 rounded-3xl border bg-card p-5 lg:w-72 lg:flex-col lg:flex-nowrap lg:justify-center lg:p-7 lg:text-center">
+            <BadgeArt id={next.id} earned={false} className="size-22 shrink-0 lg:size-32" />
+            <div className="min-w-40 flex-1 lg:w-full lg:flex-none">
+              <h2 className="text-lg font-bold">{next.name}</h2>
+              <div className="my-2 h-2.5 overflow-hidden rounded-full bg-secondary" aria-hidden>
+                <div className="h-full rounded-full bg-primary" style={{ width: `${(next.done / next.steps.length) * 100}%` }} />
+              </div>
+              <p className="text-sm text-muted-foreground">{t("left", { count: next.steps.length - next.done })}</p>
             </div>
-            <p className="text-sm text-muted-foreground">{t("left", { count: next.steps.length - next.done })}</p>
+            <CourseLink course={nextCourse.id} title={nextCourse.title} lessons={nextCourse.lessons} />
           </div>
-          <CourseLink course={nextCourse.id} title={nextCourse.title} lessons={nextCourse.lessons} />
-        </div>
-      )}
+        )}
+      </div>
 
       {kinds.map((kind) => (
         <section key={kind} className="mt-9">
@@ -100,6 +110,8 @@ export function BadgeProfile({ badges, courses }: { badges: Badge[]; courses: Co
           </ul>
         </section>
       ))}
+
+      <p className="mt-9 text-sm text-muted-foreground">{t("local")}</p>
 
       {selected && (
         <dialog

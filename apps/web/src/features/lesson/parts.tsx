@@ -1,10 +1,11 @@
 "use client";
 
 import { useId, type ReactNode } from "react";
+import { Card } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
 
 export function Panel({ children }: { children: ReactNode }) {
-  return <div className="space-y-6 rounded-xl border bg-card p-4 sm:p-6">{children}</div>;
+  return <Card className="study-panel gap-6 p-4 text-base ring-0 sm:p-6">{children}</Card>;
 }
 
 /** How a figure was obtained, next to where it came from. */

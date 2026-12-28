@@ -23,7 +23,7 @@ The design uses the existing homepage palette, Inter typography and 3D illustrat
 - [Our World in Data: Energy Production and Consumption](https://ourworldindata.org/energy-production-consumption) — a brief narrative before a chart, with units and source context beside it.
 - [Google Data Centers: Operating sustainably](https://www.datacenters.google/operating-sustainably/) — infrastructure photography and explanations connecting heat, electricity and cooling. Provider marketing claims were not adopted as universal study results.
 
-New local assets include Florian Hirzinger's CERN server-room photograph (CC BY-SA 3.0), Fadillah Jafar's Koto Panjang reservoir photograph (CC BY 3.0), and Microsoft's Fluent Emoji 3D droplet (MIT). Visible credits accompany the images; source, license and preparation details are in [the media reference note](education-design-references-2026-10-27.md) and `public/assets/images/education/credits.json`. The photos illustrate infrastructure and local water context; they are not measurements of the services in the studies.
+New local assets include Florian Hirzinger's CERN server-room photograph (CC BY-SA 3.0), Fadillah Jafar's Koto Panjang reservoir photograph (CC BY 3.0), and Microsoft's Fluent Emoji 3D droplet (MIT). Visible credits accompany the images; source, license and preparation details are in [the media reference note](../education/education-design-references-2026-10-27.md) and `public/assets/images/education/credits.json`. The photos illustrate infrastructure and local water context; they are not measurements of the services in the studies.
 
 ## Actual verification
 
@@ -51,13 +51,13 @@ The user requested no changes to Materi lanjutan. Its HTML, `src/content/article
 
 ## Screenshots and evidence
 
-- [Opening, desktop](screenshots/education-revamp-2026-10-28/education-introduction.png)
-- [Opening, Indonesian at 320 px](screenshots/education-revamp-2026-10-28/education-intro-id-320.png), [English at 320 px](screenshots/education-revamp-2026-10-28/education-intro-en-320.png)
-- [Illustrated core concepts](screenshots/education-revamp-2026-10-28/education-principles.png)
-- [All ten energy tasks](screenshots/education-revamp-2026-10-28/research-luccioni.png)
-- [Li water scenarios](screenshots/education-revamp-2026-10-28/research-li.png), [Gemini](screenshots/education-revamp-2026-10-28/research-gemini.png), [historical scenarios](screenshots/education-revamp-2026-10-28/research-shumba.png)
-- [Game invitation](screenshots/education-revamp-2026-10-28/education-knowledge.png), [complete education page](screenshots/education-revamp-2026-10-28/education-flow.png)
-- [Browser results](screenshots/education-revamp-2026-10-28/browser-results.json)
+- [Opening, desktop](../screenshots/education-revamp-2026-10-28/education-introduction.png)
+- [Opening, Indonesian at 320 px](../screenshots/education-revamp-2026-10-28/education-intro-id-320.png), [English at 320 px](../screenshots/education-revamp-2026-10-28/education-intro-en-320.png)
+- [Illustrated core concepts](../screenshots/education-revamp-2026-10-28/education-principles.png)
+- [All ten energy tasks](../screenshots/education-revamp-2026-10-28/research-luccioni.png)
+- [Li water scenarios](../screenshots/education-revamp-2026-10-28/research-li.png), [Gemini](../screenshots/education-revamp-2026-10-28/research-gemini.png), [historical scenarios](../screenshots/education-revamp-2026-10-28/research-shumba.png)
+- [Game invitation](../screenshots/education-revamp-2026-10-28/education-knowledge.png), [complete education page](../screenshots/education-revamp-2026-10-28/education-flow.png)
+- [Browser results](../screenshots/education-revamp-2026-10-28/browser-results.json)
 
 Captures use reduced motion for settled graphics. Section-only captures temporarily hide the sticky header and skip link so they do not cover the captured content; product navigation remains unchanged.
 

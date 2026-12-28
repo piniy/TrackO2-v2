@@ -1,87 +1,462 @@
 <Chapter id="kenali">
 
-Kamera menandai **18 dari 60 foto**. Jumlah burung belum diketahui. Kirim catatan ini untuk membuat judul berita, lalu coba dua cara memperbaikinya. Simulasi ini memakai model di server tanpa cache.
+Kamera di taman mengambil ribuan foto. Kamu ingin program yang menandai foto berisi burung. Menulis aturannya satu per satu sulit, karena burung bisa kecil, besar, dekat, atau tertutup daun. **Machine learning** membalik caranya: kamu memberi contoh, lalu komputer mencari aturannya.
 
-<Example name="send" />
+## 1. Model adalah fungsi
+
+Model menerima **masukan**, menghitung, lalu memberi **keluaran**. Masukannya selalu angka. Foto menjadi nilai terang setiap piksel, sedangkan suara menjadi deretan tinggi gelombang.
+
+Perhitungannya memakai **parameter**, yaitu angka di dalam model yang bisa disetel. Ada dua jenis:
+
+- **Bobot (w)** menentukan seberapa kuat sebuah masukan memengaruhi hasil.
+- **Bias (b)** menggeser batas keputusan.
+
+<Formula label="Skor sama dengan w satu kali x satu, ditambah w dua kali x dua, ditambah b">
+  <mtext>skor</mtext><mo>=</mo><msub><mi>w</mi><mn>1</mn></msub><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>w</mi><mn>2</mn></msub><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><mi>b</mi>
+</Formula>
+
+## 2. Setel model pertamamu
+
+Model ini mengenali burung dari dua ukuran: besar benda dan kecepatannya. Jika skornya di atas nol, model menjawab “burung”. Geser ketiga parameter sampai delapan contoh terjawab benar.
+
+<Weigh />
+
+Kamu baru saja melakukan pekerjaan pelatihan secara manual. Kode modelnya tidak berubah. Yang berubah hanya tiga angkanya. Data di atas adalah ilustrasi.
+
+## 3. Dari satu neuron ke jaringan
+
+Perhitungan tadi disebut satu **neuron**. Satu neuron hanya bisa menarik satu garis lurus. Untuk pola yang lebih rumit, banyak neuron disusun menjadi **lapisan**, dan keluaran satu lapisan menjadi masukan lapisan berikutnya.
+
+Di antara lapisan ada **fungsi aktivasi**. Contohnya ReLU, yang mengubah semua nilai negatif menjadi nol. Tanpa fungsi ini, tumpukan lapisan tetap setara dengan satu garis lurus.
+
+<Video id="aircAruvnKk" title="But what is a neural network?" start={162}>
+
+[3Blue1Brown · But what is a neural network?](https://www.youtube.com/watch?v=aircAruvnKk&t=162s) · mulai 02.42, takarir Inggris. Perhatikan cara gambar angka 28 × 28 piksel menjadi 784 masukan.
+
+</Video>
+
+## 4. Mengapa jumlah parameter penting
+
+Di lapisan yang terhubung penuh, setiap neuron punya satu bobot untuk setiap masukan dan satu bias. Jumlah parameternya:
+
+<Formula label="Parameter satu lapisan sama dengan jumlah masukan kali jumlah neuron, ditambah jumlah neuron">
+  <mtext>parameter</mtext><mo>=</mo><mtext>masukan</mtext><mo>×</mo><mtext>neuron</mtext><mo>+</mo><mtext>neuron</mtext>
+</Formula>
+
+Jaringan pengenal angka di video punya 13.002 parameter. GPT-3 terbesar punya 175 miliar ([Brown dkk. 2020](https://arxiv.org/abs/2005.14165)). Setiap parameter harus disimpan di memori dan dipakai dalam perhitungan. Karena itu, ukuran model ikut menentukan kebutuhan mesin dan listriknya.
+
+## 5. Hitung sendiri
+
+Sebuah jaringan menerima 3 masukan. Lapisan pertamanya berisi 4 neuron, dan lapisan keluarannya berisi 2 neuron.
+
+<Solve prompt="Berapa total parameternya?" unit="parameter" answer={26} traps={[{ value: 20, hint: "Itu baru bobotnya. Tambahkan satu bias untuk setiap neuron." }, { value: 16, hint: "Itu baru lapisan pertama. Lapisan keluaran juga punya bobot dan bias." }, { value: 9, hint: "Itu jumlah masukan dan neuron. Hitung sambungan di antaranya." }]} success="Lapisan pertama: 3 × 4 + 4 = 16. Lapisan keluaran: 4 × 2 + 2 = 10. Totalnya 26. Dengan cara yang sama, jaringan 784–16–16–10 di video menghasilkan 13.002." retry="Hitung tiap lapisan terpisah: masukan × neuron, lalu tambah satu bias per neuron." />
 
 </Chapter>
 
 <Chapter id="contoh">
 
-Semua burung pada contoh awal ada di pohon. Uji pengenal sederhana ini, beri label pada contoh tambahan, lalu latih ulang. Model memilih aturan yang paling sering cocok dengan label.
+Di pelajaran sebelumnya kamu menyetel tiga parameter dengan tangan. Cara itu mustahil untuk miliaran parameter. Pelatihan mengotomatiskannya dengan tiga langkah yang diulang: tebak, ukur kesalahannya, lalu geser parameter sedikit.
+
+## 1. Mengukur kesalahan
+
+**Fungsi galat** (*loss function*) merangkum semua kesalahan model menjadi satu angka. Salah satu yang paling umum adalah rata-rata selisih kuadrat antara tebakan *ŷ* dan jawaban benar *y*.
+
+<Formula label="L sama dengan satu per n dikali jumlah kuadrat selisih tebakan dan jawaban benar">
+  <mi>L</mi><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><msup><mrow><mo>(</mo><msub><mover><mi>y</mi><mo>^</mo></mover><mi>i</mi></msub><mo>−</mo><msub><mi>y</mi><mi>i</mi></msub><mo>)</mo></mrow><mn>2</mn></msup>
+</Formula>
+
+Kuadrat membuat selisih selalu positif dan memperberat kesalahan besar. Tujuan pelatihan adalah mencari parameter dengan galat serendah mungkin.
+
+## 2. Menuruni lereng
+
+**Gradien** menunjukkan ke mana galat naik paling curam. Untuk menurunkannya, geser bobot ke arah sebaliknya. Metode ini disebut **gradient descent**.
+
+<Formula label="Bobot baru sama dengan bobot lama dikurangi eta kali gradien galat">
+  <msub><mi>w</mi><mtext>baru</mtext></msub><mo>=</mo><mi>w</mi><mo>−</mo><mi>η</mi><mo>·</mo><mfrac><mrow><mi>∂</mi><mi>L</mi></mrow><mrow><mi>∂</mi><mi>w</mi></mrow></mfrac>
+</Formula>
+
+*η* adalah **laju belajar**, yaitu ukuran langkahnya. Jalankan ketiga pilihan di bawah dan bandingkan. Contohnya menebak jumlah foto dari lama kamera menyala.
+
+<Descent />
+
+Datanya ilustrasi, tetapi galat dan gradiennya benar-benar dihitung. Model besar melakukan hal yang sama untuk semua parameternya. Cara menghitung semua gradien itu dalam satu jalan mundur disebut **backpropagation**.
+
+<Video id="IHZwWFHWa-w" title="Gradient descent, how neural networks learn" start={181}>
+
+[3Blue1Brown · Gradient descent, how neural networks learn](https://www.youtube.com/watch?v=IHZwWFHWa-w&t=181s) · mulai 03.01, takarir Indonesia. Bagian fungsi galat dan lereng berlangsung sampai menit 12.
+
+</Video>
+
+## 3. Galat rendah belum berarti paham
+
+Model bisa menemukan jalan pintas. Jika semua contoh burung berada di pohon, aturan “ada pohon” punya galat nol pada data latih, padahal salah. Kemampuan bekerja pada data baru disebut **generalisasi**. Karena itu, model diuji dengan **data uji** yang tidak dipakai saat pelatihan.
+
+Coba perbaiki pengenal yang belajar jalan pintas ini.
 
 <Example name="patterns" />
+
+## 4. Terjadi pada kamera sungguhan
+
+Peneliti melatih pengenal satwa dengan foto kamera jebak. Pada kamera yang sudah dikenal, 19% jawabannya salah. Pada lokasi baru, kesalahannya menjadi **41%**, walaupun satwanya sama ([Beery dkk. 2018](https://arxiv.org/abs/1807.04975), Tabel 1).
+
+Latar yang tetap di setiap kamera ikut dipelajari model. Data yang tidak mewakili keadaan sebenarnya membuat model **bias**, seberapa pun lamanya dilatih.
+
+## 5. Hitung satu langkah
+
+Modelnya *ŷ* = *w* × *x* dengan *w* = 1. Ada satu contoh: *x* = 2 dan *y* = 6. Gradiennya 2 × *x* × (*ŷ* − *y*), dan laju belajarnya 0,05.
+
+<Solve prompt="Berapa bobot barunya?" unit="" answer={1.8} traps={[{ value: 0.2, hint: "Tandanya terbalik. Gradiennya negatif, jadi mengurangi gradien berarti menambah bobot." }, { value: 17, hint: "Kalikan gradien dengan laju belajar sebelum menggeser bobot." }, { value: 0.8, hint: "Itu besar langkahnya. Tambahkan ke bobot lama." }, { value: 1.4, hint: "Jangan lupa angka 2 di depan rumus gradien." }]} success="ŷ = 2, jadi gradiennya 2 × 2 × (2 − 6) = −16. Bobot barunya 1 − 0,05 × (−16) = 1,8. Tebakannya naik dari 2 menjadi 3,6, lebih dekat ke 6." retry="Hitung ŷ dahulu, lalu gradiennya, lalu w − 0,05 × gradien." />
 
 </Chapter>
 
 <Chapter id="generatif">
 
-Model generatif menyusun kalimat baru. Catatan 3 Mei menyebut **12 pengamatan**, termasuk kunjungan berulang. Susun judul yang mempertahankan tanggal, jumlah, dan satuan.
+Pengenal burung memilih satu jawaban dari daftar. ChatGPT menulis kalimat yang belum pernah ada, dan generator gambar melukis foto yang tidak pernah diambil. Keduanya tetap fungsi berparameter. Perbedaannya ada pada apa yang dipelajari.
 
-<Example name="editor" />
+## 1. Memilah dan mencipta
+
+- **Model diskriminatif** mempelajari peluang label untuk suatu masukan, ditulis *P*(label | data). Contohnya penyaring spam.
+- **Model generatif** mempelajari sebaran datanya, ditulis *P*(data). Setelah itu, model bisa **mengambil sampel** baru dari sebaran tersebut.
+
+Sebaran berarti pola tentang apa yang sering muncul dan apa yang jarang. Kalimat “ibu membeli ikan” berpeluang tinggi. “Ikan membeli ibu” hampir nol.
+
+## 2. Model generatif paling kecil
+
+Model **bigram** menghitung kata apa yang mengikuti setiap kata. Peluang satu kalimat adalah hasil kali semua peluang sambungannya. Tulis beberapa kalimat dan lihat apakah hasilnya ada di data latih.
+
+<Bigram />
+
+Kalimat baru muncul karena model menyusun ulang sambungan yang pernah dilihat. Model juga tidak tahu apakah peristiwanya benar terjadi. Model bahasa besar memperhatikan ribuan token sebelumnya, bukan satu kata saja, tetapi tetap memilih kelanjutan berdasarkan peluang.
+
+## 3. Gambar dari derau
+
+Sebagian besar generator gambar memakai **difusi**. Saat pelatihan, gambar dirusak bertahap dengan derau acak *ε*:
+
+<Formula label="x t sama dengan akar alfa bar t kali x nol, ditambah akar satu dikurangi alfa bar t kali epsilon">
+  <msub><mi>x</mi><mi>t</mi></msub><mo>=</mo><msqrt><msub><mover><mi>α</mi><mo>¯</mo></mover><mi>t</mi></msub></msqrt><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><msqrt><mrow><mn>1</mn><mo>−</mo><msub><mover><mi>α</mi><mo>¯</mo></mover><mi>t</mi></msub></mrow></msqrt><mi>ε</mi>
+</Formula>
+
+*x₀* adalah gambar asli. *ᾱₜ* turun dari 1 ke 0, sehingga gambarnya makin hilang. Model dilatih menebak derau yang ditambahkan. Saat membuat gambar, model mulai dari derau murni dan membuang tebakannya sedikit demi sedikit.
+
+<Diffusion />
+
+Perusakan gambar di atas dihitung dengan rumusnya. Arah sebaliknya hanya memutar ulang, karena gambar aslinya sudah diketahui. Model sungguhan harus menebaknya. Paper awal metode ini memakai 1.000 langkah ([Ho dkk. 2020](https://arxiv.org/abs/2006.11239)), sedangkan metode baru memerlukan jauh lebih sedikit.
+
+<Video id="iv-5mZ_9CPY" title="But how do AI images and videos actually work?" start={496}>
+
+[Welch Labs di 3Blue1Brown · But how do AI images and videos actually work?](https://www.youtube.com/watch?v=iv-5mZ_9CPY&t=496s) · mulai 08.16, takarir Indonesia. Bagian ini menjelaskan difusi.
+
+</Video>
+
+## 4. Kaitannya dengan energi
+
+Setiap langkah difusi menjalankan seluruh jaringan satu kali. Jaringannya juga mengolah ribuan titik gambar sekaligus. Dalam pengujian dengan 1.000 permintaan, klasifikasi teks rata-rata memakai 0,002 kWh, pembuatan teks 0,047 kWh, dan pembuatan gambar **2,907 kWh** ([Luccioni dkk. 2024](https://arxiv.org/abs/2311.16863), Tabel 2). Rentang antar model gambar sangat lebar, jadi angka itu bukan patokan untuk semua layanan.
+
+## 5. Hitung sendiri
+
+Pakai data latih di bagian 2. Kalimat “ayah membeli sayur segar” tidak ada di sana.
+
+<Solve prompt="Jika dimulai dari “ayah”, berapa peluang model menulis kalimat itu?" unit="%" answer={16.67} traps={[{ value: 0.1667, hint: "Nilainya benar sebagai pecahan. Ubah ke persen." }, { value: 33.33, hint: "Itu peluang “sayur” setelah “membeli”. Kalikan juga dengan sambungan lainnya." }, { value: 50, hint: "Itu baru peluang “membeli” setelah “ayah”." }, { value: 25, hint: "Hitung lagi setelah “membeli”. Kata itu muncul tiga kali, dan satu di antaranya diikuti “sayur”." }]} success="½ × ⅓ × 1 = ⅙, atau 16,7%. Model kecil ini bisa menulis kalimat yang tidak ada di datanya, dan peluangnya bisa dihitung." retry="Cari peluang tiga sambungan: ayah → membeli, membeli → sayur, sayur → segar. Kalikan ketiganya." />
 
 </Chapter>
 
 <Chapter id="token">
 
-Tokenizer membagi teks menjadi token. Susun kembali kalimat dengan kamus B, lalu bandingkan dengan A. ␣ menandai spasi. Kedua kamus hanya ilustrasi.
+Model bahasa menghitung dalam token, bukan kata. Jumlah token menentukan berapa putaran yang dijalankan, berapa teks yang bisa diingat, dan pada banyak layanan, berapa biayanya. Isi yang sama bisa menghasilkan jumlah token yang jauh berbeda.
 
-<Example name="tokens" />
+## 1. Mengapa bukan kata atau huruf?
+
+- **Per kata**: kosakatanya terlalu besar, dan kata baru seperti “di-screenshot” tidak dikenal.
+- **Per huruf**: kosakatanya kecil, tetapi teks menjadi sangat panjang dan setiap huruf hampir tidak bermakna.
+
+Jalan tengahnya adalah **potongan kata**. Kata yang sering muncul menjadi satu token. Kata yang jarang dipecah menjadi beberapa bagian.
+
+## 2. Byte pair encoding
+
+Salah satu cara menyusun kosakata adalah **byte pair encoding** (BPE), yang dibawa ke model bahasa oleh [Sennrich dkk. 2016](https://arxiv.org/abs/1508.07909):
+
+- Mulai dari huruf satu per satu.
+- Cari pasangan yang paling sering bersebelahan.
+- Gabungkan menjadi satu token baru.
+- Ulangi sampai kosakatanya cukup besar.
+
+Gabungkan pasangan di bawah sampai tidak ada lagi yang berulang.
+
+<Merges />
+
+BPE hanya menghitung kemunculan. Hasilnya kadang mirip imbuhan, kadang tidak, karena algoritme ini tidak tahu tata bahasa.
+
+<Video id="zduSFxRajkE" title="Let's build the GPT Tokenizer" start={1430}>
+
+[Andrej Karpathy · Let’s build the GPT Tokenizer](https://www.youtube.com/watch?v=zduSFxRajkE&t=1430s) · mulai 23.50, takarir Inggris otomatis. Tonton sekitar 3 menit untuk melihat BPE dijelaskan dengan contoh.
+
+</Video>
+
+## 3. Token tidak adil untuk semua bahasa
+
+Kosakata dipelajari dari data latih. Jika sebagian besar datanya berbahasa Inggris, kata Inggris mendapat token utuh, sedangkan bahasa lain terpecah lebih banyak.
+
+Peneliti menerjemahkan kalimat yang sama ke 200 bahasa dan menghitung tokennya. Dengan tokenizer cl100k yang dipakai GPT-4, teks Indonesia memerlukan **1,55 kali** token teks Inggris. Bahasa Shan memerlukan 15 kali ([Petrov dkk. 2023](https://arxiv.org/abs/2305.15425), lampiran). Model yang lebih baru memakai tokenizer berbeda, jadi rasionya bisa berubah.
+
+## 4. Jendela konteks
+
+**Jendela konteks** adalah jumlah token terbanyak yang bisa diproses model sekaligus. Pertanyaan, dokumen, riwayat obrolan, dan jawabannya berbagi ruang yang sama. Jika penuh, bagian lama harus dibuang atau diringkas. Karena itu, chatbot bisa melupakan awal percakapan yang panjang.
+
+## 5. Hitung sendiri
+
+Satu halaman teks Inggris berisi 500 token. Kamu memasukkan terjemahan Indonesianya ke model dengan jendela 8.000 token. Pakai rasio 1,55.
+
+<Solve prompt="Berapa halaman utuh yang muat?" unit="halaman" answer={10} traps={[{ value: 16, hint: "Itu untuk halaman Inggris. Kalikan token per halaman dengan 1,55 dahulu." }, { value: 24.8, hint: "Teks Indonesia memakai lebih banyak token, jadi halaman yang muat lebih sedikit." }, { value: 11, hint: "11 halaman memerlukan 8.525 token, melebihi jendelanya." }]} success="500 × 1,55 = 775 token per halaman. 8.000 ÷ 775 = 10,3, jadi 10 halaman utuh. Versi Inggrisnya muat 16 halaman. Ruang untuk jawaban pun belum dihitung." retry="Cari token per halaman Indonesia, lalu bagi 8.000 dengan angka itu dan bulatkan ke bawah." />
 
 </Chapter>
 
 <Chapter id="prediksi">
 
-Prediksi kata yang paling mungkin muncul setelah “Di dahan ada …” tanpa petunjuk. Lalu ubah konteks agar burung menjadi kandidat teratas. Angka ini simulasi.
+Saat kamu menekan kirim, model bahasa tidak membuka arsip jawaban. Ia menghitung satu potongan teks, menempelkannya di akhir kalimat, lalu menghitung lagi dari awal sampai jawabannya selesai. Perhitungan berulang itulah yang memakai listrik di pusat data.
 
-<Example name="prediction" />
+<Video id="LPZh9BOjkQs" title="Large Language Models explained briefly">
+
+[3Blue1Brown · Large Language Models explained briefly](https://www.youtube.com/watch?v=LPZh9BOjkQs) · 8 menit, takarir Indonesia. Perhatikan bagaimana satu kata berikutnya dipilih berulang kali.
+
+</Video>
+
+## 1. Teks menjadi angka
+
+Komputer hanya bisa menghitung angka, jadi teks harus diubah dahulu. **Tokenizer** memotong teks menjadi token. Satu token bisa berupa kata utuh, potongan kata, atau tanda baca. Setiap token punya nomor tetap di dalam kosakata model.
+
+Nomor saja belum memuat arti. Karena itu setiap nomor ditukar dengan **vektor embedding**, yaitu daftar angka yang dipelajari selama pelatihan. Kata yang dipakai dalam konteks mirip mendapat vektor yang berdekatan. Di GPT-3 terbesar, satu token diwakili 12.288 angka ([Brown dkk. 2020](https://arxiv.org/abs/2005.14165)).
+
+<Embedding />
+
+## 2. Token saling memperhatikan
+
+Vektor awal untuk “sudah” selalu sama di kalimat mana pun. Padahal arti kalimat bergantung pada kata di sekitarnya. **Attention** memperbaruinya dengan mencampurkan informasi dari token lain. Setiap token membuat tiga vektor:
+
+- **Query**: informasi yang sedang dicari token ini.
+- **Key**: penanda informasi yang dimiliki token ini.
+- **Value**: isi yang dibagikan jika key-nya cocok.
+
+Query satu token dikalikan dengan key setiap token. Hasil kali yang besar berarti cocok. Skor itu diubah menjadi bobot dengan total 100%, lalu dipakai untuk mencampur value.
+
+<Formula label="Attention sama dengan softmax dari Q kali K transpos dibagi akar d k, dikali V">
+  <mtext>Attention</mtext><mo>(</mo><mi>Q</mi><mo>,</mo><mi>K</mi><mo>,</mo><mi>V</mi><mo>)</mo><mo>=</mo><mtext>softmax</mtext><mrow><mo>(</mo><mfrac><mrow><mi>Q</mi><msup><mi>K</mi><mi>T</mi></msup></mrow><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></mfrac><mo>)</mo></mrow><mi>V</mi>
+</Formula>
+
+Pembagi √dₖ menjaga skor agar tidak terlalu besar saat vektornya panjang. Rumus ini berasal dari paper [Attention Is All You Need](https://arxiv.org/abs/1706.03762) (2017), dasar arsitektur **transformer**.
+
+Ganti kata terakhir. Bandingkan kata mana yang paling diperhatikan, lalu tekan kata lain. Token hanya bisa melihat dirinya dan token sebelumnya.
+
+<Attention />
+
+Bobot di atas adalah ilustrasi. Model sungguhan menjalankan puluhan pola attention sekaligus di setiap lapisan, dan polanya sering sulit ditafsirkan manusia. GPT-3 terbesar mengulangi proses ini di 96 lapisan.
+
+<Video id="eMlx5fFNoYc" title="Attention in transformers, step-by-step" start={99}>
+
+[3Blue1Brown · Attention in transformers](https://www.youtube.com/watch?v=eMlx5fFNoYc&t=99s) · mulai 01.39, takarir Indonesia. Pendalaman query, key, dan value dengan visual vektor.
+
+</Video>
+
+## 3. Skor menjadi peluang
+
+Lapisan terakhir menghasilkan satu skor untuk setiap token di kosakata. Fungsi **softmax** mengubah skor *z* menjadi peluang. Semua peluang bernilai positif dan jumlahnya 100%.
+
+<Formula label="Peluang token i sama dengan e pangkat z i per T, dibagi jumlah e pangkat z j per T">
+  <msub><mi>p</mi><mi>i</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>i</mi></msub><mo>/</mo><mi>T</mi></mrow></msup><mrow><munder><mo>∑</mo><mi>j</mi></munder><msup><mi>e</mi><mrow><msub><mi>z</mi><mi>j</mi></msub><mo>/</mo><mi>T</mi></mrow></msup></mrow></mfrac>
+</Formula>
+
+*T* adalah **temperatur**. Nilai rendah memperlebar jarak antarpeluang, sehingga token teratas hampir selalu terpilih. Nilai tinggi meratakannya. Setelah itu model mengambil satu token secara acak menurut peluangnya.
+
+<Temperature />
+
+Skor di atas ilustratif, tetapi softmax dan pengambilannya dihitung sungguhan. Ada dua akibat penting. Pertanyaan yang sama bisa mendapat jawaban berbeda. Selain itu, peluang tinggi berarti kelanjutan yang lazim, bukan fakta yang sudah diperiksa.
+
+## 4. Satu putaran untuk setiap token
+
+Token terpilih ditempelkan ke teks, lalu seluruh lapisan bekerja lagi untuk token berikutnya. Prosesnya terbagi dua:
+
+- **Prefill** membaca semua token pertanyaanmu sekaligus secara paralel.
+- **Decode** menulis jawaban satu token per putaran, karena token berikutnya bergantung pada token sebelumnya.
+
+Agar tidak menghitung ulang semuanya, key dan value token lama disimpan di memori. Simpanan ini disebut **KV cache**. Setiap putaran tetap harus membaca simpanan itu dan melewati semua lapisan.
+
+<Generation />
+
+## 5. Panjang jawaban dan energinya
+
+Peneliti mengukur energi satu GPU A100 dengan pertanyaan 64 token dan panjang jawaban yang berbeda-beda. Hasilnya hampir berupa garis lurus: sekitar **1,72 joule untuk setiap token jawaban** ([arXiv 2512.01644](https://arxiv.org/abs/2512.01644), bagian 4.3.1).
+
+<Formula label="E sama dengan 1,72 kali jumlah token jawaban dikurangi 6,48 joule">
+  <mi>E</mi><mo>=</mo><mn>1,72</mn><mo>×</mo><mi>n</mi><mo>−</mo><mn>6,48</mn><mspace width="0.3em" /><mtext>joule</mtext>
+</Formula>
+
+Jawaban 50 token memakai sekitar 80 J. Jawaban 400 token memakai sekitar 682 J, atau 0,19 Wh. Sebaliknya, memperpanjang pertanyaan dari 16 menjadi 2.048 token hampir tidak mengubah totalnya, yang tetap sekitar 440 J untuk 256 token jawaban.
+
+Pola serupa muncul di penelitian lain dengan model yang berbeda.
+
+<Figure src="/images/papers/luccioni-2024-fig6.webp" width={1260} height={360} alt="Diagram titik. Emisi naik saat jawaban makin panjang. Garis BLOOMz lebih curam daripada garis Flan-T5.">
+
+Emisi per 1.000 ringkasan (sumbu tegak, gram CO₂) menurut panjang jawaban (sumbu datar, token). Titik lebih besar berarti model lebih besar. Garis BLOOMz lebih curam karena model itu memproses seluruh urutan di setiap lapisan saat menulis. Rentangnya hanya 8 sampai 14 token, jadi jangan memperpanjang garisnya ke jawaban ratusan token. Gambar 6, [Luccioni, Jernite & Strubell 2024](https://arxiv.org/abs/2311.16863), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+</Figure>
+
+Angka 1,72 J hanya menghitung tambahan daya satu GPU. Layanan sungguhan juga memakai prosesor, memori, server cadangan, dan pendingin.
+
+<Figure src="/images/papers/google-2025-fig3.webp" width={894} height={378} alt="Batang energi per prompt: akselerator AI 58 persen, CPU dan memori 24 persen, server menganggur 10 persen, kebutuhan fasilitas 8 persen.">
+
+Pembagian energi untuk prompt teks median di Gemini Apps, Mei 2025, dengan total 0,24 Wh. Cip AI hanya menyumbang 58%. Gambar 3, [Google 2025](https://arxiv.org/abs/2508.15734), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+</Figure>
+
+## 6. Hitung sendiri
+
+Seorang guru meminta 20 penjelasan, masing-masing 300 token. Pakai rumus di bagian 5 untuk memperkirakan energi GPU-nya. Ingat, 1 Wh sama dengan 3.600 J.
+
+<Solve prompt="Berapa total energinya?" unit="Wh" answer={2.83} traps={[{ value: 10190, hint: "Itu total dalam joule. Bagi dengan 3.600 untuk mendapat Wh." }, { value: 0.1415, hint: "Itu energi satu penjelasan. Gurunya meminta 20." }, { value: 509.5, hint: "Itu energi satu penjelasan dalam joule. Kalikan dengan 20, lalu ubah ke Wh." }]} success="(1,72 × 300 − 6,48) × 20 = 10.190 J, atau sekitar 2,83 Wh. Jika setiap penjelasan cukup 150 token, totalnya turun menjadi sekitar 1,4 Wh. Karena itu, meminta jawaban sepanjang yang diperlukan lebih berpengaruh daripada memendekkan pertanyaan." retry="Hitung dahulu energi satu penjelasan dari rumus, kalikan dengan 20, lalu bagi dengan 3.600." />
 
 </Chapter>
 
 <Chapter id="inferensi">
 
-Latih model dari contoh berlabel. Proses tiga foto terpisah dengan versi yang sama. Saat contoh baru tiba, tentukan kapan parameter model perlu diperbarui.
+Sebuah model menjalani dua tahap. **Pelatihan** mencari nilai parameternya. **Inferensi** memakai parameter itu untuk menjawab. Keduanya memakai listrik dengan pola yang sangat berbeda.
 
-<Example name="training" />
+## 1. Maju, mundur, perbarui
 
-<Reading title="Baca artikel · Melatih model dan memakai model: apa bedanya?">
+Inferensi hanya berjalan maju: masukan melewati semua lapisan dan keluar sebagai jawaban. Pelatihan menambahkan tiga pekerjaan setelahnya:
 
-Pelatihan mengubah parameter model menggunakan data dan komputasi. Inferensi menjalankan model yang sudah dilatih untuk menghasilkan keluaran, misalnya penjelasan materi atau keterangan gambar. Mengirim satu pertanyaan tidak sama dengan melatih ulang seluruh model.
+- **Galat** membandingkan jawaban dengan yang benar.
+- **Jalan mundur** menghitung gradien untuk setiap parameter.
+- **Pembaruan** menggeser semua bobot sedikit.
 
-Keduanya membutuhkan sumber daya. Untuk membandingkannya, periksa penyebut: satu proses pelatihan, 1.000 inferensi pengujian, atau satu prompt median dalam layanan produksi adalah ukuran yang berbeda.
+<Passes />
 
-Kebutuhan dalam pemakaian juga bergantung pada tugas, model, dan konfigurasi. Data eksperimen Luccioni tidak menetapkan satu faktor untuk seluruh jawaban chatbot modern.
+Saat kamu mengobrol, parameter model tidak berubah. Chatbot bisa merujuk pesan sebelumnya karena teksnya ikut dikirim lagi, bukan karena modelnya belajar. Penyedia layanan bisa saja memakai obrolan untuk pelatihan berikutnya, jadi periksa pengaturan privasinya.
 
-**Sebutkan proses dan penyebutnya sebelum membandingkan angka.**
+## 2. Sekali besar atau kecil berulang
 
-</Reading>
+Pelatihan GPT-3 diperkirakan memakai **1.287 MWh** ([Patterson dkk. 2021](https://arxiv.org/abs/2104.10350)). Satu inferensi jauh lebih kecil, tetapi terjadi setiap kali seseorang bertanya. Energi totalnya:
 
-<Reading title="Paper penelitian · Power Hungry Processing: Watts Driving the Cost of AI Deployment?">
+<Formula label="E total sama dengan E latih ditambah n kali E pakai">
+  <msub><mi>E</mi><mtext>total</mtext></msub><mo>=</mo><msub><mi>E</mi><mtext>latih</mtext></msub><mo>+</mo><mi>n</mi><mo>×</mo><msub><mi>E</mi><mtext>pakai</mtext></msub>
+</Formula>
 
-A. S. Luccioni, Y. Jernite & E. Strubell · 2023 / 2024
+Titik saat total pemakaian menyamai pelatihan disebut **titik impas**: *n* = *E* latih ÷ *E* pakai. Geser jumlah pemakaian untuk menemukannya pada model BLOOMz-7B.
 
-Membandingkan energi dan emisi untuk 1.000 inferensi pada berbagai tugas dan model. Jenis tugas serta model memengaruhi hasil pengukuran.
+<Breakeven />
 
-Hasil berlaku pada konfigurasi pengujian penelitian. Paper ini tidak menetapkan satu angka universal per prompt untuk semua layanan AI.
+Data berasal dari [Luccioni dkk. 2024](https://arxiv.org/abs/2311.16863), Tabel 5. Energi latihnya mencakup pelatihan awal dan penyesuaian. Titik impasnya sekitar 593 juta inferensi. Untuk layanan dengan ratusan juta permintaan per hari, jumlah sebesar itu bisa tercapai dalam hitungan hari.
 
-[Buka sumber asli](https://arxiv.org/html/2311.16863v3)
+## 3. Membaca angka dengan benar
 
-</Reading>
+Judul “melatih AI memakai listrik sekian rumah” dan “satu prompt memakai sekian Wh” mengukur hal yang berbeda. Sebelum membandingkan, periksa tiga hal:
+
+- **Tahapnya**: pelatihan, penyesuaian, atau inferensi.
+- **Pembaginya**: per model, per 1.000 permintaan, atau per prompt.
+- **Batasnya**: GPU saja, atau termasuk server dan pendingin.
+
+## 4. Hitung sendiri
+
+BLOOMz-560M memakai 10.505 kWh untuk pelatihan dan 543 kWh untuk penyesuaian. Satu inferensinya 0,000054 kWh. Sebuah aplikasi menjalankannya 2 juta kali per hari.
+
+<Solve prompt="Setelah berapa hari pemakaian menyamai pelatihan dan penyesuaian?" unit="hari" answer={102.3} traps={[{ value: 97.3, hint: "Energi penyesuaian 543 kWh belum dihitung." }, { value: 204.6, hint: "Itu jumlah inferensi dalam juta. Aplikasinya menjalankan 2 juta per hari." }, { value: 204592592, hint: "Itu jumlah inferensinya. Bagi dengan 2 juta per hari." }]} success="(10.505 + 543) ÷ 0,000054 ≈ 204,6 juta inferensi. Dibagi 2 juta per hari, hasilnya sekitar 102 hari. Setelah itu, setiap penghematan saat pemakaian lebih menentukan daripada pelatihannya." retry="Jumlahkan energi pelatihan dan penyesuaian, bagi dengan energi satu inferensi, lalu bagi dengan 2 juta." />
 
 </Chapter>
 
 <Chapter id="kesalahan">
 
-Mulai dari 1.000 inferensi tiap tugas. Cari kelipatan 1.000 terkecil saat energi total teks melebihi gambar. Rata-rata [Luccioni dkk., Tabel 2](https://arxiv.org/abs/2311.16863) bergantung pada model dan perangkat uji.
+Peneliti pernah menanyakan tanggal lahir salah satu penulis makalah kepada sebuah model, dan memintanya menjawab hanya jika tahu. Dalam tiga percobaan, model memberi tiga tanggal berbeda. Semuanya salah ([Kalai dkk. 2025](https://arxiv.org/abs/2509.04664)). Jawaban yang terdengar meyakinkan tetapi salah disebut **halusinasi**.
 
-<Example name="energy" />
+## 1. Lazim tidak sama dengan benar
+
+Model bahasa memilih kelanjutan yang berpeluang tinggi. Tidak ada langkah yang memeriksa fakta. Kesalahan muncul dari beberapa sebab:
+
+- **Fakta langka.** Hari kemerdekaan muncul ribuan kali di data latih. Tanggal lahir seseorang mungkin hanya sekali. Tidak ada pola untuk menebaknya.
+- **Data usang.** Parameter berhenti berubah setelah pelatihan. Tanpa pencarian, model tidak mengetahui kejadian sesudahnya.
+- **Data latih keliru.** Kesalahan yang sering ditulis orang ikut dipelajari.
+- **Pertanyaan yang salah.** Model sering mengikuti anggapan di dalam pertanyaanmu.
+
+## 2. Mengapa tidak menjawab “tidak tahu”?
+
+Banyak ujian untuk model memberi 1 poin untuk jawaban benar dan 0 untuk yang lain. Dengan aturan itu, menebak selalu sama baik atau lebih baik daripada mengaku tidak tahu. Model yang dilatih mengejar nilai pun belajar menebak.
+
+Jika jawaban salah mengurangi *k* poin dan peluang benarnya *p*, nilai rata-ratanya:
+
+<Formula label="Nilai sama dengan p dikurangi, satu dikurangi p, kali k">
+  <mtext>nilai</mtext><mo>=</mo><mi>p</mi><mo>−</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo><mo>×</mo><mi>k</mi>
+</Formula>
+
+<Guessing />
+
+Dengan penalti 3 poin, menebak baru menguntungkan jika keyakinannya di atas 75%. Penulis makalah itu mengusulkan penilaian seperti ini agar model lebih jujur.
+
+<Video id="cfqtFvWOfg0" title="Why Large Language Models Hallucinate">
+
+[IBM Technology · Why Large Language Models Hallucinate](https://www.youtube.com/watch?v=cfqtFvWOfg0) · 10 menit, takarir Inggris. Perhatikan jenis halusinasi dan cara menguranginya.
+
+</Video>
+
+## 3. Apakah model tahu kapan ia ragu?
+
+Model disebut **terkalibrasi** jika keyakinannya sesuai kenyataan. Dari semua jawaban dengan keyakinan 70%, sekitar 70% seharusnya benar.
+
+<Figure src="/images/papers/kadavath-2022-fig4.webp" width={694} height={466} alt="Grafik kalibrasi. Garis model terbesar hampir menempel pada garis diagonal putus-putus. Garis model terkecil jauh di bawahnya saat keyakinan tinggi.">
+
+Sumbu datar adalah keyakinan model, sumbu tegak adalah bagian jawaban yang benar. Garis putus-putus berarti kalibrasi sempurna. Model terbesar (kuning) mendekatinya. Model terkecil (ungu) terlalu yakin: saat keyakinannya sekitar 80%, hanya setengah jawabannya benar. Pengujiannya memakai pilihan ganda, jadi belum tentu berlaku untuk jawaban panjang. Gambar 4, [Kadavath dkk. 2022](https://arxiv.org/abs/2207.05221), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+</Figure>
+
+Keyakinan ini adalah peluang di dalam model. Nada tulisan seperti “tentu saja” tidak menunjukkannya.
+
+## 4. Periksa jawabannya
+
+Catatan 3 Mei berisi **12 pengamatan**, termasuk burung yang sama yang datang lagi. AI menulis “12 spesies terlihat pada 3 Mei”. Susun judul yang sesuai dengan catatan.
+
+<Example name="editor" />
+
+Kesalahan seperti ini mudah lolos karena angkanya benar dan hanya satuannya yang keliru. Cocokkan nama, angka, satuan, dan tanggal dengan sumber aslinya.
+
+## 5. Hitung sendiri
+
+Sebuah ujian memberi 1 poin untuk jawaban benar, −2 untuk jawaban salah, dan 0 untuk “tidak tahu”.
+
+<Solve prompt="Di atas keyakinan berapa persen sebaiknya menjawab?" unit="%" answer={66.67} traps={[{ value: 50, hint: "Itu berlaku jika penaltinya 1 poin. Di sini penaltinya 2." }, { value: 33.33, hint: "Itu peluang salah yang masih bisa diterima. Yang ditanyakan peluang benarnya." }, { value: 0.6667, hint: "Nilainya benar sebagai pecahan. Ubah ke persen." }, { value: 75, hint: "Itu berlaku untuk penalti 3 poin." }]} success="p − 2(1 − p) = 0 menghasilkan p = ⅔, atau 66,7%. Kamu bisa memakai cara pikir yang sama: makin besar akibat jawaban salah, makin perlu jawaban AI diperiksa." retry="Tulis p − (1 − p) × 2 = 0, lalu cari p." />
 
 </Chapter>
 
 <Chapter id="tantangan">
 
-Transkrip pertama sudah tiba. Unggahan kedua terputus. Pulihkan klip kedua dan tandai semua peristiwa yang memakai model. Urungkan untuk memutar balik simulasi.
+Kamu sudah mempelajari bagian-bagiannya. Sekarang telusuri satu permintaan dari awal sampai akhir, cari gangguannya, lalu perkirakan energinya.
+
+## 1. Perjalanan satu permintaan
+
+Setiap tahap punya cara gagal sendiri. Mengetahui tahapnya membantu mencari penyebab.
+
+- **Teks menjadi token.** Teks yang melebihi jendela konteks terpotong, sehingga jawabannya mengabaikan bagian awal dokumen.
+- **Token menjadi vektor, lalu melewati lapisan attention.** Kata yang bermakna ganda bisa terhubung ke konteks yang salah.
+- **Skor menjadi peluang, lalu satu token dipilih.** Pertanyaan yang sama bisa mendapat jawaban berbeda.
+- **Putaran berulang sampai selesai.** Jawaban panjang memerlukan lebih banyak putaran dan energi.
+- **Jawaban sampai kepadamu.** Belum ada yang memeriksa kebenarannya.
+
+Contohnya, chatbot memberi jam buka perpustakaan tahun lalu dengan bahasa yang lancar. Attention dan pemilihan tokennya bekerja normal. Masalahnya ada pada data, jadi mengirim ulang pertanyaan tidak membantu. Memberikan jadwal terbaru akan membantu.
+
+## 2. Pulihkan siaran sekolah
+
+Sebuah aplikasi mengubah rekaman siaran menjadi teks. Transkrip pertama sudah tiba, tetapi unggahan kedua terputus. Pulihkan klip kedua, lalu tandai setiap peristiwa yang menjalankan model.
 
 <Example name="pipeline" />
+
+Klip yang gagal diunggah tidak pernah sampai ke model. Kegagalannya memakan waktu dan jaringan, tetapi tidak menambah inferensi. Sebaliknya, meminta ulang jawaban yang sudah jadi selalu menambah inferensi.
+
+## 3. Perkirakan energi satu kelas
+
+Gabungkan dua hasil penelitian dari pelajaran sebelumnya:
+
+- Teks Indonesia memerlukan 1,55 kali token teks Inggris.
+- Energi GPU per jawaban: *E* = 1,72 × *n* − 6,48 joule, dan 1 Wh = 3.600 J.
+
+Sebuah jawaban setara 200 token bahasa Inggris. Tiga puluh siswa masing-masing meminta satu jawaban dalam bahasa Indonesia.
+
+<Solve prompt="Berapa total energi GPU-nya?" unit="Wh" answer={4.39} traps={[{ value: 2.81, hint: "Itu untuk jawaban bahasa Inggris. Ubah 200 token menjadi token Indonesia dahulu." }, { value: 15802, hint: "Itu total dalam joule. Bagi dengan 3.600." }, { value: 0.1463, hint: "Itu satu jawaban. Kelasnya berisi 30 siswa." }, { value: 526.72, hint: "Itu satu jawaban dalam joule. Kalikan 30, lalu bagi dengan 3.600." }]} success="200 × 1,55 = 310 token. (1,72 × 310 − 6,48) × 30 = 15.802 J, atau sekitar 4,39 Wh. Dalam bahasa Inggris hasilnya 2,81 Wh." retry="Urutannya: token Indonesia, energi satu jawaban, dikali 30, dibagi 3.600." />
+
+Hasil ini latihan, bukan pengukuran layanan tertentu. Kedua penelitian memakai model yang berbeda, dan rumusnya hanya menghitung satu GPU. Bagian berikutnya, Mesin dan listriknya, membahas sisa kebutuhan daya di pusat data.
 
 </Chapter>

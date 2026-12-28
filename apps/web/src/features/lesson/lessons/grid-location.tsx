@@ -35,7 +35,7 @@ export function GridLocationLesson() {
 
   const go = (to: number) => () => setStep(to);
   const next = { label: t("next"), onClick: go(step + 1) };
-  const shell = { step, total, onBack: step > 1 ? go(step - 1) : undefined };
+  const shell = { lesson: "lokasi" as const, step, total, onBack: step > 1 ? go(step - 1) : undefined };
   const format = (value: number, digits = 1) =>
     new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value);
   const sourceNote = <Evidence kind={copy("average")} source={copy("source")} href={source} />;
@@ -197,7 +197,6 @@ export function GridLocationLesson() {
   return (
     <LessonEnd
       {...shell}
-      lesson="lokasi"
       lead={copy("endLead")}
       points={Object.values(lessons.gridLocation.points)}
     />

@@ -1,32 +1,153 @@
 {
-  "Metadata": { "description": "了解 AI 的环境足迹，估算其能耗、排放和用水。" },
-  "Nav": {
-    "main": "主导航", "menu": "菜单", "close": "关闭菜单", "skip": "跳转到内容",
-    "home": "首页", "learn": "学习", "calculator": "CarbsCulator", "games": "游戏", "references": "参考资料", "team": "团队",
-    "profile": "个人资料", "signIn": "登录", "language": "语言"
+  "Metadata": {
+    "description": "了解 AI 的环境足迹，估算其能耗、排放和用水。"
   },
-  "Footer": { "about": "学习 AI 的环境足迹", "explore": "浏览", "map": "在 Google 地图中打开", "newTab": "（新标签页）" },
+  "Nav": {
+    "main": "主导航",
+    "menu": "菜单",
+    "close": "关闭菜单",
+    "skip": "跳转到内容",
+    "home": "首页",
+    "learn": "学习",
+    "calculator": "CarbsCulator",
+    "games": "游戏",
+    "references": "参考资料",
+    "team": "团队",
+    "profile": "个人资料",
+    "signIn": "登录",
+    "language": "语言"
+  },
+  "Footer": {
+    "about": "学习 AI 的环境足迹",
+    "explore": "浏览",
+    "map": "在 Google 地图中打开",
+    "newTab": "（新标签页）"
+  },
   "Home": {
     "title": "AI 也有碳足迹吗？",
     "intro": "每个 AI 回答都由耗电的数据中心处理。了解它与能源、水和排放的关系。",
-    "learn": "开始学习", "calculate": "估算你的足迹"
+    "learn": "开始学习",
+    "shortCalculate": "估算足迹",
+    "calculate": "估算你的足迹"
   },
-  "Course": { "back": "返回课程目录", "chapters": "章节目录", "close": "关闭章节目录", "next": "下一课", "done": "已完成", "unsaved": "浏览器禁止了存储。关闭页面后进度会丢失。", "start": "开始", "resume": "继续", "review": "再次打开", "complete": "已完成", "pending": "正在迁移", "listen": "听讲解", "stop": "停止", "noVoice": "你的设备没有该语言的语音。", "newTab": "（新标签页）" },
-  "Pages": { "profil": "个人资料", "belajar": "学习", "kalkulator": "CarbsCulator", "game": "游戏", "referensi": "参考资料", "masuk": "登录", "akun": "账户" },
-  "References": { "limit": "局限" },
+  "Course": {
+    "back": "返回课程目录",
+    "chapters": "章节目录",
+    "close": "关闭章节目录",
+    "next": "下一课",
+    "done": "已完成",
+    "unsaved": "浏览器禁止了存储。关闭页面后进度会丢失。",
+    "start": "开始",
+    "resume": "继续",
+    "review": "再次打开",
+    "complete": "已完成",
+    "listen": "听讲解",
+    "stop": "停止",
+    "noVoice": "你的设备没有该语言的语音。",
+    "newTab": "（新标签页）",
+    "play": "播放视频"
+  },
+  "Pages": {
+    "profil": "个人资料",
+    "belajar": "学习",
+    "kalkulator": "CarbsCulator",
+    "game": "游戏",
+    "referensi": "参考资料",
+    "masuk": "登录",
+    "akun": "账户"
+  },
+  "References": {
+    "limit": "局限"
+  },
   "Team": {
     "title": "TraCkO₂ 团队",
     "why": "我们是三宝垄第二公立高中（SMA Negeri 2 Semarang）的学生。我们接触到的碳足迹资料大多讲交通和垃圾，因此制作了 TraCkO₂，介绍使用 AI 的足迹。",
-    "programmer": "程序开发",
-    "web": "网页开发",
+    "development": "程序员与网站开发者",
+    "more": "认识团队",
+    "watch": "团队视频",
     "creative": "创意设计",
-    "research": "研究",
+    "research": "研究员",
     "video": "TraCkO₂ 视频（印尼语）"
   },
-  "Pending": { "body": "此页面正在迁移到新网站。" },
+  "Pending": {
+    "body": "此页面正在迁移到新网站。"
+  },
+  "Account": {
+    "title": {
+      "login": "登录",
+      "register": "创建账号",
+      "forgot": "忘记密码？",
+      "reset": "重置密码"
+    },
+    "submit": {
+      "login": "登录",
+      "register": "创建账号",
+      "forgot": "发送重置链接",
+      "reset": "保存密码"
+    },
+    "email": "邮箱",
+    "password": "密码",
+    "newPassword": "新密码",
+    "again": "再次输入密码",
+    "minimum": "至少 8 个字符",
+    "show": "显示密码",
+    "hide": "隐藏密码",
+    "forgot": "忘记密码？",
+    "noAccount": "还没有账号？",
+    "hasAccount": "已有账号？",
+    "register": "注册",
+    "back": "返回登录",
+    "busy": "正在连接…",
+    "notice": {
+      "confirm": "请查收邮件，并在此浏览器中打开确认链接。",
+      "sent": "如果账号存在，请在此浏览器中打开邮件里的链接。",
+      "updated": "密码已更新，请登录。"
+    },
+    "error": {
+      "wrong": "邮箱或密码错误。",
+      "unconfirmed": "请查收邮件，并在此浏览器中打开确认链接。",
+      "samePassword": "请使用不同的密码。",
+      "weakPassword": "请选择更强的密码。",
+      "tooMany": "请求过多，请稍后再试。",
+      "failed": "请求失败，请稍后再试。",
+      "mismatch": "两次输入的密码不一致。",
+      "badLink": "链接无效。请在此浏览器中重新申请。",
+      "unavailable": "账号服务暂不可用，请稍后再试。"
+    }
+  },
+  "Profile": {
+    "signIn": "登录后编辑资料",
+    "signOut": "退出登录",
+    "guest": "学习者",
+    "edit": "编辑资料",
+    "change": "更换头像",
+    "name": "名字",
+    "picture": "头像",
+    "photo": "你的照片",
+    "upload": "上传照片",
+    "private": "你的名字和照片只保存在此浏览器中。",
+    "failed": "无法打开此文件。请尝试 JPG 或 PNG。",
+    "cancel": "取消",
+    "save": "保存",
+    "unsaved": "浏览器阻止了存储。关闭页面后资料会丢失。",
+    "level": "{level} 级",
+    "toNext": "距离 {level} 级还差 {xp} XP",
+    "rule": "{xp} XP。每课 {lesson}，每枚徽章 {badge}。",
+    "lessons": "课时",
+    "courses": "课程",
+    "badges": "徽章",
+    "presets": {
+      "earth": "地球",
+      "sprout": "嫩芽",
+      "water": "水滴",
+      "brain": "大脑",
+      "bulb": "灯泡",
+      "search": "放大镜",
+      "electricity": "闪电"
+    }
+  },
   "Badges": {
-    "count": "已获得 {done}/{total} 枚徽章",
-    "local": "徽章保存在此浏览器中。",
+    "local": "资料和徽章保存在此浏览器中。",
     "course": "课程",
     "skill": "能力",
     "path": "最终项目",
@@ -40,19 +161,19 @@
     "next": "下一枚徽章",
     "profile": "在个人资料中查看"
   },
-  "NotFound": { "title": "找不到页面", "home": "返回首页" },
+  "NotFound": {
+    "title": "找不到页面",
+    "home": "返回首页"
+  },
   "Core": {
     "guess": "用 AI 生成一张图像，平均能耗相当于生成多少段文字？",
     "few": "约 2 段",
     "some": "约 10 段",
     "many": "约 60 段",
-    "answer": "<b>约 62 段</b>，数据来自 <source>Luccioni 等人（2024）</source>测试的模型。每张图像都是这样吗？",
-    "find": "一探究竟",
-    "resume": "继续",
-    "finished": "核心课程已全部完成",
+    "answer": "<b>约 62 段</b>，数据来自 <source>Luccioni 等人（2024）</source>测试的模型。第 1 至 3 部分会解释原因。",
     "lab": "打开足迹实验室",
-    "done": "已完成",
-    "more": "深入学习"
+    "begin": "从第 1 部分开始",
+    "lessons": "{count} 课"
   },
   "Lesson": {
     "exit": "退出课程",
@@ -62,7 +183,8 @@
     "progress": "第 {step} 步，共 {total} 步",
     "finished": "本课完成",
     "nextLesson": "下一课：{title}",
-    "openLab": "打开足迹实验室"
+    "openLab": "打开足迹实验室",
+    "course": "继续本课程"
   },
   "Lab": {
     "title": "足迹实验室",

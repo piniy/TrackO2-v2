@@ -11,7 +11,7 @@ const testScenes: Scene[] = ["skyBird", "bareTree"];
 export function Patterns() {
   const t = useTranslations("Activity.patterns");
   const shared = useTranslations("Activity.shared");
-  const { moves, act, set } = useMoves();
+  const { moves, act, set } = useMoves("patterns");
   const { added, labelling, model, fitted, tested, active } = classify(moves);
   const name = (isBird: boolean) => t(isBird ? "bird" : "empty");
   const onReset = moves.length ? () => set() : undefined;
@@ -19,6 +19,7 @@ export function Patterns() {
   if (!tested) {
     return (
       <Activity
+      practice
         hint={t("tie")}
         stage={
           <>
@@ -40,6 +41,7 @@ export function Patterns() {
   if (labelling) {
     return (
       <Activity
+      practice
         hint={t("label")}
         onReset={onReset}
         stage={
@@ -64,6 +66,7 @@ export function Patterns() {
 
   return (
     <Activity
+      practice
       solved={solved}
       hint={t(waiting ? "stale" : solved ? "done" : fitted ? "retry" : "choose")}
       onReset={onReset}

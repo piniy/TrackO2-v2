@@ -1,16 +1,34 @@
 {
-  "title": "Di balik satu prompt",
-  "scene": "Laptop mengirim prompt ke pusat data. Pusat data memakai pasokan listrik, dan penyediaan listrik itu menghasilkan emisi.",
-  "ask": ["Bantu ringkas", "materi ini."],
-  "labels": ["Promptmu", "Pusat data", "Pasokan listrik", "Emisi terkait"],
-  "steps": [
-    { "title": "Kamu mengirim pertanyaan", "text": "Prompt dari perangkatmu dikirim ke model AI di pusat data." },
-    { "title": "Server bekerja", "text": "Server menjalankan model untuk mengolah permintaan dan menyusun jawaban." },
-    { "title": "Listrik terpakai", "text": "Server dan sistem pendingin memakai energi selama bekerja." },
-    { "title": "Ada emisinya", "text": "Penyediaan listrik dapat menimbulkan emisi. Besarnya bergantung pada sumber listriknya." }
+  "title": "Di balik",
+  "titleEnd": "satu prompt",
+  "scene": "Laptop mengirim prompt ke pusat data. Pusat data memakai pasokan listrik, dan penyediaan listrik itu menghasilkan emisi. Sebagian pusat data menguapkan air untuk membuang panas. Jumlahnya bergantung pada sistem pendingin dan cuaca.",
+  "ask": [
+    "Bantu ringkas",
+    "materi ini."
   ],
-  "play": "Putar",
-  "pause": "Jeda",
+  "steps": [
+    {
+      "title": "Kamu mengirim pertanyaan",
+      "text": "Pesanmu dipecah menjadi paket data dan bergerak melalui jaringan menuju pusat data."
+    },
+    {
+      "title": "Server bekerja",
+      "text": "Server menjalankan model untuk mengolah permintaan dan menyusun jawaban."
+    },
+    {
+      "title": "Listrik dan pendinginan",
+      "text": "Server dan sistem pendingin memakai listrik. Sebagian pusat data juga menguapkan air untuk membuang panas. Jumlahnya bergantung pada sistem pendingin dan cuaca."
+    },
+    {
+      "title": "Ada emisinya",
+      "text": "Penyediaan listrik dapat menimbulkan emisi. Besarnya bergantung pada sumber listriknya."
+    }
+  ],
   "guess": "Coba tebak",
-  "more": "Main game lainnya"
+  "more": "Main game lainnya",
+  "explore": "Jelajahi dunia AI",
+  "all": "Semua course",
+  "prev": "Course sebelumnya",
+  "next": "Course berikutnya",
+  "closing": "Kenali jejak AI yang kamu gunakan."
 }

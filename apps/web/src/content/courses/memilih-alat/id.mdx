@@ -1,0 +1,275 @@
+<Chapter id="tujuan">
+
+Tim pameran meminta, “Pakai AI untuk laporan sampah.” Setelah ditanya, panitia ternyata ingin tahu kelas mana yang perlu tambahan tempat sampah. Kamu punya data volume harian dan kapasitas tempat sampah tiap kelas.
+
+<Decision steps={[
+  {
+    "prompt": "Apa yang harus diketahui lebih dulu?",
+    "options": [
+      "Kelas yang paling sering meluap",
+      "Judul laporan yang menarik",
+      "Jumlah poster tiap kelas"
+    ],
+    "feedback": [
+      "",
+      "Judul bisa menunggu sampai hasil analisis tersedia.",
+      "Jumlah poster tidak menunjukkan kekurangan kapasitas."
+    ]
+  },
+  {
+    "prompt": "Ukuran keberhasilan",
+    "options": [
+      "Banyaknya halaman",
+      "Jumlah hari volume melebihi kapasitas"
+    ],
+    "feedback": [
+      "Laporan panjang belum tentu menjawab pertanyaan panitia.",
+      ""
+    ]
+  }
+]} success="Kamu sekarang punya ukuran yang bisa dihitung. Bandingkan kelas pada periode pengamatan yang sama." />
+
+</Chapter>
+
+<Chapter id="alat">
+
+Kelas A mengumpulkan 14, 17, dan 11 kg kertas. Panitia perlu total berat, jadwal penjemputan terbaru, dan ide judul poster. Pilih alat untuk setiap pekerjaan.
+
+<Decision steps={[
+  {
+    "prompt": "Total berat",
+    "options": [
+      "Chatbot tanpa alat hitung",
+      "Kalkulator"
+    ],
+    "feedback": [
+      "Gunakan operasi yang dapat diulang dan diperiksa langsung.",
+      ""
+    ]
+  },
+  {
+    "prompt": "Jadwal terbaru",
+    "options": [
+      "Pengumuman resmi pengelola",
+      "Ingatan model"
+    ],
+    "feedback": [
+      "",
+      "Jadwal bisa berubah setelah pelatihan model."
+    ]
+  },
+  {
+    "prompt": "Ide judul",
+    "options": [
+      "Diskusi tim",
+      "AI untuk curah gagasan",
+      "Kalkulator"
+    ],
+    "feedback": [
+      "",
+      "",
+      "Kalkulator cocok untuk operasi angka."
+    ]
+  }
+]} success="Totalnya 42 kg. Diskusi dan AI sama-sama bisa menghasilkan ide. Periksa fakta dalam judul sebelum dicetak." />
+
+</Chapter>
+
+<Chapter id="model">
+
+Dua model diuji pada sepuluh label sampah yang sama. Model A mengenali 8 dengan benar dan memakai 2 Wh. Model B mengenali 9 dan memakai 5 Wh. Ini data simulasi untuk satu kelompok uji.
+
+<Decision steps={[
+  {
+    "prompt": "Target minimal 9 benar",
+    "options": [
+      "Model A",
+      "Model B"
+    ],
+    "feedback": [
+      "A baru mengenali 8 dari 10.",
+      ""
+    ]
+  },
+  {
+    "prompt": "Target minimal 8 benar dengan energi terendah",
+    "options": [
+      "Model A",
+      "Model B"
+    ],
+    "feedback": [
+      "",
+      "Keduanya mencapai target. Bandingkan energi per kelompok uji."
+    ]
+  }
+]} success="Pilihan berubah saat syarat mutu berubah. Sepuluh contoh belum membuktikan hasil untuk semua jenis sampah." />
+
+<Reading title="Paper penelitian · Power Hungry Processing: Watts Driving the Cost of AI Deployment?">
+
+A. S. Luccioni, Y. Jernite & E. Strubell · 2023 / 2024
+
+Membandingkan energi dan emisi untuk 1.000 inferensi pada berbagai tugas dan model. Jenis tugas serta model memengaruhi hasil pengukuran.
+
+Hasil berlaku pada konfigurasi pengujian penelitian. Paper ini tidak menetapkan satu angka universal per prompt untuk semua layanan AI.
+
+[Buka sumber asli](https://arxiv.org/html/2311.16863v3)
+
+</Reading>
+
+</Chapter>
+
+<Chapter id="akurasi">
+
+Senin, panitia mengumumkan penjemputan Jumat pukul 08.00. Rabu, panitia memperbaruinya menjadi Sabtu pukul 09.00. Draf AI menggabungkan keduanya menjadi Jumat pukul 09.00.
+
+<Decision steps={[
+  {
+    "prompt": "Jadwal yang akan dicetak",
+    "options": [
+      "Jumat 08.00",
+      "Jumat 09.00",
+      "Sabtu 09.00"
+    ],
+    "feedback": [
+      "Itu jadwal sebelum revisi.",
+      "Jamnya baru, harinya masih lama.",
+      ""
+    ]
+  },
+  {
+    "prompt": "Bukti yang dicantumkan",
+    "options": [
+      "Pengumuman Rabu",
+      "Tangkapan layar draf AI"
+    ],
+    "feedback": [
+      "",
+      "Draf mengandung kesalahan yang sedang diperiksa."
+    ]
+  }
+]} success="Hari dan jam harus berasal dari revisi yang sama. Simpan tautan atau tanggal revisi agar pembaca bisa memeriksanya." />
+
+</Chapter>
+
+<Chapter id="privasi">
+
+Kamu ingin membuat poster publik. Berkas panitia berisi lokasi acara, jam buka, nomor pribadi relawan, dan kode akses ruang persiapan. Pilih bahan untuk membuat draf tanpa memasukkan data asli.
+
+<Decision steps={[
+  {
+    "prompt": "Bahan draf",
+    "options": [
+      "Seluruh berkas",
+      "Lokasi dan jam publik"
+    ],
+    "feedback": [
+      "Berkas mentah juga memuat nomor pribadi dan kode akses.",
+      ""
+    ]
+  },
+  {
+    "prompt": "Kontak di poster",
+    "options": [
+      "Nomor pribadi relawan",
+      "Kanal resmi untuk publik",
+      "Tanpa kontak jika tidak diperlukan"
+    ],
+    "feedback": [
+      "Relawan belum menyetujui publikasi nomornya.",
+      "",
+      ""
+    ]
+  }
+]} success="Batasi informasi sesuai tujuan. Kode akses tetap di luar draf dan poster." />
+
+</Chapter>
+
+<Chapter id="prioritas">
+
+Poster harus selesai dalam 15 menit dan semua fakta harus diperiksa. Simulasi A memakai 2 Wh dalam 8 menit tanpa pemeriksaan. B memakai 4 Wh dalam 12 menit termasuk pemeriksaan. C memakai 3 Wh dalam 18 menit termasuk pemeriksaan. Angka hanya mencakup komputasi contoh.
+
+<Decision steps={[
+  {
+    "prompt": "Tenggat 15 menit",
+    "options": [
+      "A",
+      "B",
+      "C"
+    ],
+    "feedback": [
+      "Belum ada pemeriksaan fakta.",
+      "",
+      "C melewati tenggat tiga menit."
+    ]
+  },
+  {
+    "prompt": "Tenggat berubah menjadi 20 menit. Pilih yang paling hemat energi dan tetap terverifikasi.",
+    "options": [
+      "A",
+      "B",
+      "C"
+    ],
+    "feedback": [
+      "Pemeriksaan tetap wajib.",
+      "Sekarang ada pilihan terverifikasi yang memakai 1 Wh lebih sedikit.",
+      ""
+    ]
+  }
+]} success="Terapkan syarat mutu dan waktu lebih dahulu. Bandingkan energi di antara pilihan yang lolos." />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+Untuk pameran baru, buat pengumuman jumlah karya dan lokasi. Daftar internal memuat nama, kontak, dan 36 karya sains serta 24 karya seni tanpa duplikasi. Undangan lama menyebut aula. Pengumuman terbaru panitia memindahkan acara ke perpustakaan.
+
+<Decision steps={[
+  {
+    "prompt": "Hitung jumlah karya",
+    "options": [
+      "60 dengan penjumlahan",
+      "62 dari draf chatbot"
+    ],
+    "feedback": [
+      "",
+      "Hitung ulang 36 + 24."
+    ]
+  },
+  {
+    "prompt": "Pilih lokasi",
+    "options": [
+      "Aula",
+      "Perpustakaan"
+    ],
+    "feedback": [
+      "Periksa perubahan dari panitia.",
+      ""
+    ]
+  },
+  {
+    "prompt": "Susun pengumuman",
+    "options": [
+      "Tulis sendiri dari fakta publik",
+      "AI dengan fakta publik saja",
+      "AI dengan daftar internal lengkap"
+    ],
+    "feedback": [
+      "",
+      "",
+      "Nama dan kontak tidak diperlukan untuk mengumumkan total."
+    ]
+  },
+  {
+    "prompt": "Sebelum terbit",
+    "options": [
+      "Minta AI menyetujui drafnya",
+      "Cocokkan total dan lokasi dengan sumber"
+    ],
+    "feedback": [
+      "Bandingkan dengan bukti independen dari draf.",
+      ""
+    ]
+  }
+]} success="Siap terbit. Ada 60 karya di perpustakaan. Kamu menjaga kontak tetap privat dan memeriksa dua fakta penting." />
+
+</Chapter>

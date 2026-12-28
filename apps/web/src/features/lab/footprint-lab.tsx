@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useId, useState } from "react";
+import { Card } from "@/components/ui/card";
 import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from "@/components/ui/native-select";
 import { Slider } from "@/components/ui/slider";
 import { Switch } from "@/components/ui/switch";
@@ -63,8 +64,8 @@ export function FootprintLab({
   const countryNames = new Intl.DisplayNames(locale, { type: "region" });
 
   return (
-    <div className="rounded-xl border bg-card p-4 sm:p-6">
-      <div className="space-y-6" aria-live="polite">
+    <Card className="study-panel gap-0 p-4 text-base ring-0 sm:p-6">
+      <div className="study-results space-y-5" aria-live="polite">
         {outputs.includes("energy") && (
           <Bars
             title={t("energy")}
@@ -99,7 +100,7 @@ export function FootprintLab({
       )}
 
       {controls.length > 0 && (
-        <div className="mt-5 space-y-5 border-t pt-5">
+        <div className="study-fields mt-5 grid min-w-0 gap-5">
           {edit === "each" && scenarios.length > 1 && (
             <Choice
               label={t("editing")}
@@ -207,7 +208,7 @@ export function FootprintLab({
           {t("source")}
         </a>
       </p>
-    </div>
+    </Card>
   );
 }
 

@@ -1,0 +1,325 @@
+/* Inside lessons, the activity is the focus. Its accent follows the topic cover. */
+:is(.study-core, .study-reader, .study-lab) {
+  --study-accent: var(--learn-lime);
+  --study-radius: calc(var(--radius-xl) * 1.5);
+  --study-tint: color-mix(in srgb, var(--study-accent) 32%, var(--card));
+}
+:is(.study-core, .study-reader):is([data-topic="prompt"], [data-topic="prediksi"], [data-topic="token"], [data-topic="memilih-alat"]) {
+  --study-accent: var(--learn-lavender);
+}
+:is(.study-core, .study-reader):is([data-topic="lokasi"], [data-topic="kesalahan"], [data-topic="generatif"], [data-topic="infrastruktur-ai"]) {
+  --study-accent: var(--learn-apricot);
+}
+.study-lab,
+:is(.study-core, .study-reader):is([data-topic="klaim"], [data-topic="kenali"], [data-topic="inferensi"], [data-topic="jejak-lingkungan-ai"]) {
+  --study-accent: var(--learn-aqua);
+}
+.study-core[data-topic="air"],
+.study-reader:is([data-topic="tantangan"], [data-topic="ai-efisien"]) {
+  --study-accent: var(--learn-sun);
+}
+
+.study-heading {
+  --art-size: clamp(5.25rem, 16vw, 8.25rem);
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--art-size);
+  align-items: center;
+  gap: 0.75rem clamp(1rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+  overflow: hidden;
+  border-radius: var(--study-radius);
+  color: var(--night-foreground);
+  background: radial-gradient(ellipse at top right, var(--series-a), transparent 68%), var(--night);
+}
+.study-heading h1 {
+  color: var(--night-foreground);
+  line-height: 1.14;
+  overflow-wrap: anywhere;
+}
+.study-intro {
+  grid-column: 1;
+  align-self: start;
+  max-width: 65ch;
+  text-wrap: pretty;
+  line-height: 1.55;
+}
+.study-heading:has(.study-intro) h1 {
+  align-self: end;
+}
+.study-intro blockquote {
+  border-color: var(--study-accent);
+}
+.study-art {
+  position: relative;
+  grid-area: 1 / 2 / 3;
+  pointer-events: none;
+}
+.study-art::before,
+.study-art::after {
+  position: absolute;
+  content: "";
+  z-index: -1;
+  border-radius: 50%;
+}
+.study-art::before {
+  inset: -50% -75%;
+  background: radial-gradient(circle, var(--night-muted) 1px, transparent 1.5px) center / 0.9rem 0.9rem;
+  opacity: 0.4;
+  mask: radial-gradient(ellipse closest-side, var(--night) 55%, transparent);
+}
+.study-art::after {
+  inset: 8% -2%;
+  rotate: -18deg;
+  background: var(--study-accent);
+}
+.study-art img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  rotate: -8deg;
+  filter: drop-shadow(0 0.5rem 0.45rem color-mix(in srgb, var(--scene-deep) 30%, transparent));
+}
+.study-art svg {
+  position: absolute;
+  top: 3%;
+  left: -8%;
+  width: 18%;
+  height: auto;
+  color: var(--learn-sun);
+}
+.study-reader article > p {
+  font-size: clamp(var(--text-base), 2.2vw, var(--text-lg));
+}
+.study-reader article > p strong {
+  color: var(--primary);
+}
+.study-reader details {
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: var(--card);
+  margin-top: 1rem;
+  padding: 0 1.25rem;
+}
+.study-reader details[open] {
+  padding-bottom: 1.25rem;
+}
+.study-reader summary {
+  padding-block: 1rem;
+  border-radius: var(--radius-lg);
+}
+.study-reader summary:focus-visible {
+  outline: 2px solid var(--primary);
+}
+
+.study-panel,
+.study-activity {
+  border-radius: var(--study-radius);
+  box-shadow: 0 0.5rem 1.75rem color-mix(in srgb, var(--night) 5%, transparent);
+  overflow: visible;
+  min-width: 0;
+}
+.study-stage {
+  background-color: var(--study-tint);
+  grid-template-columns: minmax(0, 1fr);
+}
+.study-stage strong,
+.study-panel h3 {
+  color: var(--primary);
+}
+.study-panel h3 {
+  font-size: var(--text-lg);
+}
+.study-controls [data-variant="outline"],
+.study-core :is(.study-choice, .study-rank) {
+  border-radius: var(--radius-xl);
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--primary) 17%, var(--card));
+  color: var(--night);
+  background: var(--card);
+}
+.study-controls [data-variant="outline"] {
+  font-weight: 600;
+  background: var(--study-tint);
+}
+.study-controls [data-variant="outline"]:only-child,
+.study-controls [aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.study-core fieldset legend {
+  font-size: var(--text-lg);
+  line-height: 1.4;
+  color: var(--primary);
+}
+.study-core .study-choice {
+  margin: 0;
+  padding: 1rem;
+  font-weight: 500;
+}
+.study-core fieldset > div {
+  display: grid;
+  gap: 0.8rem;
+}
+.study-core :is(.study-choice:has(:checked), .study-rank[aria-pressed="true"]) {
+  border-color: var(--primary);
+  background: var(--study-tint);
+  box-shadow: 0 3px 0 var(--primary);
+}
+.study-rank[aria-pressed="true"] span {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.study-core :is(.study-choice:has(:focus-visible), .study-rank:focus-visible),
+.study-controls button:focus-visible,
+.study-heading button:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+.study-heading button:focus-visible {
+  outline-color: var(--night-foreground);
+}
+.study-core :is(button, select, label) {
+  scroll-margin-block: 6rem;
+}
+.study-core .study-actions {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+.study-actions button {
+  border-radius: var(--radius-xl);
+  flex-shrink: 1;
+  min-width: 0;
+}
+.study-actions button:disabled {
+  color: var(--muted-foreground);
+  opacity: 1;
+  background: var(--secondary);
+}
+.study-lab .study-panel {
+  margin-top: 1.25rem;
+}
+.study-results {
+  padding: clamp(0.875rem, 2vw, 1.25rem);
+  border-radius: var(--radius-xl);
+  background: var(--study-tint);
+}
+.study-fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+.study-fields output {
+  color: var(--primary);
+  font-weight: 700;
+}
+.study-panel [data-slot="native-select"] {
+  background: var(--card);
+}
+@media (width >= 40rem) {
+  .study-lab .study-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .study-lab .study-fields > :first-child:nth-last-child(5) {
+    grid-column: 1 / -1;
+  }
+}
+@media (width < 40rem) {
+  .study-heading {
+    --art-size: clamp(3.75rem, 18vw, 6rem);
+  }
+  .study-heading h1 {
+    font-size: var(--text-title);
+  }
+  .study-art {
+    grid-row: 1;
+  }
+  .study-heading:has(.study-intro) h1 {
+    align-self: center;
+  }
+  .study-intro {
+    grid-column: 1 / -1;
+  }
+  .study-controls button {
+    flex-grow: 1;
+    flex-shrink: 1;
+  }
+  .study-actions button {
+    padding-inline: 1rem;
+  }
+}
+@media (hover: hover) {
+  .study-controls button:not(:disabled):hover,
+  .study-core :is(.study-rank, .study-choice):hover {
+    border-color: var(--primary);
+    box-shadow: 0 3px 0 var(--primary);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .study-art img {
+    animation: study-pop 400ms ease-out;
+  }
+  .study-controls button,
+  .study-core :is(.study-rank, .study-choice) {
+    transition:
+      box-shadow 150ms,
+      background-color 150ms,
+      translate 150ms;
+  }
+  .study-controls button:active,
+  .study-core :is(.study-rank, .study-choice):active {
+    translate: 0 2px;
+  }
+  .study-activity [role="status"]:not(:empty),
+  .study-core [role="status"]:not(:empty) {
+    animation: study-feedback 180ms ease-out;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .study-flow {
+    animation: study-flow 1s linear infinite;
+  }
+}
+@keyframes study-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+@keyframes study-pop {
+  from {
+    transform: scale(0.84) rotate(8deg);
+  }
+  70% {
+    transform: scale(1.04) rotate(-3deg);
+  }
+}
+@keyframes study-feedback {
+  from {
+    transform: translateY(0.3rem);
+    opacity: 0;
+  }
+}
+
+.study-heading[data-plain] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.study-heading[data-plain] h1 {
+  font-size: var(--text-display);
+  text-wrap: balance;
+}
+.model-scene {
+  border-radius: var(--study-radius);
+}
+.model-stage {
+  padding: clamp(1rem, 4vw, 2rem);
+  color: var(--night-foreground);
+  background: var(--night);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .model-enter {
+    animation: model-enter 220ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+}
+@keyframes model-enter {
+  from {
+    transform: translateY(-0.4rem);
+    opacity: 0;
+  }
+}

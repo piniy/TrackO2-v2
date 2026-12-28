@@ -1,15 +1,13 @@
 "use client";
 
+import { Label } from "@/components/ui/label";
 import { CircleCheck, RotateCcw } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 
 export type Option = { text: string; correct?: boolean; feedback?: string };
 
 /** Turns a group of translated answers into options, in order. */
-export function toOptions(
-  answers: Record<string, { text: string; feedback?: string }>,
-  correct?: string,
-): Option[] {
+export function toOptions(answers: Record<string, { text: string; feedback?: string }>, correct?: string): Option[] {
   return Object.entries(answers).map(([id, answer]) => ({ ...answer, correct: id === correct }));
 }
 
@@ -56,9 +54,9 @@ export function Question({
         <legend className="mb-3 font-semibold">{prompt}</legend>
         <div className="space-y-2">
           {options.map((option, index) => (
-            <label
+            <Label
               key={option.text}
-              className="flex min-h-12 cursor-pointer items-start gap-3 rounded-lg border bg-card px-4 py-3 has-checked:border-primary has-checked:bg-accent has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
+              className="study-choice flex min-h-12 text-base font-normal leading-normal cursor-pointer items-start gap-3 rounded-lg border bg-card px-4 py-3 has-checked:border-primary has-checked:bg-accent has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
             >
               <input
                 type="radio"
@@ -68,14 +66,12 @@ export function Question({
                 className="mt-1 size-4 shrink-0 accent-primary outline-none"
               />
               {option.text}
-            </label>
+            </Label>
           ))}
         </div>
       </fieldset>
       <div role="status">
-        {checked && picked?.feedback && (
-          <Feedback correct={picked.correct}>{picked.feedback}</Feedback>
-        )}
+        {checked && picked?.feedback && <Feedback correct={picked.correct}>{picked.feedback}</Feedback>}
       </div>
     </div>
   );

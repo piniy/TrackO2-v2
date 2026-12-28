@@ -2,11 +2,14 @@ import type { Locale } from "next-intl";
 
 type Text = Record<Locale, string>;
 
-export type Lesson = { id: string; title: Text };
+export type Lesson = {
+  id: string;
+  title: Text;
+  /** Explains first and practises later, so it opens like an article. */
+  article?: boolean;
+};
 export type Course = {
   id: string;
-  /** Set once its lessons are in `content/courses/<id>/<locale>.mdx`. */
-  ready?: boolean;
   title: Text;
   summary: Text;
   lessons: Lesson[];
@@ -16,7 +19,6 @@ export type Course = {
 export const courses: Course[] = [
   {
     id: "memahami-ai",
-    ready: true,
     title: { id: "Mesin di balik AI", en: "The Invisible Machine", "zh-CN": "看不见的机器" },
     summary: {
       id: "Ikuti cara AI belajar dari contoh, menghasilkan teks, dan membuat kesalahan.",
@@ -24,14 +26,14 @@ export const courses: Course[] = [
       "zh-CN": "探索 AI 如何从示例中学习、生成文字以及为什么会出错。",
     },
     lessons: [
-      { id: "kenali", title: { id: "Kirim atau edit?", en: "Send or edit?", "zh-CN": "发送还是编辑？" } },
-      { id: "contoh", title: { id: "Burung atau pohon?", en: "Bird or tree?", "zh-CN": "鸟还是树？" } },
-      { id: "generatif", title: { id: "Perbaiki judul redaksi", en: "Repair the headline", "zh-CN": "修正标题" } },
-      { id: "token", title: { id: "Satu kalimat, dua kamus", en: "One sentence, two dictionaries", "zh-CN": "一句话，两本词典" } },
-      { id: "prediksi", title: { id: "Ubah kata berikutnya", en: "Change the next word", "zh-CN": "改变下一个词" } },
-      { id: "inferensi", title: { id: "Satu model, tiga foto", en: "One model, three photos", "zh-CN": "一个模型，三张照片" } },
-      { id: "kesalahan", title: { id: "Kapan teks melampaui gambar?", en: "When does text overtake images?", "zh-CN": "文本何时超过图片？" } },
-      { id: "tantangan", title: { id: "Pulihkan siaran sekolah", en: "Recover the school broadcast", "zh-CN": "恢复校园广播" } },
+      { id: "kenali", title: { id: "Apa itu model AI?", en: "What is an AI model?", "zh-CN": "什么是 AI 模型？" }, article: true },
+      { id: "contoh", title: { id: "Bagaimana AI belajar dari contoh?", en: "How does AI learn from examples?", "zh-CN": "AI 如何从示例中学习？" }, article: true },
+      { id: "generatif", title: { id: "Bagaimana AI membuat hal baru?", en: "How does AI make something new?", "zh-CN": "AI 如何创作新内容？" }, article: true },
+      { id: "token", title: { id: "Bagaimana teks dipecah menjadi token?", en: "How is text split into tokens?", "zh-CN": "文字如何切分成 token？" }, article: true },
+      { id: "prediksi", title: { id: "Bagaimana AI menulis jawaban?", en: "How does AI write an answer?", "zh-CN": "AI 如何写出回答？" }, article: true },
+      { id: "inferensi", title: { id: "Apa beda melatih dan memakai AI?", en: "How do training and using AI differ?", "zh-CN": "训练和使用 AI 有何不同？" }, article: true },
+      { id: "kesalahan", title: { id: "Mengapa AI bisa yakin tetapi salah?", en: "Why can AI be confident and wrong?", "zh-CN": "AI 为何会自信地答错？" }, article: true },
+      { id: "tantangan", title: { id: "Telusuri satu permintaan", en: "Trace one request", "zh-CN": "追踪一次请求" }, article: true },
     ],
   },
   {
@@ -65,13 +67,13 @@ export const courses: Course[] = [
       { id: "energi", title: { id: "Energi satu sesi", en: "Energy per session", "zh-CN": "一次运行的能耗" } },
       { id: "tugas", title: { id: "Teks atau gambar?", en: "Text or images?", "zh-CN": "文字还是图像？" } },
       { id: "karbon", title: { id: "Dari listrik ke emisi", en: "From electricity to emissions", "zh-CN": "从用电到排放" } },
-      { id: "lokasi", title: { id: "Jakarta dan Singapura", en: "Jakarta and Singapore", "zh-CN": "雅加达与新加坡" } },
+      { id: "lokasi", title: { id: "Listrik sama, emisi sama?", en: "Same electricity, same emissions?", "zh-CN": "用电相同，排放也相同？" } },
       { id: "waktu", title: { id: "Kapan tugas dijalankan?", en: "When should a job run?", "zh-CN": "何时运行任务？" } },
-      { id: "air", title: { id: "Dua jalur konsumsi air", en: "Two pathways for water use", "zh-CN": "两条耗水途径" } },
+      { id: "air", title: { id: "Air yang mana?", en: "Which water?", "zh-CN": "算的是哪部分水？" } },
       { id: "produksi", title: { id: "Emisi sebelum server menyala", en: "Emissions before startup", "zh-CN": "开机前的排放" } },
       { id: "siklus", title: { id: "Daur hidup AI", en: "The AI lifecycle", "zh-CN": "AI 生命周期" } },
-      { id: "prompt", title: { id: "Bisakah satu prompt diukur?", en: "Measuring a single prompt", "zh-CN": "能测量单次请求吗？" } },
-      { id: "klaim", title: { id: "Periksa klaim viral", en: "Investigate a viral claim", "zh-CN": "核查热门说法" } },
+      { id: "prompt", title: { id: "Model kecil, energi kecil?", en: "Smaller model, less energy?", "zh-CN": "模型更小，能耗更低？" } },
+      { id: "klaim", title: { id: "Satu prompt, tiga angka", en: "One prompt, three numbers", "zh-CN": "一次提问，三个数字" } },
       { id: "kalkulator", title: { id: "Membaca CarbsCulator", en: "Reading CarbsCulator", "zh-CN": "解读 CarbsCulator" } },
       { id: "tantangan", title: { id: "Tantangan akhir · Audit energi", en: "Final challenge · Energy audit", "zh-CN": "最终挑战 · 能源审计" } },
     ],
@@ -156,3 +158,32 @@ export const courses: Course[] = [
 export function findCourse(id: string) {
   return courses.find((course) => course.id === id);
 }
+
+/** The learning order. Each part builds on the one before it. */
+export const parts: { title: Text; question: Text; courses: string[] }[] = [
+  {
+    title: { id: "Cara kerja AI", en: "How AI works", "zh-CN": "AI 如何工作" },
+    question: { id: "Apa yang dihitung mesin saat menjawab?", en: "What does the machine compute when it answers?", "zh-CN": "机器回答时在计算什么？" },
+    courses: ["memahami-ai"],
+  },
+  {
+    title: { id: "Mesin dan listriknya", en: "Machines and power", "zh-CN": "机器与电力" },
+    question: { id: "Di mana perhitungan itu berjalan, dan berapa dayanya?", en: "Where does that computation run, and how much power does it draw?", "zh-CN": "计算在哪里进行，需要多少功率？" },
+    courses: ["infrastruktur-ai"],
+  },
+  {
+    title: { id: "Jejak lingkungan", en: "Environmental footprint", "zh-CN": "环境足迹" },
+    question: { id: "Berapa energi, emisi, dan airnya, dan dari mana angkanya?", en: "How much energy, carbon and water, and where do the numbers come from?", "zh-CN": "能耗、排放和用水是多少，数字从何而来？" },
+    courses: ["jejak-lingkungan-ai"],
+  },
+  {
+    title: { id: "Memakai dengan tepat", en: "Using it well", "zh-CN": "合理使用" },
+    question: { id: "Kapan AI layak dipakai, dan bagaimana mengurangi pemborosan?", en: "When is AI worth using, and how do you cut waste?", "zh-CN": "何时值得使用 AI，如何减少浪费？" },
+    courses: ["memilih-alat", "ai-efisien"],
+  },
+  {
+    title: { id: "Membuat perubahan", en: "Making a change", "zh-CN": "付诸行动" },
+    question: { id: "Apa yang bisa diubah di kebiasaanmu dan sekolahmu?", en: "What can change in your habits and your school?", "zh-CN": "你的习惯和学校可以改变什么？" },
+    courses: ["kebiasaan-berkelanjutan", "ai-untuk-keberlanjutan"],
+  },
+];

@@ -1,0 +1,101 @@
+<Chapter id="energi">
+
+Sebuah server contoh mengolah rekaman dengan daya rata-rata 500 W. Geser durasi. Energi dalam Wh adalah daya dikali waktu dalam jam. Bagi 1.000 untuk mengubah Wh ke kWh.
+
+<Experiment name="energy" />
+
+<Check prompt="Berapa energi server selama 90 menit?" options={["0,5 kWh","0,75 kWh","45 kWh"]} correct={1} success="500 W × 1,5 jam = 750 Wh. Pendingin belum dihitung." retry="Ubah menit ke jam sebelum mengalikan." />
+
+<Reading title="Baca artikel · Listrik di balik layar">
+
+Pusat data menampung server, perangkat penyimpanan, jaringan, dan peralatan pendukung. Laporan Energy and AI dari IEA menjelaskan bahwa server serta sistem pendinginan sama-sama menjadi bagian dari kebutuhan listrik fasilitas ini.
+
+Kebutuhan energi pusat data berbeda menurut peralatan, efisiensi, dan layanan yang dijalankan. Data seluruh pusat data juga tidak boleh langsung dianggap sebagai data AI saja.
+
+Saat membaca proyeksi kebutuhan listrik, periksa tahun dan skenarionya. Proyeksi adalah perkiraan berdasarkan asumsi, bukan pengukuran masa depan yang sudah pasti.
+
+**Bedakan data AI, data pusat data, dan proyeksi energi.**
+
+</Reading>
+
+</Chapter>
+
+<Chapter id="karbon">
+
+Dua fasilitas masing-masing menggunakan 2 kWh. Intensitas listrik menyatakan emisi per kWh. Ubah faktor ilustratif di bawah untuk melihat emisi listrik operasional.
+
+<Experiment name="intensity" />
+
+<Check prompt="Jika intensitas turun separuh dengan energi tetap, apa yang terjadi?" options={["Energi pasti turun separuh.","Emisi produksi cip turun separuh.","Emisi listrik turun separuh."]} correct={2} success="Perkalian ini hanya mencakup listrik selama operasi." retry="Variabel mana yang berubah saat penggeser dipindah?" />
+
+<Reading title="Baca artikel · Jawaban digital, proses yang nyata">
+
+Saat kamu mengirim permintaan ke AI, komputer menjalankan model untuk menghasilkan jawaban. Proses menjalankan model ini disebut inferensi. Energi yang dipakai dan emisi yang terkait dapat berbeda menurut model, jenis tugas, perangkat keras, serta sumber listrik.
+
+Luccioni dan rekan meneliti energi serta emisi untuk 1.000 inferensi pada konfigurasi model dan tugas tertentu. Perbandingan ini membantu kita memahami bahwa tugas AI tidak selalu memiliki kebutuhan sumber daya yang sama.
+
+**Baca estimasi bersama satuan, asumsi, dan sumbernya.**
+
+</Reading>
+
+</Chapter>
+
+<Chapter id="waktu">
+
+Campuran pembangkit listrik dapat berubah sepanjang hari. Dalam jadwal fiktif ini, satu pekerjaan berdurasi satu jam memakai 3 kWh. Coba mulai pukul 08.00, 14.00, dan 20.00.
+
+<Experiment name="schedule" />
+
+<Check prompt="Jam berapa estimasi terendah pada simulasi ini?" options={["08.00","14.00","20.00"]} correct={1} success="Pukul 14.00 menghasilkan 600 g CO₂e. Penjadwalan nyata memerlukan data wilayah dan waktu setempat." retry="Cari faktor paling kecil pada tiga jam itu." />
+
+</Chapter>
+
+<Chapter id="produksi">
+
+Simulasi penggantian server. Produksi unit baru menambah 200 kg CO₂e. Operasinya menghindari 50 kg CO₂e per tahun untuk pekerjaan yang sama dibanding unit lama. Selisih negatif berarti emisi kumulatif lebih rendah. Transportasi dan pembuangan belum dihitung.
+
+<Experiment name="lifetime" />
+
+<Check prompt="Kapan selisih pertama kali negatif dalam pilihan tahun penuh?" options={["Tahun ketiga","Tahun keempat","Tahun kelima"]} correct={2} success="Pada tahun keempat selisih nol. Tahun kelima mencapai −50 kg CO₂e." retry="Cari tahun pertama saat penghematan melebihi 200 kg." />
+
+</Chapter>
+
+<Chapter id="siklus">
+
+Tim sekolah membuat model pengenal suara. Mereka mencatat listrik pelatihan dan inferensi selama setahun. Sebelum menyebutnya jejak sepanjang daur hidup, periksa tahap yang belum masuk.
+
+<Check prompt="Pilih dua tahap yang belum tercakup." options={["Pembuatan perangkat","Menjalankan model selama tahun pengamatan","Pengolahan perangkat setelah pensiun"]} correct={[0,2]} success="Produksi dan akhir masa pakai perlu dipertimbangkan. Nyatakan batas dan cara membagi dampak perangkat bersama." retry="Cari tahap sebelum dan sesudah periode operasi." />
+
+<Reading title="Baca artikel · Melatih model dan memakai model: apa bedanya?">
+
+Pelatihan mengubah parameter model menggunakan data dan komputasi. Inferensi menjalankan model yang sudah dilatih untuk menghasilkan keluaran, misalnya penjelasan materi atau keterangan gambar. Mengirim satu pertanyaan tidak sama dengan melatih ulang seluruh model.
+
+Keduanya membutuhkan sumber daya. Untuk membandingkannya, periksa penyebut: satu proses pelatihan, 1.000 inferensi pengujian, atau satu prompt median dalam layanan produksi adalah ukuran yang berbeda.
+
+Kebutuhan dalam pemakaian juga bergantung pada tugas, model, dan konfigurasi. Data eksperimen Luccioni tidak menetapkan satu faktor untuk seluruh jawaban chatbot modern.
+
+**Sebutkan proses dan penyebutnya sebelum membandingkan angka.**
+
+</Reading>
+
+</Chapter>
+
+<Chapter id="kalkulator">
+
+CarbsCulator mengalikan energi per permintaan dari studi Jegham dkk. (2025) dengan jumlah permintaan, lalu dengan intensitas listrik negara dari Ember (2025). Contoh ini memakai GPT-4o, prompt sedang, dan listrik Indonesia. B meminta jawaban satu kali. Ubah jumlah permintaan A.
+
+<Experiment name="requests" />
+
+[Buka A dengan lima permintaan di CarbsCulator](/id/kalkulator?model=gpt-4o&length=medium&count=5&country=IDN)
+
+<Check prompt="A meminta lima kali. Kesimpulan mana yang layak dilaporkan?" options={["Emisi nyata server telah diukur.","Estimasi A lima kali B.","Semua model punya energi per permintaan yang sama."]} correct={1} success="Model, panjang prompt, dan negaranya sama, jadi rasionya mengikuti jumlah permintaan. Emisi server yang sebenarnya belum diukur." retry="Periksa apakah kalkulator menerima jumlah permintaan atau bacaan meter." />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+Dua lab menghasilkan transkrip dengan mutu setara. Lab A memakai 2 kWh listrik fasilitas pada 400 g CO₂e/kWh. Lab B memakai 3 kWh pada 200 g CO₂e/kWh. Keduanya hanya melaporkan air pendingin langsung. Semua angka ilustratif.
+
+<Check prompt="Pilih semua temuan audit yang didukung data." options={["A memakai listrik lebih sedikit.","B pasti mengonsumsi air total lebih sedikit.","Emisi listrik B lebih rendah 200 g CO₂e.","Emisi produksi perangkat belum diketahui."]} correct={[0,2,3]} success="A menghasilkan 800 g dan B 600 g CO₂e dari listrik. Kesimpulan tentang air total dan produksi perlu data tambahan." retry="Hitung kedua hasil kali, lalu periksa batas data air dan perangkat." />
+
+</Chapter>

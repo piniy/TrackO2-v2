@@ -1,23 +1,8 @@
 // Rules behind the Course 01 activities. Every activity keeps the list of moves
 // the learner made, and these functions work out where that leaves them.
 
-/** Mean kWh per 1,000 inferences. Luccioni et al., Table 2. */
-export const textEnergy = 0.047;
-export const imageEnergy = 2.907;
-
-/** `text` and `images` count thousands of inferences. */
-export const textIsHigher = (text: number, images: number) => textEnergy * text > imageEnergy * images;
-
-/** True at the first thousand where text uses more energy than images. */
-export const crosses = (text: number, images: number) =>
-  textIsHigher(text, images) && !textIsHigher(text - 1, images);
-
 /** Pieces are date, count, unit, wrong unit. The date can go first or last. */
 export const headline = (pieces: string[]) => ["012", "120"].includes(pieces.join(""));
-
-/** Token pieces only count when they are picked in order. */
-export const tokensPlaced = (moves: string[]) =>
-  moves.reduce((placed, move) => (Number(move) === placed ? placed + 1 : placed), 0);
 
 export type Clip = "first" | "failed" | "second";
 export type Step = "upload" | "model" | "return";
@@ -92,10 +77,3 @@ export function classify(moves: string[]) {
     active: fitted ? model.feature : ("tree" as const),
   };
 }
-
-export const predicted = (moves: string[]) =>
-  moves.includes("clue") && moves.includes("wind") && moves.at(-1) === "pick1";
-
-export const trained = (moves: string[]) =>
-  moves.filter((move) => ["train", "run", "update"].includes(move)).join() ===
-  "train,run,run,run,update,run";

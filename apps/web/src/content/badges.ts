@@ -147,7 +147,6 @@ const pathBadge: Entry = {
 
 const lessonsOf = (id: string) =>
   courses.find((course) => course.id === id)!.lessons.map((lesson) => `${id}/${lesson.id}`);
-const isReady = (id: string) => Boolean(courses.find((course) => course.id === id)?.ready);
 
 export function badgesFor(locale: Locale): Badge[] {
   const text = ({ id, name, how, got }: Entry) => ({ id, name: name[locale], how: how[locale], got: got[locale] });
@@ -156,13 +155,13 @@ export function badgesFor(locale: Locale): Badge[] {
       ...text(entry),
       kind: "course" as const,
       steps: lessonsOf(entry.id).map((lesson) => [lesson]),
-      available: isReady(entry.id),
+      available: true,
     })),
     ...skillBadges.map((entry) => ({
       ...text(entry),
       kind: "skill" as const,
       steps: [[entry.lesson]],
-      available: isReady(entry.lesson.split("/")[0]),
+      available: true,
     })),
     {
       ...text(pathBadge),

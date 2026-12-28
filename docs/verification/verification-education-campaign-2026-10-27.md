@@ -46,14 +46,14 @@ The browser scripts use bundled Playwright and the installed isolated Chromium e
 
 Captures use reduced motion to show settled figures instead of partially completed entrance animations. The ordinary-motion pages and interactions were checked before capturing.
 
-- [Home preview](screenshots/education-campaign-2026-10-27/home-preview.png)
-- [Education introduction](screenshots/education-campaign-2026-10-27/education-introduction.png), [full education flow](screenshots/education-campaign-2026-10-27/education-flow.png), [choice activity](screenshots/education-campaign-2026-10-27/education-choice.png)
-- [Luccioni tasks](screenshots/education-campaign-2026-10-27/research-luccioni.png)
-- [Li requests and training](screenshots/education-campaign-2026-10-27/research-li.png)
-- [Google/Gemini](screenshots/education-campaign-2026-10-27/research-gemini.png), [English at 320 px](screenshots/education-campaign-2026-10-27/research-gemini-en-320.png)
-- [Shumba historical detail](screenshots/education-campaign-2026-10-27/research-shumba.png)
-- [Game](screenshots/education-campaign-2026-10-27/game.png), [campaign](screenshots/education-campaign-2026-10-27/campaign.png), [education without JavaScript at 320 px](screenshots/education-campaign-2026-10-27/education-no-js-320.png)
-- Machine-readable evidence: [main browser results](screenshots/education-campaign-2026-10-27/browser-results.json), [library/game/campaign results](screenshots/education-campaign-2026-10-27/library-campaign-qa.json)
+- [Home preview](../screenshots/education-campaign-2026-10-27/home-preview.png)
+- [Education introduction](../screenshots/education-campaign-2026-10-27/education-introduction.png), [full education flow](../screenshots/education-campaign-2026-10-27/education-flow.png), [choice activity](../screenshots/education-campaign-2026-10-27/education-choice.png)
+- [Luccioni tasks](../screenshots/education-campaign-2026-10-27/research-luccioni.png)
+- [Li requests and training](../screenshots/education-campaign-2026-10-27/research-li.png)
+- [Google/Gemini](../screenshots/education-campaign-2026-10-27/research-gemini.png), [English at 320 px](../screenshots/education-campaign-2026-10-27/research-gemini-en-320.png)
+- [Shumba historical detail](../screenshots/education-campaign-2026-10-27/research-shumba.png)
+- [Game](../screenshots/education-campaign-2026-10-27/game.png), [campaign](../screenshots/education-campaign-2026-10-27/campaign.png), [education without JavaScript at 320 px](../screenshots/education-campaign-2026-10-27/education-no-js-320.png)
+- Machine-readable evidence: [main browser results](../screenshots/education-campaign-2026-10-27/browser-results.json), [library/game/campaign results](../screenshots/education-campaign-2026-10-27/library-campaign-qa.json)
 
 ## Source review and limits
 

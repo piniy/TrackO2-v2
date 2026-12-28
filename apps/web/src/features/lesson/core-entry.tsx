@@ -1,96 +1,73 @@
 "use client";
 
-import { Check } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
-import { useState, useSyncExternalStore } from "react";
+import { Tilt, TiltContent } from "@animate-ui/react/primitives/effects/tilt";
+import { ArrowRight, Sparkle } from "lucide-react";
+import { motion, MotionConfig } from "motion/react";
+import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { useProgress } from "@/features/course/use-progress";
+import { Card } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
-import { coreCourse, coreHref, corePath, resumeAt } from "./core-path";
 import { Question } from "./question";
 
-const subscribe = () => () => {};
-
-/** A first guess for new visitors, or the way back in for returning ones, above the lesson list. */
-export function CoreEntry() {
+/** A first guess above the learning path. */
+export function CoreEntry({ title, start }: { title: string; start: string }) {
   const t = useTranslations("Core");
-  const locale = useLocale();
-  const progress = useProgress(coreCourse);
   const [guess, setGuess] = useState<number | null>(null);
-  // Saved progress is unknown until hydration, so neither version shows before that.
-  const ready = useSyncExternalStore(subscribe, () => true, () => false);
-
-  const started = corePath.some(
-    (lesson) => lesson.id === progress.position || progress.completed.includes(lesson.id),
-  );
-  const next = resumeAt(progress);
 
   return (
-    <>
-      <div className={`mt-6 rounded-xl border bg-card p-5 sm:p-6 ${ready ? "" : "invisible"}`}>
-        {started ? (
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="text-lg font-semibold">{next ? next.title[locale] : t("finished")}</p>
-            <Button asChild size="lg">
-              <Link href={next ? coreHref(next.id) : "/belajar/lab"}>{next ? t("resume") : t("lab")}</Link>
-            </Button>
-          </div>
-        ) : (
-          <>
-            <Question
-              prompt={t("guess")}
-              options={[{ text: t("few") }, { text: t("some") }, { text: t("many") }]}
-              value={guess}
-              onChange={setGuess}
-            />
-            <div role="status">
-              {guess !== null && (
-                <p className="mt-4">
-                  {t.rich("answer", {
-                    b: (text) => <strong>{text}</strong>,
-                    source: (text) => (
-                      <a
-                        href="https://arxiv.org/abs/2311.16863"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="underline underline-offset-4"
-                      >
-                        {text}
-                      </a>
-                    ),
-                  })}
-                </p>
-              )}
-            </div>
+    <MotionConfig reducedMotion="user">
+      <Card className="learn-intro col-span-full gap-0 text-base ring-0">
+        <h1 className="text-display font-bold tracking-tight text-highlight">{title}</h1>
+        <Tilt className="learn-art" maxTilt={14} aria-hidden>
+          <TiltContent>
+            <Image src="/images/home/picture.webp" alt="" width={196} height={196} draggable={false} />
+            <Image src="/images/journey/electricity.webp" alt="" width={112} height={112} draggable={false} />
+            <Sparkle className="learn-star" fill="currentColor" />
+            <Sparkle className="learn-star" fill="currentColor" />
+          </TiltContent>
+        </Tilt>
+        <div>
+          <Question
+            prompt={t("guess")}
+            options={[{ text: t("few") }, { text: t("some") }, { text: t("many") }]}
+            value={guess}
+            onChange={setGuess}
+          />
+          <div role="status">
             {guess !== null && (
-              <Button asChild size="lg" className="mt-4">
-                <Link href={coreHref(corePath[0].id)}>{t("find")}</Link>
-              </Button>
-            )}
-          </>
-        )}
-      </div>
-
-      <ol className="mt-4 grid gap-3 md:grid-cols-2">
-        {corePath.map((lesson, index) => {
-          const done = progress.completed.includes(lesson.id);
-          return (
-            <li key={lesson.id}>
-              <Link
-                href={coreHref(lesson.id)}
-                className="flex min-h-14 items-center gap-3 rounded-lg border bg-card px-4 py-3 font-medium outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50"
+              <motion.p
+                className="mt-5 max-w-prose text-pretty"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.22 }}
               >
-                <span
-                  className={`grid size-8 shrink-0 place-items-center rounded-full border tabular-nums ${done ? "border-primary bg-primary text-primary-foreground" : ""}`}
-                >
-                  {done ? <Check className="size-4" role="img" aria-label={t("done")} /> : index + 1}
-                </span>
-                {lesson.title[locale]}
+                {t.rich("answer", {
+                  b: (text) => <strong className="text-highlight">{text}</strong>,
+                  source: (text) => (
+                    <a
+                      href="https://arxiv.org/abs/2311.16863"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline underline-offset-4"
+                    >
+                      {text}
+                    </a>
+                  ),
+                })}
+              </motion.p>
+            )}
+          </div>
+          {guess !== null && (
+            <Button asChild size="lg" className="learn-action">
+              <Link href={start}>
+                {t("begin")} <ArrowRight aria-hidden />
               </Link>
-            </li>
-          );
-        })}
-      </ol>
-    </>
+            </Button>
+          )}
+        </div>
+      </Card>
+    </MotionConfig>
   );
 }
