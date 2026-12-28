@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* The only place for literal colors. Components use the semantic names. */
+:root {
+  --background: #f7f4e9;
+  --foreground: #26342e;
+  --card: #fffdf8;
+  --card-foreground: #26342e;
+  --popover: #fffdf8;
+  --popover-foreground: #26342e;
+  --primary: #164c3d;
+  --primary-foreground: #fffdf8;
+  --secondary: #e9ecdd;
+  --secondary-foreground: #164c3d;
+  --muted: #edf2df;
+  --muted-foreground: #5e675e;
+  --accent: #edf2df;
+  --accent-foreground: #164c3d;
+  --destructive: #ad2828;
+  --border: #e1ddd2;
+  --input: #6d7889;
+  --ring: #547947;
+
+  /* Footer and other dark panels */
+  --night: #0b3934;
+  --night-foreground: #f3f7f2;
+  --night-muted: #c0d3c9;
+  --highlight: #e5f28c;
+
+  /* Lesson activities */
+  --water: #e2f3f3;
+  --notice: #fff0d8;
+
+  /* Scenario A and B in charts. Always shown with their letter. */
+  --series-a: #00805a;
+  --series-b: #c2571a;
+
+  /* Badges: face, inner face, edge */
+  --badge-leaf: #5c8b42;
+  --badge-leaf-inner: #6f9f53;
+  --badge-leaf-edge: #3c6129;
+  --badge-teal: #338579;
+  --badge-teal-inner: #46998c;
+  --badge-teal-edge: #1d5b52;
+  --badge-clay: #c2571a;
+  --badge-clay-inner: #d46c30;
+  --badge-clay-edge: #86390d;
+  --badge-plum: #7a4f8c;
+  --badge-plum-inner: #8f63a1;
+  --badge-plum-edge: #523161;
+  --badge-blue: #37689a;
+  --badge-blue-inner: #4b7dae;
+  --badge-blue-edge: #21466c;
+  --badge-rose: #b0475c;
+  --badge-rose-inner: #c25e72;
+  --badge-rose-edge: #7a2a3b;
+  --badge-gold: #a87412;
+  --badge-gold-inner: #bd8a26;
+  --badge-gold-edge: #734c05;
+  --badge-medal: #d9a521;
+  --badge-medal-inner: #164c3d;
+  --badge-medal-edge: #8f6508;
+  --badge-locked: #e9ecdd;
+  --badge-locked-inner: #f3f3e8;
+  --badge-locked-edge: #cfd3c2;
+  --badge-locked-ink: #7b8579;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-night: var(--night);
+  --color-night-foreground: var(--night-foreground);
+  --color-night-muted: var(--night-muted);
+  --color-highlight: var(--highlight);
+  --color-water: var(--water);
+  --color-notice: var(--notice);
+  --color-series-a: var(--series-a);
+  --color-series-b: var(--series-b);
+
+  /* Small details, controls, cards */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5625rem;
+  --radius-lg: 0.5625rem;
+  --radius-xl: 1rem;
+
+  /* Six text sizes: sm, base, lg, title, heading, display */
+  --text-title: 1.5rem;
+  --text-title--line-height: 1.25;
+  --text-heading: clamp(1.75rem, 1.5rem + 1.2vw, 2.25rem);
+  --text-heading--line-height: 1.2;
+  --text-display: clamp(2.25rem, 1.6rem + 2.8vw, 3.5rem);
+  --text-display--line-height: 1.1;
+}
+
+@utility page {
+  width: 100%;
+  max-width: 75rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2 {
+    @apply text-balance text-primary;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Badge celebration, animated in features/badges/motion.ts */
+.badge-rays {
+  position: absolute;
+  inset: -65%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    color-mix(in srgb, var(--highlight) 18%, transparent) 0 10deg,
+    transparent 10deg 24deg
+  );
+  mask: radial-gradient(closest-side, black 25%, transparent);
+}
+.badge-leaf {
+  position: absolute;
+  top: calc(50% - 0.4rem);
+  left: calc(50% - 0.4rem);
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 0 80% 0 80%;
+  opacity: 0;
+  pointer-events: none;
+}

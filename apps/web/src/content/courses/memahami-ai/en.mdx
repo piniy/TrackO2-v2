@@ -1,0 +1,87 @@
+<Chapter id="kenali">
+
+A camera flagged **18 of 60 photos**. Nobody counted the birds. Send the note to draft a headline, then try both ways to fix it. This simulation uses a server model without caching.
+
+<Example name="send" />
+
+</Chapter>
+
+<Chapter id="contoh">
+
+Every bird in the starting examples sits in a tree. Test the classifier, label another scene and retrain. This simulation chooses the rule that matches the most training labels.
+
+<Example name="patterns" />
+
+</Chapter>
+
+<Chapter id="generatif">
+
+A generative model composes new text. The May 3 log lists **12 sightings**, including repeat visits. Build a headline that keeps the date, count and unit.
+
+<Example name="editor" />
+
+</Chapter>
+
+<Chapter id="token">
+
+A tokenizer divides text into tokens. Rebuild the sentence with dictionary B, then compare it with A. ␣ marks a space. Both dictionaries are illustrative.
+
+<Example name="tokens" />
+
+</Chapter>
+
+<Chapter id="prediksi">
+
+Predict the leading word after “On the branch I see a …” without a clue. Then change the context to make bird the top candidate. The probabilities are illustrative.
+
+<Example name="prediction" />
+
+</Chapter>
+
+<Chapter id="inferensi">
+
+Train on labelled examples. Process three photos separately with the same model. When new examples arrive, decide when to update the model’s parameters.
+
+<Example name="training" />
+
+<Reading title="Read article · Training a model and using it: what is the difference?">
+
+Training changes a model’s parameters using data and computing. Inference runs a trained model to produce an output, such as a topic explanation or image caption. Sending a question does not mean retraining the whole model.
+
+Both need resources. To compare them, check the denominator: one training run, 1,000 test inferences, and one median prompt in a production service are different measures.
+
+Resource requirements during use also depend on task, model, and configuration. Luccioni’s experiments do not establish one factor for every modern chatbot answer.
+
+**Identify the process and denominator before comparing figures.**
+
+</Reading>
+
+<Reading title="Research paper · Power Hungry Processing: Watts Driving the Cost of AI Deployment?">
+
+A. S. Luccioni, Y. Jernite & E. Strubell · 2023 / 2024
+
+Compares energy use and emissions for 1,000 inferences across different tasks and models. Both task type and model affect the measurements.
+
+Results apply to the configurations tested in the study. The paper does not establish one universal figure per prompt for all AI services.
+
+[Open original source](https://arxiv.org/html/2311.16863v3)
+
+</Reading>
+
+</Chapter>
+
+<Chapter id="kesalahan">
+
+Start with 1,000 inferences per task. Find the smallest multiple of 1,000 where total text energy exceeds image energy. [Luccioni et al., Table 2](https://arxiv.org/abs/2311.16863) reports averages for the tested models and hardware.
+
+<Example name="energy" />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+The first transcript arrived. The second upload failed. Recover the second clip and identify every event that used the model. Undo rewinds the simulation.
+
+<Example name="pipeline" />
+
+</Chapter>

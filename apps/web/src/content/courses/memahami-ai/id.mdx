@@ -1,0 +1,87 @@
+<Chapter id="kenali">
+
+Kamera menandai **18 dari 60 foto**. Jumlah burung belum diketahui. Kirim catatan ini untuk membuat judul berita, lalu coba dua cara memperbaikinya. Simulasi ini memakai model di server tanpa cache.
+
+<Example name="send" />
+
+</Chapter>
+
+<Chapter id="contoh">
+
+Semua burung pada contoh awal ada di pohon. Uji pengenal sederhana ini, beri label pada contoh tambahan, lalu latih ulang. Model memilih aturan yang paling sering cocok dengan label.
+
+<Example name="patterns" />
+
+</Chapter>
+
+<Chapter id="generatif">
+
+Model generatif menyusun kalimat baru. Catatan 3 Mei menyebut **12 pengamatan**, termasuk kunjungan berulang. Susun judul yang mempertahankan tanggal, jumlah, dan satuan.
+
+<Example name="editor" />
+
+</Chapter>
+
+<Chapter id="token">
+
+Tokenizer membagi teks menjadi token. Susun kembali kalimat dengan kamus B, lalu bandingkan dengan A. ␣ menandai spasi. Kedua kamus hanya ilustrasi.
+
+<Example name="tokens" />
+
+</Chapter>
+
+<Chapter id="prediksi">
+
+Prediksi kata yang paling mungkin muncul setelah “Di dahan ada …” tanpa petunjuk. Lalu ubah konteks agar burung menjadi kandidat teratas. Angka ini simulasi.
+
+<Example name="prediction" />
+
+</Chapter>
+
+<Chapter id="inferensi">
+
+Latih model dari contoh berlabel. Proses tiga foto terpisah dengan versi yang sama. Saat contoh baru tiba, tentukan kapan parameter model perlu diperbarui.
+
+<Example name="training" />
+
+<Reading title="Baca artikel · Melatih model dan memakai model: apa bedanya?">
+
+Pelatihan mengubah parameter model menggunakan data dan komputasi. Inferensi menjalankan model yang sudah dilatih untuk menghasilkan keluaran, misalnya penjelasan materi atau keterangan gambar. Mengirim satu pertanyaan tidak sama dengan melatih ulang seluruh model.
+
+Keduanya membutuhkan sumber daya. Untuk membandingkannya, periksa penyebut: satu proses pelatihan, 1.000 inferensi pengujian, atau satu prompt median dalam layanan produksi adalah ukuran yang berbeda.
+
+Kebutuhan dalam pemakaian juga bergantung pada tugas, model, dan konfigurasi. Data eksperimen Luccioni tidak menetapkan satu faktor untuk seluruh jawaban chatbot modern.
+
+**Sebutkan proses dan penyebutnya sebelum membandingkan angka.**
+
+</Reading>
+
+<Reading title="Paper penelitian · Power Hungry Processing: Watts Driving the Cost of AI Deployment?">
+
+A. S. Luccioni, Y. Jernite & E. Strubell · 2023 / 2024
+
+Membandingkan energi dan emisi untuk 1.000 inferensi pada berbagai tugas dan model. Jenis tugas serta model memengaruhi hasil pengukuran.
+
+Hasil berlaku pada konfigurasi pengujian penelitian. Paper ini tidak menetapkan satu angka universal per prompt untuk semua layanan AI.
+
+[Buka sumber asli](https://arxiv.org/html/2311.16863v3)
+
+</Reading>
+
+</Chapter>
+
+<Chapter id="kesalahan">
+
+Mulai dari 1.000 inferensi tiap tugas. Cari kelipatan 1.000 terkecil saat energi total teks melebihi gambar. Rata-rata [Luccioni dkk., Tabel 2](https://arxiv.org/abs/2311.16863) bergantung pada model dan perangkat uji.
+
+<Example name="energy" />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+Transkrip pertama sudah tiba. Unggahan kedua terputus. Pulihkan klip kedua dan tandai semua peristiwa yang memakai model. Urungkan untuk memutar balik simulasi.
+
+<Example name="pipeline" />
+
+</Chapter>

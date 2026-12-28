@@ -1,0 +1,16 @@
+{
+  "title": "Di balik satu prompt",
+  "scene": "Laptop mengirim prompt ke pusat data. Pusat data memakai pasokan listrik, dan penyediaan listrik itu menghasilkan emisi.",
+  "ask": ["Bantu ringkas", "materi ini."],
+  "labels": ["Promptmu", "Pusat data", "Pasokan listrik", "Emisi terkait"],
+  "steps": [
+    { "title": "Kamu mengirim pertanyaan", "text": "Prompt dari perangkatmu dikirim ke model AI di pusat data." },
+    { "title": "Server bekerja", "text": "Server menjalankan model untuk mengolah permintaan dan menyusun jawaban." },
+    { "title": "Listrik terpakai", "text": "Server dan sistem pendingin memakai energi selama bekerja." },
+    { "title": "Ada emisinya", "text": "Penyediaan listrik dapat menimbulkan emisi. Besarnya bergantung pada sumber listriknya." }
+  ],
+  "play": "Putar",
+  "pause": "Jeda",
+  "guess": "Coba tebak",
+  "more": "Main game lainnya"
+}
