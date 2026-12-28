@@ -1,0 +1,310 @@
+{
+  "taskType": {
+    "conclusions": {
+      "1": {
+        "text": "Every image uses 62 times the energy of a text.",
+        "feedback": "That only compares averages. The range for images is very wide, so 62 does not apply to every image."
+      },
+      "2": {
+        "text": "The image average is far higher, but results vary a lot.",
+        "feedback": "Correct. Some image models use far less energy than others."
+      },
+      "3": {
+        "text": "The data is wrong because the range is too wide.",
+        "feedback": "A wide range is not an error. The tested models really do use different amounts of energy."
+      }
+    },
+    "advice": {
+      "1": {
+        "text": "“Write every caption yourself to save far more.”",
+        "feedback": "All the text in the original plan used only 9.4 of 67.5 Wh. The biggest saving is elsewhere."
+      },
+      "2": {
+        "text": "“Cut image attempts first, then check that the poster still works.”",
+        "feedback": "Correct. Images use about 58 of 67.5 Wh, and the result still has to meet the need."
+      },
+      "3": {
+        "text": "“One AI poster always uses 2.9 Wh.”",
+        "feedback": "That is the average of the models tested. The café may use a different model."
+      }
+    },
+    "partly": "Your order matches in {matches} of {total} places.",
+    "cafeLead": "A café needs one poster and 30 menu captions. Change its plan until the total is at most {limit} Wh.",
+    "total": "Total {wh} Wh",
+    "fewestTexts": "Text is already at the minimum, but the total is still above {limit} Wh. Look at the larger part.",
+    "rankTitle": "Text or images?",
+    "rankLead": "Rank these four AI tasks, starting with the one you think uses the most energy.",
+    "dataTitle": "One task far above the rest",
+    "dataLead": "Hide image generation to see the differences between the other tasks.",
+    "average": "Average energy per request",
+    "hide": "Hide image generation",
+    "measured": "Measured",
+    "source": "Luccioni et al. 2024, Table 2",
+    "measuredOrder": "Measured order",
+    "same": "Your order matches exactly.",
+    "spreadTitle": "Do all images use the same energy?",
+    "spreadLead": "The black line shows how much the test results vary.",
+    "perRequest": "Energy per request",
+    "spreadQuestion": "What does this data support?",
+    "whyTitle": "Why is the gap so large?",
+    "why": "Sorting text only has to produce one label. Writing text produces many tokens, one at a time. Making an image computes the whole picture, often over and over until the details appear.",
+    "rule": "more output, more computation",
+    "limits": "The researchers ran open models on their own servers and recorded the energy. The service you use may run different models and hardware.",
+    "cafeTitle": "Help the café save energy",
+    "images": "Images",
+    "texts": "Text",
+    "imageTries": "Image attempts",
+    "textTries": "Text attempts",
+    "simulated": "Simulation",
+    "simulatedFrom": "Uses averages from Luccioni et al. 2024",
+    "adviceQuestion": "Which advice suits this café best?",
+    "endLead": "Before you try to save AI energy:",
+    "points": {
+      "1": "find the task that uses the most energy,",
+      "2": "cut unnecessary attempts there,",
+      "3": "make sure the result still meets the need."
+    }
+  },
+  "gridLocation": {
+    "guesses": {
+      "1": {
+        "text": "Jakarta"
+      },
+      "2": {
+        "text": "Singapore"
+      },
+      "3": {
+        "text": "Both the same"
+      }
+    },
+    "reports": {
+      "1": {
+        "text": "“Jakarta always produces higher emissions.”",
+        "feedback": "You just found a case where it does not. The amount of electricity matters too."
+      },
+      "2": {
+        "text": "“Using electricity in Singapore automatically lowers electricity use.”",
+        "feedback": "The grid factor changes emissions per kWh, not the number of kWh used."
+      },
+      "3": {
+        "text": "“With 2024 grid averages, electricity emissions do not rise if use in Jakarta is at most 6.5 kWh.”",
+        "feedback": "Correct. It states the condition, the data year and the type of emissions."
+      }
+    },
+    "jakartaAt": "Jakarta, {kwh} kWh",
+    "singaporeAt": "Singapore, {kwh} kWh",
+    "yourGuess": "Your guess: <b>{guess}</b>. With 1 kWh in both places, the estimate for Jakarta is higher.",
+    "jakarta": "Jakarta",
+    "singapore": "Singapore",
+    "studioLead": "A video studio uses {kwh} kWh in Singapore. It wants to move to Jakarta with more efficient hardware. What is the <b>most</b> it can use in Jakarta without raising its electricity emissions?",
+    "factors": "Grid factors: Jakarta {jakarta} and Singapore {singapore} g CO₂e/kWh.",
+    "guessTitle": "Same electricity, same emissions?",
+    "guessLead": "Two data centers run the same AI job. One is in Jakarta, one in Singapore. Each uses exactly 1 kWh.",
+    "guessQuestion": "Which one produces higher electricity emissions?",
+    "average": "2024 average",
+    "source": "Google Cloud, 2024 region data",
+    "flipTitle": "Reverse the order",
+    "flipLead": "Reduce the electricity in Jakarta until its emissions fall below Singapore’s.",
+    "emissions": "Electricity emissions",
+    "jakartaUse": "Electricity in Jakarta",
+    "flipped": "The order reverses at 0.6 kWh. Location matters, and so does the amount of electricity.",
+    "ruleTitle": "From electricity to emissions",
+    "rule": "electricity emissions = electricity used × grid factor",
+    "factorUnit": "Grid factors in g CO₂e per kWh, 2024 averages.",
+    "factorMeaning": "A grid factor is the average emissions for each kWh. It depends on what supplies the electricity, such as coal, gas or renewables.",
+    "factorLimits": "These numbers do not show emissions at a given hour, electricity a provider buys under contract, or emissions from making the servers.",
+    "studioTitle": "Should this studio move?",
+    "exact": "Correct. One step more and emissions exceed Singapore’s.",
+    "over": "Jakarta’s emissions are still higher. Use less electricity.",
+    "under": "Emissions do not rise, but the studio could still use more electricity.",
+    "reportQuestion": "Which sentence can go in the report?",
+    "endLead": "When comparing AI emissions in two places, check:",
+    "points": {
+      "1": "the electricity used in each place,",
+      "2": "the grid factor and its year,",
+      "3": "which emissions are not counted."
+    }
+  },
+  "threeNumbers": {
+    "guesses": {
+      "1": {
+        "text": "0.047 Wh, from tests of open models"
+      },
+      "2": {
+        "text": "0.24 Wh, from Google"
+      },
+      "3": {
+        "text": "0.423 Wh, from researchers outside OpenAI"
+      },
+      "4": {
+        "text": "All three can be right"
+      }
+    },
+    "reasons": {
+      "1": {
+        "text": "Two of the three sources must have miscalculated.",
+        "feedback": "Different numbers do not mean wrong numbers. Look again at the model and what each source counts."
+      },
+      "2": {
+        "text": "The models, the requests and what is counted are not the same.",
+        "feedback": "Correct. The three answer different questions, so they cannot be used to pick the most efficient AI."
+      },
+      "3": {
+        "text": "The smallest number comes from the most efficient AI.",
+        "feedback": "Not necessarily. Google includes idle servers and cooling, while the other sources cover different things."
+      }
+    },
+    "yourGuess": "Your earlier choice: <b>{guess}</b>.",
+    "iea": ": data centers worldwide used about 485 TWh in 2025. The projection for 2030 is about 950 TWh.",
+    "guessTitle": "One prompt, three numbers",
+    "guessLead": "Three sources report the energy for one text request. Their numbers differ by up to nine times.",
+    "guessQuestion": "Which one is right?",
+    "originTitle": "Where does each number come from?",
+    "originLead": "Read the notes, then choose how each number was obtained.",
+    "choose": "Choose a method",
+    "match": "This fits the note.",
+    "noMatch": "Who did the calculation, and could they see the servers?",
+    "whyTitle": "Why do the results differ?",
+    "perRequest": "Energy per text request",
+    "whyQuestion": "Which explanation makes the most sense?",
+    "postTitle": "Fix a viral post",
+    "post": "“AI already used 950 TWh of electricity in 2030, according to many people.”",
+    "fixed": "Correct. The scope, status and source of the number are now clear.",
+    "endLead": "Three questions for every number about AI:",
+    "points": {
+      "1": "What does it count?",
+      "2": "Was it measured, estimated or projected?",
+      "3": "Who is the source, and what year is it from?"
+    },
+    "methodFor": "How the number from {source} was obtained",
+    "sentence": "“{who} {status} about 950 TWh of electricity in 2030, {source}.”",
+    "methods": {
+      "lab": "Measured on the researchers’ servers",
+      "provider": "Reported by the service provider",
+      "outside": "Estimated from outside"
+    },
+    "reports": {
+      "luccioni": {
+        "name": "Luccioni et al. 2024",
+        "note": "Researchers ran a set of open models and recorded the energy used while writing text."
+      },
+      "google": {
+        "name": "Google 2025",
+        "note": "Google calculated the median text request in Gemini Apps, including idle servers and cooling."
+      },
+      "jegham": {
+        "name": "Jegham et al. 2025",
+        "note": "Researchers observed the speed of GPT-4o, then calculated energy from the hardware they believe it uses."
+      }
+    },
+    "slots": {
+      "who": {
+        "label": "Who uses the electricity?",
+        "options": {
+          "1": "AI",
+          "2": "All data centers worldwide",
+          "3": "Chatbots"
+        },
+        "hint": "The IEA number covers all data centers, including services other than AI."
+      },
+      "status": {
+        "label": "What is the status of the number?",
+        "options": {
+          "1": "already used",
+          "2": "used, as measured,",
+          "3": "could use, by projection,"
+        },
+        "hint": "2030 has not happened yet. The number is a projection, not a measurement."
+      },
+      "source": {
+        "label": "What is the source?",
+        "options": {
+          "1": "according to many people",
+          "2": "according to the IEA",
+          "3": "according to AI companies"
+        },
+        "hint": "Look for the organization named in the source note."
+      }
+    }
+  },
+  "modelSize": {
+    "guesses": {
+      "1": {
+        "text": "GPT-4o"
+      },
+      "2": {
+        "text": "GPT-4o mini"
+      },
+      "3": {
+        "text": "Both the same"
+      }
+    },
+    "conclusions": {
+      "1": {
+        "text": "GPT-4o mini definitely uses more energy.",
+        "feedback": "Look at the ends of both ranges. Some values fit either model, so “definitely” is too strong."
+      },
+      "2": {
+        "text": "The average for mini is higher, but the ranges overlap.",
+        "feedback": "Correct. There is a gap, but this data cannot settle which one uses more."
+      },
+      "3": {
+        "text": "Both use the same energy.",
+        "feedback": "Overlapping ranges do not mean equal. The averages still differ."
+      }
+    },
+    "rewrites": {
+      "1": {
+        "text": "“DeepSeek-R1 uses 7 Wh, not 29 Wh.”",
+        "feedback": "This only swaps one number for another. Readers still do not know where the model ran."
+      },
+      "2": {
+        "text": "“Azure is always more efficient for every model.”",
+        "feedback": "You compared only one model. That does not support a conclusion about all models."
+      },
+      "3": {
+        "text": "“For long prompts, one study estimates that DeepSeek-R1 uses 29 Wh on DeepSeek’s servers and 7 Wh on Azure.”",
+        "feedback": "Correct. The prompt length, the place it runs and the fact that it is an estimate are now clear."
+      }
+    },
+    "guessRight": "Your guess: <b>{guess}</b>. The average estimate is indeed higher for GPT-4o mini.",
+    "fixTask": "Change scenario B until its upper limit is below {limit} Wh. The model must stay DeepSeek-R1.",
+    "guessTitle": "Smaller model, less energy?",
+    "guessLead": "GPT-4o mini is a smaller version of GPT-4o. Both get the same short prompt.",
+    "guessQuestion": "Which one is estimated to use more energy?",
+    "lengthTitle": "Change the prompt length",
+    "lengthLead": "Does the order of the two bars change too?",
+    "lengthResult": "A longer prompt raises the energy of both, and the order stays the same.",
+    "rangeTitle": "How certain are these numbers?",
+    "rangeLead": "Show the estimate range, then compare the ends.",
+    "rangeQuestion": "What can you conclude?",
+    "methodTitle": "Where do the numbers come from?",
+    "method": "The researchers did not put meters on the servers. They recorded how fast answers came, inferred the hardware, then calculated the energy.",
+    "rule": "energy = answer time × hardware power × facility overhead",
+    "hardware": "GPT-4o mini is thought to run on A100 GPUs, and GPT-4o on the newer H100. So model size is not the only factor. Hardware and speed matter too.",
+    "source": "Jegham et al. 2025, How Hungry is AI?",
+    "fixTitle": "Fix this post",
+    "post": "“DeepSeek-R1 uses 29 Wh for every long prompt.”",
+    "wrongModel": "The estimate changed because the model is now V3. Find a way that keeps R1.",
+    "rewriteQuestion": "Which post does the data support?",
+    "endLead": "When you see an AI energy number, look for three things before sharing it:",
+    "points": {
+      "1": "the model and the prompt length,",
+      "2": "where the model runs,",
+      "3": "whether the number was measured or estimated."
+    },
+    "guessWrong": "Your guess: <b>{guess}</b>. The average estimate is actually higher for GPT-4o mini."
+  },
+  "tasks": {
+    "image": "Generating an image",
+    "caption": "Captioning an image",
+    "summary": "Summarizing text",
+    "text": "Writing text",
+    "object": "Finding objects in an image",
+    "image-classification": "Classifying images",
+    "token": "Tagging words in text",
+    "qa": "Answering from a passage",
+    "masked": "Filling in a missing word",
+    "classification": "Classifying text"
+  }
+}

@@ -1,4 +1,6 @@
 import { lessonReading } from './lesson-reading.js';
+import {Globe, ChevronDown, UserRound} from 'lucide-react';
+import { Laptop, Network, Server, FileText, Bird, Trees, CloudSun, AudioLines, Cpu, ArrowLeft, PanelLeft, X } from 'lucide-react';
 import { imageScenario } from '../features/image-trial.js';
 import { readFileSync } from 'node:fs';
 import { evaluateSync } from '@mdx-js/mdx';
@@ -74,7 +76,16 @@ function renderLanguage(course, locale) {
       return jsx('div',{className:'lesson-chart','data-experiment':name});
     },
     Example({name}) {
-      return jsx('div',{className:'lesson-chart','data-example':name});
+      const diagrams={
+        send:[Laptop,Network,Server,FileText],
+        pipeline:[AudioLines,Network,Cpu,FileText],
+        patterns:[Trees,Bird,CloudSun],
+        training:[Cpu,FileText,FileText,FileText],
+      };
+      const icons=diagrams[name];
+      return jsx('div',{className:'lesson-chart','data-example':name,
+        children:icons && jsx('div',{className:'machine-flow','aria-hidden':true,
+          children:icons.map((Icon,index)=>jsx('span',{children:jsx(Icon,{size:24,strokeWidth:1.7})},index))})});
     },
     Chapter({ id, children }) {
       const index = course.chapters.findIndex(item => item.id === id);
@@ -111,6 +122,30 @@ function renderLanguage(course, locale) {
   if (seen.join('|') !== course.chapters.map(chapter => chapter.id).join('|')) {
     throw new Error(`Chapter order differs from the catalogue for ${course.id}/${locale}`);
   }
+  const list=jsx('ol', {
+    children: course.chapters.map(chapter => jsx('li', {
+      children: jsx('a', { href: '#' + chapter.id + suffix, 'data-chapter-link': chapter.id, children: chapter.title[column] }),
+    }, chapter.id)),
+  });
+  const title = renderToStaticMarkup(jsx('h1', { children: [course.title, course.titleEn, course.titleZh][column] }));
+  if(course.focused){
+    const icon=Icon=>renderToStaticMarkup(jsx(Icon,{size:19,'aria-hidden':true}));
+    const close=['Tutup daftar bab','Close chapters','关闭章节目录'][column];
+    return `<div data-course-language="${locale}" lang="${locale}"${locale !== 'id' ? ' hidden' : ''}>
+      <div class="course-access reader-tools">
+        <a data-course-back href="./edukasi.html#course" aria-label="${copy.catalog}" title="${copy.catalog}">${icon(ArrowLeft)}</a>
+        <button type="button" data-sidebar-toggle aria-controls="chapters-${locale}" aria-expanded="false">${icon(PanelLeft)}${copy.chapters}</button>
+        <span data-storage-warning role="status"></span>
+      </div>
+      <div class="course-layout">
+        <dialog id="chapters-${locale}" class="course-chapters reader-sidebar" aria-label="${copy.chapters}">
+          <div class="sidebar-title">${title}<button type="button" data-sidebar-close aria-label="${close}">${icon(X)}</button></div>
+          <nav aria-label="${copy.chapters}">${renderToStaticMarkup(list)}</nav>
+        </dialog>
+        <article>${article}</article>
+      </div>
+    </div>`;
+  }
   const navigation = renderToStaticMarkup(jsxs('nav', {
     'aria-label': copy.chapters,
     children: [
@@ -119,16 +154,11 @@ function renderLanguage(course, locale) {
         open: true,
         children: [
           jsx('summary', { children: copy.chapters }),
-          jsx('ol', {
-            children: course.chapters.map(chapter => jsx('li', {
-              children: jsx('a', { href: '#' + chapter.id + suffix, 'data-chapter-link': chapter.id, children: chapter.title[column] }),
-            }, chapter.id)),
-          }),
+          list,
         ],
       }),
     ],
   }));
-  const title = renderToStaticMarkup(jsx('h1', { children: [course.title, course.titleEn, course.titleZh][column] }));
   const overview = course.featured ? renderToStaticMarkup(jsxs(Fragment, {
     children: [
       jsx('p', { className: 'course-description', children: [course.summary, course.summaryEn, course.summaryZh][column] }),
@@ -139,8 +169,8 @@ function renderLanguage(course, locale) {
   return `<div data-course-language="${locale}" lang="${locale}"${locale !== 'id' ? ' hidden' : ''}>
     <div class="course-access">
       <a data-course-back href="./edukasi.html#course">${copy.catalog}</a>
-      ${course.focused ? '<span data-earned role="status"></span>' : `<a data-course-account="login" href="./akses-akun.html">${copy.login}</a>
-      <a data-course-account="register" href="./akses-akun.html?mode=register">${copy.register}</a>`}
+      <a data-course-account="login" href="./akses-akun.html">${copy.login}</a>
+      <a data-course-account="register" href="./akses-akun.html?mode=register">${copy.register}</a>
     </div>
     <div class="course-heading">${title}${overview}</div>
     <div class="course-layout">${navigation}<article>${article}</article></div>
@@ -148,14 +178,25 @@ function renderLanguage(course, locale) {
 }
 
 export function renderCourse(course) {
+  const icon=Icon=>renderToStaticMarkup(jsx(Icon,{size:Icon===ChevronDown?15:19,'aria-hidden':true}));
   return `<main class="course-shell" data-course-id="${course.id}">
     <header class="learning-topbar">
       <a class="learning-brand" href="./home.html"><img src="/assets/images/tracko2-logo.webp" alt="TraCkO₂" width="200" height="48"></a>
-      <div class="course-languages ui-languages" hidden>
+      ${course.focused ? `<div class="reader-actions">
+        <label class="reader-locale">
+          ${icon(Globe)}<span aria-hidden="true">ID</span>${icon(ChevronDown)}
+          <select data-reader-language aria-label="Bahasa">
+            <option value="id" lang="id">Bahasa Indonesia</option>
+            <option value="en" lang="en">English</option>
+            <option value="zh-CN" lang="zh-CN">简体中文</option>
+          </select>
+        </label>
+        <a data-reader-profile href="./akses-akun.html" aria-label="Profil">${icon(UserRound)}</a>
+      </div>` : `<div class="course-languages ui-languages" hidden>
         <button type="button" lang="id" aria-label="Bahasa Indonesia" data-course-switch="id" aria-pressed="true">ID</button>
         <button type="button" lang="en" aria-label="English" data-course-switch="en" aria-pressed="false">EN</button>
         <button type="button" lang="zh-CN" data-course-switch="zh-CN" aria-pressed="false">简体中文</button>
-      </div>
+      </div>`}
     </header>
     ${renderLanguage(course, 'id')}
     ${renderLanguage(course, 'en')}

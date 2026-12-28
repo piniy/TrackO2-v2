@@ -122,3 +122,13 @@ User-provided C:/Users/DELL/Downloads/TrackO2 Video.mp4 supplies public/assets/v
 ### Jakarta and Singapore electricity comparison
 
 [Shared skyline](../src/components/grid-scene.html) is an original inline SVG drawn in code for TraCkO₂. No external image, third-party license or attribution is involved. Region labels and values remain accessible outside the decorative drawing.
+
+## Situs baru di `apps/web` — 28 Desember 2026
+
+| Berkas di `apps/web/public` | Asal | Pemakai |
+| --- | --- | --- |
+| `images/journey/*.webp` | Salinan tanpa perubahan dari `public/assets/images/journey/`. Sumber dan lisensinya tercatat di atas, teks lisensinya ada di `licenses/`. | Beranda, kartu game |
+| `images/game/water.webp` | Salinan `water-drop-3d.webp`, Microsoft Fluent Emoji, MIT. | Kartu game |
+| `images/team/{hisyam,rafi,carissa,salma,azzam,danish}.webp` | Foto tim di `public/assets/images/`, dipotong 4:5 menjadi 640 × 800. | Tim |
+| `videos/tracko2.mp4` | Video tim `tracko2-education.mp4`, dikompres ke lebar 960 px (28 MB). Durasi dan suara tetap. | Tim |
+| `images/team/video-poster.webp` | Poster video yang sama, lebar 960 px. | Tim |

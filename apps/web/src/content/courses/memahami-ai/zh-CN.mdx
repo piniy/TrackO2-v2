@@ -1,0 +1,87 @@
+<Chapter id="kenali">
+
+相机标记了 **60 张照片中的 18 张**。鸟的数量未知。发送记录生成标题，再试两种修改方法。模拟使用无缓存的服务器模型。
+
+<Example name="send" />
+
+</Chapter>
+
+<Chapter id="contoh">
+
+初始样本中鸟都在树上。测试分类器，标注新场景，再重新训练。模拟会选出与训练标注最相符的规则。
+
+<Example name="patterns" />
+
+</Chapter>
+
+<Chapter id="generatif">
+
+生成模型会写出新句子。5 月 3 日记录了 **12 次观察**，包括重复来访。请保留日期、数量和单位，重组标题。
+
+<Example name="editor" />
+
+</Chapter>
+
+<Chapter id="token">
+
+分词器把文本拆成词元。用词典 B 重组句子，再与 A 比较。␣ 代表空格。两个词典仅作示例。
+
+<Example name="tokens" />
+
+</Chapter>
+
+<Chapter id="prediksi">
+
+预测没有提示时“树枝上有……”最可能接的词。然后改变上下文，让小鸟成为首选。概率为模拟值。
+
+<Example name="prediction" />
+
+</Chapter>
+
+<Chapter id="inferensi">
+
+用标注样本训练模型，再用同一版本分别处理三张照片。新样本到达时，判断何时需要更新模型参数。
+
+<Example name="training" />
+
+<Reading title="阅读文章 · 训练模型和使用模型有什么区别？">
+
+训练使用数据和计算来改变模型的参数。推理则运行训练好的模型来生成输出，例如讲解知识点或描述图片。发送一个问题并不意味着重新训练整个模型。
+
+两者都需要资源。比较时要看清分母：一次训练、1,000 次测试推理，以及线上服务中一次中位数提示，是不同的度量。
+
+使用时的资源需求还取决于任务、模型和配置。Luccioni 等人的实验并未给出适用于所有现代聊天机器人回答的统一系数。
+
+**比较数字之前，先明确过程和分母。**
+
+</Reading>
+
+<Reading title="研究论文 · Power Hungry Processing: Watts Driving the Cost of AI Deployment?">
+
+A. S. Luccioni, Y. Jernite & E. Strubell · 2023 / 2024
+
+比较不同任务和模型进行 1,000 次推理的能耗与排放。任务类型和模型都会影响测量结果。
+
+结果适用于研究所测试的配置。论文并未给出适用于所有 AI 服务的单次提示通用数值。
+
+[查看原文](https://arxiv.org/html/2311.16863v3)
+
+</Reading>
+
+</Chapter>
+
+<Chapter id="kesalahan">
+
+每项任务从 1,000 次推理开始。找到文本总能耗首次超过图片的最小千次倍数。[Luccioni 等，表 2](https://arxiv.org/abs/2311.16863) 的平均值取决于测试模型和硬件。
+
+<Example name="energy" />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+第一份转录已送达，第二段音频上传失败。恢复第二段音频，并标记所有调用模型的事件。撤销可回退模拟。
+
+<Example name="pipeline" />
+
+</Chapter>

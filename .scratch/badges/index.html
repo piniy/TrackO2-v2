@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototipe badge TraCkO₂</title>
+<style>
+:root{
+  --background:#f7f4e9;--foreground:#26342e;--card:#fffdf8;--primary:#164c3d;--on-primary:#fffdf8;
+  --secondary:#e9ecdd;--muted-foreground:#5e675e;--border:#e1ddd2;--ring:#547947;--night:#0b3934;--highlight:#e5f28c;
+  --locked-face:#e9ecdd;--locked-inner:#f3f3e8;--locked-edge:#cfd3c2;--locked-ink:#7b8579;
+  /* badge: face, inner, edge */
+  --leaf:#5c8b42;--leaf-in:#6f9f53;--leaf-edge:#3c6129;
+  --teal:#338579;--teal-in:#46998c;--teal-edge:#1d5b52;
+  --clay:#c2571a;--clay-in:#d46c30;--clay-edge:#86390d;
+  --plum:#7a4f8c;--plum-in:#8f63a1;--plum-edge:#523161;
+  --blue:#37689a;--blue-in:#4b7dae;--blue-edge:#21466c;
+  --rose:#b0475c;--rose-in:#c25e72;--rose-edge:#7a2a3b;
+  --gold:#a87412;--gold-in:#bd8a26;--gold-edge:#734c05;
+  --grand:#d9a521;--grand-in:#164c3d;--grand-edge:#8f6508;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--foreground);font:1rem/1.5 Inter,system-ui,sans-serif}
+main{max-width:60rem;margin:auto;padding:2rem clamp(1rem,4vw,3rem) 8rem}
+h1,h2{color:var(--primary);line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:1.75rem}h2{font-size:1.125rem}
+p{margin:0}.soft{color:var(--muted-foreground);font-size:.875rem}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.btn{min-height:44px;padding:.5rem 1.1rem;border-radius:.5625rem;border:1px solid var(--primary);background:var(--primary);color:var(--on-primary);font-weight:600}
+.btn.alt{background:transparent;color:var(--primary)}
+.who{display:flex;align-items:center;gap:1rem}
+.avatar{width:4rem;height:4rem;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:var(--highlight);font-size:1.5rem;font-weight:700}
+.next{display:grid;grid-template-columns:5.5rem 1fr;gap:1.25rem;align-items:center;margin-top:1.75rem;padding:1.25rem;border:1px solid var(--border);border-radius:1rem;background:var(--card)}
+.bar{height:.625rem;border-radius:1rem;background:var(--secondary);overflow:hidden;margin:.6rem 0 .35rem}
+.bar i{display:block;height:100%;background:var(--primary);border-radius:1rem;transition:width .6s ease}
+section{margin-top:2.25rem}
+.grid{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(8.25rem,1fr));gap:1.25rem .75rem}
+.slot{width:100%;height:100%;border:0;background:none;padding:.5rem .25rem;border-radius:1rem;color:inherit;display:flex;flex-direction:column;align-items:center;gap:.35rem;text-align:center}
+.slot svg{width:6.25rem;height:6.25rem;transition:transform .18s ease}
+.slot:hover svg{transform:translateY(-3px)}
+.slot:active svg{transform:translateY(2px)}
+.slot b{font-size:.9375rem;line-height:1.25}
+.big svg{width:8.5rem;height:8.5rem}
+svg.badge{display:block;overflow:visible}
+dialog{border:0;padding:0;color:inherit;max-width:none;max-height:none}
+#detail{width:min(24rem,calc(100% - 2rem));border-radius:1rem;background:var(--card);padding:1.75rem;text-align:center}
+#detail svg{width:9rem;height:9rem;margin:0 auto 1.25rem}
+#detail .btn{margin-top:1.25rem;width:100%}
+#detail::backdrop{background:#0b3934b3}
+#award{width:100vw;height:100dvh;background:var(--night);color:#f3f7f2;overflow:hidden}
+#award[open]{display:grid;place-items:center}
+.stage{position:relative;display:grid;justify-items:center;text-align:center;padding:1.5rem;width:min(28rem,100%)}
+.medal{position:relative;width:min(15rem,56vw);aspect-ratio:1;margin-bottom:2.25rem;perspective:900px}
+.medal>svg.badge{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden}
+.rays{position:absolute;inset:-65%;border-radius:50%;opacity:0;
+  background:repeating-conic-gradient(#e5f28c2e 0 10deg,transparent 10deg 24deg);
+  -webkit-mask:radial-gradient(closest-side,#000 25%,transparent);mask:radial-gradient(closest-side,#000 25%,transparent)}
+.bit{position:absolute;left:50%;top:50%;width:.8rem;height:.8rem;margin:-.4rem;border-radius:0 80% 0 80%;opacity:0;pointer-events:none}
+#award h2{color:var(--highlight);font-size:clamp(1.75rem,7vw,2.25rem)}
+#award p{margin-top:.6rem;color:#f3f7f2}
+#award .btn{margin-top:2rem;background:var(--highlight);border-color:var(--highlight);color:var(--night);min-width:12rem}
+.fly{position:fixed;z-index:9;pointer-events:none;transform-origin:0 0}
+.demo{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--border);padding:.75rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:center}
+</style>
+</head>
+<body>
+<main>
+  <div class="who"><div class="avatar" aria-hidden="true">R</div><div><h1>Raka</h1><p class="soft" id="count"></p></div></div>
+  <div class="next" id="next"></div>
+  <section><h2>Course</h2><ul class="grid" id="course"></ul></section>
+  <section><h2>Kemampuan</h2><ul class="grid" id="skill"></ul></section>
+  <section><h2>Proyek akhir</h2><ul class="grid big" id="path"></ul></section>
+</main>
+<div class="demo"><span class="soft">Uji prototipe</span>
+  <button class="btn" id="earn">Selesaikan pelajaran</button>
+  <button class="btn alt" id="all">Tamatkan semua</button>
+  <button class="btn alt" id="reset">Ulangi</button></div>
+<dialog id="detail" aria-labelledby="d-title"></dialog>
+<dialog id="award" aria-labelledby="a-title"></dialog>
+<script>
+const ICONS={"brain-circuit":"<path d=\"M12 13h4\"/><path d=\"M12 18h6a2 2 0 0 1 2 2v1\"/><path d=\"M12 8h8\"/><path d=\"M12 9a4.17 4.17 0 0 1-3 4\"/><path d=\"M16 8V5a2 2 0 0 1 2-2\"/><path d=\"M6 18a4 4 0 0 1-2-7.465\"/><path d=\"M6.004 5.125a4 4 0 0 0-2.526 5.77\"/><path d=\"M6.294 6.294A3 3 0 1 1 12 5v13a4 4 0 1 1-7.967-.518\"/><circle cx=\"16\" cy=\"13\" r=\".5\" fill=\"currentColor\"/><circle cx=\"18\" cy=\"3\" r=\".5\" fill=\"currentColor\"/><circle cx=\"20\" cy=\"21\" r=\".5\" fill=\"currentColor\"/><circle cx=\"20\" cy=\"8\" r=\".5\" fill=\"currentColor\"/>","server":"<rect width=\"20\" height=\"8\" x=\"2\" y=\"2\" rx=\"2\" ry=\"2\"/><rect width=\"20\" height=\"8\" x=\"2\" y=\"14\" rx=\"2\" ry=\"2\"/><line x1=\"6\" x2=\"6.01\" y1=\"6\" y2=\"6\"/><line x1=\"6\" x2=\"6.01\" y1=\"18\" y2=\"18\"/>","footprints":"<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0\"/><path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0\"/><path d=\"M16 17h4\"/><path d=\"M4 13h4\"/>","compass":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\"/>","puzzle":"<path d=\"M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z\"/>","sprout":"<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\"/><path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\"/><path d=\"M5 21h14\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","cpu":"<path d=\"M12 20v2\"/><path d=\"M12 2v2\"/><path d=\"M17 20v2\"/><path d=\"M17 2v2\"/><path d=\"M2 12h2\"/><path d=\"M2 17h2\"/><path d=\"M2 7h2\"/><path d=\"M20 12h2\"/><path d=\"M20 17h2\"/><path d=\"M20 7h2\"/><path d=\"M7 20v2\"/><path d=\"M7 2v2\"/><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1\"/>","search-check":"<path d=\"m8 11 2 2 4-4\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>","zap":"<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\"/>","pencil-line":"<path d=\"M13 21h8\"/><path d=\"m15 5 4 4\"/><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/>","earth":"<path d=\"M21.54 15H17a2 2 0 0 0-2 2v4.54\"/><path d=\"M7 3.34V5a3 3 0 0 0 3 3 2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17\"/><path d=\"M11 21.95V18a2 2 0 0 0-2-2 2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>"};
+// lobes and depth give every course its own silhouette from one formula
+const BADGES=[
+ {id:'memahami-ai',kind:'course',name:'Pembaca Mesin',icon:'brain-circuit',color:'teal',lobes:8,depth:3,total:8,done:8,date:'12 Des 2026',how:'Selesaikan course Mesin di balik AI.',got:'Kamu bisa menjelaskan cara AI menghasilkan teks dan mengapa ia bisa salah.'},
+ {id:'infrastruktur-ai',kind:'course',name:'Teknisi Server',icon:'server',color:'blue',lobes:4,depth:4,total:8,done:7,how:'Selesaikan course Infrastruktur AI.',got:'Kamu bisa melacak prompt sampai ke server dan menghitung energinya.'},
+ {id:'jejak-lingkungan-ai',kind:'course',name:'Pelacak Jejak',icon:'footprints',color:'leaf',lobes:6,depth:4,total:12,done:5,how:'Selesaikan course Jejak Lingkungan AI.',got:'Kamu bisa membandingkan energi, emisi, dan air beserta batas datanya.'},
+ {id:'memilih-alat',kind:'course',name:'Penentu Arah',icon:'compass',color:'clay',lobes:12,depth:2.5,total:7,done:0,how:'Selesaikan course Memilih Alat yang Tepat.',got:'Kamu bisa memilih alat yang cocok dan menjelaskan alasannya.'},
+ {id:'ai-efisien',kind:'course',name:'Perakit Prompt',icon:'puzzle',color:'plum',lobes:5,depth:5,total:9,done:0,how:'Selesaikan course Menggunakan AI secara Efisien.',got:'Kamu bisa menyusun prompt dan merevisi hasil tanpa mulai dari awal.'},
+ {id:'kebiasaan-berkelanjutan',kind:'course',name:'Perawat Kebiasaan',icon:'sprout',color:'rose',lobes:7,depth:4,total:7,done:0,how:'Selesaikan course Membangun Kebiasaan Berkelanjutan.',got:'Rencana tujuh harimu siap dicoba. Dampaknya baru bisa dinilai setelah diamati.'},
+ {id:'ai-untuk-keberlanjutan',kind:'course',name:'Perancang Solusi',icon:'sun',color:'gold',lobes:16,depth:3,total:8,done:0,how:'Selesaikan course AI untuk Keberlanjutan.',got:'Kamu bisa menguji apakah solusi AI benar-benar membawa perubahan.'},
+ {id:'dc-explorer',kind:'skill',name:'Penjelajah Pusat Data',icon:'cpu',color:'teal',lobes:0,depth:0,total:1,done:1,date:'20 Des 2026',how:'Diagnosis gangguan pusat data berdasarkan bukti.',got:'Kamu menemukan penyebab gangguan dari bukti yang tersedia.'},
+ {id:'claim-check',kind:'skill',name:'Pemeriksa Klaim',icon:'search-check',color:'clay',lobes:0,depth:0,total:1,done:0,how:'Perbaiki klaim viral tentang energi satu prompt.',got:'Kamu memperbaiki klaim viral dengan sumber yang tepat.'},
+ {id:'unit-reader',kind:'skill',name:'Ahli Watt-jam',icon:'zap',color:'gold',lobes:0,depth:0,total:1,done:0,how:'Capai target energi dengan mengatur daya dan durasi.',got:'Kamu bisa membedakan daya dan energi.'},
+ {id:'precise-revision',kind:'skill',name:'Perevisi Jitu',icon:'pencil-line',color:'plum',lobes:0,depth:0,total:1,done:0,how:'Perbaiki draf dengan jumlah permintaan terbatas.',got:'Kamu memperbaiki bagian yang salah tanpa membuat ulang semuanya.'},
+ {id:'ai-auditor',kind:'path',name:'Auditor AI',icon:'earth',color:'grand',lobes:20,depth:4,total:8,done:0,how:'Dapatkan 7 badge course, lalu selesaikan Audit AI sekolah.',got:'Kamu menamatkan semua course dan menyusun rekomendasi AI untuk sekolah.'},
+];
+const start=BADGES.map(b=>b.done);
+const $=id=>document.getElementById(id);
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isDone=b=>b.done>=b.total;
+let serial=0;
+function outline(b,r){
+  let d='';
+  for(let i=0;i<180;i++){const a=i/90*Math.PI,q=r+b.depth*r/46*Math.cos(b.lobes*a+(b.lobes%2?0:Math.PI*(b.lobes===4)));
+    d+=(i?'L':'M')+(50+q*Math.sin(a)).toFixed(2)+' '+(48-q*Math.cos(a)).toFixed(2)}
+  return d+'Z';
+}
+function badge(b,on=isDone(b)){
+  const c=on?b.color:'locked',id='g'+serial++,k=on?`var(--${c})`:'var(--locked-face)',inner=on?`var(--${c}-in)`:'var(--locked-inner)',edge=`var(--${c}-edge)`,ink=on?'var(--card)':'var(--locked-ink)';
+  const o=outline(b,42);
+  return `<svg class="badge" viewBox="0 0 100 104" aria-hidden="true"><path d="${o}" transform="translate(0 7)" fill="${edge}"/><path d="${o}" fill="${k}"/>
+  <path d="${outline(b,33)}" fill="${inner}"/>${on?`<clipPath id="${id}"><path d="${o}"/></clipPath><g clip-path="url(#${id})"><g class="gloss" fill="#fff" opacity=".17"><path d="M18 -10h16L4 110h-16z"/><path d="M42 -10h6L18 110h-6z"/></g></g>`:''}
+  <g transform="translate(28.4 26.4) scale(1.8)" fill="none" stroke="${ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[b.icon]}</g></svg>`;
+}
+const status=b=>isDone(b)?(b.date||'Hari ini'):b.total>1?`${b.done} dari ${b.total}`:'Belum didapat';
+function draw(){
+  $('count').textContent=`${BADGES.filter(isDone).length} dari ${BADGES.length} badge`;
+  for(const kind of ['course','skill','path'])
+    $(kind).innerHTML=BADGES.filter(b=>b.kind===kind).map(b=>`<li><button class="slot" data-id="${b.id}">${badge(b)}<b>${b.name}</b><span class="soft">${status(b)}</span></button></li>`).join('');
+  const n=upcoming();
+  $('next').hidden=!n; $('next').style.display=n?'':'none';
+  if(n)$('next').innerHTML=`${badge(n)}<div><h2>${n.name}</h2><div class="bar"><i style="width:${n.done/n.total*100}%"></i></div><p class="soft">${n.kind==='path'?n.how:`${n.total-n.done} pelajaran lagi`}</p></div>`;
+}
+const upcoming=()=>BADGES.filter(b=>!isDone(b)&&b.kind==='course').sort((a,b)=>b.done/b.total-a.done/a.total)[0]||BADGES.find(b=>b.kind==='path'&&!isDone(b));
+document.querySelector('main').onclick=e=>{
+  const s=e.target.closest('.slot'); if(!s)return;
+  const b=BADGES.find(b=>b.id===s.dataset.id);
+  $('detail').innerHTML=`${badge(b)}<h2 id="d-title">${b.name}</h2><p style="margin-top:.5rem">${isDone(b)?b.got:b.how}</p><p class="soft" style="margin-top:.5rem">${status(b)}</p><button class="btn">Tutup</button>`;
+  $('detail').querySelector('button').onclick=()=>$('detail').close();
+  $('detail').showModal();
+};
+$('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()};
+
+let queue=[],current;
+function award(list){queue.push(...list);if(!$('award').open)show()}
+function show(){
+  current=queue.shift(); if(!current)return;
+  const b=current,d=$('award'),grand=b.kind==='path';
+  d.innerHTML=`<div class="stage"><div class="medal"><div class="rays"></div>${badge(b,false)}${badge(b,true)}</div>
+    <h2 id="a-title">${b.name}</h2><p>${b.got}</p><button class="btn" autofocus>${queue.length?'Badge berikutnya':'Lihat di profil'}</button></div>`;
+  d.querySelector('button').onclick=()=>d.close();
+  d.showModal();
+  const [locked,won]=d.querySelectorAll('.medal>svg'),rays=d.querySelector('.rays'),gloss=won.querySelector('.gloss');
+  const text=d.querySelectorAll('.stage>h2,.stage>p,.stage>.btn');
+  const fill='both';
+  if(calm()){locked.remove();rays.style.opacity=.6;won.animate([{opacity:0},{opacity:1}],{duration:250,fill});return}
+  // 1 locked badge shakes, 2 flips to color, 3 rays, gloss and leaves, 4 text
+  locked.animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1)',opacity:1,offset:.35},{transform:'rotate(-5deg)',offset:.5},{transform:'rotate(6deg)',offset:.62},{transform:'rotate(-7deg)',offset:.74},{transform:'rotate(5deg) scale(.94)',offset:.88},{transform:'scale(.88)'}],{duration:750,fill});
+  locked.animate([{opacity:1},{opacity:0}],{delay:750,duration:1,fill:'forwards'});
+  won.animate([{transform:'rotateY(-90deg) scale(.88)',opacity:0},{transform:'rotateY(-80deg) scale(.9)',opacity:1,offset:.05},{transform:'rotateY(12deg) scale(1.18)',opacity:1,offset:.55},{transform:'rotateY(-5deg) scale(.97)',opacity:1,offset:.78},{transform:'none',opacity:1}],{delay:750,duration:750,easing:'ease-out',fill});
+  rays.animate([{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'scale(1)'}],{delay:1000,duration:500,easing:'ease-out',fill});
+  rays.animate([{rotate:'0deg'},{rotate:'60deg'}],{delay:1000,duration:9000,easing:'ease-out',fill:'forwards'});
+  gloss.animate([{transform:'translateX(-60px)'},{transform:'translateX(110px)'},{transform:'none'}],{delay:1400,duration:900,easing:'ease-in-out'});
+  text.forEach((n,i)=>n.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{delay:1250+i*120,duration:350,easing:'ease-out',fill}));
+  const colors=['var(--highlight)','var(--leaf-in)','var(--teal-in)',`var(--${b.color})`],count=grand?56:28,size=won.getBoundingClientRect().width||220;
+  for(let i=0;i<count;i++){
+    const p=document.createElement('i');p.className='bit';p.style.background=colors[i%4];d.querySelector('.medal').append(p);
+    const a=i/count*2*Math.PI+Math.random()*.3,r=size*(.65+Math.random()*(grand?.8:.5)),x=Math.cos(a)*r,y=Math.sin(a)*r,t=Math.random()*540;
+    p.animate([{opacity:1,transform:'translate(0,0) scale(.4)'},{opacity:1,transform:`translate(${x}px,${y}px) rotate(${t}deg) scale(1)`,offset:.45,easing:'ease-in'},{opacity:0,transform:`translate(${x*1.1}px,${y+size*.6}px) rotate(${t*1.6}deg) scale(.8)`}],{delay:1050+Math.random()*120,duration:1500+Math.random()*700,easing:'cubic-bezier(.1,.8,.3,1)',fill:'forwards'});
+  }
+}
+$('award').addEventListener('close',()=>{
+  if(queue.length)return show();
+  const b=current,from=$('award').dataset.rect&&JSON.parse($('award').dataset.rect);
+  const slot=document.querySelector(`.slot[data-id="${b.id}"]`),target=slot.querySelector('svg');
+  slot.scrollIntoView({block:'center'}); slot.focus({preventScroll:true});
+  if(calm()||!from)return;
+  const to=target.getBoundingClientRect(),f=document.createElement('div');
+  f.className='fly';f.innerHTML=badge(b,true);f.style.cssText=`left:0;top:0;width:${to.width}px`;document.body.append(f);
+  target.style.visibility='hidden';
+  const s=from.width/to.width;
+  f.animate([{transform:`translate(${from.x}px,${from.y}px) scale(${s})`},{transform:`translate(${to.x}px,${to.y}px) scale(1)`}],{duration:550,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'}).finished.then(()=>{
+    f.remove();target.style.visibility='';target.animate([{transform:'scale(1.18,.86)'},{transform:'scale(.95,1.06)'},{transform:'none'}],{duration:300,easing:'ease-out'})});
+});
+// position must be read before the dialog closes, for both the button and Esc
+const remember=()=>{const m=$('award').querySelector('.medal');if(m){const r=m.getBoundingClientRect();$('award').dataset.rect=JSON.stringify({x:r.x,y:r.y,width:r.width})}};
+$('award').addEventListener('click',remember,true);
+$('award').addEventListener('cancel',remember);
+
+const byId=id=>BADGES.find(b=>b.id===id);
+function finish(list){list.forEach(b=>{b.done=b.total;b.date=''});draw();award(list)}
+$('earn').onclick=()=>{const n=upcoming();if(!n)return;
+  if(n.kind==='path'||n.total-n.done===1)return finish([n]);
+  n.done=n.total-1;draw();};
+$('all').onclick=()=>{const left=BADGES.filter(b=>!isDone(b));if(!left.length)return;
+  left.filter(b=>b.kind!=='path').forEach(b=>b.done=b.total);
+  finish([byId('ai-auditor')]);};
+$('reset').onclick=()=>{BADGES.forEach((b,i)=>b.done=start[i]);draw();scrollTo(0,0)};
+draw();
+</script>
+</body>
+</html>

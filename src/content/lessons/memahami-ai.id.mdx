@@ -1,87 +1,63 @@
 <Chapter id="kenali">
 
-Dua kamera di kebun sekolah sama-sama otomatis. Kamera A memotret setiap pukul tujuh. Kamera B menandai foto yang mungkin berisi burung berdasarkan pola yang dipelajari dari foto berlabel.
+Kamera menandai **18 dari 60 foto**. Jumlah burung belum diketahui. Kirim catatan ini untuk membuat judul berita, lalu coba dua cara memperbaikinya. Simulasi ini memakai model di server tanpa cache.
 
-AI mencakup sistem yang membuat prediksi, rekomendasi, atau konten dari masukan. Di sini kita mempelajari **pembelajaran mesin**, salah satu cara membuat AI.
-
-<Check id="kenali" prompt="Mana yang menunjukkan pola yang dipelajari dari data?" options={["Lampu menyala sesuai jadwal tetap.","Aplikasi mengenali kicau dari contoh rekaman.","Kalkulator menjumlahkan hasil pengamatan."]} correct={1} success="Rekaman lama membantu sistem mengenali suara baru. Prediksinya masih bisa salah." retry="Cari sistem yang memakai contoh sebelumnya untuk menilai masukan baru." />
+<Example name="send" />
 
 </Chapter>
 
 <Chapter id="contoh">
 
-Semua foto burung dalam data latihan memakai latar pohon. Semua foto tanpa burung berlatar langit. Apakah model mengenali burung atau sekadar warna latar?
-
-Bandingkan dua aturan sederhana pada foto uji yang sama.
+Semua burung pada contoh awal ada di pohon. Uji pengenal sederhana ini, beri label pada contoh tambahan, lalu latih ulang. Model memilih aturan yang paling sering cocok dengan label.
 
 <Example name="patterns" />
-
-<Check id="contoh" prompt="Foto mana yang bisa membantu membedakan kedua aturan?" options={["Burung di pohon.","Langit kosong.","Burung terbang di langit."]} correct={2} success="Pada foto ini ada burung tanpa pohon. Kedua aturan menghasilkan prediksi berbeda." retry="Pilih foto yang memisahkan keberadaan pohon dari keberadaan burung." />
 
 </Chapter>
 
 <Chapter id="generatif">
 
-Kamu punya 12 catatan pengamatan burung. Alat pencarian bisa mengambil catatan yang memuat kata “pipit”. Model generatif bisa menyusun narasi baru dari catatan itu.
+Model generatif menyusun kalimat baru. Catatan 3 Mei menyebut **12 pengamatan**, termasuk kunjungan berulang. Susun judul yang mempertahankan tanggal, jumlah, dan satuan.
 
-Satu aplikasi bisa menggabungkan pencarian dan pembuatan teks. Bedakan kedua langkahnya agar kamu tahu bagian mana yang perlu diperiksa.
-
-<Check id="generatif" prompt="Pilih dua tugas yang meminta teks baru." options={["Susun pembuka laporan.","Temukan catatan asli tanggal 3 Mei.","Tulis ulang laporan untuk anak kelas empat."]} correct={[0,2]} success="Pembuka dan versi sederhana merupakan teks baru. Bandingkan keduanya dengan catatan asli." retry="Apakah kamu meminta arsip yang sudah ada atau kalimat yang baru disusun?" />
+<Example name="editor" />
 
 </Chapter>
 
 <Chapter id="token">
 
-Sebelum diproses model bahasa, teks dipecah menjadi unit yang disebut **token**. Satu token bisa memuat bagian kata atau tanda baca. Spasi juga dapat menjadi bagian dari token.
-
-Ganti kamus pada contoh buatan ini. Tanda ␣ mewakili spasi.
+Tokenizer membagi teks menjadi token. Susun kembali kalimat dengan kamus B, lalu bandingkan dengan A. ␣ menandai spasi. Kedua kamus hanya ilustrasi.
 
 <Example name="tokens" />
-
-<Check id="token" prompt="Mengapa teks yang sama bisa punya jumlah token berbeda?" options={["Aturan pemenggalan dan kamusnya berbeda.","Jumlah kata berubah setiap kali teks dibaca.","Setiap huruf selalu dihitung dua kali."]} correct={0} success="Sebelum membandingkan jumlah token, periksa tokenizer yang dipakai." retry="Amati batas kotak saat kamus diganti. Apakah kalimatnya berubah?" />
 
 </Chapter>
 
 <Chapter id="prediksi">
 
-“Di dahan itu ada …” bisa diikuti beberapa kata. Model bahasa memperkirakan peluang token berikutnya dari konteks. Setelah satu token dipilih, token itu ikut menjadi konteks untuk langkah selanjutnya.
-
-Ubah petunjuk dan amati peluang buatan dalam contoh ini.
+Prediksi kata yang paling mungkin muncul setelah “Di dahan ada …” tanpa petunjuk. Lalu ubah konteks agar burung menjadi kandidat teratas. Angka ini simulasi.
 
 <Example name="prediction" />
-
-<Check id="prediksi" prompt="Jika peluang “burung” 80%, apa artinya?" options={["Ada 80 burung di kebun.","Model sudah memeriksa foto kebun.","Dalam simulasi, “burung” lebih mungkin dipilih dibanding pilihan lain."]} correct={2} success="Peluang token menggambarkan pilihan kelanjutan teks. Keadaan kebun perlu dicek lewat pengamatan." retry="Periksa apa yang sedang diprediksi, yaitu kelanjutan kalimat." />
-
-[3Blue1Brown · LLMs explained briefly (EN)](https://www.youtube.com/watch?v=LPZh9BOjkQs&t=41s)
 
 </Chapter>
 
 <Chapter id="inferensi">
 
-Saat **pelatihan**, sistem menyesuaikan parameter model dari contoh. Saat **inferensi**, model yang sudah dilatih memproses masukan baru.
+Latih model dari contoh berlabel. Proses tiga foto terpisah dengan versi yang sama. Saat contoh baru tiba, tentukan kapan parameter model perlu diperbarui.
 
-Mengirim lima foto untuk dikenali berarti ada pekerjaan inferensi. Foto itu bisa diproses bersama atau terpisah. Jumlah foto saja belum cukup untuk menghitung listrik yang digunakan.
-
-<Check id="inferensi" prompt="Pilih dua kegiatan inferensi." options={["Model yang sudah dilatih menilai foto baru.","Tim memperbarui parameter dengan ribuan contoh.","Model menyusun keterangan untuk foto pilihan."]} correct={[0,2]} success="Menilai foto dan membuat keterangan memakai model yang ada. Memperbarui parameter termasuk pelatihan." retry="Bedakan kegiatan mengubah parameter dengan menggunakan model." />
+<Example name="training" />
 
 </Chapter>
 
 <Chapter id="kesalahan">
 
-Catatan 3 Mei menyebut **12 pengamatan**. Seekor burung bisa terlihat beberapa kali. AI menulis, “Ada 12 burung berbeda di kebun.”
+Mulai dari 1.000 inferensi tiap tugas. Cari kelipatan 1.000 terkecil saat energi total teks melebihi gambar. Rata-rata [Luccioni dkk., Tabel 2](https://arxiv.org/abs/2311.16863) bergantung pada model dan perangkat uji.
 
-Kalimat itu terdengar wajar, tetapi mengganti satuan yang dihitung. Model bahasa dapat menghasilkan klaim yang tidak didukung sumber.
-
-<Check id="kesalahan" prompt="Perbaikan mana yang mempertahankan makna catatan?" options={["Setidaknya 12 burung tinggal di kebun.","Pada 3 Mei tercatat 12 pengamatan burung.","Ada 12 spesies burung pada 3 Mei."]} correct={1} success="Tanggal, angka, dan satuan sesuai catatan. Jumlah individu belum diketahui." retry="Periksa apa yang dihitung pengamat. Apakah setiap individu dikenali?" />
+<Example name="energy" />
 
 </Chapter>
 
 <Chapter id="tantangan">
 
-Tim radio sekolah memakai model terlatih untuk menyusun berita dari log sensor. Log hari Senin memuat **18 rekaman suara**, termasuk pengulangan. Belum ada pemeriksaan spesies.
+Transkrip pertama sudah tiba. Unggahan kedua terputus. Pulihkan klip kedua dan tandai semua peristiwa yang memakai model. Urungkan untuk memutar balik simulasi.
 
-Draf AI berbunyi, “Senin lalu, sensor kami menemukan 18 spesies baru!”
-
-<Check id="tantangan" prompt="Pilih semua keputusan redaksi yang dapat dipertanggungjawabkan." options={["Catat pembuatan draf sebagai inferensi.","Pertahankan “18 spesies” karena angkanya sama.","Ganti klaim dengan “Sensor menyimpan 18 rekaman pada Senin.”","Minta identifikasi suara sebelum menyebut jumlah spesies.","Ubah 18 rekaman menjadi angka emisi tanpa data daya atau durasi."]} correct={[0,2,3]} success="Tepat. Model menghasilkan draf, sedangkan bukti menentukan apa yang layak disiarkan." retry="Periksa tiga hal. Apa yang dilakukan model, apa satuan pada log, dan bukti apa yang dibutuhkan untuk menyebut spesies?" />
+<Example name="pipeline" />
 
 </Chapter>

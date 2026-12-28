@@ -144,19 +144,19 @@ export const featuredCourses = [
 
 export const foundations = {
   id:'memahami-ai', route:'course-memahami-ai', featured:true, focused:true,
-  title:'Memahami AI', titleEn:'Understanding AI', titleZh:'认识 AI',
+  title:'Mesin di balik AI', titleEn:'The Invisible Machine', titleZh:'看不见的机器',
   summary:'Ikuti cara AI belajar dari contoh, menghasilkan teks, dan membuat kesalahan.',
   summaryEn:'Explore how AI learns from examples, generates text and makes mistakes.',
   summaryZh:'探索 AI 如何从示例中学习、生成文字以及为什么会出错。',
   chapters:[
-    {id:'kenali',title:['Apa itu AI?', 'What is AI?', '什么是 AI？']},
-    {id:'contoh',title:['Belajar dari contoh','Learning from examples','从示例中学习']},
-    {id:'generatif',title:['AI generatif','Generative AI','生成式 AI']},
-    {id:'token',title:['Apa itu token?', 'What is a token?', '什么是词元？']},
-    {id:'prediksi',title:['Menebak token berikutnya','Predicting the next token','预测下一个词元']},
-    {id:'inferensi',title:['Pelatihan dan inferensi','Training and inference','训练与推理']},
-    {id:'kesalahan',title:['Ketika AI keliru','When AI gets it wrong','当 AI 出错时']},
-    {id:'tantangan',title:['Tantangan akhir · Siaran sekolah','Final challenge · School broadcast','最终挑战 · 校园广播']},
+    {id:'kenali',title:["Kirim atau edit?","Send or edit?","发送还是编辑？"]},
+    {id:'contoh',title:["Burung atau pohon?","Bird or tree?","鸟还是树？"]},
+    {id:'generatif',title:["Perbaiki judul redaksi","Repair the headline","修正标题"]},
+    {id:'token',title:["Satu kalimat, dua kamus","One sentence, two dictionaries","一句话，两本词典"]},
+    {id:'prediksi',title:["Ubah kata berikutnya","Change the next word","改变下一个词"]},
+    {id:'inferensi',title:["Satu model, tiga foto","One model, three photos","一个模型，三张照片"]},
+    {id:'kesalahan',title:["Kapan teks melampaui gambar?","When does text overtake images?","文本何时超过图片？"]},
+    {id:'tantangan',title:["Pulihkan siaran sekolah","Recover the school broadcast","恢复校园广播"]},
   ],
 };
 export const infrastructure = {

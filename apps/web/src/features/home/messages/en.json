@@ -1,0 +1,16 @@
+{
+  "title": "Behind a single prompt",
+  "scene": "A laptop sends a prompt to a data center. The data center draws on the electricity supply, and supplying that electricity produces emissions.",
+  "ask": ["Help me sum up", "this lesson."],
+  "labels": ["Your prompt", "Data center", "Electricity supply", "Related emissions"],
+  "steps": [
+    { "title": "You send a question", "text": "Your device sends the prompt to an AI model in a data center." },
+    { "title": "Servers get to work", "text": "Servers run the model to process the request and write an answer." },
+    { "title": "Electricity is used", "text": "Servers and cooling systems use energy while they work." },
+    { "title": "Emissions follow", "text": "Supplying electricity can cause emissions. How much depends on where the electricity comes from." }
+  ],
+  "play": "Play",
+  "pause": "Pause",
+  "guess": "Take a guess",
+  "more": "Play more games"
+}

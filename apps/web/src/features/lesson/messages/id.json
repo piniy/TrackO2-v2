@@ -1,0 +1,310 @@
+{
+  "taskType": {
+    "conclusions": {
+      "1": {
+        "text": "Setiap gambar memakai 62 kali energi sebuah teks.",
+        "feedback": "Itu hanya perbandingan rata-rata. Rentang gambar sangat lebar, jadi angka 62 tidak berlaku untuk setiap gambar."
+      },
+      "2": {
+        "text": "Rata-rata gambar jauh lebih tinggi, tetapi hasilnya sangat beragam.",
+        "feedback": "Tepat. Sebagian model gambar jauh lebih hemat daripada model gambar lain."
+      },
+      "3": {
+        "text": "Datanya salah karena rentangnya terlalu lebar.",
+        "feedback": "Rentang yang lebar bukan kesalahan. Model yang diuji memang memakai energi yang berbeda-beda."
+      }
+    },
+    "advice": {
+      "1": {
+        "text": "“Tulis semua keterangan sendiri supaya jauh lebih hemat.”",
+        "feedback": "Semua teks di rencana awal hanya 9,4 Wh dari 67,5 Wh. Penghematan terbesarnya bukan di sana."
+      },
+      "2": {
+        "text": "“Kurangi percobaan gambar dulu, lalu pastikan posternya tetap cocok.”",
+        "feedback": "Tepat. Gambar menyumbang sekitar 58 Wh dari 67,5 Wh, dan hasilnya tetap harus memenuhi kebutuhan."
+      },
+      "3": {
+        "text": "“Satu poster AI pasti memakai 2,9 Wh.”",
+        "feedback": "Angka itu rata-rata model yang diuji. Model yang dipakai kafe bisa berbeda."
+      }
+    },
+    "partly": "Urutanmu cocok di {matches} dari {total} posisi.",
+    "cafeLead": "Sebuah kafe butuh satu poster dan 30 keterangan menu. Ubah rencana percobaannya sampai totalnya paling banyak {limit} Wh.",
+    "total": "Total {wh} Wh",
+    "fewestTexts": "Teks sudah paling sedikit, tetapi totalnya masih di atas {limit} Wh. Periksa bagian yang lebih besar.",
+    "rankTitle": "Teks atau gambar?",
+    "rankLead": "Urutkan empat tugas AI ini, mulai dari yang menurutmu memakai energi paling banyak.",
+    "dataTitle": "Satu tugas jauh di atas yang lain",
+    "dataLead": "Sembunyikan pembuatan gambar untuk melihat perbedaan di antara tugas lainnya.",
+    "average": "Energi rata-rata per permintaan",
+    "hide": "Sembunyikan pembuatan gambar",
+    "measured": "Diukur",
+    "source": "Luccioni dkk. 2024, Tabel 2",
+    "measuredOrder": "Urutan hasil pengukuran",
+    "same": "Urutanmu sama persis.",
+    "spreadTitle": "Apakah semua gambar sama borosnya?",
+    "spreadLead": "Garis hitam menunjukkan seberapa beragam hasil pengujiannya.",
+    "perRequest": "Energi per permintaan",
+    "spreadQuestion": "Apa yang didukung data ini?",
+    "whyTitle": "Mengapa bedanya sejauh itu?",
+    "why": "Mengelompokkan teks cukup menghasilkan satu label. Menulis teks menghasilkan banyak token, satu per satu. Membuat gambar menghitung seluruh gambar, sering kali berulang kali sampai detailnya terbentuk.",
+    "rule": "makin banyak yang dihasilkan, makin banyak perhitungan",
+    "limits": "Peneliti menjalankan model terbuka di server mereka dan mencatat energinya. Layanan yang kamu pakai bisa memakai model dan perangkat yang berbeda.",
+    "cafeTitle": "Bantu kafe berhemat",
+    "images": "Gambar",
+    "texts": "Teks",
+    "imageTries": "Percobaan gambar",
+    "textTries": "Percobaan teks",
+    "simulated": "Simulasi",
+    "simulatedFrom": "Memakai rata-rata Luccioni dkk. 2024",
+    "adviceQuestion": "Saran mana yang paling tepat untuk kafe ini?",
+    "endLead": "Sebelum mencoba menghemat energi AI:",
+    "points": {
+      "1": "cari tugas yang paling besar energinya,",
+      "2": "kurangi percobaan yang tidak perlu di sana,",
+      "3": "pastikan hasilnya tetap memenuhi kebutuhan."
+    }
+  },
+  "gridLocation": {
+    "guesses": {
+      "1": {
+        "text": "Jakarta"
+      },
+      "2": {
+        "text": "Singapura"
+      },
+      "3": {
+        "text": "Keduanya sama"
+      }
+    },
+    "reports": {
+      "1": {
+        "text": "“Jakarta selalu menghasilkan emisi lebih tinggi.”",
+        "feedback": "Kamu baru saja menemukan kasus sebaliknya. Jumlah listrik ikut menentukan hasilnya."
+      },
+      "2": {
+        "text": "“Memakai listrik Singapura otomatis mengurangi pemakaian listrik.”",
+        "feedback": "Faktor jaringan mengubah emisi per kWh, bukan jumlah kWh yang dipakai."
+      },
+      "3": {
+        "text": "“Dengan rata-rata jaringan 2024, emisi listriknya tidak naik jika pemakaian di Jakarta paling banyak 6,5 kWh.”",
+        "feedback": "Tepat. Syarat, tahun data, dan jenis emisinya disebutkan."
+      }
+    },
+    "jakartaAt": "Jakarta, {kwh} kWh",
+    "singaporeAt": "Singapura, {kwh} kWh",
+    "yourGuess": "Dugaanmu: <b>{guess}</b>. Dengan 1 kWh di kedua tempat, estimasi Jakarta lebih tinggi.",
+    "jakarta": "Jakarta",
+    "singapore": "Singapura",
+    "studioLead": "Sebuah studio video memakai {kwh} kWh di Singapura. Mereka ingin pindah ke Jakarta dengan perangkat yang lebih hemat. Berapa pemakaian <b>terbesar</b> di Jakarta agar emisi listriknya tidak naik?",
+    "factors": "Faktor jaringan: Jakarta {jakarta} dan Singapura {singapore} g CO₂e/kWh.",
+    "guessTitle": "Listrik sama, emisi sama?",
+    "guessLead": "Dua pusat data menjalankan tugas AI yang sama. Satu di Jakarta, satu di Singapura. Keduanya memakai tepat 1 kWh.",
+    "guessQuestion": "Mana yang menghasilkan emisi listrik lebih tinggi?",
+    "average": "Rata-rata 2024",
+    "source": "Google Cloud, data region 2024",
+    "flipTitle": "Balikkan urutannya",
+    "flipLead": "Kurangi listrik di Jakarta sampai emisinya lebih rendah daripada Singapura.",
+    "emissions": "Emisi listrik",
+    "jakartaUse": "Listrik di Jakarta",
+    "flipped": "Urutannya berbalik mulai 0,6 kWh. Lokasi penting, dan jumlah listrik juga penting.",
+    "ruleTitle": "Dari listrik ke emisi",
+    "rule": "emisi listrik = jumlah listrik × faktor jaringan",
+    "factorUnit": "Faktor jaringan dalam g CO₂e per kWh, rata-rata tahun 2024.",
+    "factorMeaning": "Faktor jaringan menunjukkan rata-rata emisi untuk setiap kWh. Nilainya bergantung pada pembangkit yang memasok listrik, misalnya batu bara, gas, atau energi terbarukan.",
+    "factorLimits": "Angka ini tidak menunjukkan emisi pada jam tertentu, listrik yang dibeli penyedia lewat kontrak, atau emisi dari pembuatan server.",
+    "studioTitle": "Haruskah studio ini pindah?",
+    "exact": "Tepat. Sedikit saja di atas ini, emisinya sudah melampaui Singapura.",
+    "over": "Emisi Jakarta masih lebih tinggi. Kurangi listriknya.",
+    "under": "Emisinya memang tidak naik, tetapi studio masih bisa memakai lebih banyak listrik.",
+    "reportQuestion": "Kalimat mana yang boleh masuk laporan?",
+    "endLead": "Saat membandingkan emisi AI di dua tempat, periksa:",
+    "points": {
+      "1": "jumlah listrik di masing-masing tempat,",
+      "2": "faktor jaringan beserta tahunnya,",
+      "3": "bagian emisi yang belum dihitung."
+    }
+  },
+  "threeNumbers": {
+    "guesses": {
+      "1": {
+        "text": "0,047 Wh, dari pengujian model terbuka"
+      },
+      "2": {
+        "text": "0,24 Wh, dari Google"
+      },
+      "3": {
+        "text": "0,423 Wh, dari peneliti di luar OpenAI"
+      },
+      "4": {
+        "text": "Ketiganya bisa benar"
+      }
+    },
+    "reasons": {
+      "1": {
+        "text": "Dua dari tiga sumber pasti salah hitung.",
+        "feedback": "Angka yang berbeda belum berarti salah. Lihat lagi model dan bagian yang dihitung setiap sumber."
+      },
+      "2": {
+        "text": "Model, permintaan, dan bagian yang dihitung tidak sama.",
+        "feedback": "Tepat. Ketiganya menjawab pertanyaan yang berbeda, jadi tidak bisa dipakai untuk memilih AI paling hemat."
+      },
+      "3": {
+        "text": "Angka terkecil berasal dari AI yang paling hemat.",
+        "feedback": "Belum tentu. Google memasukkan server menganggur dan pendinginan, sedangkan cakupan sumber lain berbeda."
+      }
+    },
+    "yourGuess": "Pilihanmu tadi: <b>{guess}</b>.",
+    "iea": ": seluruh pusat data dunia memakai sekitar 485 TWh pada 2025. Proyeksi untuk 2030 sekitar 950 TWh.",
+    "guessTitle": "Satu prompt, tiga angka",
+    "guessLead": "Tiga sumber melaporkan energi untuk satu permintaan teks. Angkanya berbeda sampai sembilan kali lipat.",
+    "guessQuestion": "Mana yang benar?",
+    "originTitle": "Dari mana setiap angka?",
+    "originLead": "Baca catatannya, lalu pilih cara setiap angka diperoleh.",
+    "choose": "Pilih caranya",
+    "match": "Cocok dengan catatannya.",
+    "noMatch": "Siapa yang menghitung, dan apakah mereka bisa melihat servernya?",
+    "whyTitle": "Mengapa hasilnya berbeda?",
+    "perRequest": "Energi per permintaan teks",
+    "whyQuestion": "Penjelasan mana yang paling masuk akal?",
+    "postTitle": "Perbaiki unggahan viral",
+    "post": "“AI sudah memakai 950 TWh listrik pada 2030, menurut banyak orang.”",
+    "fixed": "Tepat. Cakupan, status, dan sumber angkanya sekarang jelas.",
+    "endLead": "Tiga pertanyaan untuk setiap angka tentang AI:",
+    "points": {
+      "1": "Apa saja yang dihitung?",
+      "2": "Diukur, diperkirakan, atau diproyeksikan?",
+      "3": "Siapa sumbernya, dan tahun berapa?"
+    },
+    "methodFor": "Cara memperoleh angka {source}",
+    "sentence": "“{who} {status} sekitar 950 TWh listrik pada 2030, {source}.”",
+    "methods": {
+      "lab": "Diukur di server peneliti",
+      "provider": "Dilaporkan penyedia layanan",
+      "outside": "Diperkirakan dari luar"
+    },
+    "reports": {
+      "luccioni": {
+        "name": "Luccioni dkk. 2024",
+        "note": "Peneliti menjalankan sejumlah model terbuka dan mencatat energinya selama menulis teks."
+      },
+      "google": {
+        "name": "Google 2025",
+        "note": "Google menghitung nilai tengah permintaan teks di Gemini Apps, termasuk server menganggur dan pendinginan."
+      },
+      "jegham": {
+        "name": "Jegham dkk. 2025",
+        "note": "Peneliti mengamati kecepatan GPT-4o, lalu menghitung energi dari perangkat yang diduga dipakai."
+      }
+    },
+    "slots": {
+      "who": {
+        "label": "Siapa yang memakai listrik?",
+        "options": {
+          "1": "AI",
+          "2": "Seluruh pusat data dunia",
+          "3": "Chatbot"
+        },
+        "hint": "Angka IEA mencakup semua pusat data, termasuk layanan selain AI."
+      },
+      "status": {
+        "label": "Apa status angkanya?",
+        "options": {
+          "1": "sudah memakai",
+          "2": "diukur memakai",
+          "3": "diproyeksikan memakai"
+        },
+        "hint": "Tahun 2030 belum terjadi. Angka itu proyeksi, bukan hasil pengukuran."
+      },
+      "source": {
+        "label": "Apa sumbernya?",
+        "options": {
+          "1": "menurut banyak orang",
+          "2": "menurut IEA",
+          "3": "menurut perusahaan AI"
+        },
+        "hint": "Lihat nama lembaga pada catatan sumber."
+      }
+    }
+  },
+  "modelSize": {
+    "guesses": {
+      "1": {
+        "text": "GPT-4o"
+      },
+      "2": {
+        "text": "GPT-4o mini"
+      },
+      "3": {
+        "text": "Keduanya sama"
+      }
+    },
+    "conclusions": {
+      "1": {
+        "text": "GPT-4o mini pasti lebih boros.",
+        "feedback": "Lihat ujung kedua rentang. Ada nilai yang bisa dimiliki keduanya, jadi kata “pasti” terlalu kuat."
+      },
+      "2": {
+        "text": "Rata-rata mini lebih tinggi, tetapi rentangnya bertumpuk.",
+        "feedback": "Tepat. Selisihnya ada, tetapi data ini belum cukup untuk memastikan mana yang lebih boros."
+      },
+      "3": {
+        "text": "Keduanya memakai energi yang sama.",
+        "feedback": "Rentang yang bertumpuk tidak berarti sama. Rata-ratanya tetap berbeda."
+      }
+    },
+    "rewrites": {
+      "1": {
+        "text": "“DeepSeek-R1 memakai 7 Wh, bukan 29 Wh.”",
+        "feedback": "Ini hanya menukar satu angka dengan angka lain. Pembaca tetap tidak tahu di mana model dijalankan."
+      },
+      "2": {
+        "text": "“Azure selalu lebih hemat untuk semua model.”",
+        "feedback": "Kamu baru membandingkan satu model. Data itu belum mendukung kesimpulan untuk semua model."
+      },
+      "3": {
+        "text": "“Untuk prompt panjang, satu studi memperkirakan DeepSeek-R1 memakai 29 Wh di server DeepSeek dan 7 Wh di Azure.”",
+        "feedback": "Tepat. Panjang prompt, tempat menjalankan, dan status estimasinya sekarang jelas."
+      }
+    },
+    "guessRight": "Dugaanmu: <b>{guess}</b>. Rata-rata estimasinya memang lebih tinggi untuk GPT-4o mini.",
+    "fixTask": "Ubah skenario B sampai batas atasnya di bawah {limit} Wh. Modelnya harus tetap DeepSeek-R1.",
+    "guessTitle": "Model kecil, energi kecil?",
+    "guessLead": "GPT-4o mini adalah versi kecil dari GPT-4o. Keduanya mendapat prompt pendek yang sama.",
+    "guessQuestion": "Mana yang diperkirakan memakai energi lebih banyak?",
+    "lengthTitle": "Ubah panjang prompt",
+    "lengthLead": "Apakah urutan kedua batang ikut berubah?",
+    "lengthResult": "Prompt yang lebih panjang menaikkan energi keduanya, dan urutannya tetap sama.",
+    "rangeTitle": "Seberapa yakin angka ini?",
+    "rangeLead": "Tampilkan rentang estimasi, lalu bandingkan ujung-ujungnya.",
+    "rangeQuestion": "Apa yang bisa kamu simpulkan?",
+    "methodTitle": "Dari mana angkanya?",
+    "method": "Peneliti tidak memasang meter di server. Mereka mencatat kecepatan jawaban, menduga perangkat yang dipakai, lalu menghitung energinya.",
+    "rule": "energi = waktu menjawab × daya perangkat × beban fasilitas",
+    "hardware": "GPT-4o mini diduga berjalan di GPU A100, sedangkan GPT-4o di H100 yang lebih baru. Jadi, ukuran model bukan satu-satunya penentu. Perangkat dan kecepatannya ikut berpengaruh.",
+    "source": "Jegham dkk. 2025, How Hungry is AI?",
+    "fixTitle": "Perbaiki unggahan ini",
+    "post": "“DeepSeek-R1 memakai 29 Wh untuk setiap prompt panjang.”",
+    "wrongModel": "Estimasinya berubah karena modelnya berganti menjadi V3. Cari cara tanpa mengganti R1.",
+    "rewriteQuestion": "Unggahan mana yang didukung data?",
+    "endLead": "Saat melihat angka energi AI, cari tiga hal sebelum membagikannya:",
+    "points": {
+      "1": "model dan panjang promptnya,",
+      "2": "tempat model dijalankan,",
+      "3": "apakah angkanya diukur atau diperkirakan."
+    },
+    "guessWrong": "Dugaanmu: <b>{guess}</b>. Rata-rata estimasinya justru lebih tinggi untuk GPT-4o mini."
+  },
+  "tasks": {
+    "image": "Membuat gambar",
+    "caption": "Memberi keterangan gambar",
+    "summary": "Meringkas teks",
+    "text": "Menulis teks",
+    "object": "Menemukan objek di gambar",
+    "image-classification": "Mengelompokkan gambar",
+    "token": "Menandai kata dalam teks",
+    "qa": "Menjawab dari bacaan",
+    "masked": "Melengkapi kata yang kosong",
+    "classification": "Mengelompokkan teks"
+  }
+}

@@ -18,6 +18,20 @@ npm.cmd run preview
 
 Server pengembangan: http://127.0.0.1:5173/. Pratinjau hasil produksi: http://127.0.0.1:4173/. Sumber HTML menggunakan fragmen yang diproses Vite; untuk hosting statis gunakan isi `dist/` setelah build.
 
+### Situs baru (Next.js)
+
+Pengganti situs Vite sedang dibangun di `apps/web` dengan dependensinya sendiri.
+
+```powershell
+cd apps/web
+npm.cmd ci
+npm.cmd run dev
+npm.cmd test
+npm.cmd run build
+```
+
+Buka http://localhost:3000/. Halaman yang belum dipindahkan memakai `src/app/[locale]/[...slug]/page.tsx`. Pengalihan URL lama ada di `src/lib/legacy-redirects.ts`, warna dan ukuran di `src/app/globals.css`, teks di `src/messages/`.
+
 Untuk akun Edukasi di `akses-akun.html`, lihat [konfigurasi Supabase hosted dan Vercel](docs/education/ACCOUNT.md#konfigurasi-dan-verifikasi).
 
 ## Akun dan koneksi Android
