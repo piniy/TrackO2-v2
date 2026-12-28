@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { decades, position } from "../src/features/lab/scale.ts";
 import { parseScenario, scenarioQuery } from "../src/features/lab/scenario.ts";
 import { estimate, models } from "../src/lib/science/footprint.ts";
 
@@ -65,10 +66,26 @@ test("case data matches the Vite site and supports the lessons' answers", async 
   }
 });
 
-test("a returning learner resumes the open lesson, then the first unfinished one", async () => {
-  const { resumeAt } = await import("../src/features/lesson/core-path.ts");
-  assert.equal(resumeAt({ position: "lokasi", completed: ["tugas"] })?.id, "lokasi");
-  assert.equal(resumeAt({ position: "tugas", completed: ["tugas"] })?.id, "prompt");
-  assert.equal(resumeAt({ position: "air", completed: [] })?.id, "tugas");
-  assert.equal(resumeAt({ completed: ["tugas", "prompt", "lokasi", "klaim"] }), undefined);
+test("water figures match Li et al. Table 1 and support the lesson's answers", async () => {
+  const { requestWater } = await import("../src/lib/science/cases.ts");
+  const table = { indonesia: [7.6, 11.992], sweden: [0.36, 27.927], india: [0, 19.704] } as const;
+  for (const place of ["indonesia", "sweden", "india"] as const) {
+    const { cooling, power, total } = requestWater[place];
+    assert.ok(Math.abs(cooling - table[place][0]) < 0.01 && Math.abs(power - table[place][1]) < 0.01, place);
+    near(total, cooling + power);
+  }
+  const { indonesia, sweden, india } = requestWater;
+  assert.ok(indonesia.power > indonesia.cooling);
+  assert.ok(sweden.cooling < indonesia.cooling && sweden.total > indonesia.total, "adding power plants reverses the order");
+  assert.ok(india.cooling === 0 && india.total > indonesia.total);
+});
+
+test("the logarithmic axis fits every task and gives equal ratios equal distances", async () => {
+  const { tasks } = await import("../src/lib/science/cases.ts");
+  const axis = { from: 0.001, to: 10 };
+  assert.equal(decades(axis), 4);
+  const at = (value: number) => position(value, 0, axis);
+  assert.ok(Math.abs(at(0.02) - at(0.002) - 0.25) < 1e-9 && Math.abs(at(2) - at(0.2) - 0.25) < 1e-9);
+  for (const { wh } of tasks) assert.ok(at(wh) > 0 && at(wh) < 1);
+  assert.equal(position(5, 10), 0.5);
 });

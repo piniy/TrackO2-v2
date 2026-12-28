@@ -1,7 +1,9 @@
 "use client";
 
+import { FileText, ImageIcon, ScanText, Tags } from "lucide-react";
 import { useLocale, useMessages, useTranslations } from "next-intl";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { completeLesson } from "@/features/course/use-progress";
 import { Bars } from "@/features/lab/bars";
@@ -14,9 +16,11 @@ import { Question, useQuestion, toOptions } from "../question";
 const total = 6;
 const source = "https://arxiv.org/abs/2311.16863";
 // Shuffled on purpose. The answer is the order by energy.
-const toRank: TaskId[] = ["text", "classification", "image", "caption"];
+const toRank = ["text", "classification", "image", "caption"] as const;
+const taskIcons = { text: FileText, classification: Tags, image: ImageIcon, caption: ScanText };
 const answer = [...toRank].sort((a, b) => taskWh(b) - taskWh(a));
 const limitWh = 30;
+const logAxis = { from: 0.001, to: 10 };
 
 export function TaskTypeLesson() {
   const t = useTranslations("Lesson");
@@ -28,6 +32,7 @@ export function TaskTypeLesson() {
   const [step, setStep] = useState(1);
   const [ranking, setRanking] = useState<TaskId[]>([]);
   const [hideImage, setHideImage] = useState(false);
+  const [log, setLog] = useState(false);
   const conclusion = useQuestion(conclusions);
   const [images, setImages] = useState(20);
   const [texts, setTexts] = useState(200);
@@ -37,7 +42,7 @@ export function TaskTypeLesson() {
 
   const go = (to: number) => () => setStep(to);
   const next = { label: t("next"), onClick: go(step + 1) };
-  const shell = { step, total, onBack: step > 1 ? go(step - 1) : undefined };
+  const shell = { lesson: "tugas" as const, step, total, onBack: step > 1 ? go(step - 1) : undefined };
   const format = (value: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value);
 
   if (step === 1) {
@@ -48,24 +53,29 @@ export function TaskTypeLesson() {
         lead={copy("rankLead")}
         action={{ ...next, disabled: ranking.length < toRank.length }}
       >
-        <ul className="space-y-2">
+        <ul className="grid gap-3">
           {toRank.map((id) => {
+            const Icon = taskIcons[id];
             const place = ranking.indexOf(id) + 1;
             return (
               <li key={id}>
-                <button
+                <Button
+                  variant="outline"
                   type="button"
                   aria-pressed={place > 0}
                   onClick={() =>
-                    setRanking(place ? ranking.filter((item) => item !== id) : [...ranking, id])
+                    setRanking((items) =>
+                      items.includes(id) ? items.filter((item) => item !== id) : [...items, id],
+                    )
                   }
-                  className="flex min-h-14 w-full items-center gap-3 rounded-lg border bg-card px-4 py-3 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:bg-accent"
+                  className="study-rank h-auto min-h-16 w-full justify-start gap-3 px-4 py-3 text-left text-base whitespace-normal"
                 >
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full border font-semibold tabular-nums">
+                  <Icon aria-hidden className="size-5 shrink-0" />
+                  {nameOf(id)}
+                  <span className="ml-auto grid size-8 shrink-0 place-items-center rounded-full border border-primary/40 font-semibold tabular-nums">
                     {place || ""}
                   </span>
-                  {nameOf(id)}
-                </button>
+                </Button>
               </li>
             );
           })}
@@ -88,13 +98,21 @@ export function TaskTypeLesson() {
               <Switch id="hide-image" checked={hideImage} onCheckedChange={setHideImage} />
               <label htmlFor="hide-image">{copy("hide")}</label>
             </div>
+            <div className="flex min-h-11 items-center gap-3">
+              <Switch id="log-scale" checked={log} onCheckedChange={setLog} />
+              <label htmlFor="log-scale">{copy("log")}</label>
+            </div>
             <Bars
               title={copy("average")}
               units={["Wh", "kWh"]}
               values={shown.map((task) => exact(task.wh))}
               names={shown.map((task) => nameOf(task.id))}
               lettered={false}
+              log={log ? logAxis : undefined}
             />
+            <p role="status" className="empty:hidden">
+              {log && copy("logNote")}
+            </p>
             <Evidence kind={copy("measured")} source={copy("source")} href={source} />
           </Panel>
         }
@@ -224,7 +242,6 @@ export function TaskTypeLesson() {
   return (
     <LessonEnd
       {...shell}
-      lesson="tugas"
       lead={copy("endLead")}
       points={Object.values(lessons.taskType.points)}
     />

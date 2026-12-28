@@ -38,6 +38,8 @@
     "dataLead": "Sembunyikan pembuatan gambar untuk melihat perbedaan di antara tugas lainnya.",
     "average": "Energi rata-rata per permintaan",
     "hide": "Sembunyikan pembuatan gambar",
+    "log": "Skala logaritmik",
+    "logNote": "Setiap garis menandai nilai 10 kali lipat. Jarak yang sama berarti rasio yang sama, jadi hitung selisihnya dari angka, bukan dari panjang batang.",
     "measured": "Diukur",
     "source": "Luccioni dkk. 2024, Tabel 2",
     "measuredOrder": "Urutan hasil pengukuran",
@@ -294,6 +296,103 @@
       "3": "apakah angkanya diukur atau diperkirakan."
     },
     "guessWrong": "Dugaanmu: <b>{guess}</b>. Rata-rata estimasinya justru lebih tinggi untuk GPT-4o mini."
+  },
+  "water": {
+    "guesses": {
+      "1": {
+        "text": "Pendinginan di pusat data"
+      },
+      "2": {
+        "text": "Pembangkit listriknya"
+      },
+      "3": {
+        "text": "Kira-kira sama"
+      }
+    },
+    "guessTitle": "Air yang mana?",
+    "guessLead": "Satu permintaan AI diproses di pusat data di Indonesia. Sebagian air menguap saat server didinginkan. Sebagian lagi menguap saat listriknya dibangkitkan.",
+    "guessQuestion": "Mana yang diperkirakan menghabiskan lebih banyak air?",
+    "sortTitle": "Pisahkan jalur airnya",
+    "sortLead": "Di mana setiap air ini dipakai?",
+    "placeFor": "Tempat pemakaian: {item}",
+    "choose": "Pilih tempatnya",
+    "places": {
+      "site": "Di pusat data",
+      "plant": "Di pembangkit listrik",
+      "outside": "Di tempat lain"
+    },
+    "items": {
+      "tower": {
+        "text": "Air menguap di menara yang membuang panas server.",
+        "hint": "Panas server dibuang di lokasi server itu sendiri."
+      },
+      "steam": {
+        "text": "Air menguap saat mendinginkan uap dari turbin batu bara.",
+        "hint": "Turbin itu menghasilkan listrik, jauh sebelum listriknya sampai ke server."
+      },
+      "chip": {
+        "text": "Air murni membilas chip di pabrik sebelum server dirakit.",
+        "hint": "Ini terjadi sebelum server ada. Pelajaran ini tidak menghitungnya."
+      }
+    },
+    "match": "Cocok.",
+    "compareTitle": "Tambahkan air pembangkit",
+    "compareLead": "Swedia terlihat jauh lebih hemat jika hanya pendinginan yang dihitung.",
+    "coolingOnly": "Air pendinginan per permintaan",
+    "bothPaths": "Air pendinginan dan pembangkit per permintaan",
+    "include": "Hitung air pembangkit listrik",
+    "indonesia": "Indonesia",
+    "sweden": "Swedia",
+    "india": "India",
+    "flipped": "Urutannya berbalik. Di Swedia, hampir semua airnya berasal dari pembangkit listrik.",
+    "yourGuess": "Dugaanmu: <b>{guess}</b>. Di Indonesia, perkiraannya {cooling} mL untuk pendinginan dan {power} mL untuk pembangkit.",
+    "estimated": "Diperkirakan",
+    "source": "Li dkk. 2025, Tabel 1",
+    "projection": "Permintaan sedang ke GPT-3. Angka pendinginan Indonesia adalah proyeksi untuk pusat data yang masih dibangun pada 2023.",
+    "ruleTitle": "Dua jalur, satu total",
+    "rule": "total air = air pendinginan + air pembangkit listrik",
+    "consumption": "Angka ini menghitung air yang dikonsumsi, terutama yang menguap. Air yang dikembalikan ke sumbernya tidak termasuk.",
+    "factors": "Air pendinginan bergantung pada sistem pendingin dan cuaca. Air pembangkit bergantung pada jumlah listrik dan jenis pembangkitnya.",
+    "limits": "Pembuatan chip dan pelatihan model belum dihitung. Angka GPT-3 ini juga tidak berlaku untuk semua layanan AI.",
+    "adTitle": "Periksa iklan “tanpa air”",
+    "adLead": "Sebuah iklan untuk pusat data di India berbunyi: “AI kami tidak memakai air sama sekali.”",
+    "adCase": "Iklan ini contoh buatan. Angkanya proyeksi untuk pusat data yang masih dibangun pada 2023.",
+    "adQuestion": "Perbaikan mana yang didukung data?",
+    "ads": {
+      "1": {
+        "text": "“Pendinginannya diproyeksikan tanpa air, tetapi pembangkit listriknya tetap memakai air.”",
+        "feedback": "Tepat. Dengan air pembangkit, totalnya sekitar {india} mL per permintaan, hampir sama dengan Indonesia ({indonesia} mL)."
+      },
+      "2": {
+        "text": "“Angka 0 mL pasti salah karena server harus didinginkan dengan air.”",
+        "feedback": "Server bisa didinginkan tanpa menguapkan air. Masalahnya ada pada bagian yang tidak disebut iklan."
+      },
+      "3": {
+        "text": "“Pusat data ini paling hemat air karena angkanya 0 mL.”",
+        "feedback": "Angka 0 mL hanya mencakup pendinginan. Air dari jalur lain belum terlihat."
+      }
+    },
+    "missingQuestion": "Perusahaan lain melaporkan air pendinginan 2 mL per permintaan. Data air pembangkitnya tidak ada. Berapa totalnya?",
+    "missing": {
+      "1": {
+        "text": "2 mL, karena air pembangkit yang tidak dilaporkan berarti nol.",
+        "feedback": "Data yang tidak ada bukan nol. Listriknya tetap dibangkitkan di suatu tempat."
+      },
+      "2": {
+        "text": "Sekitar 14 mL, dengan memakai angka pembangkit Indonesia.",
+        "feedback": "Lokasi dan jumlah listriknya belum diketahui, jadi angka Indonesia belum tentu cocok."
+      },
+      "3": {
+        "text": "Belum diketahui. Yang diketahui baru 2 mL untuk pendinginan.",
+        "feedback": "Tepat. Sebutkan bagian yang diketahui dan bagian yang datanya belum ada."
+      }
+    },
+    "endLead": "Saat membaca angka air untuk AI, periksa:",
+    "points": {
+      "1": "apakah air pembangkit listrik ikut dihitung,",
+      "2": "apakah angkanya perkiraan atau proyeksi,",
+      "3": "bagian mana yang datanya belum ada."
+    }
   },
   "tasks": {
     "image": "Membuat gambar",

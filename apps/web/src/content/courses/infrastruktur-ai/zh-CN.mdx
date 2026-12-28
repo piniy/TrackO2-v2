@@ -1,0 +1,133 @@
+<Chapter id="perjalanan">
+
+校园广播站把鸟鸣录音发送到云端 AI 服务。设备通过网络上传音频，服务器运行模型预测物种，再把结果发回设备。
+
+<Check prompt="服务器已经收到录音。这个例子中的推理在哪里进行？" options={["麦克风","AI 服务的服务器","网线"]} correct={1} success="服务器负责运行模型。其他应用也可以直接在设备上运行模型。" retry="区分录音、传输和计算。" />
+
+<Reading title="阅读文章 · 屏幕背后的电力">
+
+数据中心容纳服务器、存储设备、网络和辅助设备。国际能源署（IEA）的《Energy and AI》报告指出，服务器和冷却系统都是这类设施用电需求的一部分。
+
+数据中心的能源需求因设备、效率和运行的服务而异。整个数据中心的数据不能直接当作 AI 的数据。
+
+阅读用电需求预测时，请查看年份和情景。预测是基于假设的估算，并不是对未来的确定测量。
+
+**区分 AI 数据、数据中心数据和能源预测。**
+
+</Reading>
+
+<Reading title="机构报告 · Energy and AI — Energy demand from AI">
+
+International Energy Agency (IEA) · 2025
+
+说明数据中心服务器、网络、存储和冷却的用电需求，以及能源需求情景。
+
+数据中心的数字涵盖多种数字服务，不只是 AI。预测还取决于情景和假设。
+
+[查看原文](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai)
+
+</Reading>
+
+</Chapter>
+
+<Chapter id="pusat-data">
+
+声音识别服务需要供电、服务器、网络和冷却系统协同运行。查看这个设施的组成部分和流向。
+
+<Example name="dataCenter" />
+
+负载为 25% 时，示例设施需要 56 kW。把负载提高到 75%。为什么总功率的增幅大于计算功率的增幅？数字仅作示例。计算功率 = 20 + 0.8 × 负载（%），冷却功率为计算功率的 20%，其他设备为 8 kW。
+
+<Experiment name="load" />
+
+[Google Cloud Tech · 数据中心的冷却，从 01:51 开始（英语）](https://www.youtube.com/watch?v=9IZ4qPAL-vA&t=111s)
+
+学校需要一个可以远程访问的 AI 实验室。为每个系统匹配功能，再根据证据诊断故障。
+
+<Example name="incident" />
+
+</Chapter>
+
+<Chapter id="prosesor">
+
+有 12 段可独立处理的录音。通用 CPU 能处理多种指令，GPU 适合并行执行大量相似操作。两者都能并行工作。
+
+本模拟中每个通道每轮处理一段录音，每行代表一轮。忽略传输时间和录音长短差异。
+
+<Experiment name="parallel" />
+
+<Check prompt="为什么五个通道仍需三轮？" options={["必须重复处理全部录音。","GPU 只有五个核心。","两轮只能处理十段录音。"]} correct={2} success="还剩两段。仅凭轮数无法确定耗电量。" retry="设为五个通道，数一数前两行。" />
+
+</Chapter>
+
+<Chapter id="daya">
+
+示例服务器的平均功率为 500 瓦。功率表示消耗能量的速率。平均功率乘以小时数得到瓦时。
+
+<Experiment name="energy" />
+
+<Check prompt="另一台服务器平均功率为 300 W，运行 30 分钟。耗电量是多少？" options={["150 Wh","300 Wh","9 000 Wh"]} correct={0} success="半小时 × 300 W = 150 Wh，即 0.15 kWh。这里只计算服务器。" retry="先将分钟数除以 60。" />
+
+</Chapter>
+
+<Chapter id="panas">
+
+芯片工作时，大部分电能最终转化为热。假设机房持续接收 4 kW 热量。调整散热功率。模型忽略其他热传递，不预测温度。
+
+<Experiment name="heat" />
+
+<Check prompt="若以 3 kW 的功率散热一小时，储存的能量增加多少？" options={["7 kWh","1 kWh","3 kWh"]} correct={1} success="功率差 1 kW，持续一小时增加 1 kWh。" retry="用输入功率减去输出功率。" />
+
+</Chapter>
+
+<Chapter id="pendingin">
+
+机架排出的热空气经过换热器。在谷歌的一种设计中，热量传给管道中的水，再通过冷却塔排出。一部分水蒸发，其余水循环使用。不同设施的设计会有差异。
+
+<Check prompt="选择两个有依据的结论。" options={["热量从空气传给水。","管道中的水一次就全部消耗。","仅凭循环水量无法得知蒸发量。"]} correct={[0,2]} success="估算耗水量时要了解系统中损失的水量。" retry="分别追踪回流水和蒸发的水。" />
+
+[Google · How does Google design its data centers? (EN)](https://datacenters.google/discovering-data-centers/how-does-google-design-its-data-centers/)
+
+<Reading title="阅读文章 · AI 为什么与水有关？">
+
+AI 的环境足迹也包括水。Li 等人的研究讨论了运行 AI 基础设施时的用水，包括冷却用水以及与发电的关系。
+
+注意区分取水量（water withdrawal）和耗水量（water consumption）。从水源取走的水不一定全部被消耗，一部分可能会回到水源。把两者混为一谈会产生误导。
+
+用水效率会随地点、时间和运行条件变化。研究中的系数只适用于其设定的模型、请求长度和核算范围，不能作为所有提示词的固定换算值。
+
+**水足迹取决于具体情境，不只取决于提示词的数量。**
+
+</Reading>
+
+<Reading title="研究论文 · A Water Efficiency Dataset for African Data Centers">
+
+N. Shumba, O. Tshekiso, P. Li, G. Fanti & S. Ren · 2024 / 2026 修订
+
+利用地点数据和能耗假设，对用水效率以及 GPT-4 和 Llama-3-70B 的历史推理示例进行建模。
+
+推理假设来自 2024 年，2026 年的修订更正了 WUE 的处理方式。这些情景不是全球平均值，也不代表当前性能。GPT-4 采用了对专有模型的假设，研究未涵盖 GPT-4o。
+
+[查看原文](https://arxiv.org/html/2412.03716v3)
+
+</Reading>
+
+</Chapter>
+
+<Chapter id="perangkat">
+
+制造服务器需要材料和能源。假设生产新机增加 200 kg CO₂e，完成相同工作时每年可减少 50 kg CO₂e 运行排放。比较立即更换和继续使用旧机，忽略运输及报废。
+
+<Experiment name="lifetime" />
+
+<Check prompt="第四年末的比较结果是什么？" options={["新服务器没有排放。","旧服务器一定损坏。","累计排放差为零。"]} correct={2} success="四年的减排抵消生产排放。实际决策还应考虑维修和电子废弃物。" retry="比较 4 × 50 与 200。" />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+学校声音实验室用六个通道处理 24 段独立录音，每个通道每轮处理一段。服务器平均功率 600 W，运行 20 分钟。本地处理完成，但网络中断。冷却功率未知。
+
+<Check prompt="选出所有正确的技术记录。" options={["处理需要四轮。","整个设施耗电恰好 200 Wh。","服务器耗电 200 Wh。","重新计算前先检查网络连接。"]} correct={[0,2,3]} success="24 ÷ 6 = 4 轮。600 W × ⅓ 小时 = 200 Wh。服务器、冷却和网络需分开核算。" retry="检查每轮容量、时长和测量范围。哪个部分中断了？" />
+
+</Chapter>

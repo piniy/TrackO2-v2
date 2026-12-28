@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
+import { StudyHeading } from "@/features/course/study-heading";
 import { LabPage } from "@/features/lab/lab-page";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,9 +13,10 @@ export default async function Page() {
   const t = await getTranslations("Lab");
 
   return (
-    <div className="mx-auto max-w-2xl">
-      <h1 className="text-heading font-bold tracking-tight">{t("title")}</h1>
-      <p className="mt-3 mb-8 text-muted-foreground">{t("intro")}</p>
+    <div className="study-lab mx-auto -mt-6 max-w-3xl" data-topic="lab">
+      <StudyHeading title={t("title")} image="/images/home/earth.webp">
+        {t("intro")}
+      </StudyHeading>
       <Suspense>
         <LabPage />
       </Suspense>

@@ -58,7 +58,7 @@ Existing learning and campaign sections
 
 ### Task 3: Validate the full transition
 
-**Files:** `tests/journey.test.js`, `docs/verification-2026-10-25.md`, `README.md`.
+**Files:** `tests/journey.test.js`, `docs/verification/verification-2026-10-25.md`, `README.md`.
 
 - [x] Verify progress at the first and last stage, all chapter boundaries, and overscroll clamping with Node tests.
 - [x] Run the complete unit tests and production build.

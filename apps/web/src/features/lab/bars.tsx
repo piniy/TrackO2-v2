@@ -1,7 +1,9 @@
 "use client";
 
+import { Check } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import type { Range } from "@/lib/science/footprint";
+import { decades, position, type LogAxis } from "./scale";
 
 const letters = ["A", "B"];
 const fills = ["bg-series-a", "bg-series-b"];
@@ -12,15 +14,20 @@ export function Bars({
   units,
   values,
   names,
+  selected,
   range = false,
   lettered = values.length > 1,
+  log,
 }: {
   title: string;
   units: [small: string, large: string];
   values: (Range | null)[];
   names: string[];
+  selected?: number;
   range?: boolean;
   lettered?: boolean;
+  /** Draws a line at every power of ten. Bars start at zero without it. */
+  log?: LogAxis;
 }) {
   const t = useTranslations("Lab");
   const locale = useLocale();
@@ -33,27 +40,36 @@ export function Bars({
     maximumSignificantDigits: 3,
   });
   const format = (value: number) => digits.format(large ? value / 1000 : value);
-  const width = (value: number) => `${(value / max) * 100}%`;
+  const width = (value: number) => `${position(value, max, log) * 100}%`;
 
   return (
     <section aria-label={title}>
       <h3 className="font-semibold">{title}</h3>
       <ul className="mt-3 space-y-4">
         {values.map((value, index) => (
-          <li key={index}>
-            <div className="flex items-baseline justify-between gap-3">
+          <li key={index} aria-current={selected === index ? "true" : undefined}>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <span>
                 {lettered && <b className="mr-2">{letters[index]}</b>}
                 {names[index]}
+                {selected === index && <Check className="ml-1 inline size-4" aria-hidden />}
               </span>
-              <span className="text-right font-semibold whitespace-nowrap tabular-nums">
+              <span className="font-semibold tabular-nums">
                 {value ? `${format(value.mean)} ${unit}` : t("unknown")}
               </span>
             </div>
-            <div className="relative mt-1.5 h-6 border-l-2 border-foreground/30" aria-hidden="true">
+            <div className="relative mt-1.5 h-5 rounded-r-lg border-l-2 border-foreground/30 bg-primary/5" aria-hidden="true">
+              {log &&
+                Array.from({ length: decades(log) }, (_, line) => (
+                  <span
+                    key={line}
+                    className="absolute inset-y-0 z-10 w-px bg-foreground/40"
+                    style={{ left: `${((line + 1) / decades(log)) * 100}%` }}
+                  />
+                ))}
               {value && (
                 <div
-                  className={`h-full rounded-r-sm transition-[width] duration-300 motion-reduce:transition-none ${fills[lettered ? index : 0]}`}
+                  className={`h-full rounded-r-lg transition-[width] duration-300 motion-reduce:transition-none ${fills[lettered ? index : 0]}`}
                   style={{ width: width(value.mean) }}
                 />
               )}

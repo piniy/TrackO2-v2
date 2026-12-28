@@ -1,32 +1,153 @@
 {
-  "Metadata": { "description": "Pelajari jejak lingkungan AI dan hitung perkiraan energi, emisi, serta airnya." },
-  "Nav": {
-    "main": "Navigasi utama", "menu": "Menu", "close": "Tutup menu", "skip": "Langsung ke konten",
-    "home": "Beranda", "learn": "Belajar", "calculator": "CarbsCulator", "games": "Game", "references": "Referensi", "team": "Tim",
-    "profile": "Profil", "signIn": "Masuk", "language": "Bahasa"
+  "Metadata": {
+    "description": "Pelajari jejak lingkungan AI dan hitung perkiraan energi, emisi, serta airnya."
   },
-  "Footer": { "about": "Edukasi jejak lingkungan AI", "explore": "Jelajahi", "map": "Buka di Google Maps", "newTab": "(tab baru)" },
+  "Nav": {
+    "main": "Navigasi utama",
+    "menu": "Menu",
+    "close": "Tutup menu",
+    "skip": "Langsung ke konten",
+    "home": "Beranda",
+    "learn": "Belajar",
+    "calculator": "CarbsCulator",
+    "games": "Game",
+    "references": "Referensi",
+    "team": "Tim",
+    "profile": "Profil",
+    "signIn": "Masuk",
+    "language": "Bahasa"
+  },
+  "Footer": {
+    "about": "Edukasi jejak lingkungan AI",
+    "explore": "Jelajahi",
+    "map": "Buka di Google Maps",
+    "newTab": "(tab baru)"
+  },
   "Home": {
     "title": "AI juga punya jejak karbon?",
     "intro": "Setiap jawaban AI diproses di pusat data yang memakai listrik. Pelajari kaitannya dengan energi, air, dan emisi.",
-    "learn": "Mulai belajar", "calculate": "Hitung jejakmu"
+    "learn": "Mulai belajar",
+    "shortCalculate": "Hitung jejak",
+    "calculate": "Hitung jejakmu"
   },
-  "Course": { "back": "Kembali ke katalog", "chapters": "Daftar bab", "close": "Tutup daftar bab", "next": "Berikutnya", "done": "selesai", "unsaved": "Browser menolak penyimpanan. Progres hilang saat halaman ditutup.", "start": "Mulai", "resume": "Lanjutkan", "review": "Buka lagi", "complete": "Selesai", "pending": "Sedang dipindahkan", "listen": "Dengarkan", "stop": "Berhenti", "noVoice": "Suara untuk bahasa ini tidak tersedia di perangkatmu.", "newTab": "(tab baru)" },
-  "Pages": { "profil": "Profil", "belajar": "Belajar", "kalkulator": "CarbsCulator", "game": "Game", "referensi": "Referensi", "masuk": "Masuk", "akun": "Akun" },
-  "References": { "limit": "Batas" },
+  "Course": {
+    "back": "Kembali ke katalog",
+    "chapters": "Daftar bab",
+    "close": "Tutup daftar bab",
+    "next": "Berikutnya",
+    "done": "selesai",
+    "unsaved": "Browser menolak penyimpanan. Progres hilang saat halaman ditutup.",
+    "start": "Mulai",
+    "resume": "Lanjutkan",
+    "review": "Buka lagi",
+    "complete": "Selesai",
+    "listen": "Dengarkan",
+    "stop": "Berhenti",
+    "noVoice": "Suara untuk bahasa ini tidak tersedia di perangkatmu.",
+    "newTab": "(tab baru)",
+    "play": "Putar video"
+  },
+  "Pages": {
+    "profil": "Profil",
+    "belajar": "Belajar",
+    "kalkulator": "CarbsCulator",
+    "game": "Game",
+    "referensi": "Referensi",
+    "masuk": "Masuk",
+    "akun": "Akun"
+  },
+  "References": {
+    "limit": "Batas"
+  },
   "Team": {
     "title": "Tim TraCkO₂",
     "why": "Kami siswa SMA Negeri 2 Semarang. Materi jejak karbon yang kami temui kebanyakan membahas transportasi dan sampah, jadi kami membuat TraCkO₂ untuk membahas jejak pemakaian AI.",
-    "programmer": "Programmer",
-    "web": "Pengembang web",
+    "development": "Programmer dan pengembang web",
+    "more": "Kenali tim",
+    "watch": "Video tim",
     "creative": "Desain kreatif",
-    "research": "Riset",
+    "research": "Peneliti",
     "video": "Video TraCkO₂"
   },
-  "Pending": { "body": "Halaman ini sedang dipindahkan ke situs baru." },
+  "Pending": {
+    "body": "Halaman ini sedang dipindahkan ke situs baru."
+  },
+  "Account": {
+    "title": {
+      "login": "Masuk",
+      "register": "Buat akun",
+      "forgot": "Lupa kata sandi?",
+      "reset": "Atur ulang kata sandi"
+    },
+    "submit": {
+      "login": "Masuk",
+      "register": "Buat akun",
+      "forgot": "Kirim tautan pemulihan",
+      "reset": "Simpan kata sandi"
+    },
+    "email": "Email",
+    "password": "Kata sandi",
+    "newPassword": "Kata sandi baru",
+    "again": "Ulangi kata sandi",
+    "minimum": "Minimal 8 karakter",
+    "show": "Tampilkan kata sandi",
+    "hide": "Sembunyikan kata sandi",
+    "forgot": "Lupa kata sandi?",
+    "noAccount": "Belum punya akun?",
+    "hasAccount": "Sudah punya akun?",
+    "register": "Daftar",
+    "back": "Kembali ke halaman masuk",
+    "busy": "Menghubungkan…",
+    "notice": {
+      "confirm": "Periksa email dan buka tautan konfirmasi di browser ini.",
+      "sent": "Jika akun tersedia, buka tautan di email pada browser ini.",
+      "updated": "Kata sandi diperbarui. Silakan masuk."
+    },
+    "error": {
+      "wrong": "Email atau kata sandi salah.",
+      "unconfirmed": "Periksa email dan buka tautan konfirmasi di browser ini.",
+      "samePassword": "Gunakan kata sandi yang berbeda.",
+      "weakPassword": "Pilih kata sandi yang lebih kuat.",
+      "tooMany": "Terlalu banyak permintaan. Coba lagi nanti.",
+      "failed": "Permintaan gagal. Coba lagi nanti.",
+      "mismatch": "Kata sandi belum sama.",
+      "badLink": "Tautan tidak berlaku. Minta tautan baru di browser ini.",
+      "unavailable": "Layanan akun belum tersedia. Coba lagi nanti."
+    }
+  },
+  "Profile": {
+    "signIn": "Masuk untuk mengubah profil",
+    "signOut": "Keluar",
+    "guest": "Pelajar",
+    "edit": "Ubah profil",
+    "change": "Ganti foto profil",
+    "name": "Nama",
+    "picture": "Gambar",
+    "photo": "Fotomu",
+    "upload": "Unggah foto",
+    "private": "Nama dan fotomu hanya tersimpan di browser ini.",
+    "failed": "Berkas ini tidak bisa dibuka. Coba JPG atau PNG.",
+    "cancel": "Batal",
+    "save": "Simpan",
+    "unsaved": "Browser menolak penyimpanan. Profilmu hilang saat halaman ditutup.",
+    "level": "Level {level}",
+    "toNext": "{xp} XP lagi ke level {level}",
+    "rule": "{xp} XP. {lesson} per pelajaran, {badge} per badge.",
+    "lessons": "Pelajaran",
+    "courses": "Course",
+    "badges": "Badge",
+    "presets": {
+      "earth": "Bumi",
+      "sprout": "Tunas",
+      "water": "Tetes air",
+      "brain": "Otak",
+      "bulb": "Lampu",
+      "search": "Kaca pembesar",
+      "electricity": "Petir"
+    }
+  },
   "Badges": {
-    "count": "{done} dari {total} badge",
-    "local": "Badge tersimpan di browser ini.",
+    "local": "Profil dan badge tersimpan di browser ini.",
     "course": "Course",
     "skill": "Kemampuan",
     "path": "Proyek akhir",
@@ -40,19 +161,19 @@
     "next": "Badge berikutnya",
     "profile": "Lihat di profil"
   },
-  "NotFound": { "title": "Halaman tidak ditemukan", "home": "Kembali ke beranda" },
+  "NotFound": {
+    "title": "Halaman tidak ditemukan",
+    "home": "Kembali ke beranda"
+  },
   "Core": {
     "guess": "Membuat satu gambar dengan AI rata-rata memakai energi sebanyak menulis berapa teks?",
     "few": "Sekitar 2 teks",
     "some": "Sekitar 10 teks",
     "many": "Sekitar 60 teks",
-    "answer": "<b>Sekitar 62 teks</b>, pada model yang diuji <source>Luccioni dkk. 2024</source>. Apakah angka itu berlaku untuk setiap gambar?",
-    "find": "Cari tahu",
-    "resume": "Lanjutkan",
-    "finished": "Semua pelajaran inti selesai",
+    "answer": "<b>Sekitar 62 teks</b>, pada model yang diuji <source>Luccioni dkk. 2024</source>. Bagian 1 sampai 3 menjelaskan sebabnya.",
     "lab": "Buka Lab Jejak",
-    "done": "Selesai",
-    "more": "Pendalaman"
+    "begin": "Mulai dari bagian 1",
+    "lessons": "{count} pelajaran"
   },
   "Lesson": {
     "exit": "Keluar dari pelajaran",
@@ -62,7 +183,8 @@
     "progress": "Langkah {step} dari {total}",
     "finished": "Pelajaran selesai",
     "nextLesson": "Lanjut: {title}",
-    "openLab": "Buka Lab Jejak"
+    "openLab": "Buka Lab Jejak",
+    "course": "Lanjutkan course"
   },
   "Lab": {
     "title": "Lab Jejak",

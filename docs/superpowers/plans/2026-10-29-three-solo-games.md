@@ -37,7 +37,7 @@ Files: `src/features/game.js`, `game.html`, `src/styles/game.css`, `tests/game-f
 
 ### Task 3: Integration and verification
 
-Files: `index.html`, `edukasi.html`, `README.md`, `docs/game-revamp-2026-10-29.md`.
+Files: `index.html`, `edukasi.html`, `README.md`, `docs/games/game-revamp-2026-10-29.md`.
 
 - [x] Update invitation copy and README while retaining existing links and preview styling.
 - [x] Run `npm.cmd test`, `npm.cmd run build`, `git diff --check`; baseline is 54 passing tests and successful build.

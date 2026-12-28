@@ -40,7 +40,7 @@
 
 ### Task 3: Verification and handoff
 
-**Files:** Update `README.md`; create `docs/verification-bilingual-2026-10-25.md`.
+**Files:** Update `README.md`; create `docs/verification/verification-bilingual-2026-10-25.md`.
 
 - [x] Run `npm.cmd test` and `npm.cmd run build`; expect all domain, story, and localization tests to pass and all six routes to build.
 - [x] Browser-check all routes in both languages, reload and cross-page persistence, state-preserving switching in calculator/game, English search, keyboard controls, and blocked localStorage.

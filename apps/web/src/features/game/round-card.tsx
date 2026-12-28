@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+
 import { useLocale, useTranslations } from "next-intl";
 import { cn } from "cn";
 import { Bars } from "@/features/lab/bars";
@@ -22,9 +24,7 @@ export function useOptionTexts() {
   const t = useTranslations("Game");
   const { water } = useAmounts();
   return (round: Round) =>
-    round.game === "energy"
-      ? [t(`rounds.${round.id}.a`), t(`rounds.${round.id}.b`)]
-      : round.options.map(water);
+    round.game === "energy" ? [t(`rounds.${round.id}.a`), t(`rounds.${round.id}.b`)] : round.options.map(water);
 }
 
 export function useQuestionText() {
@@ -40,7 +40,9 @@ export function RoundCard({
   round,
   picked,
   onPick,
+  illustrations,
 }: {
+  illustrations?: readonly React.ReactNode[];
   round: Round;
   picked: number | null;
   onPick: (option: number) => void;
@@ -55,7 +57,8 @@ export function RoundCard({
     <div>
       <div className={cn("grid gap-3", round.game === "energy" ? "sm:grid-cols-2" : "grid-cols-3")}>
         {texts.map((text, index) => (
-          <button
+          <Button
+            variant="outline"
             key={text}
             type="button"
             // Stays focusable after answering, so keyboard users keep their place.
@@ -63,7 +66,7 @@ export function RoundCard({
             aria-pressed={picked === index}
             onClick={() => !done && onPick(index)}
             className={cn(
-              "flex min-h-24 flex-col items-center justify-center gap-3 rounded-xl border-2 bg-card p-4 text-center font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+              "flex h-auto min-h-24 whitespace-normal flex-col items-center justify-center gap-3 rounded-xl border-2 bg-card p-4 text-center font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
               !done && "hover:border-primary hover:bg-accent",
               done && "cursor-default",
               done && index === answer && "border-primary bg-accent",
@@ -72,13 +75,14 @@ export function RoundCard({
             )}
           >
             {round.game === "water" && <Bottle fill={Math.min(1, round.options[index] / 500)} />}
+            {illustrations?.[index]}
             {text}
             {round.game === "water" && round.options[index] > 500 && (
               <span className="text-sm font-normal text-muted-foreground">
                 {t("bottles", { count: number(round.options[index] / 500) })}
               </span>
             )}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -105,15 +109,11 @@ export function RoundCard({
             names={round.game === "energy" ? texts : [t("cooling"), t("supply")]}
             lettered={false}
           />
-          <p className="text-sm text-muted-foreground">
-            {t(round.game === "energy" ? "energyLimits" : "waterLimits")}
-          </p>
+          <p className="text-sm text-muted-foreground">{t(round.game === "energy" ? "energyLimits" : "waterLimits")}</p>
           <Evidence
             kind={t(round.game === "energy" ? "measured" : "estimated")}
             source={t(round.game === "energy" ? "energySource" : "waterSource")}
-            href={
-              round.game === "energy" ? "https://arxiv.org/abs/2311.16863" : "https://arxiv.org/abs/2304.03271"
-            }
+            href={round.game === "energy" ? "https://arxiv.org/abs/2311.16863" : "https://arxiv.org/abs/2304.03271"}
           />
         </div>
       )}

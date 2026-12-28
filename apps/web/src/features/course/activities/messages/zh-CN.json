@@ -4,23 +4,9 @@
     "undo": "撤销",
     "solved": "成功！",
     "inferences": "推理次数",
-    "train": "训练模型"
-  },
-  "send": {
-    "route": "设备 → 网络 → 服务器 → 设备",
-    "request": "编辑 · 为60张照片中被标记的18张写一个标题。",
-    "send": "发送",
-    "edit": "本地编辑",
-    "redo": "重新生成",
-    "count": "{count} 次推理",
-    "draft": "初稿",
-    "draftText": "发现18只鸟！",
-    "redoText": "相机标记了60张中的18张",
-    "photos": "18 张照片",
-    "birds": "18 只鸟",
-    "wrong": "同一只鸟可能出现两次。",
-    "compare": "比较从同一初稿出发的推理次数。",
-    "done": "只有重新生成再次调用模型。次数不能确定耗电量。"
+    "train": "训练模型",
+    "check": "检查",
+    "choose": "请选择"
   },
   "patterns": {
     "bird": "鸟",
@@ -52,54 +38,6 @@
     "order": "日期放在开头或末尾，数字在单位前。",
     "done": "物种数仍未知。"
   },
-  "tokens": {
-    "dictionaryA": "词典 A",
-    "dictionaryB": "词典 B",
-    "piecesA": "小鸟|飞翔|。",
-    "piecesB": "小|鸟|飞|翔|。",
-    "match": "对照 A 找下一段。",
-    "done": "3 → 5 个词元，文本没变。",
-    "own": "尝试自己的文本",
-    "sample": "示例文本",
-    "words": "词段",
-    "characters": "字符",
-    "note": "含空格和标点。浏览器分段不代表模型词元数。"
-  },
-  "prediction": {
-    "words": "鸟|叶子|鸟巢",
-    "noClue": "没有提示",
-    "clue": "听到鸟鸣",
-    "guess": "初次预测",
-    "context": "情境",
-    "newContext": "新情境",
-    "wind": "绿油油，随风沙沙响",
-    "tryNew": "尝试新情境",
-    "leaf": "叶子最高，40%。",
-    "chirp": "鸟鸣使鸟的概率从 35% 提高到 80%。",
-    "leader": "预测最可能的词。",
-    "rustle": "什么会在风里沙沙作响？",
-    "done": "上下文改变概率，预测仍需证据。"
-  },
-  "training": {
-    "saved": "已存模型",
-    "photos": "照片",
-    "photo": "照片 {number}",
-    "retrain": "重新训练",
-    "process": "处理照片 {number}",
-    "none": "还没有模型。",
-    "ready": "此模型可处理新照片。",
-    "unneeded": "没有新标注，请使用已存模型。",
-    "update": "有新的标注样本。请先更新模型，再处理第四张照片。",
-    "done": "新标注更新了模型，第四张照片使用了新版本。"
-  },
-  "energy": {
-    "text": "文本",
-    "images": "图片",
-    "check": "验证临界点",
-    "low": "文本耗电尚未超过图片。",
-    "high": "试着减少文本请求。",
-    "done": "已找到首次超过的临界点。可改变图片数量再次比较。"
-  },
   "pipeline": {
     "clip": "音频 {number}",
     "retried": "音频 2（重传）",
@@ -117,5 +55,342 @@
     "markedFailed": "上传失败时模型收到数据了吗？",
     "missed": "从两份转录追溯到各自的音频。",
     "done": "每段新音频都需要处理。上传失败时模型未运行。"
+  },
+  "experiment": {
+    "energy": {
+      "title": "时长（分钟）",
+      "server": "服务器能耗"
+    },
+    "heat": {
+      "title": "散热功率（kW）",
+      "in": "进入的热量",
+      "out": "排出的热量",
+      "rising": "储存的能量增加。",
+      "falling": "储存的能量减少。",
+      "balanced": "平衡。"
+    },
+    "parallel": {
+      "title": "并行通道",
+      "rounds": "处理 {clips} 段录音需要 {rounds} 轮"
+    },
+    "lifetime": {
+      "title": "使用年数",
+      "production": "生产排放",
+      "avoided": "避免的运行排放"
+    },
+    "load": {
+      "title": "负载",
+      "compute": "计算",
+      "cooling": "冷却",
+      "other": "其他",
+      "total": "总计"
+    },
+    "intensity": {
+      "title": "电网碳强度",
+      "emissions": "用电排放"
+    },
+    "schedule": {
+      "title": "开始时间",
+      "emissions": "用电排放"
+    },
+    "requests": {
+      "title": "A 的请求数",
+      "a": "A",
+      "b": "B · 1 次请求"
+    },
+    "retries": {
+      "title": "A 的修改次数",
+      "a": "A",
+      "b": "B"
+    },
+    "solar": {
+      "title": "实际太阳能发电量",
+      "need": "实验室需求",
+      "grid": "电网供电",
+      "surplus": "剩余"
+    },
+    "birds": {
+      "title": "分数阈值",
+      "found": "检出的鸟",
+      "missed": "漏检的鸟",
+      "falseAlarms": "误报"
+    },
+    "netEnergy": {
+      "title": "AI 系统用电量",
+      "timer": "定时器",
+      "ai": "灯光与 AI 系统",
+      "saves": "比定时器省电。",
+      "adds": "比定时器费电。",
+      "same": "与定时器相同。"
+    }
+  },
+  "playground": {
+    "preview": "预览提示词",
+    "example": "模拟示例",
+    "hints": {
+      "missing-source": "补充一条指令，说明尚未确认的信息。",
+      "missing-facts": "补充一条指令，保留所需的事实。",
+      "missing-purpose": "说明要写什么消息，以及发给谁。",
+      "missing-format": "补充任务要求的消息格式。",
+      "duplicate-purpose": "两条指令都要求给读者群写消息。保留一条即可。",
+      "passed": "已满足所有要求。"
+    },
+    "cases": {
+      "cleanup": {
+        "source": "周日上午七点在公园集合。请带手套。下雨时的集合地点尚未确定。",
+        "task": "为居民群编写一条提示词，要求生成三点式通知。保留时间、地点和用品，说明下雨时的集合地点尚未确定。",
+        "choices": {
+          "D": "用三个要点呈现。",
+          "F": "如果下雨，请居民到社区会堂集合。",
+          "B": "写明日期、时间、地点和需要携带的用品。",
+          "G": "介绍公园的历史。",
+          "A": "为居民群起草一则通知。",
+          "E": "将通知分成三条。",
+          "C": "说明下雨时的集合地点尚未确定。"
+        },
+        "hints": {
+          "unsupported": "笔记没有提到社区会堂。请核对与下雨有关的信息。",
+          "irrelevant": "去掉公园历史，保留居民参加活动所需的信息。",
+          "duplicate-format": "两条指令都要求三个要点。保留一条即可。"
+        },
+        "example": [
+          "社区清洁活动于周日上午七点在公园举行。",
+          "请带手套。",
+          "下雨时的集合地点尚未确定。"
+        ]
+      },
+      "library": {
+        "source": "周五下午两点至四点在大厅办理借阅。请带会员卡。借阅上限尚未公布。",
+        "task": "为读者群编写一条提示词，要求生成两句话的通知。保留到访的全部细节，并说明借阅上限尚未公布。",
+        "choices": {
+          "M": "规定每人最多借三本书。",
+          "J": "说明借阅上限尚未公布。",
+          "L": "将通知限制为两句话。",
+          "H": "为读者群写一条两句话的通知。",
+          "N": "推荐几本小说。",
+          "I": "写明日期、开放和结束时间、地点及所需证件。",
+          "K": "为读者群写一条通知。"
+        },
+        "hints": {
+          "unsupported": "笔记没有提到三本书的限制。请核对借阅上限的状态。",
+          "irrelevant": "去掉小说推荐，保留有关借阅的细节。",
+          "duplicate-format": "已有两条片段规定了两句话的格式。保留一条即可。"
+        },
+        "example": [
+          "请于周五 14:00 至 16:00 携会员卡到礼堂借书。",
+          "借阅数量上限尚未公布。"
+        ]
+      }
+    }
+  },
+  "journal": {
+    "sample": "示例",
+    "mine": "我的记录",
+    "day": "天",
+    "attempts": "尝试次数",
+    "quality": "质量",
+    "met": "达标",
+    "missed": "未达标",
+    "before": "第 1–3 天",
+    "after": "第 4–7 天",
+    "summary": "{average} 次/任务 · {met}/{total} 达标",
+    "empty": "暂无数据",
+    "field": "第 {day} 天 · {name}",
+    "local": "仅保存在本浏览器。清空两栏即可删除当天记录。",
+    "unsaved": "无法保存，关闭页面后记录会丢失。",
+    "incomplete": "请填写至少一次的整数次数，并选择质量结果。"
+  },
+  "dataCenter": {
+    "parts": "组成部分",
+    "flows": "流向",
+    "names": {
+      "power": "供电",
+      "server": "服务器机架",
+      "chips": "加速器",
+      "network": "网络",
+      "cooling": "冷却",
+      "data": "数据",
+      "electricity": "电力",
+      "heat": "热量",
+      "water": "水"
+    },
+    "details": {
+      "power": "配电系统为服务器和辅助设备供电。",
+      "server": "机架内的服务器处理请求。",
+      "chips": "服务器内的专用芯片并行执行大量计算。",
+      "network": "网络将问题传到服务器，再把答案传回手机。",
+      "cooling": "冷却系统把设备产生的热量排到环境中。",
+      "data": "手机 → 网络 → 服务器。答案通过网络返回。",
+      "electricity": "电源 → 服务器、网络和冷却系统。",
+      "heat": "设备 → 冷却系统 → 环境。",
+      "water": "本例中水循环流动，部分蒸发或排出。"
+    }
+  },
+  "incident": {
+    "systems": {
+      "server": "服务器机架",
+      "power": "供电",
+      "network": "网络",
+      "cooling": "冷却"
+    },
+    "jobs": {
+      "heat": "排出热量",
+      "compute": "处理请求",
+      "connect": "连接用户",
+      "supply": "提供能量"
+    },
+    "cases": {
+      "link": "温度正常。本地任务正常运行，但外部连接中断。",
+      "servers": "网络正常。部分服务器离线，能同时运行的任务减少。"
+    },
+    "fault": "故障系统",
+    "evidence": "关键证据",
+    "clues": {
+      "capacity": "处理能力下降",
+      "link": "外部连接中断",
+      "temperature": "温度上升"
+    },
+    "mismatch": "请重新检查“{system}”的功能。",
+    "compare": "比较正常的部分和出现变化的部分。",
+    "another": "另一个案例",
+    "done": "电力驱动服务器，网络传输数据，冷却系统排出热量。"
+  },
+  "embedding": {
+    "title": "从文字到向量",
+    "tokens": "今天|早上|我|吃了|炒|饭",
+    "text": "文字",
+    "token": "Token",
+    "id": "编号",
+    "vector": "向量",
+    "textNote": "这句话还不能计算。",
+    "tokenNote": "句子切成六个 token，“炒饭”被分成两个。这种切法仅为示例，每个模型都有自己的分词器。",
+    "idNote": "每个 token 换成词表中的编号。这里的编号仅为示例。",
+    "vectorNote": "每个编号对应一个向量。颜色越亮，数值越大。这里只画出几千个数字中的 8 个。"
+  },
+  "attention": {
+    "title": "注意力模式",
+    "words": "猫|没|吃|鱼|因为|已经",
+    "roles": "0|2|3",
+    "subject": "饱了",
+    "object": "坏了",
+    "ending": "最后一个词",
+    "masked": "还看不到",
+    "result": "“{word}”最关注“{other}”。",
+    "self": "“{word}”最关注自己。"
+  },
+  "temperature": {
+    "title": "下一个 token 的概率",
+    "start": "今天早上我吃了炒",
+    "words": "饭|面|蛋|粉|冰",
+    "temperature": "温度（T）",
+    "score": "分数 {score}",
+    "drawn": "{total} 次中抽到 {count} 次",
+    "draw": "抽取 {total} 次"
+  },
+  "generation": {
+    "title": "生成回答",
+    "prompt": "今天|早上|我|吃了|炒|饭",
+    "answer": "，|配|鸡蛋|和|妈妈|做|的|辣酱|。",
+    "passes": "已写 token",
+    "cache": "缓存 token",
+    "energy": "估算能耗",
+    "layer": "第 {number} 层",
+    "prefill": "Prefill：同时读取 {count} 个问题 token。",
+    "decode": "Decode：所有层再运行一次，写出下一个 token。",
+    "done": "{count} 个 token 需要 {count} 轮。能耗按每个 token 平均 1.72 J 计算。",
+    "play": "播放",
+    "pause": "暂停",
+    "step": "一个 token",
+    "again": "重新开始"
+  },
+  "weigh": {
+    "title": "调整鸟类分类器",
+    "chart": "按物体大小和速度排列的八个示例",
+    "axes": "横轴：大小。纵轴：速度。",
+    "formula": "分数 = {size} × 大小 + {speed} × 速度 + {bias}",
+    "right": "{total} 个中答对 {count} 个",
+    "legend": "圆形是鸟，方形不是鸟。亮色区域会回答“鸟”。",
+    "done": "所有示例都已分开。其他组合也可行，例如大小权重 −1、速度权重 1。",
+    "size": "大小权重（w₁）",
+    "speed": "速度权重（w₂）",
+    "bias": "偏置（b）"
+  },
+  "descent": {
+    "title": "梯度下降",
+    "fit": "照片数量与相机开启时长。直线是模型的猜测。",
+    "curve": "每个权重值对应的损失。圆点是当前权重。",
+    "numbers": "第 {step} 步 · 权重 {weight} · 损失 {loss} · 梯度 {gradient}",
+    "start": "直线还太平。走出第一步。",
+    "moving": "损失正在变化。继续，并留意每一步的大小。",
+    "done": "梯度几乎为零。权重已到坡底，约为 1.99。",
+    "diverged": "损失反而上升。步子太大，不断越过坡底。",
+    "rate": "学习率（η）",
+    "step": "走一步"
+  },
+  "bigram": {
+    "title": "二元模型",
+    "data": "训练数据",
+    "sentences": "妈妈|买了|鱼|吃/妈妈|买了|菜|吃/爸爸|买了|鱼|卖/爸爸|钓了|鱼|吃",
+    "spaced": "no",
+    "known": "这个句子在训练数据中。",
+    "fresh": "新句子，训练数据中没有。",
+    "write": "写出下一个词",
+    "from": "从“{word}”开始"
+  },
+  "diffusion": {
+    "title": "图像扩散",
+    "clean": "原图：两座山丘上方的太阳。",
+    "mixed": "噪声中仍能看出形状。这个阶段模型只需修补细节。",
+    "lost": "图像几乎消失。这个阶段模型决定主要形状。",
+    "removing": "噪声正在一点一点去除。",
+    "time": "噪声步数（t）",
+    "remove": "去除噪声"
+  },
+  "merges": {
+    "title": "字节对编码",
+    "words": "电脑|电话|电话费|打电话|电脑包",
+    "count": "{count} 个 token",
+    "learned": "新 token：{list}",
+    "start": "每个字符还是一个 token。",
+    "merged": "“{pair}”出现 {count} 次，因此合并。",
+    "done": "已经没有重复的组合。常见部分现在是一个 token。",
+    "merge": "合并最常见的组合",
+    "again": "重新开始"
+  },
+  "passes": {
+    "title": "训练与推理",
+    "layer": "第 {number} 层",
+    "use": "使用",
+    "train": "训练",
+    "step": "下一步",
+    "again": "重新开始",
+    "ready": "输入已准备好。",
+    "forward": "前向：这一层进行计算并传递结果。",
+    "answer": "得到回答。没有权重改变。",
+    "loss": "损失：把回答与正确答案比较。",
+    "backward": "反向：计算这一层的梯度。",
+    "update": "更新：所有权重稍微移动。",
+    "repeat": "一轮完成。训练会用其他示例重复，多达几百万次。"
+  },
+  "breakeven": {
+    "title": "BLOOMz-7B 的平衡点",
+    "training": "训练与微调，一次",
+    "using": "使用，总计",
+    "uses": "推理次数",
+    "below": "训练仍然更多。",
+    "above": "使用能耗已超过训练，并继续增加。"
+  },
+  "guessing": {
+    "title": "猜测还是承认不知道",
+    "answer": "作答",
+    "abstain": "“不知道”",
+    "points": "{value} 分",
+    "confidence": "答对的概率",
+    "exam": "答错：0 分",
+    "penalty": "答错：−3 分",
+    "free": "无论多没把握，猜测都划算。诚实得不到分。",
+    "none": "概率为零，两者得分相同。",
+    "worth": "把握足够高，可以作答。",
+    "stop": "承认不知道更好。"
   }
 }

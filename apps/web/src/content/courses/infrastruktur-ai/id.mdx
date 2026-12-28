@@ -1,0 +1,133 @@
+<Chapter id="perjalanan">
+
+Tim radio sekolah mengirim klip kicau ke layanan AI di cloud. Perangkat mengirim audio lewat jaringan. Server menjalankan model untuk memperkirakan jenis burung, lalu mengirim hasilnya kembali.
+
+<Check prompt="Server sudah menerima klip. Belum ada prediksi. Di mana inferensi berlangsung dalam contoh ini?" options={["Mikrofon","Server layanan AI","Kabel jaringan"]} correct={1} success="Server menjalankan model. Pada aplikasi lain, model juga bisa berjalan langsung di perangkat." retry="Bedakan alat perekam, jalur pengiriman, dan mesin yang menghitung." />
+
+<Reading title="Baca artikel · Listrik di balik layar">
+
+Pusat data menampung server, perangkat penyimpanan, jaringan, dan peralatan pendukung. Laporan Energy and AI dari IEA menjelaskan bahwa server serta sistem pendinginan sama-sama menjadi bagian dari kebutuhan listrik fasilitas ini.
+
+Kebutuhan energi pusat data berbeda menurut peralatan, efisiensi, dan layanan yang dijalankan. Data seluruh pusat data juga tidak boleh langsung dianggap sebagai data AI saja.
+
+Saat membaca proyeksi kebutuhan listrik, periksa tahun dan skenarionya. Proyeksi adalah perkiraan berdasarkan asumsi, bukan pengukuran masa depan yang sudah pasti.
+
+**Bedakan data AI, data pusat data, dan proyeksi energi.**
+
+</Reading>
+
+<Reading title="Laporan lembaga · Energy and AI — Energy demand from AI">
+
+International Energy Agency (IEA) · 2025
+
+Menjelaskan kebutuhan listrik server, jaringan, penyimpanan, dan pendinginan pusat data serta skenario permintaan energinya.
+
+Data pusat data mencakup beragam layanan digital, bukan seluruhnya AI. Proyeksi juga bergantung pada skenario dan asumsi.
+
+[Buka sumber asli](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai)
+
+</Reading>
+
+</Chapter>
+
+<Chapter id="pusat-data">
+
+Layanan pengenal suara bekerja karena listrik, server, jaringan, dan pendingin berjalan bersama. Telusuri bagian dan aliran di fasilitas ini.
+
+<Example name="dataCenter" />
+
+Pada beban 25%, fasilitas contoh membutuhkan 56 kW. Naikkan ke 75%. Mengapa daya total bertambah lebih besar daripada daya komputasi? Angkanya ilustratif. Daya komputasi = 20 + 0,8 × beban (%). Pendingin memakai 20% dari daya komputasi dan peralatan lain 8 kW.
+
+<Experiment name="load" />
+
+[Google Cloud Tech · Pendinginan di pusat data, mulai menit 01.51 (EN)](https://www.youtube.com/watch?v=9IZ4qPAL-vA&t=111s)
+
+Sekolahmu membutuhkan lab AI yang bisa diakses dari luar. Pasangkan setiap sistem dengan fungsinya, lalu cari penyebab gangguan berdasarkan bukti.
+
+<Example name="incident" />
+
+</Chapter>
+
+<Chapter id="prosesor">
+
+Bayangkan 12 klip yang bisa diperiksa secara terpisah. CPU serbaguna dapat menangani beragam instruksi. GPU dirancang untuk menjalankan banyak operasi serupa secara paralel. Keduanya bisa bekerja paralel.
+
+Pada simulasi sederhana ini, tiap jalur memproses satu klip per putaran. Setiap baris adalah satu putaran. Waktu transfer dan perbedaan ukuran klip diabaikan.
+
+<Experiment name="parallel" />
+
+<Check prompt="Mengapa lima jalur masih butuh tiga putaran?" options={["Semua klip harus diulang.","GPU hanya punya lima inti.","Dua putaran baru menyelesaikan sepuluh klip."]} correct={2} success="Dua klip tersisa. Jumlah putaran saja belum menentukan konsumsi listrik." retry="Atur lima jalur dan hitung isi dua baris pertama." />
+
+</Chapter>
+
+<Chapter id="daya">
+
+Server contoh menarik daya rata-rata 500 watt. Watt menyatakan laju pemakaian energi. Untuk mendapatkan energi dalam watt-jam, kalikan daya rata-rata dengan waktu dalam jam.
+
+<Experiment name="energy" />
+
+<Check prompt="Server lain memakai rata-rata 300 W selama 30 menit. Berapa energinya?" options={["150 Wh","300 Wh","9 000 Wh"]} correct={0} success="Setengah jam × 300 W = 150 Wh atau 0,15 kWh. Ini hanya energi server." retry="Bagi menit dengan 60 sebelum mengalikan." />
+
+</Chapter>
+
+<Chapter id="panas">
+
+Saat cip bekerja, sebagian besar energi listrik akhirnya menjadi panas. Bayangkan ruang server menerima panas 4 kW secara konstan. Ubah laju pembuangan panas. Simulasi mengabaikan perpindahan lain dan tidak memprediksi suhu.
+
+<Experiment name="heat" />
+
+<Check prompt="Jika 3 kW dilepas selama satu jam, berapa energi yang bertambah?" options={["7 kWh","1 kWh","3 kWh"]} correct={1} success="Selisih daya 1 kW selama satu jam menghasilkan tambahan 1 kWh." retry="Kurangi daya keluar dari daya masuk." />
+
+</Chapter>
+
+<Chapter id="pendingin">
+
+Udara hangat dari rak melewati penukar panas. Pada salah satu desain Google, panas berpindah ke air dalam pipa lalu dilepas melalui menara pendingin. Sebagian air menguap. Air lain bersirkulasi kembali. Desain fasilitas bisa berbeda.
+
+<Check prompt="Pilih dua kesimpulan yang didukung contoh ini." options={["Panas berpindah dari udara ke air.","Semua air dalam pipa habis sekali pakai.","Volume sirkulasi saja belum memberi tahu jumlah yang menguap."]} correct={[0,2]} success="Untuk menghitung konsumsi air, periksa air yang hilang dari sistem." retry="Ikuti air yang kembali dan air yang menguap secara terpisah." />
+
+[Google · How does Google design its data centers? (EN)](https://datacenters.google/discovering-data-centers/how-does-google-design-its-data-centers/)
+
+<Reading title="Baca artikel · Mengapa AI juga berkaitan dengan air?">
+
+Jejak lingkungan AI juga berkaitan dengan air. Penelitian Li dan rekan membahas penggunaan air dalam pengoperasian infrastruktur AI, termasuk pendinginan dan keterkaitannya dengan pembangkitan listrik.
+
+Perhatikan perbedaan pengambilan air (water withdrawal) dan konsumsi air (water consumption). Air yang diambil dari suatu sumber tidak selalu seluruhnya dikonsumsi; sebagian dapat dikembalikan. Menyamakan keduanya dapat membuat informasi menyesatkan.
+
+Efisiensi air dapat berubah menurut lokasi, waktu, dan kondisi operasi. Koefisien dalam studi hanya berlaku pada skenarionya sendiri, dengan model, panjang permintaan, dan batas perhitungan yang ditentukan. Angka itu bukan konversi tetap untuk semua prompt.
+
+**Jejak air bergantung pada konteks, bukan hanya jumlah prompt.**
+
+</Reading>
+
+<Reading title="Paper penelitian · A Water Efficiency Dataset for African Data Centers">
+
+N. Shumba, O. Tshekiso, P. Li, G. Fanti & S. Ren · 2024 / revisi 2026
+
+Memodelkan efisiensi air dan contoh inferensi historis GPT-4 serta Llama-3-70B dengan data lokasi dan asumsi energi.
+
+Asumsi inferensi berasal dari 2024; revisi 2026 memperbaiki pengolahan WUE. Skenario bukan rata-rata global atau kinerja layanan sekarang. GPT-4 memakai asumsi model proprietari; GPT-4o tidak dihitung.
+
+[Buka sumber asli](https://arxiv.org/html/2412.03716v3)
+
+</Reading>
+
+</Chapter>
+
+<Chapter id="perangkat">
+
+Membuat server baru memerlukan bahan dan energi. Dalam contoh fiktif, produksi menambah 200 kg CO₂e, sedangkan pemakaian server baru menghindari 50 kg CO₂e per tahun untuk pekerjaan yang sama. Bandingkan mengganti sekarang dengan mempertahankan server lama. Abaikan transportasi dan akhir masa pakai.
+
+<Experiment name="lifetime" />
+
+<Check prompt="Pada akhir tahun keempat, apa hasil perbandingannya?" options={["Server baru tidak menghasilkan emisi.","Server lama pasti rusak.","Selisih emisi kumulatif mencapai nol."]} correct={2} success="Penghematan empat tahun mengimbangi produksi. Keputusan nyata juga perlu mempertimbangkan perbaikan dan limbah elektronik." retry="Bandingkan 4 × 50 dengan 200." />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+Lab suara sekolah memproses 24 klip independen dalam enam jalur. Setiap jalur menangani satu klip per putaran. Server rata-rata memakai 600 W selama 20 menit. Proses lokal selesai, tetapi sambungan internet putus. Daya pendingin belum dicatat.
+
+<Check prompt="Pilih semua catatan teknis yang benar." options={["Pemrosesan butuh empat putaran.","Seluruh fasilitas pasti memakai tepat 200 Wh.","Energi server 200 Wh.","Periksa koneksi sebelum mengulang komputasi."]} correct={[0,2,3]} success="24 ÷ 6 = 4 putaran. 600 W × ⅓ jam = 200 Wh. Pisahkan kebutuhan server, pendingin, dan jaringan." retry="Periksa kapasitas tiap putaran, waktu dalam jam, dan batas pengukuran. Apa yang sebenarnya terputus?" />
+
+</Chapter>

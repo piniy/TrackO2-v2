@@ -1,0 +1,101 @@
+<Chapter id="energi">
+
+An example server processes audio at an average 500 W. Vary the duration. Multiply watts by hours for Wh, then divide by 1,000 for kWh.
+
+<Experiment name="energy" />
+
+<Check prompt="How much energy does the server use in 90 minutes?" options={["0.5 kWh","0.75 kWh","45 kWh"]} correct={1} success="500 W × 1.5 hours = 750 Wh. Cooling is excluded." retry="Convert minutes to hours first." />
+
+<Reading title="Read article · The electricity behind the screen">
+
+Data centers house servers, storage, networks, and supporting equipment. The IEA report Energy and AI explains that both servers and cooling systems contribute to these facilities’ electricity demand.
+
+Data center energy demand varies with equipment, efficiency, and the services being run. Figures for all data centers should not automatically be treated as figures for AI alone.
+
+When reading electricity demand projections, check the year and scenario. A projection is an estimate based on assumptions, not a guaranteed measurement of the future.
+
+**Distinguish AI data, data center data, and energy projections.**
+
+</Reading>
+
+</Chapter>
+
+<Chapter id="karbon">
+
+Two facilities each use 2 kWh. Grid intensity expresses emissions per kWh. Vary the illustrative factor to see operational electricity emissions.
+
+<Experiment name="intensity" />
+
+<Check prompt="What halves if intensity halves at constant energy?" options={["Electricity used.","Chip manufacturing emissions.","Electricity-related emissions."]} correct={2} success="The calculation covers operating electricity alone." retry="Which input changes with the slider?" />
+
+<Reading title="Read article · Digital answers, real processes">
+
+When you send a request to AI, computers run a model to produce an answer. Running a model this way is called inference. The energy used and associated emissions can vary with the model, task, hardware, and electricity source.
+
+Luccioni and colleagues studied energy use and emissions for 1,000 inferences using specific models and tasks. This comparison helps us understand that AI tasks do not all require the same resources.
+
+**Read estimates alongside their units, assumptions, and sources.**
+
+</Reading>
+
+</Chapter>
+
+<Chapter id="waktu">
+
+The electricity mix can change during the day. In this fictional schedule a one-hour job uses 3 kWh. Try starting at 08:00, 14:00 and 20:00.
+
+<Experiment name="schedule" />
+
+<Check prompt="Which gives the lowest estimate here?" options={["08:00","14:00","20:00"]} correct={1} success="14:00 gives 600 g CO₂e. Real scheduling requires local time-specific data." retry="Find the smallest factor among those times." />
+
+</Chapter>
+
+<Chapter id="produksi">
+
+In this replacement simulation manufacturing adds 200 kg CO₂e. Operating the new server avoids 50 kg CO₂e annually for equal work versus the old one. Negative change means lower cumulative emissions. Transport and disposal are excluded.
+
+<Experiment name="lifetime" />
+
+<Check prompt="Which full year first shows a negative change?" options={["Third","Fourth","Fifth"]} correct={2} success="Year four breaks even. Year five reaches −50 kg CO₂e." retry="When do savings exceed 200 kg?" />
+
+</Chapter>
+
+<Chapter id="siklus">
+
+A school team records electricity for training and inference over a year. Before calling it a lifecycle footprint, check what is missing.
+
+<Check prompt="Select two missing stages." options={["Hardware production","Running the model during the study year","End-of-life treatment"]} correct={[0,2]} success="Manufacturing and retirement matter. State the boundaries and how shared hardware impacts are allocated." retry="Look before and after operation." />
+
+<Reading title="Read article · Training a model and using it: what is the difference?">
+
+Training changes a model’s parameters using data and computing. Inference runs a trained model to produce an output, such as a topic explanation or image caption. Sending a question does not mean retraining the whole model.
+
+Both need resources. To compare them, check the denominator: one training run, 1,000 test inferences, and one median prompt in a production service are different measures.
+
+Resource requirements during use also depend on task, model, and configuration. Luccioni’s experiments do not establish one factor for every modern chatbot answer.
+
+**Identify the process and denominator before comparing figures.**
+
+</Reading>
+
+</Chapter>
+
+<Chapter id="kalkulator">
+
+CarbsCulator multiplies energy per request from Jegham et al. (2025) by the number of requests, then by the country's grid intensity from Ember (2025). This example uses GPT-4o, a medium prompt and electricity in Indonesia. B asks once. Change the number of requests in A.
+
+<Experiment name="requests" />
+
+[Open A with five requests in CarbsCulator](/en/kalkulator?model=gpt-4o&length=medium&count=5&country=IDN)
+
+<Check prompt="A asks five times. Which conclusion is defensible?" options={["Real server emissions were measured.","A is estimated at five times B.","Every model uses the same energy per request."]} correct={1} success="The model, prompt length and country match, so the ratio follows the number of requests. Actual server emissions were not measured." retry="Does the calculator receive request counts or meter readings?" />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+Two labs deliver transcripts of equal quality. A uses 2 kWh of facility electricity at 400 g CO₂e/kWh. B uses 3 kWh at 200 g CO₂e/kWh. Both report only direct cooling water. All figures are illustrative.
+
+<Check prompt="Select every supported audit finding." options={["A uses less electricity.","B definitely consumes less total water.","B emits 200 g CO₂e less from electricity.","Hardware production emissions remain unknown."]} correct={[0,2,3]} success="A yields 800 g and B 600 g CO₂e from electricity. Total water and manufacturing require more data." retry="Calculate both products and check water and hardware boundaries." />
+
+</Chapter>

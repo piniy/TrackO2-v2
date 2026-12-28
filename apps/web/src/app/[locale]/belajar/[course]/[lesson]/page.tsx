@@ -1,8 +1,11 @@
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { courses, findCourse } from "@/content/courses";
+import { chapterIllustration } from "@/content/courses/illustrations";
+import { StudyHeading } from "@/features/course/study-heading";
 import { LessonContent } from "@/features/course/lesson-content";
 import { ListenButton } from "@/features/course/listen-button";
 import { Link } from "@/i18n/navigation";
@@ -26,33 +29,27 @@ async function find(params: Props["params"]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { course, lesson } = await find(params);
   const locale = await getLocale();
-  return {
-    title: `${lesson.title[locale]} · ${course.title[locale]}`,
-    robots: course.ready ? undefined : { index: false },
-  };
+  return { title: `${lesson.title[locale]} · ${course.title[locale]}` };
 }
 
 export default async function LessonPage({ params }: Props) {
   const { course, lesson, next } = await find(params);
   const locale = await getLocale();
   const t = await getTranslations("Course");
-  const pending = await getTranslations("Pending");
 
   return (
     <>
-      <h1 className="text-heading font-bold tracking-tight">{lesson.title[locale]}</h1>
-      {course.ready ? (
-        <>
-          <ListenButton key={lesson.id} />
-          <LessonContent course={course} lesson={lesson.id} />
-        </>
-      ) : (
-        <p className="mt-4 text-muted-foreground">{pending("body")}</p>
-      )}
-      <Button asChild className="mt-6 h-auto min-h-11 max-w-full py-2 whitespace-normal">
+      <StudyHeading
+        title={lesson.title[locale]}
+        image={lesson.article ? undefined : chapterIllustration(course.id, lesson.id)}
+      >
+        <ListenButton key={lesson.id} />
+      </StudyHeading>
+      <LessonContent course={course} lesson={lesson.id} />
+      <Button asChild className="mt-5 h-auto min-h-12 w-full py-3 text-base whitespace-normal sm:w-fit sm:px-6">
         {next ? (
           <Link href={`/belajar/${course.id}/${next.id}`}>
-            {t("next")} · {next.title[locale]}
+            {t("next")} · {next.title[locale]} <ArrowRight aria-hidden />
           </Link>
         ) : (
           <Link href="/belajar">{t("back")}</Link>

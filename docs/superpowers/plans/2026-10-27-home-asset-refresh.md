@@ -73,7 +73,7 @@ JOURNEY:   [lit active physical object] [dark side: stage title / explanation]
 
 ### Task 4: Review and verify
 
-**Files:** create `docs/verification-home-assets-2026-10-27.md`; update this checklist with actual results.
+**Files:** create `docs/verification/verification-home-assets-2026-10-27.md`; update this checklist with actual results.
 
 - [x] Run `npm.cmd test` and `npm.cmd run build`; expect all tests and six Vite pages to succeed.
 - [x] Inspect desktop at 1324×742 and mobile at 390×844 and 320×700. Check no horizontal overflow, all images loaded, hero hierarchy, icon hover/focus, and each journey object plus side copy.

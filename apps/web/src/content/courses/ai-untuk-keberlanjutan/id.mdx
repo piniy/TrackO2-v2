@@ -1,0 +1,176 @@
+<Chapter id="manfaat">
+
+Kantin ingin mengurangi makanan terbuang. Tim mengusulkan AI untuk memperkirakan porsi besok. Cara lama memakai rata-rata penjualan tiga hari. Prediksi yang akurat baru berguna jika staf bisa menyesuaikan jumlah masakan.
+
+<Check prompt="Apa ukuran utama untuk membandingkan kedua cara?" options={["Jumlah prediksi per hari","Berat makanan terbuang per porsi dengan jumlah siswa yang tidak terlayani ikut dicatat","Banyaknya data yang dikumpulkan"]} correct={1} success="Menimbang sisa mengukur tujuan kantin. Catatan siswa yang tidak terlayani mencegah kesimpulan keliru jika dapur memasak terlalu sedikit." retry="Apa yang terjadi jika kantin sengaja memasak setengah kebutuhan?" />
+
+</Chapter>
+
+<Chapter id="surya">
+
+Model memprediksi panel sekolah akan menghasilkan 12 kWh selama sesi lab yang membutuhkan 12 kWh. Awan datang. Ubah produksi aktual dalam simulasi. Tanpa baterai, kekurangan dipenuhi jaringan dan surplus tidak disimpan.
+
+<Experiment name="solar" />
+
+<Check prompt="Jika produksi aktual 7 kWh, apa yang terjadi?" options={["Lab mendapat tambahan 12 kWh dari prediksi.","Tidak ada listrik jaringan yang dibutuhkan.","Jaringan memasok 5 kWh."]} correct={2} success="12 − 7 = 5 kWh. Untuk menguji manfaat penjadwalan AI, bandingkan listrik jaringan dengan jadwal tetap pada kondisi yang setara." retry="Gunakan produksi aktual untuk menutup kebutuhan sesi." />
+
+</Chapter>
+
+<Chapter id="satwa">
+
+Sepuluh foto simulasi sudah diperiksa manusia. Lima memuat burung dan lima tidak. Model menandai foto jika skornya mencapai ambang. Alarm palsu berarti foto kosong ikut ditandai. Bandingkan ambang 50 dan 80.
+
+<Experiment name="birds" />
+
+<Check prompt="Apa yang berubah saat ambang naik dari 50 ke 80?" options={["Alarm palsu berkurang.","Semua burung berhasil ditemukan.","Lebih banyak foto burung terlewat."]} correct={[0,2]} success="Alarm palsu turun dari satu ke nol, tetapi foto burung yang terlewat naik dari dua ke tiga. Periksa juga sampel foto yang tidak ditandai." retry="Lihat kedua jenis kesalahan pada dua posisi penggeser." />
+
+</Chapter>
+
+<Chapter id="sampah">
+
+Dalam uji fiktif, kamera pemilah menandai 40 benda sebagai bahan daur ulang. Pemeriksaan manual menemukan 32 diterima pengelola dan delapan harus dipisahkan. Isi wadah lain belum diperiksa.
+
+<Check prompt="Apa yang bisa dilaporkan?" options={["Sistem menemukan 80% dari seluruh benda yang bisa didaur ulang.","Dari benda yang ditandai, 80% diterima.","Seluruh sampah kantin turun 80%."]} correct={1} success="32 dari 40 benda yang ditandai diterima. Untuk menghitung benda yang terlewat, periksa juga wadah lain." retry="Perhatikan penyebut. Dari kelompok mana 40 benda itu berasal?" />
+
+</Chapter>
+
+<Chapter id="iklim">
+
+Model menandai kenaikan suhu siang hari di halaman sekolah. Data hanya mencakup dua minggu. Pada minggu kedua sensor dipindah dari bawah pohon ke area terbuka. Tim ingin mengumumkan tren iklim.
+
+<Check prompt="Apa yang perlu dilakukan sebelum menyimpulkan tren?" options={["Langsung umumkan perubahan iklim dari grafik.","Periksa pengaruh perpindahan sensor.","Bandingkan catatan jangka panjang dari lokasi dan kondisi pengukuran yang konsisten."]} correct={[1,2]} success="Perubahan lokasi bisa memengaruhi pembacaan. Dua minggu pengamatan belum cukup untuk menyimpulkan tren iklim jangka panjang." retry="Pisahkan perubahan kondisi alat dari perubahan lingkungan yang ingin diketahui." />
+
+</Chapter>
+
+<Chapter id="dampak">
+
+Simulasi satu minggu dengan tingkat pencahayaan setara. Timer biasa memakai 100 kWh. Lampu dengan kendali AI memakai 88 kWh sebelum listrik sensor dan komputasi dihitung. Geser tambahan konsumsi sistem. Hasil negatif berarti pemakaian naik.
+
+<Experiment name="netEnergy" />
+
+<Check prompt="Pada tambahan 15 kWh, apa hasilnya?" options={["Pemakaian naik 3 kWh.","Hemat 12 kWh.","Kedua sistem sama."]} correct={0} success="Total baru 103 kWh. Perhitungan ini hanya untuk listrik operasional selama satu minggu. Produksi perangkat belum dihitung." retry="Jumlahkan energi lampu dan sistem pendukung, lalu bandingkan dengan 100 kWh." />
+
+</Chapter>
+
+<Chapter id="rancangan">
+
+Rancang uji untuk mengurangi makanan terbuang di kantin. Model memperkirakan jumlah porsi dari catatan penjualan tanpa nama. Pilih pembanding, ukuran hasil, dan batas keputusan.
+
+<Decision plan steps={[
+  {
+    "prompt": "Cara pembanding",
+    "options": [
+      "Rata-rata penjualan tiga hari",
+      "Perkiraan staf kantin",
+      "Tanpa pembanding"
+    ],
+    "feedback": [
+      "",
+      "",
+      "Tanpa pembanding kamu belum tahu apakah AI menambah manfaat."
+    ]
+  },
+  {
+    "prompt": "Kondisi uji",
+    "options": [
+      "Menu dan jumlah pengunjung sebanding",
+      "Hari libur dibanding hari ujian"
+    ],
+    "feedback": [
+      "",
+      "Jumlah pengunjung bisa berbeda jauh."
+    ]
+  },
+  {
+    "prompt": "Hasil yang dicatat",
+    "options": [
+      "Jumlah prediksi saja",
+      "Sisa per porsi dan siswa tak terlayani"
+    ],
+    "feedback": [
+      "Prediksi belum menunjukkan perubahan pada sisa makanan.",
+      ""
+    ]
+  },
+  {
+    "prompt": "Keputusan",
+    "options": [
+      "Teruskan jika sisa turun, layanan terjaga dan biaya layak",
+      "Teruskan setiap kali AI lebih baru"
+    ],
+    "feedback": [
+      "",
+      "Periksa hasil dan beban tambahan sistem terlebih dahulu."
+    ]
+  }
+]} success="Rencana tersimpan di perangkat. Catat juga biaya operasional dan energi. Hasil nyata masih perlu diuji." />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+Selama satu minggu, dua petak taman dengan luas sama mencapai target kelembapan yang sama. Timer memakai 100 L air dan 1 kWh. Sistem AI memakai 80 L dan 3 kWh termasuk sensor. Hujan di tiap petak tidak dicatat. Ini contoh fiktif.
+
+<Decision steps={[
+  {
+    "prompt": "Temuan air",
+    "options": [
+      "AI selalu menghemat 20%",
+      "Petak AI memakai 20 L lebih sedikit"
+    ],
+    "feedback": [
+      "Pengamatan hanya berlangsung satu minggu.",
+      ""
+    ]
+  },
+  {
+    "prompt": "Temuan listrik",
+    "options": [
+      "AI memakai 2 kWh lebih banyak",
+      "AI menghemat 2 kWh"
+    ],
+    "feedback": [
+      "",
+      "Bandingkan 3 kWh dengan 1 kWh."
+    ]
+  },
+  {
+    "prompt": "Kesimpulan yang layak",
+    "options": [
+      "AI pasti lebih ramah lingkungan",
+      "Uji ulang dengan data hujan dan kondisi tanah",
+      "Pertahankan timer sambil menilai biaya tambahan"
+    ],
+    "feedback": [
+      "Air dan listrik berubah ke arah berbeda. Belum ada kriteria untuk menimbang keduanya.",
+      "",
+      ""
+    ]
+  }
+]} success="Kamu memisahkan hasil pengamatan dari penyebabnya. Ulangi pada beberapa periode sebelum mengambil keputusan untuk seluruh sekolah." />
+
+<Reading title="Baca artikel · Mengapa lokasi air itu penting?">
+
+Air tersedia tidak merata. Tekanan air berkaitan dengan besarnya kebutuhan dibanding pasokan terbarukan di suatu wilayah. Kebutuhan tambahan perlu dilihat bersama musim, sumber air, dan pengguna lain di daerah tersebut.
+
+Kerangka Aqueduct dari WRI membantu menyaring risiko air berdasarkan wilayah. Indikatornya perlu dilengkapi kajian lokal; indikator global tidak membuktikan dampak satu pusat data atau satu prompt terhadap warga.
+
+Untuk diskusi sekolah, ajukan pertanyaan kepada penyedia layanan: dari mana air pendingin berasal, bagaimana efisiensinya, dan apakah dampak setempat dilaporkan? Proyeksi Indonesia dalam studi Li bukan pengukuran penggunaan ChatGPT Indonesia masa kini.
+
+**Baca jumlah air bersama lokasi, musim, dan kondisi masyarakat.**
+
+</Reading>
+
+<Reading title="Catatan teknis lembaga · Aqueduct 4.0: Updated Decision-Relevant Global Water Risk Indicators">
+
+S. Kuzma dkk. · World Resources Institute (WRI) · 2023
+
+Menjelaskan indikator risiko air berbasis wilayah dan perbandingan kebutuhan dengan pasokan air untuk membantu membaca konteks dampak lokal.
+
+Aqueduct adalah alat penyaringan risiko dan perlu kajian lokal. Indikator wilayah tidak membuktikan dampak satu pusat data atau satu prompt.
+
+[Buka sumber asli](https://www.wri.org/research/aqueduct-40-updated-decision-relevant-global-water-risk-indicators)
+
+</Reading>
+
+</Chapter>

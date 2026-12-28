@@ -132,3 +132,18 @@ User-provided C:/Users/DELL/Downloads/TrackO2 Video.mp4 supplies public/assets/v
 | `images/team/{hisyam,rafi,carissa,salma,azzam,danish}.webp` | Foto tim di `public/assets/images/`, dipotong 4:5 menjadi 640 × 800. | Tim |
 | `videos/tracko2.mp4` | Video tim `tracko2-education.mp4`, dikompres ke lebar 960 px (28 MB). Durasi dan suara tetap. | Tim |
 | `images/team/video-poster.webp` | Poster video yang sama, lebar 960 px. | Tim |
+
+## Next.js home · 29 December 2026
+
+- `apps/web/public/images/home/{brain,earth,search,bulb,sprout,picture,phone}.webp` — Microsoft Fluent Emoji 3D via [LobeHub](https://github.com/lobehub/fluent-emoji), @lobehub/fluent-emoji-3d 1.1.0 (MIT). Local notice `LICENSE.fluentui-emoji.txt`. Droplet reused from the education assets under the same Microsoft license. Notebook reused from services (3dicons, CC0).
+- The team scenes use the existing portraits with responsive SVG clipping. No photos leave the project. The closing globe uses [COBE](https://github.com/shuding/cobe) (MIT), loaded near the viewport with a local static fallback. The course rail uses [Embla](https://github.com/davidjerleke/embla-carousel) (MIT) with shadcn/ui controls. Both run locally without API keys or paid services.
+
+## Gambar paper · 29 Desember 2026
+
+| Berkas di `apps/web/public/images/papers` | Asal | Lisensi |
+| --- | --- | --- |
+| `luccioni-2024-fig6.webp` | Gambar 6, [Power Hungry Processing](https://arxiv.org/abs/2311.16863), Luccioni, Jernite & Strubell | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `google-2025-fig3.webp` | Gambar 3, [Measuring the environmental impact of delivering AI at Google Scale](https://arxiv.org/abs/2508.15734) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `kadavath-2022-fig4.webp` | Gambar 4 kiri, [Language Models (Mostly) Know What They Know](https://arxiv.org/abs/2207.05221), Kadavath dkk. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+Semuanya hanya diberi latar putih dan diubah ke WebP tanpa kompresi yang merusak. Dua gambar pertama dipakai di `memahami-ai/prediksi`, yang ketiga di `memahami-ai/kesalahan`.

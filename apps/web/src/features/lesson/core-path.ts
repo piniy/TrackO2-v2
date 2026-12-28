@@ -13,15 +13,18 @@ export const corePath = [
     id: "lokasi",
     title: { id: "Listrik sama, emisi sama?", en: "Same electricity, same emissions?", "zh-CN": "用电相同，排放也相同？" },
   },
+  { id: "air", title: { id: "Air yang mana?", en: "Which water?", "zh-CN": "算的是哪部分水？" } },
   { id: "klaim", title: { id: "Satu prompt, tiga angka", en: "One prompt, three numbers", "zh-CN": "一次提问，三个数字" } },
 ] as const satisfies { id: string; title: Record<Locale, string> }[];
+
+/** The course lesson that follows each core lesson. The core path itself skips it. */
+export const afterCore: Partial<Record<(typeof corePath)[number]["id"], string>> = {
+  tugas: "karbon",
+  lokasi: "waktu",
+  air: "produksi",
+  klaim: "kalkulator",
+};
 
 export type CoreLesson = (typeof corePath)[number]["id"];
 export const coreLesson = (id: CoreLesson) => corePath.find((lesson) => lesson.id === id)!;
 export const coreHref = (id: CoreLesson) => `/belajar/${coreCourse}/${id}`;
-
-/** Where a returning learner goes on: the lesson left open, else the first unfinished one. */
-export function resumeAt({ position, completed }: { position?: string; completed: string[] }) {
-  const open = corePath.filter((lesson) => !completed.includes(lesson.id));
-  return open.find((lesson) => lesson.id === position) ?? open[0];
-}

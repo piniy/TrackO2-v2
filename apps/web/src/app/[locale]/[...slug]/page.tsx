@@ -5,9 +5,9 @@ import { legacyPages } from "@/lib/legacy-redirects";
 
 // Stands in for pages that are still being moved from the Vite site. A real
 // route folder takes priority over this one. Delete it once none are left.
-const pending = new Set<string>(Object.values(legacyPages).filter((path) => path === "/masuk" || path === "/akun"));
+const pending = new Set<string>(Object.values(legacyPages).filter((path) => path === "/akun"));
 
-type Section = "masuk" | "akun";
+type Section = "akun";
 
 export function generateStaticParams() {
   return [...pending].map((path) => ({ slug: path.slice(1).split("/") }));

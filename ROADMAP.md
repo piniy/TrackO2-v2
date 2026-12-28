@@ -1,5 +1,7 @@
 # Roadmap Edukasi TraCkO₂
 
+> **Riwayat.** Roadmap ini tidak lagi menentukan pekerjaan. Pakai [PROGRESS](PROGRESS.md) dan [rencana course](docs/education/COURSE_PLAN.md).
+
 [Rancangan Education v2](docs/education/v2/README.md) memetakan tujuh course. Prototipe 2.2 tersedia untuk ditinjau dari katalog.
 
 Urutan usulan pengembangan. Status operasional ada di [memo](PROGRESS.md). Urutan membangun fitur boleh berbeda dari [urutan belajar](docs/education/CURRICULUM.md).

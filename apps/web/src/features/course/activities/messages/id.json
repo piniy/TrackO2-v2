@@ -4,23 +4,9 @@
     "undo": "Urungkan",
     "solved": "Berhasil!",
     "inferences": "Inferensi",
-    "train": "Latih model"
-  },
-  "send": {
-    "route": "Perangkat → Jaringan → Server → Perangkat",
-    "request": "Redaksi · Buat judul dari 18 foto yang ditandai dari 60 foto.",
-    "send": "Kirim",
-    "edit": "Edit sendiri",
-    "redo": "Buat ulang",
-    "count": "{count} inferensi",
-    "draft": "Draf awal",
-    "draftText": "18 burung ditemukan!",
-    "redoText": "Kamera menandai 18 dari 60 foto",
-    "photos": "18 foto",
-    "birds": "18 burung",
-    "wrong": "Burung yang sama bisa difoto dua kali.",
-    "compare": "Bandingkan jumlah inferensi dari draf yang sama.",
-    "done": "Hanya pembuatan ulang memanggil model lagi. Jumlah panggilan belum menentukan Wh."
+    "train": "Latih model",
+    "check": "Periksa",
+    "choose": "Pilih"
   },
   "patterns": {
     "bird": "Burung",
@@ -52,54 +38,6 @@
     "order": "Letakkan tanggal di awal atau akhir, lalu pastikan jumlah mendahului satuan.",
     "done": "Jumlah spesies belum diketahui."
   },
-  "tokens": {
-    "dictionaryA": "Kamus A",
-    "dictionaryB": "Kamus B",
-    "piecesA": "Burung|␣terbang|.",
-    "piecesB": "Bu|rung|␣ter|bang|.",
-    "match": "Cocokkan potongan berikutnya dengan teks A.",
-    "done": "3 → 5 token. Teks tetap sama.",
-    "own": "Coba teks sendiri",
-    "sample": "Teks percobaan",
-    "words": "Segmen kata",
-    "characters": "Karakter",
-    "note": "Termasuk spasi dan tanda baca. Ini segmentasi peramban, bukan jumlah token model."
-  },
-  "prediction": {
-    "words": "Burung|Daun|Sarang",
-    "noClue": "Tanpa petunjuk",
-    "clue": "Terdengar kicau",
-    "guess": "Tebakan awal",
-    "context": "Konteks",
-    "newContext": "Konteks baru",
-    "wind": "Hijau, tertiup angin",
-    "tryNew": "Coba konteks baru",
-    "leaf": "Daun tertinggi, 40%.",
-    "chirp": "Kicau menaikkan peluang burung dari 35% ke 80%.",
-    "leader": "Prediksi kandidat teratas.",
-    "rustle": "Apa yang berdesir saat angin bertiup?",
-    "done": "Petunjuk mengubah peluang. Prediksi tetap perlu bukti."
-  },
-  "training": {
-    "saved": "Model tersimpan",
-    "photos": "Foto",
-    "photo": "Foto {number}",
-    "retrain": "Latih ulang",
-    "process": "Proses foto {number}",
-    "none": "Belum ada model tersimpan.",
-    "ready": "Foto baru dapat diproses dengan model ini.",
-    "unneeded": "Tidak ada label baru. Gunakan model tersimpan.",
-    "update": "Ada contoh berlabel baru. Masukkan pelajaran baru ini ke model sebelum foto keempat.",
-    "done": "Label baru memperbarui model. Foto keempat memakai versi baru."
-  },
-  "energy": {
-    "text": "Teks",
-    "images": "Gambar",
-    "check": "Uji batas",
-    "low": "Energi teks belum melebihi gambar.",
-    "high": "Coba kurangi jumlah teks.",
-    "done": "Batas pertama tercapai. Ubah jumlah gambar dan bandingkan lagi."
-  },
   "pipeline": {
     "clip": "Klip {number}",
     "retried": "Klip 2, dikirim ulang",
@@ -117,5 +55,342 @@
     "markedFailed": "Apakah data sudah tiba saat unggahan gagal?",
     "missed": "Telusuri kedua transkrip sampai ke audionya.",
     "done": "Setiap klip baru perlu diproses. Unggahan gagal tidak mencapai model."
+  },
+  "experiment": {
+    "energy": {
+      "title": "Durasi (menit)",
+      "server": "Energi server"
+    },
+    "heat": {
+      "title": "Panas yang dilepas (kW)",
+      "in": "Panas masuk",
+      "out": "Panas keluar",
+      "rising": "Energi tersimpan bertambah.",
+      "falling": "Energi tersimpan berkurang.",
+      "balanced": "Seimbang."
+    },
+    "parallel": {
+      "title": "Jalur paralel",
+      "rounds": "{rounds} putaran untuk {clips} klip"
+    },
+    "lifetime": {
+      "title": "Pemakaian (tahun)",
+      "production": "Emisi produksi",
+      "avoided": "Emisi operasi yang dihindari"
+    },
+    "load": {
+      "title": "Beban",
+      "compute": "Komputasi",
+      "cooling": "Pendingin",
+      "other": "Lainnya",
+      "total": "Total"
+    },
+    "intensity": {
+      "title": "Intensitas listrik",
+      "emissions": "Emisi listrik"
+    },
+    "schedule": {
+      "title": "Jam mulai",
+      "emissions": "Emisi listrik"
+    },
+    "requests": {
+      "title": "Jumlah permintaan A",
+      "a": "A",
+      "b": "B · 1 permintaan"
+    },
+    "retries": {
+      "title": "Jumlah revisi A",
+      "a": "A",
+      "b": "B"
+    },
+    "solar": {
+      "title": "Produksi surya aktual",
+      "need": "Kebutuhan lab",
+      "grid": "Pasokan jaringan",
+      "surplus": "Surplus"
+    },
+    "birds": {
+      "title": "Ambang skor",
+      "found": "Burung terdeteksi",
+      "missed": "Burung terlewat",
+      "falseAlarms": "Alarm palsu"
+    },
+    "netEnergy": {
+      "title": "Listrik sistem AI",
+      "timer": "Timer",
+      "ai": "Lampu dan sistem AI",
+      "saves": "Lebih hemat daripada timer.",
+      "adds": "Lebih boros daripada timer.",
+      "same": "Sama dengan timer."
+    }
+  },
+  "playground": {
+    "preview": "Pratinjau prompt",
+    "example": "Contoh simulasi",
+    "hints": {
+      "missing-source": "Tambahkan instruksi tentang informasi yang belum pasti.",
+      "missing-facts": "Tambahkan instruksi untuk mempertahankan fakta yang diperlukan.",
+      "missing-purpose": "Tentukan pesan dan penerimanya.",
+      "missing-format": "Tambahkan format pesan yang diminta.",
+      "duplicate-purpose": "Kedua instruksi menentukan pesan untuk grup pembaca. Pilih salah satu.",
+      "passed": "Semua syarat terpenuhi."
+    },
+    "cases": {
+      "cleanup": {
+        "source": "Minggu pukul 07.00 di taman. Bawa sarung tangan. Lokasi berkumpul saat hujan belum ditentukan.",
+        "task": "Susun prompt untuk pengumuman tiga poin di grup warga. Pertahankan jadwal, lokasi dan perlengkapan. Jelaskan status lokasi saat hujan tanpa menebak.",
+        "choices": {
+          "D": "Gunakan tiga poin.",
+          "F": "Arahkan warga ke balai warga jika hujan.",
+          "B": "Cantumkan hari, jam, tempat dan perlengkapan.",
+          "G": "Tambahkan sejarah taman.",
+          "A": "Buat pengumuman untuk grup warga.",
+          "E": "Bagi pengumuman menjadi tiga butir.",
+          "C": "Sebutkan bahwa tempat saat hujan belum ditentukan."
+        },
+        "hints": {
+          "unsupported": "Balai warga tidak disebut dalam catatan. Periksa informasi tentang hujan.",
+          "irrelevant": "Hapus sejarah taman. Pengumuman cukup memuat detail untuk hadir.",
+          "duplicate-format": "Kedua instruksi meminta tiga poin. Pilih salah satu."
+        },
+        "example": [
+          "Kerja bakti di taman pada Minggu pukul 07.00.",
+          "Bawa sarung tangan.",
+          "Tempat berkumpul saat hujan belum ditentukan."
+        ]
+      },
+      "library": {
+        "source": "Peminjaman buku dibuka Jumat pukul 14.00–16.00 di aula. Bawa kartu anggota. Batas jumlah buku belum diumumkan.",
+        "task": "Susun prompt untuk pesan dua kalimat di grup pembaca. Pertahankan seluruh detail kunjungan dan status batas pinjaman.",
+        "choices": {
+          "M": "Tetapkan batas tiga buku per orang.",
+          "J": "Jelaskan bahwa batas buku belum diumumkan.",
+          "L": "Batasi pesan menjadi dua kalimat.",
+          "H": "Buat pesan dua kalimat untuk grup pembaca.",
+          "N": "Tambahkan rekomendasi novel.",
+          "I": "Sebutkan hari, jam buka dan tutup, tempat serta kartu yang diperlukan.",
+          "K": "Buat pesan untuk grup pembaca."
+        },
+        "hints": {
+          "unsupported": "Tidak ada batas tiga buku dalam catatan. Periksa status batas pinjaman.",
+          "irrelevant": "Hapus rekomendasi novel. Fokus pada detail peminjaman.",
+          "duplicate-format": "Dua potongan sudah menentukan format dua kalimat. Pilih satu instruksi format."
+        },
+        "example": [
+          "Peminjaman dibuka Jumat pukul 14.00–16.00 di aula, bawalah kartu anggota.",
+          "Batas jumlah buku belum diumumkan."
+        ]
+      }
+    }
+  },
+  "journal": {
+    "sample": "Contoh",
+    "mine": "Jurnal saya",
+    "day": "Hari",
+    "attempts": "Percobaan",
+    "quality": "Mutu",
+    "met": "Sesuai",
+    "missed": "Belum",
+    "before": "Hari 1–3",
+    "after": "Hari 4–7",
+    "summary": "{average} percobaan/tugas · {met}/{total} sesuai",
+    "empty": "Belum ada data",
+    "field": "Hari {day} · {name}",
+    "local": "Hanya di browser ini. Kosongkan kedua kolom untuk menghapus catatan hari itu.",
+    "unsaved": "Penyimpanan tidak tersedia. Catatan hilang saat halaman ditutup.",
+    "incomplete": "Lengkapi jumlah percobaan (bilangan bulat minimal 1) dan mutu."
+  },
+  "dataCenter": {
+    "parts": "Bagian",
+    "flows": "Aliran",
+    "names": {
+      "power": "Listrik",
+      "server": "Rak server",
+      "chips": "Akselerator",
+      "network": "Jaringan",
+      "cooling": "Pendingin",
+      "data": "Data",
+      "electricity": "Listrik",
+      "heat": "Panas",
+      "water": "Air"
+    },
+    "details": {
+      "power": "Distribusi listrik memasok server dan peralatan pendukung.",
+      "server": "Rak menampung server yang memproses permintaan.",
+      "chips": "Cip khusus di dalam server mengerjakan banyak perhitungan sekaligus.",
+      "network": "Jaringan membawa pertanyaan ke server dan jawaban kembali ke ponsel.",
+      "cooling": "Pendingin memindahkan panas dari peralatan ke lingkungan.",
+      "data": "Ponsel → jaringan → server. Jawaban kembali lewat jaringan.",
+      "electricity": "Pasokan listrik → server, jaringan dan pendingin.",
+      "heat": "Perangkat → pendingin → lingkungan.",
+      "water": "Pada contoh ini air bersirkulasi. Sebagian menguap atau dibuang."
+    }
+  },
+  "incident": {
+    "systems": {
+      "server": "Rak server",
+      "power": "Listrik",
+      "network": "Jaringan",
+      "cooling": "Pendingin"
+    },
+    "jobs": {
+      "heat": "Membuang panas",
+      "compute": "Mengolah permintaan",
+      "connect": "Menghubungkan pengguna",
+      "supply": "Memasok energi"
+    },
+    "cases": {
+      "link": "Suhu normal. Komputasi lokal berjalan, tetapi koneksi luar terputus.",
+      "servers": "Jaringan normal. Sebagian server mati dan lebih sedikit tugas bisa berjalan bersamaan."
+    },
+    "fault": "Sistem yang terganggu",
+    "evidence": "Bukti utama",
+    "clues": {
+      "capacity": "Kapasitas berkurang",
+      "link": "Koneksi luar putus",
+      "temperature": "Suhu naik"
+    },
+    "mismatch": "Periksa kembali fungsi {system}.",
+    "compare": "Bandingkan kondisi normal dengan gejala baru.",
+    "another": "Kasus lain",
+    "done": "Daya menghidupkan server, jaringan membawa data, dan pendingin membuang panas."
+  },
+  "embedding": {
+    "title": "Dari teks ke vektor",
+    "tokens": "Pagi| ini| aku| sar|apan| nasi",
+    "text": "Teks",
+    "token": "Token",
+    "id": "Nomor",
+    "vector": "Vektor",
+    "textNote": "Kalimat ini belum bisa dihitung.",
+    "tokenNote": "Lima kata menjadi enam token. “sarapan” terpotong menjadi dua. Pembagian ini contoh, setiap model punya tokenizer sendiri.",
+    "idNote": "Setiap token diganti dengan nomornya di kosakata. Nomor di sini contoh.",
+    "vectorNote": "Setiap nomor membuka satu vektor. Warna terang berarti nilainya lebih besar. Hanya 8 dari ribuan angka yang digambar."
+  },
+  "attention": {
+    "title": "Pola attention",
+    "words": "Kucing|tidak|memakan|ikan|karena|sudah",
+    "roles": "0|2|3",
+    "subject": "kenyang",
+    "object": "busuk",
+    "ending": "Kata terakhir",
+    "masked": "belum terlihat",
+    "result": "“{word}” paling memperhatikan “{other}”.",
+    "self": "“{word}” paling memperhatikan dirinya sendiri."
+  },
+  "temperature": {
+    "title": "Peluang token berikutnya",
+    "start": "Pagi ini aku sarapan nasi",
+    "words": "goreng|uduk|kuning|putih|kucing",
+    "temperature": "Temperatur (T)",
+    "score": "Skor {score}",
+    "drawn": "terambil {count} dari {total}",
+    "draw": "Ambil {total} kali"
+  },
+  "generation": {
+    "title": "Pembuatan jawaban",
+    "prompt": "Pagi| ini| aku| sar|apan| nasi",
+    "answer": " goreng| telur| dan| sambal| ter|asi| buatan| ibu|.",
+    "passes": "Token ditulis",
+    "cache": "Token di cache",
+    "energy": "Perkiraan energi",
+    "layer": "Lapisan {number}",
+    "prefill": "Prefill: {count} token pertanyaan dibaca bersamaan.",
+    "decode": "Decode: semua lapisan bekerja lagi untuk satu token berikutnya.",
+    "done": "{count} token membutuhkan {count} putaran. Energinya memakai rata-rata 1,72 J per token.",
+    "play": "Putar",
+    "pause": "Jeda",
+    "step": "Satu token",
+    "again": "Ulangi"
+  },
+  "weigh": {
+    "title": "Setel pengenal burung",
+    "chart": "Delapan contoh menurut besar benda dan kecepatannya",
+    "axes": "Mendatar: besar benda. Tegak: kecepatan.",
+    "formula": "skor = {size} × besar + {speed} × kecepatan + {bias}",
+    "right": "{count} dari {total} benar",
+    "legend": "Lingkaran adalah burung, kotak bukan burung. Daerah terang dijawab “burung”.",
+    "done": "Semua contoh terpisah. Kombinasi lain juga bisa berhasil, misalnya bobot besar −1 dan bobot kecepatan 1.",
+    "size": "Bobot besar (w₁)",
+    "speed": "Bobot kecepatan (w₂)",
+    "bias": "Bias (b)"
+  },
+  "descent": {
+    "title": "Gradient descent",
+    "fit": "Jumlah foto menurut lama kamera menyala. Garis adalah tebakan model.",
+    "curve": "Galat untuk setiap nilai bobot. Titik menunjukkan bobot sekarang.",
+    "numbers": "Langkah {step} · bobot {weight} · galat {loss} · gradien {gradient}",
+    "start": "Garisnya masih terlalu landai. Ambil langkah pertama.",
+    "moving": "Galat berubah. Lanjutkan dan perhatikan ukuran langkahnya.",
+    "done": "Gradien hampir nol. Bobotnya sudah di dasar lereng, sekitar 1,99.",
+    "diverged": "Galat justru naik. Langkahnya terlalu besar dan terus melompati dasar lereng.",
+    "rate": "Laju belajar (η)",
+    "step": "Ambil langkah"
+  },
+  "bigram": {
+    "title": "Model bigram",
+    "data": "Data latih",
+    "sentences": "ibu|membeli|ikan|segar/ibu|membeli|sayur|segar/ayah|membeli|ikan|asin/ayah|memasak|ikan|segar",
+    "spaced": "yes",
+    "known": "Kalimat ini ada di data latih.",
+    "fresh": "Kalimat baru. Tidak ada di data latih.",
+    "write": "Tulis kata berikutnya",
+    "from": "Mulai dari “{word}”"
+  },
+  "diffusion": {
+    "title": "Difusi gambar",
+    "clean": "Gambar asli: matahari di atas dua bukit.",
+    "mixed": "Bentuknya masih terlihat di antara derau. Di tahap ini model hanya perlu memperbaiki detail.",
+    "lost": "Gambarnya hampir hilang. Di tahap ini model menentukan bentuk besarnya.",
+    "removing": "Derau dibuang sedikit demi sedikit.",
+    "time": "Langkah derau (t)",
+    "remove": "Buang derau"
+  },
+  "merges": {
+    "title": "Byte pair encoding",
+    "words": "makan|makanan|dimakan|memakan|makanlah",
+    "count": "{count} token",
+    "learned": "Token baru: {list}",
+    "start": "Setiap huruf masih menjadi satu token.",
+    "merged": "“{pair}” muncul {count} kali, jadi digabung.",
+    "done": "Tidak ada pasangan yang berulang lagi. Bagian yang sering muncul kini menjadi satu token.",
+    "merge": "Gabungkan pasangan tersering",
+    "again": "Ulangi"
+  },
+  "passes": {
+    "title": "Pelatihan dan inferensi",
+    "layer": "Lapisan {number}",
+    "use": "Memakai",
+    "train": "Melatih",
+    "step": "Langkah berikutnya",
+    "again": "Ulangi",
+    "ready": "Masukan siap diproses.",
+    "forward": "Maju: lapisan ini menghitung dan meneruskan hasilnya.",
+    "answer": "Jawaban keluar. Tidak ada bobot yang berubah.",
+    "loss": "Galat: jawaban dibandingkan dengan yang benar.",
+    "backward": "Mundur: gradien lapisan ini dihitung.",
+    "update": "Pembaruan: semua bobot digeser sedikit.",
+    "repeat": "Satu putaran selesai. Pelatihan mengulanginya dengan contoh lain, sampai jutaan kali."
+  },
+  "breakeven": {
+    "title": "Titik impas BLOOMz-7B",
+    "training": "Pelatihan dan penyesuaian, sekali",
+    "using": "Pemakaian, total",
+    "uses": "Jumlah inferensi",
+    "below": "Pelatihan masih lebih besar.",
+    "above": "Pemakaian sudah melewati pelatihan, dan terus bertambah."
+  },
+  "guessing": {
+    "title": "Menebak atau mengaku tidak tahu",
+    "answer": "Menjawab",
+    "abstain": "“Tidak tahu”",
+    "points": "{value} poin",
+    "confidence": "Peluang jawabannya benar",
+    "exam": "Salah: 0 poin",
+    "penalty": "Salah: −3 poin",
+    "free": "Menebak menguntungkan, berapa pun keyakinannya. Kejujuran tidak mendapat nilai.",
+    "none": "Peluangnya nol, jadi hasilnya sama.",
+    "worth": "Keyakinannya cukup tinggi untuk menjawab.",
+    "stop": "Lebih baik mengaku tidak tahu."
   }
 }

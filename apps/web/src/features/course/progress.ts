@@ -31,3 +31,13 @@ export function withCompleted(raw: string | null, lesson: string) {
     completed: [...new Set([...parseProgress(raw).completed, lesson])],
   });
 }
+
+/** The choices of a saved plan, or none. */
+export function parsePlan(raw: string | null): string[] {
+  const { plan } = read(raw);
+  return Array.isArray(plan) && plan.every((choice) => typeof choice === "string") ? plan : [];
+}
+
+export function withPlan(raw: string | null, plan: string[]) {
+  return JSON.stringify({ ...read(raw), completed: parseProgress(raw).completed, plan });
+}

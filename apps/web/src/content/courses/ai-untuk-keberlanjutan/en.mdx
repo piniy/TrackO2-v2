@@ -1,0 +1,176 @@
+<Chapter id="manfaat">
+
+The cafeteria wants to reduce waste. A team proposes using AI to forecast tomorrow’s portions instead of a three-day sales average. Accurate predictions only help if staff can adjust production.
+
+<Check prompt="What should the comparison track?" options={["Daily prediction count","Waste weight per serving alongside students left unserved","Amount of data collected"]} correct={1} success="Weighing waste tracks the goal. Counting unserved students reveals whether the kitchen simply cooked too little." retry="What if the kitchen prepared only half the required meals?" />
+
+</Chapter>
+
+<Chapter id="surya">
+
+A model forecasts 12 kWh of solar output during a lab session requiring 12 kWh. Clouds arrive. Change actual output in this simulation. There is no battery. The grid covers shortfalls and surplus is not stored.
+
+<Experiment name="solar" />
+
+<Check prompt="What happens at 7 kWh actual output?" options={["The forecast adds 12 kWh.","No grid electricity is needed.","The grid provides 5 kWh."]} correct={2} success="12 − 7 = 5 kWh. To evaluate AI scheduling, compare grid use with a fixed schedule under similar conditions." retry="Use actual production to cover session demand." />
+
+</Chapter>
+
+<Chapter id="satwa">
+
+Humans checked ten simulated photos. Five show birds and five do not. The model flags a photo when its score reaches the threshold. A false alarm flags an empty photo. Compare 50 and 80.
+
+<Experiment name="birds" />
+
+<Check prompt="What changes when the threshold rises from 50 to 80?" options={["False alarms decrease.","Every bird is found.","More bird photos are missed."]} correct={[0,2]} success="False alarms fall from one to zero, but missed bird photos rise from two to three. Review a sample of unflagged photos too." retry="Compare both kinds of error at the two settings." />
+
+</Chapter>
+
+<Chapter id="sampah">
+
+In a fictional sorting trial a camera flags 40 objects for recycling. A manual check finds that the operator accepts 32 and rejects eight. Other bins have not been checked.
+
+<Check prompt="What can you report?" options={["The system found 80% of all recyclable items.","Of flagged items, 80% were accepted.","Total cafeteria waste fell by 80%."]} correct={1} success="32 of 40 flagged items were accepted. Check other bins to count missed items." retry="Which group supplied the denominator of 40?" />
+
+</Chapter>
+
+<Chapter id="iklim">
+
+A model flags rising midday temperatures in a schoolyard over two weeks. In week two the sensor moved from tree shade to an open area. The team wants to announce a climate trend.
+
+<Check prompt="What should happen first?" options={["Announce climate change from this graph.","Check the effect of moving the sensor.","Compare longer records with consistent sites and measurement conditions."]} correct={[1,2]} success="The move may affect readings. Two weeks cannot establish a long-term climate trend." retry="Separate changes in measurement conditions from the environmental change of interest." />
+
+</Chapter>
+
+<Chapter id="dampak">
+
+Simulate one week with equivalent lighting. A timer uses 100 kWh. AI-controlled lights use 88 kWh before sensing and computation. Vary the additional system energy. Negative savings mean consumption increases.
+
+<Experiment name="netEnergy" />
+
+<Check prompt="What happens with 15 kWh of overhead?" options={["Consumption rises 3 kWh.","Savings are 12 kWh.","Both systems use the same amount."]} correct={0} success="The new total is 103 kWh. This covers one week of operating electricity only. Hardware production is excluded." retry="Add lighting and supporting energy, then compare with 100 kWh." />
+
+</Chapter>
+
+<Chapter id="rancangan">
+
+Design a cafeteria waste trial. A model forecasts portions from anonymous sales totals. Choose a baseline, outcomes and a decision rule.
+
+<Decision plan steps={[
+  {
+    "prompt": "Baseline",
+    "options": [
+      "Three-day sales average",
+      "Staff estimate",
+      "No comparison"
+    ],
+    "feedback": [
+      "",
+      "",
+      "You need a baseline to tell whether AI adds value."
+    ]
+  },
+  {
+    "prompt": "Test conditions",
+    "options": [
+      "Similar menus and attendance",
+      "Holiday versus exam day"
+    ],
+    "feedback": [
+      "",
+      "Attendance may differ substantially."
+    ]
+  },
+  {
+    "prompt": "Outcomes",
+    "options": [
+      "Prediction count alone",
+      "Waste per serving and unmet demand"
+    ],
+    "feedback": [
+      "Predictions alone tell us nothing about leftover food.",
+      ""
+    ]
+  },
+  {
+    "prompt": "Decision",
+    "options": [
+      "Continue if waste falls, service holds and cost is acceptable",
+      "Always use the newest AI"
+    ],
+    "feedback": [
+      "",
+      "Check outcomes and additional costs first."
+    ]
+  }
+]} success="Plan saved locally. Record operating costs and energy too. Actual outcomes still need testing." />
+
+</Chapter>
+
+<Chapter id="tantangan">
+
+Two equal garden plots meet the same moisture target over one week. A timer uses 100 L of water and 1 kWh. The AI system uses 80 L and 3 kWh including sensors. Rainfall per plot is unknown. This is a fictional trial.
+
+<Decision steps={[
+  {
+    "prompt": "Water finding",
+    "options": [
+      "AI always saves 20%",
+      "The AI plot used 20 L less"
+    ],
+    "feedback": [
+      "The observation lasted only a week.",
+      ""
+    ]
+  },
+  {
+    "prompt": "Electricity finding",
+    "options": [
+      "AI used 2 kWh more",
+      "AI saved 2 kWh"
+    ],
+    "feedback": [
+      "",
+      "Compare 3 kWh with 1 kWh."
+    ]
+  },
+  {
+    "prompt": "Defensible decision",
+    "options": [
+      "AI is certainly greener",
+      "Repeat with rainfall and soil data",
+      "Keep the timer while evaluating extra costs"
+    ],
+    "feedback": [
+      "Water and electricity move in opposite directions. No trade-off criteria were defined.",
+      "",
+      ""
+    ]
+  }
+]} success="You separated observation from causation. Repeat across periods before making a schoolwide decision." />
+
+<Reading title="Read article · Why does water location matter?">
+
+Water availability is uneven. Water stress relates demand to renewable supply in an area. Additional demand needs to be considered alongside seasons, water sources, and other local users.
+
+WRI’s Aqueduct framework helps screen water risks by location. Its indicators need local investigation; a global indicator does not prove the impact of one data center or one prompt on residents.
+
+For a school discussion, ask providers where cooling water comes from, how efficiently it is used, and whether local impacts are reported. The Indonesia projection in Li’s study is not a measurement of present-day ChatGPT use in Indonesia.
+
+**Read water quantities alongside location, seasons, and community conditions.**
+
+</Reading>
+
+<Reading title="Institutional technical note · Aqueduct 4.0: Updated Decision-Relevant Global Water Risk Indicators">
+
+S. Kuzma et al. · World Resources Institute (WRI) · 2023
+
+Explains location-based water risk indicators and demand relative to water supply to help interpret local impact context.
+
+Aqueduct is a risk-screening tool that needs local investigation. Regional indicators do not prove the impact of one data center or one prompt.
+
+[Open original source](https://www.wri.org/research/aqueduct-40-updated-decision-relevant-global-water-risk-indicators)
+
+</Reading>
+
+</Chapter>

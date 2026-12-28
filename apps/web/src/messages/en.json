@@ -1,32 +1,153 @@
 {
-  "Metadata": { "description": "Learn about AI's environmental footprint and estimate its energy, emissions and water use." },
-  "Nav": {
-    "main": "Main navigation", "menu": "Menu", "close": "Close menu", "skip": "Skip to content",
-    "home": "Home", "learn": "Learn", "calculator": "CarbsCulator", "games": "Games", "references": "References", "team": "Team",
-    "profile": "Profile", "signIn": "Sign in", "language": "Language"
+  "Metadata": {
+    "description": "Learn about AI's environmental footprint and estimate its energy, emissions and water use."
   },
-  "Footer": { "about": "Learning about AI's environmental footprint", "explore": "Explore", "map": "Open in Google Maps", "newTab": "(new tab)" },
+  "Nav": {
+    "main": "Main navigation",
+    "menu": "Menu",
+    "close": "Close menu",
+    "skip": "Skip to content",
+    "home": "Home",
+    "learn": "Learn",
+    "calculator": "CarbsCulator",
+    "games": "Games",
+    "references": "References",
+    "team": "Team",
+    "profile": "Profile",
+    "signIn": "Sign in",
+    "language": "Language"
+  },
+  "Footer": {
+    "about": "Learning about AI's environmental footprint",
+    "explore": "Explore",
+    "map": "Open in Google Maps",
+    "newTab": "(new tab)"
+  },
   "Home": {
     "title": "Does AI have a carbon footprint?",
     "intro": "Every AI answer is processed in a data center that uses electricity. Learn how that connects to energy, water and emissions.",
-    "learn": "Start learning", "calculate": "Estimate your footprint"
+    "learn": "Start learning",
+    "shortCalculate": "Estimate",
+    "calculate": "Estimate your footprint"
   },
-  "Course": { "back": "Back to courses", "chapters": "Chapters", "close": "Close chapters", "next": "Next", "done": "completed", "unsaved": "Your browser blocked storage. Progress is lost when you close this page.", "start": "Start", "resume": "Continue", "review": "Open again", "complete": "Completed", "pending": "Being moved", "listen": "Listen", "stop": "Stop", "noVoice": "Your device has no voice for this language.", "newTab": "(new tab)" },
-  "Pages": { "profil": "Profile", "belajar": "Learn", "kalkulator": "CarbsCulator", "game": "Games", "referensi": "References", "masuk": "Sign in", "akun": "Account" },
-  "References": { "limit": "Limits" },
+  "Course": {
+    "back": "Back to courses",
+    "chapters": "Chapters",
+    "close": "Close chapters",
+    "next": "Next",
+    "done": "completed",
+    "unsaved": "Your browser blocked storage. Progress is lost when you close this page.",
+    "start": "Start",
+    "resume": "Continue",
+    "review": "Open again",
+    "complete": "Completed",
+    "listen": "Listen",
+    "stop": "Stop",
+    "noVoice": "Your device has no voice for this language.",
+    "newTab": "(new tab)",
+    "play": "Play video"
+  },
+  "Pages": {
+    "profil": "Profile",
+    "belajar": "Learn",
+    "kalkulator": "CarbsCulator",
+    "game": "Games",
+    "referensi": "References",
+    "masuk": "Sign in",
+    "akun": "Account"
+  },
+  "References": {
+    "limit": "Limits"
+  },
   "Team": {
     "title": "The TraCkO₂ team",
     "why": "We are students at SMA Negeri 2 Semarang. Most carbon footprint material we came across covers transport and waste, so we made TraCkO₂ to look at the footprint of using AI.",
-    "programmer": "Programmer",
-    "web": "Web developer",
+    "development": "Programmer & web developer",
+    "more": "Meet the team",
+    "watch": "Team video",
     "creative": "Creative design",
-    "research": "Research",
+    "research": "Researcher",
     "video": "TraCkO₂ video (in Indonesian)"
   },
-  "Pending": { "body": "This page is being moved to the new site." },
+  "Pending": {
+    "body": "This page is being moved to the new site."
+  },
+  "Account": {
+    "title": {
+      "login": "Sign in",
+      "register": "Create account",
+      "forgot": "Forgot your password?",
+      "reset": "Reset password"
+    },
+    "submit": {
+      "login": "Sign in",
+      "register": "Create account",
+      "forgot": "Send recovery link",
+      "reset": "Save password"
+    },
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "New password",
+    "again": "Repeat password",
+    "minimum": "At least 8 characters",
+    "show": "Show password",
+    "hide": "Hide password",
+    "forgot": "Forgot your password?",
+    "noAccount": "No account yet?",
+    "hasAccount": "Already have an account?",
+    "register": "Sign up",
+    "back": "Back to sign in",
+    "busy": "Connecting…",
+    "notice": {
+      "confirm": "Check your email and open the confirmation link in this browser.",
+      "sent": "If the account exists, open the link in the email in this browser.",
+      "updated": "Password updated. Please sign in."
+    },
+    "error": {
+      "wrong": "Wrong email or password.",
+      "unconfirmed": "Check your email and open the confirmation link in this browser.",
+      "samePassword": "Use a different password.",
+      "weakPassword": "Choose a stronger password.",
+      "tooMany": "Too many requests. Try again later.",
+      "failed": "The request failed. Try again later.",
+      "mismatch": "The passwords do not match.",
+      "badLink": "This link is not valid. Request a new one in this browser.",
+      "unavailable": "The account service is not available. Try again later."
+    }
+  },
+  "Profile": {
+    "signIn": "Sign in to edit your profile",
+    "signOut": "Sign out",
+    "guest": "Learner",
+    "edit": "Edit profile",
+    "change": "Change profile picture",
+    "name": "Name",
+    "picture": "Picture",
+    "photo": "Your photo",
+    "upload": "Upload photo",
+    "private": "Your name and photo stay in this browser.",
+    "failed": "This file can't be opened. Try a JPG or PNG.",
+    "cancel": "Cancel",
+    "save": "Save",
+    "unsaved": "Your browser blocked storage. Your profile is lost when you close this page.",
+    "level": "Level {level}",
+    "toNext": "{xp} XP to level {level}",
+    "rule": "{xp} XP. {lesson} per lesson, {badge} per badge.",
+    "lessons": "Lessons",
+    "courses": "Courses",
+    "badges": "Badges",
+    "presets": {
+      "earth": "Earth",
+      "sprout": "Sprout",
+      "water": "Water drop",
+      "brain": "Brain",
+      "bulb": "Light bulb",
+      "search": "Magnifying glass",
+      "electricity": "Lightning"
+    }
+  },
   "Badges": {
-    "count": "{done} of {total} badges",
-    "local": "Badges are saved in this browser.",
+    "local": "Your profile and badges are saved in this browser.",
     "course": "Courses",
     "skill": "Skills",
     "path": "Final project",
@@ -40,19 +161,19 @@
     "next": "Next badge",
     "profile": "View in profile"
   },
-  "NotFound": { "title": "Page not found", "home": "Back to home" },
+  "NotFound": {
+    "title": "Page not found",
+    "home": "Back to home"
+  },
   "Core": {
     "guess": "On average, making one image with AI uses as much energy as writing how many texts?",
     "few": "About 2 texts",
     "some": "About 10 texts",
     "many": "About 60 texts",
-    "answer": "<b>About 62 texts</b>, for the models tested by <source>Luccioni et al. 2024</source>. Does that hold for every image?",
-    "find": "Find out",
-    "resume": "Continue",
-    "finished": "All core lessons complete",
+    "answer": "<b>About 62 texts</b>, for the models tested by <source>Luccioni et al. 2024</source>. Parts 1 to 3 explain why.",
     "lab": "Open Footprint Lab",
-    "done": "Complete",
-    "more": "Go deeper"
+    "begin": "Start with part 1",
+    "lessons": "{count} lessons"
   },
   "Lesson": {
     "exit": "Leave lesson",
@@ -62,7 +183,8 @@
     "progress": "Step {step} of {total}",
     "finished": "Lesson complete",
     "nextLesson": "Next: {title}",
-    "openLab": "Open Footprint Lab"
+    "openLab": "Open Footprint Lab",
+    "course": "Continue the course"
   },
   "Lab": {
     "title": "Footprint Lab",

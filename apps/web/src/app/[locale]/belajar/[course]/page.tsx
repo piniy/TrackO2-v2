@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { getLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { courses, findCourse } from "@/content/courses";
+import { courseIllustration } from "@/content/courses/illustrations";
+import { StudyHeading } from "@/features/course/study-heading";
 import { CourseEntry } from "@/features/course/course-entry";
 
 type Props = PageProps<"/[locale]/belajar/[course]">;
@@ -17,7 +19,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: course.title[locale],
     description: course.summary[locale],
-    robots: course.ready ? undefined : { index: false },
   };
 }
 
@@ -28,7 +29,7 @@ export default async function CoursePage({ params }: Props) {
 
   return (
     <>
-      <h1 className="text-heading font-bold tracking-tight">{course.title[locale]}</h1>
+      <StudyHeading title={course.title[locale]} image={courseIllustration(course.id)} />
       <p className="mt-4 max-w-prose">{course.summary[locale]}</p>
       <CourseEntry course={course.id} lessons={course.lessons.map((lesson) => lesson.id)} />
     </>

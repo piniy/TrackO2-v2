@@ -11,7 +11,7 @@ const needs = { upload: "needUpload", model: "needModel", return: "needReturn" }
 export function Pipeline() {
   const t = useTranslations("Activity.pipeline");
   const shared = useTranslations("Activity.shared");
-  const { moves, act, set } = useMoves();
+  const { moves, act, set } = useMoves("pipeline");
   const { steps, marks, missing, calls, done, audited, passed } = runPipeline(moves);
   const clip = (number: number) => t("clip", { number });
   const events: { id: Clip; label: string }[] = [
@@ -28,6 +28,7 @@ export function Pipeline() {
 
   return (
     <Activity
+      practice
       solved={passed}
       hint={hint}
       onReset={moves.length ? () => set() : undefined}

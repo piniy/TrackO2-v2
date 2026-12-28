@@ -4,23 +4,9 @@
     "undo": "Undo",
     "solved": "Solved!",
     "inferences": "Inferences",
-    "train": "Train model"
-  },
-  "send": {
-    "route": "Device → Network → Server → Device",
-    "request": "Editor · Write a headline about 18 flagged photos out of 60.",
-    "send": "Send",
-    "edit": "Edit locally",
-    "redo": "Regenerate",
-    "count": "{count, plural, one {# inference} other {# inferences}}",
-    "draft": "First draft",
-    "draftText": "18 birds spotted!",
-    "redoText": "Camera flags 18 of 60 photos",
-    "photos": "18 photos",
-    "birds": "18 birds",
-    "wrong": "One bird can appear twice.",
-    "compare": "Compare inference counts from the same draft.",
-    "done": "Only regeneration called the model again. Counts alone cannot tell us Wh."
+    "train": "Train model",
+    "check": "Check",
+    "choose": "Choose"
   },
   "patterns": {
     "bird": "Bird",
@@ -52,54 +38,6 @@
     "order": "Place the date first or last and keep the number before the unit.",
     "done": "The species count remains unknown."
   },
-  "tokens": {
-    "dictionaryA": "Dictionary A",
-    "dictionaryB": "Dictionary B",
-    "piecesA": "Birds|␣fly|.",
-    "piecesB": "Bird|s|␣f|ly|.",
-    "match": "Match the next piece to A.",
-    "done": "3 → 5 tokens. Same text.",
-    "own": "Try your own text",
-    "sample": "Sample text",
-    "words": "Word segments",
-    "characters": "Characters",
-    "note": "Includes spaces and punctuation. Browser segmentation does not measure model tokens."
-  },
-  "prediction": {
-    "words": "Bird|Leaf|Nest",
-    "noClue": "No clue",
-    "clue": "Chirping nearby",
-    "guess": "First guess",
-    "context": "Context",
-    "newContext": "New context",
-    "wind": "Green, rustling in the wind",
-    "tryNew": "Try a new context",
-    "leaf": "Leaf leads at 40%.",
-    "chirp": "Chirping raised bird from 35% to 80%.",
-    "leader": "Predict the new leader.",
-    "rustle": "What rustles when the wind blows?",
-    "done": "Context shifts the odds. Predictions still need evidence."
-  },
-  "training": {
-    "saved": "Saved model",
-    "photos": "Photos",
-    "photo": "Photo {number}",
-    "retrain": "Retrain",
-    "process": "Process photo {number}",
-    "none": "No model saved yet.",
-    "ready": "This model can process a new photo.",
-    "unneeded": "No new labels. Use the saved model.",
-    "update": "New labelled examples arrived. Incorporate them into the model before photo four.",
-    "done": "New labels updated the model. Photo four used the new version."
-  },
-  "energy": {
-    "text": "Text",
-    "images": "Images",
-    "check": "Test threshold",
-    "low": "Text does not exceed images yet.",
-    "high": "Try fewer text requests.",
-    "done": "First crossing found. Change the image count and compare again."
-  },
   "pipeline": {
     "clip": "Clip {number}",
     "retried": "Clip 2, retried",
@@ -117,5 +55,342 @@
     "markedFailed": "Did the failed upload reach the model?",
     "missed": "Trace both transcripts back to their audio.",
     "done": "Each new clip needed processing. The failed upload never reached the model."
+  },
+  "experiment": {
+    "energy": {
+      "title": "Duration (minutes)",
+      "server": "Server energy"
+    },
+    "heat": {
+      "title": "Heat removed (kW)",
+      "in": "Heat in",
+      "out": "Heat out",
+      "rising": "Stored energy rises.",
+      "falling": "Stored energy falls.",
+      "balanced": "Balanced."
+    },
+    "parallel": {
+      "title": "Parallel lanes",
+      "rounds": "{rounds} rounds for {clips} clips"
+    },
+    "lifetime": {
+      "title": "Use (years)",
+      "production": "Production emissions",
+      "avoided": "Operating emissions avoided"
+    },
+    "load": {
+      "title": "Load",
+      "compute": "Computing",
+      "cooling": "Cooling",
+      "other": "Other",
+      "total": "Total"
+    },
+    "intensity": {
+      "title": "Grid intensity",
+      "emissions": "Electricity emissions"
+    },
+    "schedule": {
+      "title": "Start time",
+      "emissions": "Electricity emissions"
+    },
+    "requests": {
+      "title": "Requests in A",
+      "a": "A",
+      "b": "B · 1 request"
+    },
+    "retries": {
+      "title": "Revisions to A",
+      "a": "A",
+      "b": "B"
+    },
+    "solar": {
+      "title": "Actual solar output",
+      "need": "Lab demand",
+      "grid": "Grid supply",
+      "surplus": "Surplus"
+    },
+    "birds": {
+      "title": "Score threshold",
+      "found": "Birds detected",
+      "missed": "Birds missed",
+      "falseAlarms": "False alarms"
+    },
+    "netEnergy": {
+      "title": "AI system electricity",
+      "timer": "Timer",
+      "ai": "Lights and AI system",
+      "saves": "Uses less than the timer.",
+      "adds": "Uses more than the timer.",
+      "same": "Same as the timer."
+    }
+  },
+  "playground": {
+    "preview": "Prompt preview",
+    "example": "Simulated example",
+    "hints": {
+      "missing-source": "Add an instruction about the information that is still uncertain.",
+      "missing-facts": "Add an instruction to keep the required facts.",
+      "missing-purpose": "Specify the message and its audience.",
+      "missing-format": "Add the requested message format.",
+      "duplicate-purpose": "Both instructions specify a message for the readers’ group. Keep one.",
+      "passed": "All requirements are met."
+    },
+    "cases": {
+      "cleanup": {
+        "source": "Sunday at 7 a.m. in the park. Bring gloves. The meeting place in case of rain has yet to be decided.",
+        "task": "Build a prompt for a three-bullet announcement to the residents’ group. Keep the time, place, and equipment. Explain what is known about the rainy-day location.",
+        "choices": {
+          "D": "Use three bullet points.",
+          "F": "Send residents to the community hall if it rains.",
+          "B": "Include the day, time, place, and equipment.",
+          "G": "Include the history of the park.",
+          "A": "Draft an announcement for the residents’ group.",
+          "E": "Divide the announcement into three bullets.",
+          "C": "Say that the rainy-day meeting place is still undecided."
+        },
+        "hints": {
+          "unsupported": "The notes do not mention the community hall. Check the information about rain.",
+          "irrelevant": "Remove the park history. Keep the information residents need to attend.",
+          "duplicate-format": "Both instructions ask for three bullets. Keep one."
+        },
+        "example": [
+          "The community cleanup is on Sunday at 7 a.m. in the park.",
+          "Bring gloves.",
+          "The meeting place in case of rain is still undecided."
+        ]
+      },
+      "library": {
+        "source": "Book borrowing opens on Friday from 2 to 4 p.m. in the hall. Bring your membership card. The borrowing limit has yet to be announced.",
+        "task": "Build a prompt for a two-sentence message to the readers’ group. Keep all visit details and explain what is known about the borrowing limit.",
+        "choices": {
+          "M": "Set a limit of three books per person.",
+          "J": "Explain that the borrowing limit is still unannounced.",
+          "L": "Limit the message to two sentences.",
+          "H": "Write a two-sentence message to the readers’ group.",
+          "N": "Add novel recommendations.",
+          "I": "Include the day, opening and closing times, place, and required card.",
+          "K": "Write a message to the readers’ group."
+        },
+        "hints": {
+          "unsupported": "The notes do not say there is a three-book limit. Check the status of the borrowing limit.",
+          "irrelevant": "Remove the novel recommendations. Focus on the borrowing details.",
+          "duplicate-format": "Two snippets already require two sentences. Keep one format instruction."
+        },
+        "example": [
+          "Bring your membership card to the hall on Friday from 2 to 4 p.m.",
+          "The borrowing limit has not been announced."
+        ]
+      }
+    }
+  },
+  "journal": {
+    "sample": "Example",
+    "mine": "My journal",
+    "day": "Day",
+    "attempts": "Attempts",
+    "quality": "Quality",
+    "met": "Met",
+    "missed": "Missed",
+    "before": "Days 1–3",
+    "after": "Days 4–7",
+    "summary": "{average} attempts/task · {met}/{total} met",
+    "empty": "No data",
+    "field": "Day {day} · {name}",
+    "local": "This browser only. Clear both fields to remove a day.",
+    "unsaved": "Storage unavailable. Entries are lost when the page closes.",
+    "incomplete": "Enter a positive whole number of attempts and choose a quality result."
+  },
+  "dataCenter": {
+    "parts": "Parts",
+    "flows": "Flows",
+    "names": {
+      "power": "Power",
+      "server": "Server racks",
+      "chips": "Accelerators",
+      "network": "Network",
+      "cooling": "Cooling",
+      "data": "Data",
+      "electricity": "Electricity",
+      "heat": "Heat",
+      "water": "Water"
+    },
+    "details": {
+      "power": "Power distribution feeds servers and supporting equipment.",
+      "server": "Racks hold the servers that process requests.",
+      "chips": "Specialized chips inside servers perform many calculations in parallel.",
+      "network": "The network carries questions to servers and answers back to phones.",
+      "cooling": "Cooling moves heat from equipment to the environment.",
+      "data": "Phone → network → server. Replies return over the network.",
+      "electricity": "Supply → servers, networking and cooling.",
+      "heat": "Equipment → cooling → environment.",
+      "water": "In this example water circulates. Some evaporates or is discharged."
+    }
+  },
+  "incident": {
+    "systems": {
+      "server": "Server racks",
+      "power": "Power",
+      "network": "Network",
+      "cooling": "Cooling"
+    },
+    "jobs": {
+      "heat": "Remove heat",
+      "compute": "Process requests",
+      "connect": "Connect users",
+      "supply": "Supply energy"
+    },
+    "cases": {
+      "link": "Temperature is normal. Local jobs run, but the external link is down.",
+      "servers": "The network works. Some servers are offline and fewer jobs can run at once."
+    },
+    "fault": "Affected system",
+    "evidence": "Key evidence",
+    "clues": {
+      "capacity": "Reduced capacity",
+      "link": "External link down",
+      "temperature": "Temperature rising"
+    },
+    "mismatch": "Check the job of {system} again.",
+    "compare": "Compare what still works with what changed.",
+    "another": "Another case",
+    "done": "Power runs the servers, the network carries data and cooling removes heat."
+  },
+  "embedding": {
+    "title": "From text to vectors",
+    "tokens": "This| morning| I| had| scram|bled| eggs",
+    "text": "Text",
+    "token": "Tokens",
+    "id": "Numbers",
+    "vector": "Vectors",
+    "textNote": "Nothing here can be calculated yet.",
+    "tokenNote": "Six words become seven tokens. “scrambled” is cut in two. The split is an example, every model has its own tokenizer.",
+    "idNote": "Each token is replaced by its number in the vocabulary. These numbers are examples.",
+    "vectorNote": "Each number looks up one vector. Brighter means a larger value. Only 8 of thousands of numbers are drawn."
+  },
+  "attention": {
+    "title": "Attention pattern",
+    "words": "The|cat|left|the|fish|because|it|was",
+    "roles": "1|2|4",
+    "subject": "full",
+    "object": "rotten",
+    "ending": "Last word",
+    "masked": "not visible yet",
+    "result": "“{word}” pays most attention to “{other}”.",
+    "self": "“{word}” pays most attention to itself."
+  },
+  "temperature": {
+    "title": "Next-token probabilities",
+    "start": "For lunch I ate fried",
+    "words": "rice|chicken|eggs|fish|ice",
+    "temperature": "Temperature (T)",
+    "score": "Score {score}",
+    "drawn": "drawn {count} of {total}",
+    "draw": "Draw {total} times"
+  },
+  "generation": {
+    "title": "Writing an answer",
+    "prompt": "This| morning| I| had| scram|bled| eggs",
+    "answer": " with| toast| and| spicy| sam|bal| from| home|.",
+    "passes": "Tokens written",
+    "cache": "Tokens in cache",
+    "energy": "Estimated energy",
+    "layer": "Layer {number}",
+    "prefill": "Prefill: {count} question tokens are read together.",
+    "decode": "Decode: every layer runs again for one more token.",
+    "done": "{count} tokens took {count} passes. The energy uses an average of 1.72 J per token.",
+    "play": "Play",
+    "pause": "Pause",
+    "step": "One token",
+    "again": "Restart"
+  },
+  "weigh": {
+    "title": "Tune the bird classifier",
+    "chart": "Eight examples by object size and speed",
+    "axes": "Across: size. Up: speed.",
+    "formula": "score = {size} × size + {speed} × speed + {bias}",
+    "right": "{count} of {total} correct",
+    "legend": "Circles are birds, squares are not. The bright area is answered “bird”.",
+    "done": "All the examples are separated. Other combinations work too, such as a size weight of −1 and a speed weight of 1.",
+    "size": "Size weight (w₁)",
+    "speed": "Speed weight (w₂)",
+    "bias": "Bias (b)"
+  },
+  "descent": {
+    "title": "Gradient descent",
+    "fit": "Photos taken by hours the camera was on. The line is the model’s guess.",
+    "curve": "The loss for every value of the weight. The dot is the current weight.",
+    "numbers": "Step {step} · weight {weight} · loss {loss} · gradient {gradient}",
+    "start": "The line is still too flat. Take the first step.",
+    "moving": "The loss is changing. Continue and watch the size of each step.",
+    "done": "The gradient is almost zero. The weight is at the bottom, about 1.99.",
+    "diverged": "The loss is going up. The steps are too large and keep jumping over the bottom.",
+    "rate": "Learning rate (η)",
+    "step": "Take a step"
+  },
+  "bigram": {
+    "title": "Bigram model",
+    "data": "Training data",
+    "sentences": "Mom|bought|rice|today/Mom|bought|bread|today/Dad|bought|rice|yesterday/Dad|cooked|rice|today",
+    "spaced": "yes",
+    "known": "This sentence is in the training data.",
+    "fresh": "A new sentence. It is not in the training data.",
+    "write": "Write the next word",
+    "from": "Start with “{word}”"
+  },
+  "diffusion": {
+    "title": "Image diffusion",
+    "clean": "The original: a sun above two hills.",
+    "mixed": "The shapes still show through the noise. At this stage the model only has to repair details.",
+    "lost": "The picture is almost gone. At this stage the model decides the main shapes.",
+    "removing": "The noise is removed little by little.",
+    "time": "Noise step (t)",
+    "remove": "Remove noise"
+  },
+  "merges": {
+    "title": "Byte pair encoding",
+    "words": "play|player|played|replay|playing",
+    "count": "{count} tokens",
+    "learned": "New tokens: {list}",
+    "start": "Every letter is still its own token.",
+    "merged": "“{pair}” appears {count} times, so it is joined.",
+    "done": "No pair repeats any more. The part that appears often is now one token.",
+    "merge": "Join the most frequent pair",
+    "again": "Restart"
+  },
+  "passes": {
+    "title": "Training and inference",
+    "layer": "Layer {number}",
+    "use": "Using",
+    "train": "Training",
+    "step": "Next step",
+    "again": "Restart",
+    "ready": "The input is ready.",
+    "forward": "Forward: this layer calculates and passes its result on.",
+    "answer": "The answer comes out. No weight has changed.",
+    "loss": "Loss: the answer is compared with the right one.",
+    "backward": "Backward: this layer’s gradients are computed.",
+    "update": "Update: every weight moves a little.",
+    "repeat": "One round is finished. Training repeats it with other examples, up to millions of times."
+  },
+  "breakeven": {
+    "title": "BLOOMz-7B break-even point",
+    "training": "Training and fine-tuning, once",
+    "using": "Use, in total",
+    "uses": "Number of inferences",
+    "below": "Training is still larger.",
+    "above": "Use has passed training, and keeps growing."
+  },
+  "guessing": {
+    "title": "Guess or admit you do not know",
+    "answer": "Answer",
+    "abstain": "“I don’t know”",
+    "points": "{value} points",
+    "confidence": "Chance the answer is right",
+    "exam": "Wrong: 0 points",
+    "penalty": "Wrong: −3 points",
+    "free": "Guessing pays, however unsure the model is. Honesty earns nothing.",
+    "none": "The chance is zero, so both score the same.",
+    "worth": "The confidence is high enough to answer.",
+    "stop": "Admitting you do not know is better."
   }
 }

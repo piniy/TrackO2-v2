@@ -1,12 +1,16 @@
 "use client";
 
-import { ArrowLeft, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { lessonImages } from "@/content/courses/illustrations";
+import { StudyHeading } from "@/features/course/study-heading";
+import type { CoreLesson } from "./core-path";
 import { Link } from "@/i18n/navigation";
 
 type Props = {
+  lesson: CoreLesson;
   step: number;
   total: number;
   title: string;
@@ -18,7 +22,7 @@ type Props = {
 };
 
 /** One step per screen: task, visual, explanation, with the action always in reach. */
-export function LessonShell({ step, total, title, lead, visual, children, onBack, action }: Props) {
+export function LessonShell({ lesson, step, total, title, lead, visual, children, onBack, action }: Props) {
   const t = useTranslations("Lesson");
   const heading = useRef<HTMLHeadingElement>(null);
   const shown = useRef(step);
@@ -31,9 +35,9 @@ export function LessonShell({ step, total, title, lead, visual, children, onBack
   }, [step]);
 
   return (
-    <article className={visual ? "mx-auto max-w-5xl" : "mx-auto max-w-xl"}>
-      <div className="-mt-6 mb-6 flex items-center gap-3">
-        <Button asChild variant="ghost" size="icon">
+    <article data-topic={lesson} className={`study-core mx-auto ${visual ? "max-w-5xl" : "max-w-2xl"}`}>
+      <div className="-mt-7 mb-4 flex items-center gap-4">
+        <Button asChild variant="secondary" size="icon" className="rounded-full">
           <Link href="/belajar" aria-label={t("exit")}>
             <X />
           </Link>
@@ -44,37 +48,40 @@ export function LessonShell({ step, total, title, lead, visual, children, onBack
           aria-valuemin={0}
           aria-valuemax={total}
           aria-valuenow={step}
-          className="h-2 flex-1 overflow-hidden rounded-full bg-secondary"
+          className="h-3 flex-1 overflow-hidden rounded-full bg-primary/10"
         >
           <div
-            className="h-full rounded-full bg-primary transition-[width] duration-300 motion-reduce:transition-none"
+            className="h-full rounded-full bg-series-a transition-[width] duration-300 motion-reduce:transition-none"
             style={{ width: `${(step / total) * 100}%` }}
           />
         </div>
+        <span className="text-sm font-semibold text-primary tabular-nums" aria-hidden>
+          {step}/{total}
+        </span>
       </div>
 
-      <div className={visual ? "grid gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:grid-rows-[auto_1fr]" : "space-y-6"}>
-        <header>
-          <h1 ref={heading} tabIndex={-1} className="text-heading font-bold tracking-tight outline-none">
-            {title}
-          </h1>
-          {lead && <div className="mt-3 text-lg">{lead}</div>}
-        </header>
-        {visual && <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">{visual}</div>}
-        <div className="space-y-5">{children}</div>
+      <StudyHeading title={title} image={`/images/${lessonImages[lesson]}.webp`} headingRef={heading}>
+        {lead}
+      </StudyHeading>
+      <div className={visual ? "mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" : "mt-5"}>
+        {visual && <div className="min-w-0">{visual}</div>}
+        <div className="min-w-0 space-y-5">{children}</div>
       </div>
 
-      <div className="sticky bottom-0 z-30 mt-8 flex justify-between gap-3 border-t bg-background py-3">
-        {onBack ? (
-          <Button variant="ghost" onClick={onBack}>
+      <div className="study-actions sticky bottom-0 z-30 mt-4 flex items-center justify-between gap-3 bg-background py-3">
+        {onBack && (
+          <Button variant="secondary" size="lg" className="px-4" onClick={onBack}>
             <ArrowLeft /> {t("back")}
           </Button>
-        ) : (
-          <span />
         )}
         {action && (
-          <Button size="lg" onClick={action.onClick} disabled={action.disabled}>
-            {action.label}
+          <Button
+            size="lg"
+            className="ml-auto h-auto min-h-12 flex-1 py-3 text-base whitespace-normal sm:max-w-60"
+            onClick={action.onClick}
+            disabled={action.disabled}
+          >
+            {action.label} <ArrowRight aria-hidden />
           </Button>
         )}
       </div>

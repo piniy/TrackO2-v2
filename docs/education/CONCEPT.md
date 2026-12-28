@@ -150,6 +150,8 @@ Tenggat: 29 Desember 2026, sekitar pukul 23.00.
 
 Status 28 Desember 2026: langkah 1 dan 2 selesai. EN dan zh-CN sudah ditulis, belum ditinjau penutur asli. Uji dengan 5 orang belum dilakukan.
 
-Dibangun di `apps/web` dan didemokan lewat alamat pratinjau. Situs lama tetap berjalan. Ditunda: login, sinkronisasi, sertifikat, delapan pelajaran inti lain, dan pemindahan course lama.
+Status 29 Desember 2026: pelajaran 8 selesai ditulis dalam tiga bahasa, belum diperiksa di browser.
+
+Dibangun di `apps/web` dan didemokan lewat alamat pratinjau. Situs lama tetap berjalan. Ditunda: login, sinkronisasi, sertifikat, dan tujuh pelajaran inti lain. Pemindahan course lama semula ditunda, lalu dikerjakan lebih awal atas permintaan pemilik pada 29 Desember 2026.
 
 Pelajaran selesai ketika kasus terakhir terjawab benar. Percobaan bebas dan tidak ada skor. Tampilan ponsel menjadi prioritas.

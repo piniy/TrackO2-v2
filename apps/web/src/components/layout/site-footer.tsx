@@ -1,44 +1,57 @@
 import { ExternalLinkIcon } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { Logo } from "./logo";
 import { navItems } from "./nav-items";
 
-const mapUrl =
-  "https://www.google.com/maps/search/?api=1&query=SMA%20Negeri%202%20Semarang%2C%20Jl.%20Sendangguwo%20Baru%20No.%201%2C%20Gemah%2C%20Pedurungan%2C%20Semarang";
+const school = "SMA Negeri 2 Semarang";
+const address = encodeURIComponent(`${school}, Jl. Sendangguwo Baru No. 1, Gemah, Pedurungan, Semarang`);
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${address}`;
 const linkClass =
   "inline-flex min-h-11 items-center gap-2 text-night-muted hover:text-night-foreground hover:underline";
 
 export async function SiteFooter() {
+  const locale = await getLocale();
   const t = await getTranslations("Footer");
   const nav = await getTranslations("Nav");
 
   return (
     <footer className="bg-night text-sm text-night-foreground">
-      <div className="page grid gap-8 py-10 md:grid-cols-[1fr_auto]">
-        <div>
-          <p className="text-lg font-semibold">TraCkO₂</p>
+      <div className="page grid gap-6 py-10 lg:grid-cols-2 lg:items-center lg:gap-12">
+        <div className="min-w-0">
+          <div className="-ml-3 w-fit [&_img]:brightness-175">
+            <Logo />
+          </div>
           <p className="mt-2 text-night-muted">{t("about")}</p>
           <a href={mapUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
-            SMA Negeri 2 Semarang
+            {school}
             <ExternalLinkIcon className="size-4" aria-hidden />
             <span className="sr-only">
               {t("map")} {t("newTab")}
             </span>
           </a>
-        </div>
-        <nav aria-label={t("explore")} className="flex flex-wrap gap-x-6">
-          {navItems.map(({ href, label }) => (
-            <Link key={href} href={href} className={linkClass}>
-              {nav(label)}
+          <nav aria-label={t("explore")} className="mt-3 flex flex-wrap gap-x-5">
+            {navItems.map(({ href, label }) => (
+              <Link key={href} href={href} className={linkClass}>
+                {nav(label)}
+              </Link>
+            ))}
+            <Link href="/tim" className={linkClass}>
+              {nav("team")}
             </Link>
-          ))}
-          <Link href="/tim" className={linkClass}>
-            {nav("team")}
-          </Link>
-        </nav>
+          </nav>
+        </div>
+        <iframe
+          title={`Google Maps · ${school}`}
+          className="h-52 w-full rounded-xl border-0 bg-primary sm:h-60"
+          src={`https://maps.google.com/maps?q=${address}&z=15&hl=${locale}&output=embed`}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          allowFullScreen
+        />
       </div>
       <div className="page text-night-muted">
-        <p className="border-t border-night-muted/20 py-5">© 2026 TraCkO₂</p>
+        <p className="pb-6 text-center">TraCkO₂ © 2026</p>
       </div>
     </footer>
   );

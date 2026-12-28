@@ -41,18 +41,18 @@ export function subscribe(listener: (event?: StorageEvent) => void) {
 }
 
 /** The stored text, or null on the server and during hydration. */
-export function useStoredItem(area: Area, key: string) {
+export function useStoredItem(area: Area, key: string | undefined) {
   return useSyncExternalStore(
     subscribe,
-    () => readItem(area, key),
+    () => (key ? readItem(area, key) : null),
     () => null,
   );
 }
 
-export function useIsUnsaved(key: string) {
+export function useIsUnsaved(key: string | undefined) {
   return useSyncExternalStore(
     subscribe,
-    () => unsaved.has(key),
+    () => key !== undefined && unsaved.has(key),
     () => false,
   );
 }
