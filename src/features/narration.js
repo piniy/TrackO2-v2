@@ -16,7 +16,8 @@ export function setupNarration(root){
   }
   window.addEventListener('pagehide',stop);
   window.addEventListener('hashchange',stop);
-  root.querySelector('.course-languages').addEventListener('click',stop);
+  root.querySelector('.course-languages')?.addEventListener('click',stop);
+  root.querySelector('[data-reader-language]')?.addEventListener('change',stop);
   for(const chapter of root.querySelectorAll('[data-chapter]')){
     const lang=chapter.closest('[data-course-language]').lang;
     const [listen,pause,error]=labels[lang];

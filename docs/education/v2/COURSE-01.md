@@ -1,12 +1,16 @@
 # 01 · The Invisible Machine
 
-[Kurikulum](CURRICULUM.md) · Rancangan untuk ditinjau sebelum implementasi
+[Kurikulum](CURRICULUM.md) · Implementasi lokal dalam peninjauan
+
+Versi aplikasi mempertahankan tujuh ID pelajaran dan satu tantangan. Penyuntingan judul menjadi latihan tersendiri pada generatif. Token tetap mendahului prediksi. Bab kesalahan membahas kesalahan membaca energi per tugas sebagai total. Simulasi klasifikasi membandingkan dua aturan yang sudah disiapkan. Tantangan menilai urutan pemulihan dan identifikasi inferensi. Penjelasan bebas tetap untuk uji bersama fasilitator.
 
 **Mengapa tombol “Buat ulang” masih membutuhkan komputasi kalau model sudah selesai dilatih?**
 
 Siswa menyelidiki satu permintaan dari redaksi sekolah. Semua keluaran disiapkan lokal. Model dalam cerita sudah dilatih, berjalan di server, tanpa cache atau pembelajaran saat digunakan. Nyatakan asumsi ini ketika membahas hasil. Angka pada layar menghitung kejadian simulasi.
 
 ## 1.1 · Dua jawaban untuk satu tugas
+
+Revisi latihan memakai ikon Lucide sebagai ilustrasi ciri, tanpa pengenalan piksel. Saat skor latihan sama, simulasi memilih pohon. Label baru dapat mengubah aturan terpilih. Contoh uji dan latih sengaja memakai kombinasi ciri yang sama untuk demonstrasi, sehingga skor bukan validasi generalisasi. Segmentasi teks bebas memakai Intl.Segmenter secara lokal dan tidak masuk ke kalkulator. Latihan inferensi menambahkan pembaruan model untuk foto keempat. Pada tantangan, Urungkan memutar balik simulasi dan langkah yang ditolak tidak mengubah alur. Audit mencakup dua transkripsi serta satu unggahan gagal.
 
 Tampilkan catatan “Kamera menandai 18 dari 60 foto. Jumlah burung belum diperiksa.” dan permintaan “Buat judul berita sekolah dari catatan ini.” Mulai dengan tombol **Kirim**.
 
