@@ -8,7 +8,7 @@ Isi teori, visual, dan latihan di bawah adalah usulan yang siap dikerjakan. Pemi
 
 | Urutan | Course | Pelajaran | Status |
 | --- | --- | --- | --- |
-| 1 | `memahami-ai` | 8 | Ditulis, In Review. Enam pelajaran belum dimainkan di browser |
+| 1 | `memahami-ai` | 8 | Ditulis, In Review. Lima pelajaran belum dimainkan di browser |
 | 2 | `infrastruktur-ai` | 8 | Format lama, berikutnya |
 | 3 | `jejak-lingkungan-ai` | 12 | Format lama. Lima di antaranya halaman React |
 | 4 | `memilih-alat` | 7 | Format lama |
@@ -20,8 +20,8 @@ Kerjakan satu course sampai selesai, minta tinjauan pemilik, lalu lanjut. Setela
 
 ## Pekerjaan pertama
 
-1. Pemeriksaan di `apps/web` sudah dijalankan. Typecheck gagal di `tests/account.test.ts:10` (TS2559) dan lint gagal di `concept-scenes.tsx:173` (`Math.random()` pada aktivitas `generatif`). Jalankan ulang setelah diperbaiki.
-2. Mainkan `contoh`, `generatif`, `token`, `inferensi`, `kesalahan`, dan `tantangan` di browser pada lebar 390 px. Periksa satu jawaban salah, jawaban benar, dan tanda selesai. `kenali` dan `prediksi` sudah diperiksa.
+1. Pemeriksaan di `apps/web` sudah dijalankan. Typecheck lulus. Lint gagal di `concept-scenes.tsx:173` (`Math.random()` pada aktivitas `generatif`). Jalankan ulang setelah diperbaiki.
+2. Mainkan `generatif`, `token`, `inferensi`, `kesalahan`, dan `tantangan` di browser pada lebar 390 px. Periksa satu jawaban salah, jawaban benar, dan tanda selesai. `kenali`, `contoh`, dan `prediksi` sudah diperiksa.
 3. Perbaiki yang rusak, lalu minta pemilik meninjau Course 01.
 4. Mulai Course 02 dari `perjalanan`.
 
@@ -93,7 +93,8 @@ Cara membaca, batas, sumber, dan lisensi.
 Bagian 1 jalur belajar. Rincian materi yang sudah ditulis ada di [LESSON_REWORK.md](LESSON_REWORK.md#rencana-course-01).
 
 - [x] `kenali` · Uji browser lulus. Menunggu tinjauan pemilik.
-- [ ] `contoh` · [ ] `generatif` · [ ] `token` · [ ] `inferensi` · [ ] `kesalahan` · [ ] `tantangan`: mainkan di browser
+- [x] `contoh` · Uji browser lulus. Menunggu tinjauan pemilik.
+- [ ] `generatif` · [ ] `token` · [ ] `inferensi` · [ ] `kesalahan` · [ ] `tantangan`: mainkan di browser
 - [x] `prediksi`: format disetujui pemilik
 
 ---

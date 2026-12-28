@@ -5,9 +5,9 @@ Diperbarui: 29 Desember 2026. Baca berkas ini dulu sebelum melanjutkan pekerjaan
 ## Posisi sekarang
 
 - **Pekerjaan aktif:** memindahkan situs dari Vite ke Next.js di `apps/web`, cabang `rapikan-web`.
-- **Terakhir dikerjakan:** delapan pelajaran Course 01 sudah ditulis ulang dan berstatus In Review. Chrome otomatis di `/id/belajar/memahami-ai/kenali` dan padanannya lulus pada 390 px (ID, EN, zh-CN) dan 320 px (ID). Penggeser lewat keyboard mencapai 8/8. Jawaban 20, 16, dan 9 memberi petunjuk berbeda tanpa menandai selesai. Jawaban 26 menandai selesai dan progres tamu bertahan setelah muat ulang tanpa memutar video.
-- **Berikutnya:** uji `contoh` di 390 px sesuai [rencana course](docs/education/COURSE_PLAN.md). Enam pelajaran masih menunggu uji browser. Typecheck gagal di `tests/account.test.ts:10` (TS2559), lint di `concept-scenes.tsx:173` (aktivitas `generatif`). Course 01 menunggu tinjauan pemilik.
-- **Commit:** perubahan Course 01, jalur belajar, beranda, akun, dan dokumentasi disimpan di cabang `rapikan-web`. Tangkapan layar dan skrip sementara di `.scratch/` tetap lokal. `main` tidak berubah.
+- **Terakhir dikerjakan:** Course 01 In Review. Uji Chrome otomatis `contoh` lulus pada 390 px (ID, EN, zh-CN) dan 320 px (ID). Tiga laju belajar, koreksi label dan pelatihan ulang lewat keyboard, serta empat petunjuk jawaban salah berfungsi. Latihan tengah tidak menandai selesai. Jawaban 1,8 menandai selesai dan progres tamu bertahan setelah muat ulang tanpa memutar video.
+- **Berikutnya:** uji `generatif` di 390 px sesuai [rencana course](docs/education/COURSE_PLAN.md). Lima pelajaran masih menunggu uji browser. Typecheck lulus. Lint gagal di `concept-scenes.tsx:173` pada `Math.random()` di `generatif`.
+- **Commit:** perubahan Course 01, jalur belajar, beranda, akun, dan dokumentasi disimpan di cabang `rapikan-web`. Tangkapan layar dan skrip sementara di `.scratch/` tetap lokal.
 - **Situs lama** di root tetap berjalan dan tidak diubah sampai langkah 9.
 
 Rancangan lengkap, temuan audit, dan peta course lama ada di [spec](.scratch/rapikan-web/spec.md).
