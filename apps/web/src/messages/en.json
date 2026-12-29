@@ -126,7 +126,13 @@
     "picture": "Picture",
     "photo": "Your photo",
     "upload": "Upload photo",
-    "private": "Your name and photo stay in this browser.",
+    "private": "Your name and photo will be saved to your account.",
+    "saving": "Syncing…",
+    "saved": "Account synced",
+    "offline": "Changes pending. Sync will retry automatically.",
+    "retrySync": "Retry sync",
+    "importGuest": "Copy guest progress and notes",
+    "copied": "Guest data copied.",
     "failed": "This file can't be opened. Try a JPG or PNG.",
     "cancel": "Cancel",
     "save": "Save",
@@ -148,7 +154,6 @@
     }
   },
   "Badges": {
-    "local": "Your profile and badges are saved in this browser.",
     "course": "Courses",
     "skill": "Skills",
     "path": "Final project",

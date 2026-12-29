@@ -2,7 +2,7 @@
   "title": "AI usage extension",
   "intro": "See estimated energy and carbon for the ChatGPT, Claude and Gemini replies you receive.",
   "download": "Download extension",
-  "version": "Test version 0.2.0 for Chrome and Edge on a computer.",
+  "version": "Test version 0.3.0 for Chrome and Edge on a computer.",
   "dashboard": "Open dashboard",
   "demo": "How it works",
   "example": "Example: one medium GPT-4o reply, Indonesian electricity.",
@@ -32,11 +32,11 @@
   },
   "limits": "Limits",
   "limitList": {
-    "account": "A TraCkO₂ account is required. Records stay in this browser and do not follow you to other devices.",
+    "account": "Sign in to record usage. You can enable sync in your profile.",
     "sites": "Records ChatGPT, Claude and Gemini. Other AI sites are not supported yet.",
     "estimate": "Numbers are estimates from reply length, not measurements.",
     "language": "The popup follows your browser language: Indonesian, English or Chinese.",
-    "dashboard": "The dashboard only connects to the site at localhost:3000 for now."
+    "dashboard": "Open tracko2-web.vercel.app in the same browser profile as the extension."
   },
   "credit": "Built on ecologits-extension (MPL-2.0)."
 }

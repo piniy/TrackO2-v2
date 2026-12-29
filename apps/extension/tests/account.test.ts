@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { addRecord, linkAccount, recordsKey } from "../src/account.ts";
+import { siteOrigin, addRecord, linkAccount, recordsKey } from "../src/account.ts";
 import { makeRecord } from "../src/record.ts";
 
 const record = makeRecord({ rawModel: "gpt-4o", tokens: 1000, hiddenReasoning: false, partial: false }, "IDN", 0);
@@ -32,4 +32,8 @@ test("an unchanged or malformed account changes nothing", () => {
   assert.equal(linkAccount({ account: "a" }, "a"), null);
   assert.equal(linkAccount({ account: "a" }, 5), null);
   assert.equal(linkAccount({ account: "a" }, ""), null);
+});
+
+test("the popup connects to the production site", () => {
+  assert.equal(siteOrigin, "https://tracko2-web.vercel.app");
 });

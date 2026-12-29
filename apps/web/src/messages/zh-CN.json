@@ -126,7 +126,13 @@
     "picture": "头像",
     "photo": "你的照片",
     "upload": "上传照片",
-    "private": "你的名字和照片只保存在此浏览器中。",
+    "private": "姓名和照片将保存到你的账户。",
+    "saving": "正在同步…",
+    "saved": "账户已同步",
+    "offline": "更改尚未同步，稍后将自动重试。",
+    "retrySync": "重试同步",
+    "importGuest": "复制访客进度和笔记",
+    "copied": "已复制访客数据。",
     "failed": "无法打开此文件。请尝试 JPG 或 PNG。",
     "cancel": "取消",
     "save": "保存",
@@ -148,7 +154,6 @@
     }
   },
   "Badges": {
-    "local": "资料和徽章保存在此浏览器中。",
     "course": "课程",
     "skill": "能力",
     "path": "最终项目",

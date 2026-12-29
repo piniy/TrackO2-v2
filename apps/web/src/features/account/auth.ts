@@ -1,6 +1,7 @@
 "use client";
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { selectAccount } from "@/lib/browser-storage";
 import { useSyncExternalStore } from "react";
 
 let client: SupabaseClient | null | undefined;
@@ -29,6 +30,7 @@ function subscribe(listener: () => void) {
     watching = true;
     const update = (next: string | null) => {
       userId = next;
+      selectAccount(client ?? null, next);
       listeners.forEach((notify) => notify());
     };
     const auth = authClient()?.auth;

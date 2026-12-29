@@ -126,7 +126,13 @@
     "picture": "Gambar",
     "photo": "Fotomu",
     "upload": "Unggah foto",
-    "private": "Nama dan fotomu hanya tersimpan di browser ini.",
+    "private": "Nama dan foto akan disimpan di akunmu.",
+    "saving": "Menyinkronkan…",
+    "saved": "Akun tersinkron",
+    "offline": "Perubahan tertunda. Sinkronisasi akan dicoba lagi otomatis.",
+    "retrySync": "Coba lagi",
+    "importGuest": "Salin progres dan catatan tamu",
+    "copied": "Data tamu disalin.",
     "failed": "Berkas ini tidak bisa dibuka. Coba JPG atau PNG.",
     "cancel": "Batal",
     "save": "Simpan",
@@ -148,7 +154,6 @@
     }
   },
   "Badges": {
-    "local": "Profil dan badge tersimpan di browser ini.",
     "course": "Course",
     "skill": "Kemampuan",
     "path": "Proyek akhir",

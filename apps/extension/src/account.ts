@@ -1,7 +1,6 @@
 import type { UsageRecord } from "./record";
 
-/** The TraCkO₂ site. For a release, change it here and in `matches` of entrypoints/site.content.ts. */
-export const siteOrigin = "http://localhost:3000";
+export const siteOrigin = "https://tracko2-web.vercel.app";
 
 const maxRecords = 5000;
 

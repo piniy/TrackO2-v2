@@ -2,7 +2,7 @@
   "title": "AI 使用记录扩展",
   "intro": "查看你收到的 ChatGPT、Claude 和 Gemini 回复所对应的能耗和碳排放估算。",
   "download": "下载扩展",
-  "version": "测试版 0.2.0，适用于电脑上的 Chrome 和 Edge。",
+  "version": "测试版 0.3.0，适用于电脑上的 Chrome 和 Edge。",
   "dashboard": "打开仪表板",
   "demo": "工作方式",
   "example": "示例：一条中等长度的 GPT-4o 回复，印度尼西亚电力。",
@@ -32,11 +32,11 @@
   },
   "limits": "限制",
   "limitList": {
-    "account": "必须使用 TraCkO₂ 账户。记录保存在本浏览器中，不会同步到其他设备。",
+    "account": "登录后才能记录用量。可在个人资料中开启同步。",
     "sites": "可记录 ChatGPT、Claude 和 Gemini，暂不支持其他 AI 网站。",
     "estimate": "数值是根据回复长度得出的估算，并非实测。",
     "language": "弹窗跟随浏览器语言：印尼语、英语或中文。",
-    "dashboard": "仪表板目前只能连接 localhost:3000 上的网站。"
+    "dashboard": "请使用安装扩展程序的浏览器用户配置打开 tracko2-web.vercel.app。"
   },
   "credit": "基于 ecologits-extension 开发（MPL-2.0）。"
 }

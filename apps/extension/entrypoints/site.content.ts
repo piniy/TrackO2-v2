@@ -3,7 +3,7 @@ import { accountOf, linkAccount, recordsKey, recordsOf, siteOrigin } from "../sr
 
 // Learns from the TraCkO₂ site who is signed in, and hands that account's records to the dashboard.
 export default defineContentScript({
-  matches: ["http://localhost/*"],
+  matches: ["https://tracko2-web.vercel.app/*"],
   main() {
     // Match patterns ignore ports: only the TraCkO₂ site may link an account or read the records.
     if (window.location.origin !== siteOrigin) return;
@@ -21,7 +21,7 @@ export default defineContentScript({
       if (account) await browser.storage.local.remove([recordsKey(account), "lastId", "failed"]);
     };
     window.addEventListener("message", (event) => {
-      if (event.source !== window) return;
+      if (event.origin !== siteOrigin || event.source !== window) return;
       if (event.data?.type === usageMessages.request) void post();
       if (event.data?.type === usageMessages.account) void link(event.data.account);
       if (event.data?.type === usageMessages.clear) void clear();

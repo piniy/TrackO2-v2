@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import { Button } from "@/components/ui/button";
 import type { Badge } from "@/content/badges";
 import { CourseLink } from "@/features/course/course-link";
+import { SyncControls } from "@/features/account/sync-controls";
 import { PlayerCard } from "@/features/profile/player-card";
 import { readItem, subscribe } from "@/lib/browser-storage";
 import { BadgeArt } from "./badge-art";
@@ -97,6 +98,7 @@ export function BadgeProfile({ badges, courses, children }: { badges: Badge[]; c
         )}
       </div>
 
+      <SyncControls />
       {children}
 
       <div className="mt-10 flex items-center justify-between gap-3">
@@ -131,7 +133,7 @@ export function BadgeProfile({ badges, courses, children }: { badges: Badge[]; c
         </section>
       ))}
 
-      <p className="mt-9 text-sm text-muted-foreground">{t("local")}</p>
+
 
       {selected && (
         <dialog

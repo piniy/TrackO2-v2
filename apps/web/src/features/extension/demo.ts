@@ -1,7 +1,7 @@
 import { calculate } from "../../lib/science/calculator.ts";
 
 /** Built by `npm run pack` in apps/extension. */
-export const download = "/downloads/tracko2-extension-0.2.0.zip";
+export const download = "/downloads/tracko2-extension-0.3.0.zip";
 
 const country = "IDN";
 /** One medium GPT-4o reply: the example shown by the demo, computed by CarbsCulator V2. */

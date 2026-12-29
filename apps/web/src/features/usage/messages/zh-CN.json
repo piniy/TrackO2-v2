@@ -1,8 +1,9 @@
 {
   "title": "AI 使用情况",
-  "basis": "根据 ChatGPT、Claude 和 Gemini 的回复长度和 CarbsCulator V2 数据估算。数据保存在本浏览器的扩展程序中。",
+  "basis": "根据 ChatGPT、Claude 和 Gemini 的回复长度和 CarbsCulator V2 数据估算。",
+  "sync": "打开 TraCkO₂ 时，将此浏览器的用量估算同步到账户。不含聊天内容。",
   "loading": "正在连接扩展程序…",
-  "missing": "尚未连接 TraCkO₂ 扩展程序。请安装 0.2.0 或更高版本，然后重新加载此页面。",
+  "missing": "尚未连接 TraCkO₂ 扩展程序。请安装 0.3.0 或更高版本，然后重新加载此页面。",
   "signedOut": "登录后即可记录和查看 AI 使用情况。每个账户的记录分开保存。",
   "signIn": "登录",
   "retry": "重新加载",

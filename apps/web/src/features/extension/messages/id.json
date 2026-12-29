@@ -2,7 +2,7 @@
   "title": "Ekstensi pelacak AI",
   "intro": "Lihat perkiraan energi dan karbon dari balasan ChatGPT, Claude, dan Gemini yang kamu terima.",
   "download": "Unduh ekstensi",
-  "version": "Versi uji 0.2.0 untuk Chrome dan Edge di komputer.",
+  "version": "Versi uji 0.3.0 untuk Chrome dan Edge di komputer.",
   "dashboard": "Buka dasbor",
   "demo": "Cara kerjanya",
   "example": "Contoh: satu balasan GPT-4o sedang, listrik Indonesia.",
@@ -32,11 +32,11 @@
   },
   "limits": "Batas",
   "limitList": {
-    "account": "Akun TraCkO₂ wajib. Catatan tersimpan di browser ini dan tidak ikut ke perangkat lain.",
+    "account": "Masuk untuk mencatat pemakaian. Sinkronisasi bisa diaktifkan di profil.",
     "sites": "Mencatat ChatGPT, Claude, dan Gemini. Situs AI lain belum.",
     "estimate": "Angka adalah estimasi dari panjang balasan, bukan hasil ukur.",
     "language": "Popup mengikuti bahasa browser: Indonesia, Inggris, atau Mandarin.",
-    "dashboard": "Dasbor baru terhubung ke situs di localhost:3000."
+    "dashboard": "Buka tracko2-web.vercel.app di profil browser yang sama dengan ekstensi."
   },
   "credit": "Dibangun di atas ecologits-extension (MPL-2.0)."
 }

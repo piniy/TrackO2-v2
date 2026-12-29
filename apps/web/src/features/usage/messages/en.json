@@ -1,8 +1,9 @@
 {
   "title": "AI usage",
-  "basis": "Estimated from ChatGPT, Claude and Gemini reply length with CarbsCulator V2 data. The data stays in the extension in this browser.",
+  "basis": "Estimated from ChatGPT, Claude and Gemini reply length with CarbsCulator V2 data.",
+  "sync": "Sync usage estimates from this browser to my account when TraCkO₂ is open. Chat text is excluded.",
   "loading": "Connecting to the extension…",
-  "missing": "The TraCkO₂ extension is not connected. Install version 0.2.0 or later, then reload this page.",
+  "missing": "The TraCkO₂ extension is not connected. Install version 0.3.0 or later, then reload this page.",
   "signedOut": "Sign in to record and view your AI usage. Each account has its own records.",
   "signIn": "Sign in",
   "retry": "Reload",

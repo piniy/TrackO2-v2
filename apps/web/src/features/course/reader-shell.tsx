@@ -1,5 +1,6 @@
 "use client";
 
+import { useUserId } from "@/features/account/auth";
 import { ArrowLeftIcon, CheckIcon, ChevronLeftIcon, ChevronRightIcon, PanelLeftIcon, XIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
@@ -26,9 +27,10 @@ export function ReaderShell({ course, title, lessons, badges, children }: Props)
   const [sidebar, setSidebar] = useState(true);
   const [sheet, setSheet] = useState(false);
 
+  const account = useUserId();
   useEffect(() => {
-    if (lesson) savePosition(course, lesson);
-  }, [course, lesson]);
+    if (account !== undefined && lesson) savePosition(course, lesson);
+  }, [account, course, lesson]);
 
   const list = <LessonList course={course} lessons={lessons} current={lesson} onNavigate={() => setSheet(false)} />;
 

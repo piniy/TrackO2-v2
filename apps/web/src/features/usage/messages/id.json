@@ -1,8 +1,9 @@
 {
   "title": "Pemakaian AI",
-  "basis": "Estimasi dari panjang balasan ChatGPT, Claude, dan Gemini dengan data CarbsCulator V2. Data tersimpan di ekstensi pada browser ini.",
+  "basis": "Estimasi dari panjang balasan ChatGPT, Claude, dan Gemini dengan data CarbsCulator V2.",
+  "sync": "Sinkronkan estimasi pemakaian dari browser ini ke akun saat TraCkO₂ terbuka. Teks percakapan tidak disertakan.",
   "loading": "Menghubungkan ke ekstensi…",
-  "missing": "Ekstensi TraCkO₂ belum terhubung. Pasang versi 0.2.0 atau yang lebih baru, lalu muat ulang halaman ini.",
+  "missing": "Ekstensi TraCkO₂ belum terhubung. Pasang versi 0.3.0 atau yang lebih baru, lalu muat ulang halaman ini.",
   "signedOut": "Masuk untuk mencatat dan melihat pemakaian AI. Catatan disimpan terpisah untuk tiap akun.",
   "signIn": "Masuk",
   "retry": "Muat ulang",
