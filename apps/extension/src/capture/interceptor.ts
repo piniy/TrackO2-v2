@@ -15,6 +15,7 @@ type FetchWindow = Pick<typeof globalThis, "fetch"> & { location: { href: string
 export type Captures = Readonly<Partial<Record<CapturedProvider, ProviderCapture>>>;
 
 export interface InterceptorOptions {
+    onMatch?: (provider: CapturedProvider, endpoint: ReplyEndpoint) => void;
     captures: Captures;
     emit: (message: CaptureMessage) => void;
     /** Milliseconds, monotonic. */
@@ -279,7 +280,10 @@ export function installFetchInterceptor(win: FetchWindow, options: InterceptorOp
             described = describeRequest(input, init, win.location.href);
             const { request } = described;
             matched = findEndpoint(options.captures, request);
-            if (matched) requestBody = readBody(described);
+            if (matched) {
+                options.onMatch?.(matched.provider, matched.endpoint);
+                requestBody = readBody(described);
+            }
         } catch {
             matched = null;
         }
@@ -345,6 +349,7 @@ export function installXhrInterceptor(win: XhrWindow, options: InterceptorOption
             }
             return;
         }
+        options.onMatch?.(matched.provider, matched.endpoint);
         const startedAt = now();
         // `undefined` until the headers arrive, `null` when the stream is not captured.
         let run: StreamCapture | null | undefined;

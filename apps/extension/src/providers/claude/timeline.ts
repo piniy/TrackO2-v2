@@ -107,9 +107,8 @@ class ClaudeTimelineParser implements StreamParser {
             : { kind: "reply", reply };
     }
 
-    /** The reply of a message, marked taken; `cut`: the stream ended before it was complete. */
+    /** A completion update can precede its text blocks in a separate frame. */
     private reply(message: AssistantMessage, cut: boolean): ParsedReply {
-        message.taken = true;
         const blocks = [...this.blocks.values()].filter(
             (b) => b.groupId !== null && this.groups.get(b.groupId) === message.id,
         );
@@ -118,13 +117,15 @@ class ClaudeTimelineParser implements StreamParser {
             .map((b) => b.text)
             .filter((t) => t !== "")
             .join("\n");
+        const outputText = blocks
+            .filter((b) => b.kind === TEXT_BLOCK)
+            .map((b) => b.text)
+            .filter((t) => t !== "")
+            .join("\n");
+        if (outputText !== "") message.taken = true;
         return {
             rawModel: this.model,
-            outputText: blocks
-                .filter((b) => b.kind === TEXT_BLOCK)
-                .map((b) => b.text)
-                .filter((t) => t !== "")
-                .join("\n"),
+            outputText,
             reasoningText: reasoningText === "" ? null : reasoningText,
             hiddenReasoning: thinking.some((b) => b.text === ""),
             messageId: message.turnKey,

@@ -2,7 +2,7 @@
   "title": "AI 使用记录扩展",
   "intro": "查看你收到的 ChatGPT、Claude 和 Gemini 回复所对应的能耗和碳排放估算。",
   "download": "下载扩展",
-  "version": "测试版 0.3.0，适用于电脑上的 Chrome 和 Edge。",
+  "version": "测试版 0.3.1，适用于电脑上的 Chrome 和 Edge。",
   "dashboard": "打开仪表板",
   "demo": "工作方式",
   "example": "示例：一条中等长度的 GPT-4o 回复，印度尼西亚电力。",
@@ -32,7 +32,7 @@
   },
   "limits": "限制",
   "limitList": {
-    "account": "登录后才能记录用量。可在个人资料中开启同步。",
+    "account": "登录后记录用量。估算会自动同步到你的账户。",
     "sites": "可记录 ChatGPT、Claude 和 Gemini，暂不支持其他 AI 网站。",
     "estimate": "数值是根据回复长度得出的估算，并非实测。",
     "language": "弹窗跟随浏览器语言：印尼语、英语或中文。",

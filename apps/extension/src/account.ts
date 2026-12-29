@@ -1,3 +1,4 @@
+import { cleanRecords, uniqueRecords } from "../../web/src/features/usage/usage.ts";
 import type { UsageRecord } from "./record";
 
 export const siteOrigin = "https://tracko2-web.vercel.app";
@@ -21,6 +22,15 @@ export function addRecord(stored: Stored, record: UsageRecord, messageId: string
   const account = accountOf(stored);
   if (!account || (messageId !== null && stored.lastId === messageId)) return null;
   return { [recordsKey(account)]: [...recordsOf(stored), record].slice(-maxRecords), lastId: messageId, failed: false };
+}
+
+/** What to store when the site sends back the account's history, null when nothing is new. */
+export function restoreRecords(stored: Stored, account: unknown, incoming: unknown): Stored | null {
+  if (!accountOf(stored) || account !== accountOf(stored)) return null;
+  const current = recordsOf(stored);
+  const merged = uniqueRecords([...current, ...cleanRecords(incoming)]);
+  if (merged.length === current.length && merged.every((record, i) => record.time === current[i]!.time)) return null;
+  return { [recordsKey(account as string)]: merged };
 }
 
 /** What to store when the site reports who is signed in, null when nothing changes. */

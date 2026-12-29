@@ -1,9 +1,8 @@
 {
   "title": "AI 使用情况",
-  "basis": "根据 ChatGPT、Claude 和 Gemini 的回复长度和 CarbsCulator V2 数据估算。",
-  "sync": "打开 TraCkO₂ 时，将此浏览器的用量估算同步到账户。不含聊天内容。",
+  "basis": "根据 ChatGPT、Claude 和 Gemini 回复的长度，用 CarbsCulator V2 数据估算。同步到你的账户；不保存对话内容。",
   "loading": "正在连接扩展程序…",
-  "missing": "尚未连接 TraCkO₂ 扩展程序。请安装 0.3.0 或更高版本，然后重新加载此页面。",
+  "missing": "尚未连接 TraCkO₂ 扩展程序。请安装 0.3.1 或更高版本，然后重新加载此页面。",
   "signedOut": "登录后即可记录和查看 AI 使用情况。每个账户的记录分开保存。",
   "signIn": "登录",
   "retry": "重新加载",
@@ -16,9 +15,6 @@
   "approximated": "{count} 条使用估计模型",
   "lowerBound": "{count} 条为下限值（推理过程不可见）",
   "partial": "{count} 条回复被中断",
-  "delete": "删除数据",
-  "confirm": "删除此账户的全部记录？删除后无法恢复。",
-  "cancel": "取消",
   "period": "时段",
   "perDay": "每日能耗",
   "perHour": "每小时能耗",
@@ -55,5 +51,29 @@
     "rapid": "{share} 的回复与上一条间隔不到 2 分钟。如果是在修改，请把更正合并成一条消息，或自己直接编辑。",
     "stopped": "{share} 的回复在完成前被停止。发送前先明确需要什么结果。",
     "steady": "没有明显的浪费规律。为下周选一个目标，例如减少每个任务的尝试次数。"
+  },
+  "missingTitle": "连接扩展程序",
+  "totalTokens": "回复 token 数",
+  "sources": "来源",
+  "models": "AI 模型",
+  "traits": "回复特征",
+  "recent": "最近的回复",
+  "rowDetail": "{count} 条回复 · {energy}",
+  "replyCount": "{count} 条回复",
+  "estimatedModel": "模型为估计值",
+  "detected": "检测到：{model}",
+  "tokens": "{count} 个 token",
+  "meanTokens": "平均 token 数",
+  "more": "显示更多",
+  "fewer": "收起",
+  "lengths": {
+    "short": "短",
+    "medium": "中",
+    "long": "长"
+  },
+  "flags": {
+    "hiddenReasoning": "隐藏推理",
+    "approximated": "估计值",
+    "partial": "已中断"
   }
 }

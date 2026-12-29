@@ -1,9 +1,8 @@
 {
   "title": "AI usage",
-  "basis": "Estimated from ChatGPT, Claude and Gemini reply length with CarbsCulator V2 data.",
-  "sync": "Sync usage estimates from this browser to my account when TraCkO₂ is open. Chat text is excluded.",
+  "basis": "Estimated from the length of ChatGPT, Claude and Gemini replies with CarbsCulator V2 data. Synced to your account; chat text is not stored.",
   "loading": "Connecting to the extension…",
-  "missing": "The TraCkO₂ extension is not connected. Install version 0.3.0 or later, then reload this page.",
+  "missing": "The TraCkO₂ extension is not connected. Install version 0.3.1 or later, then reload this page.",
   "signedOut": "Sign in to record and view your AI usage. Each account has its own records.",
   "signIn": "Sign in",
   "retry": "Reload",
@@ -16,9 +15,6 @@
   "approximated": "{count} with an approximated model",
   "lowerBound": "{count} lower bound (hidden reasoning)",
   "partial": "{count} stopped replies",
-  "delete": "Delete data",
-  "confirm": "Delete all records of this account? This cannot be undone.",
-  "cancel": "Cancel",
   "period": "Period",
   "perDay": "Energy per day",
   "perHour": "Energy per hour",
@@ -55,5 +51,29 @@
     "rapid": "{share} of replies came less than 2 minutes after the one before. If those were fixes, collect the corrections in one message or edit the text yourself.",
     "stopped": "{share} of replies were stopped before they finished. Decide what result you need before sending.",
     "steady": "No wasteful pattern stands out. Pick one goal for next week, such as fewer attempts per task."
+  },
+  "missingTitle": "Connect the extension",
+  "totalTokens": "Reply tokens",
+  "sources": "Sources",
+  "models": "AI models",
+  "traits": "Reply characteristics",
+  "recent": "Recent replies",
+  "rowDetail": "{count} replies · {energy}",
+  "replyCount": "{count} replies",
+  "estimatedModel": "model estimated",
+  "detected": "detected: {model}",
+  "tokens": "{count} tokens",
+  "meanTokens": "Average tokens",
+  "more": "Show more",
+  "fewer": "Show less",
+  "lengths": {
+    "short": "Short",
+    "medium": "Medium",
+    "long": "Long"
+  },
+  "flags": {
+    "hiddenReasoning": "Hidden reasoning",
+    "approximated": "Estimated",
+    "partial": "Stopped"
   }
 }

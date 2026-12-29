@@ -2,7 +2,7 @@
   "title": "AI usage extension",
   "intro": "See estimated energy and carbon for the ChatGPT, Claude and Gemini replies you receive.",
   "download": "Download extension",
-  "version": "Test version 0.3.0 for Chrome and Edge on a computer.",
+  "version": "Test version 0.3.1 for Chrome and Edge on a computer.",
   "dashboard": "Open dashboard",
   "demo": "How it works",
   "example": "Example: one medium GPT-4o reply, Indonesian electricity.",
@@ -32,7 +32,7 @@
   },
   "limits": "Limits",
   "limitList": {
-    "account": "Sign in to record usage. You can enable sync in your profile.",
+    "account": "Sign in to record usage. Estimates sync to your account automatically.",
     "sites": "Records ChatGPT, Claude and Gemini. Other AI sites are not supported yet.",
     "estimate": "Numbers are estimates from reply length, not measurements.",
     "language": "The popup follows your browser language: Indonesian, English or Chinese.",

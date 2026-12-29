@@ -4,8 +4,10 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { carbonUnits, energyUnits, useFormats } from "@/features/calculator/format";
+import { shownRecords, tokensOf } from "./breakdown";
 import { intensity, referenceWh } from "./insight";
 import { energySeries, totalsFor, type Usage } from "./usage";
+import { Breakdown } from "./usage-breakdown";
 import { UsageChart } from "./usage-chart";
 import { Advice, Equivalents } from "./usage-insight";
 
@@ -21,6 +23,8 @@ export function UsageView({ records, now, heading }: { records: Usage[]; now: nu
   const format = useFormats();
   const [days, setDays] = useState<number>(7);
   const totals = totalsFor(records, now, days);
+  const shown = shownRecords(records, now, days);
+  const tokens = tokensOf(shown);
   const perReply = intensity(records, now, days);
   const notes = (["approximated", "lowerBound", "partial"] as const).filter((flag) => totals[flag] > 0);
 
@@ -55,6 +59,7 @@ export function UsageView({ records, now, heading }: { records: Usage[]; now: nu
             {[
               [t("carbon"), format.amount(totals.carbon, carbonUnits)],
               [t("replies"), format.exact(totals.count)],
+              [t("totalTokens"), tokens.counted > 0 ? format.exact(tokens.total) : "–"],
             ].map(([label, value]) => (
               <div key={label}>
                 <dt className="text-sm">{label}</dt>
@@ -91,6 +96,7 @@ export function UsageView({ records, now, heading }: { records: Usage[]; now: nu
 
       {totals.count > 0 && (
         <>
+          <Breakdown records={shown} />
           <Equivalents energy={totals.energy} carbon={totals.carbon} />
           <Advice records={records} now={now} days={days} />
         </>

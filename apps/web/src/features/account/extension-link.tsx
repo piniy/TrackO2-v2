@@ -1,32 +1,42 @@
 "use client";
 
 import { useEffect } from "react";
-import { usageMessages } from "@/features/usage/usage";
+import { cleanRecords, usageMessages } from "@/features/usage/usage";
 import { readItem, useStoredItem, writeItem } from "@/lib/browser-storage";
-import { mergeValue, usageKey } from "@/lib/sync-data";
+import { historyOf, mergeValue, usageKey } from "@/lib/sync-data";
 import { useUserId } from "./auth";
 
-/** Tells the TraCkO₂ extension who is signed in. It records nothing for a guest. */
+const send = (message: object) => window.postMessage(message, window.location.origin);
+
+/** Tells the TraCkO₂ extension who is signed in and keeps its history and the account's the same. */
 export function ExtensionLink() {
   const userId = useUserId();
+  const history = useStoredItem("local", userId ? usageKey : undefined);
 
-  const share = useStoredItem("local", "usage-sync") === "yes";
   useEffect(() => {
     if (userId === undefined) return;
-    const send = () => window.postMessage({ type: usageMessages.account, account: userId }, window.location.origin);
+    const account = () => send({ type: usageMessages.account, account: userId });
     const receive = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== window) return;
-      if (event.data?.type === usageMessages.accountRequest) send();
-      if (share && userId && event.data?.type === usageMessages.data && event.data.account === userId) {
-        const existing = readItem("local", usageKey);
-        writeItem("local", usageKey, mergeValue(usageKey, existing, JSON.stringify({ records: event.data.records })));
-      }
+      if (event.data?.type === usageMessages.accountRequest) account();
+      if (!userId || event.data?.type !== usageMessages.data || event.data.account !== userId) return;
+      const found = cleanRecords(event.data.records);
+      const merged = mergeValue(usageKey, readItem("local", usageKey), JSON.stringify({ records: found }));
+      writeItem("local", usageKey, merged);
+      // A reinstalled extension or a second computer starts empty: give it the account's records.
+      const times = new Set(found.map(({ time }) => time));
+      const records = historyOf(merged).records.filter(({ time }) => !times.has(time));
+      if (records.length > 0) send({ type: usageMessages.restore, account: userId, records });
     };
     window.addEventListener("message", receive);
-    send();
-    if (share && userId) window.postMessage({ type: usageMessages.request }, window.location.origin);
+    account();
     return () => window.removeEventListener("message", receive);
-  }, [userId, share]);
+  }, [userId]);
+
+  // Runs again when the account's history arrives from the server.
+  useEffect(() => {
+    if (userId) send({ type: usageMessages.request });
+  }, [userId, history]);
 
   return null;
 }
