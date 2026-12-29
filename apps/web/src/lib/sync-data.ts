@@ -1,4 +1,4 @@
-import { parseRecords } from "../features/usage/usage.ts";
+import { cleanRecords, uniqueRecords } from "../features/usage/usage.ts";
 import { parseProgress } from "../features/course/progress.ts";
 
 export const usageKey = "tracko2:usage:v1";
@@ -21,18 +21,7 @@ export function historyOf(raw: string | null) {
   const saved = json(raw);
   return {
     cleared: Number.isFinite(saved?.cleared) ? (saved.cleared as number) : 0,
-    records: parseRecords(saved?.records).map(
-      ({ time, energy, carbon, model, length, approximated, hiddenReasoning, partial }) => ({
-        time,
-        energy,
-        carbon,
-        model,
-        length,
-        approximated,
-        hiddenReasoning,
-        partial,
-      }),
-    ),
+    records: cleanRecords(saved?.records),
   };
 }
 
@@ -53,10 +42,8 @@ export function mergeValue(key: string, remote: string | null, local: string, ba
     const a = historyOf(remote),
       b = historyOf(local);
     const cleared = Math.max(a.cleared, b.cleared);
-    const unique = new Map(
-      [...a.records, ...b.records].filter((r) => r.time > cleared).map((r) => [JSON.stringify(r), r]),
-    );
-    return JSON.stringify({ cleared, records: [...unique.values()].sort((x, y) => x.time - y.time).slice(-5000) });
+    const records = uniqueRecords([...a.records, ...b.records].filter((r) => r.time > cleared));
+    return JSON.stringify({ cleared, records });
   }
   if (key === "tracko2:highlights:v1") {
     const notes = byId(left),

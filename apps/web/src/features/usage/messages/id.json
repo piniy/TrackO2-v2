@@ -1,9 +1,8 @@
 {
   "title": "Pemakaian AI",
-  "basis": "Estimasi dari panjang balasan ChatGPT, Claude, dan Gemini dengan data CarbsCulator V2.",
-  "sync": "Sinkronkan estimasi pemakaian dari browser ini ke akun saat TraCkO₂ terbuka. Teks percakapan tidak disertakan.",
+  "basis": "Estimasi dari panjang balasan ChatGPT, Claude, dan Gemini dengan data CarbsCulator V2. Tersinkron ke akunmu; teks percakapan tidak disimpan.",
   "loading": "Menghubungkan ke ekstensi…",
-  "missing": "Ekstensi TraCkO₂ belum terhubung. Pasang versi 0.3.0 atau yang lebih baru, lalu muat ulang halaman ini.",
+  "missing": "Ekstensi TraCkO₂ belum terhubung. Pasang versi 0.3.1 atau yang lebih baru, lalu muat ulang halaman ini.",
   "signedOut": "Masuk untuk mencatat dan melihat pemakaian AI. Catatan disimpan terpisah untuk tiap akun.",
   "signIn": "Masuk",
   "retry": "Muat ulang",
@@ -16,9 +15,6 @@
   "approximated": "{count} dengan model diperkirakan",
   "lowerBound": "{count} batas bawah (penalaran tersembunyi)",
   "partial": "{count} balasan terhenti",
-  "delete": "Hapus data",
-  "confirm": "Hapus semua catatan akun ini? Tidak bisa dikembalikan.",
-  "cancel": "Batal",
   "period": "Periode",
   "perDay": "Energi per hari",
   "perHour": "Energi per jam",
@@ -55,5 +51,29 @@
     "rapid": "{share} balasan datang kurang dari 2 menit setelah balasan sebelumnya. Jika itu perbaikan, kumpulkan koreksinya dalam satu pesan atau sunting sendiri.",
     "stopped": "{share} balasan dihentikan sebelum selesai. Tentukan hasil yang kamu perlukan sebelum mengirim.",
     "steady": "Tidak ada pola boros yang menonjol. Pilih satu target untuk minggu depan, misalnya lebih sedikit percobaan per tugas."
+  },
+  "missingTitle": "Sambungkan ekstensi",
+  "totalTokens": "Token balasan",
+  "sources": "Sumber",
+  "models": "Model AI",
+  "traits": "Karakteristik balasan",
+  "recent": "Balasan terbaru",
+  "rowDetail": "{count} balasan · {energy}",
+  "replyCount": "{count} balasan",
+  "estimatedModel": "model diperkirakan",
+  "detected": "terdeteksi: {model}",
+  "tokens": "{count} token",
+  "meanTokens": "Rata-rata token",
+  "more": "Tampilkan lebih banyak",
+  "fewer": "Tampilkan lebih sedikit",
+  "lengths": {
+    "short": "Pendek",
+    "medium": "Sedang",
+    "long": "Panjang"
+  },
+  "flags": {
+    "hiddenReasoning": "Penalaran tersembunyi",
+    "approximated": "Diperkirakan",
+    "partial": "Terhenti"
   }
 }

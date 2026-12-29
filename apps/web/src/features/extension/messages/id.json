@@ -2,7 +2,7 @@
   "title": "Ekstensi pelacak AI",
   "intro": "Lihat perkiraan energi dan karbon dari balasan ChatGPT, Claude, dan Gemini yang kamu terima.",
   "download": "Unduh ekstensi",
-  "version": "Versi uji 0.3.0 untuk Chrome dan Edge di komputer.",
+  "version": "Versi uji 0.3.1 untuk Chrome dan Edge di komputer.",
   "dashboard": "Buka dasbor",
   "demo": "Cara kerjanya",
   "example": "Contoh: satu balasan GPT-4o sedang, listrik Indonesia.",
@@ -32,7 +32,7 @@
   },
   "limits": "Batas",
   "limitList": {
-    "account": "Masuk untuk mencatat pemakaian. Sinkronisasi bisa diaktifkan di profil.",
+    "account": "Masuk untuk mencatat pemakaian. Estimasi tersinkron otomatis ke akunmu.",
     "sites": "Mencatat ChatGPT, Claude, dan Gemini. Situs AI lain belum.",
     "estimate": "Angka adalah estimasi dari panjang balasan, bukan hasil ukur.",
     "language": "Popup mengikuti bahasa browser: Indonesia, Inggris, atau Mandarin.",

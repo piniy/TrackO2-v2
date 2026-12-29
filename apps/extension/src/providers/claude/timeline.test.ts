@@ -178,6 +178,15 @@ describe("claudeTimelineEndpoint parsing", () => {
         expect(parse(START, "failed")).toMatchObject({ kind: "skip" });
     });
 
+    it("waits for late text before consuming a complete reply", () => {
+        const parser = claudeTimelineEndpoint.createParser(request());
+        parser.push(update(message("reply-1", 2)) + COMPLETE);
+        expect(parser.take?.()).toEqual([]);
+        parser.push(update(group("g", "reply-1"), block("b", "g", 2, "Late text")));
+        expect(parser.take?.()).toMatchObject([{ outputText: "Late text" }]);
+        expect(parser.take?.()).toEqual([]);
+    });
+
     it("hands each complete reply over once with take, while the stream stays open", () => {
         const parser = claudeTimelineEndpoint.createParser(request());
         parser.push(START);

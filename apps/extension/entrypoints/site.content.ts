@@ -1,5 +1,5 @@
 import { usageMessages } from "../../web/src/features/usage/usage";
-import { accountOf, linkAccount, recordsKey, recordsOf, siteOrigin } from "../src/account";
+import { accountOf, linkAccount, recordsOf, siteOrigin } from "../src/account";
 
 // Learns from the TraCkO₂ site who is signed in, and hands that account's records to the dashboard.
 export default defineContentScript({
@@ -16,15 +16,15 @@ export default defineContentScript({
       const changes = linkAccount(await browser.storage.local.get(null), account);
       if (changes) await browser.storage.local.set(changes);
     };
-    const clear = async () => {
-      const account = accountOf(await browser.storage.local.get("account"));
-      if (account) await browser.storage.local.remove([recordsKey(account), "lastId", "failed"]);
-    };
     window.addEventListener("message", (event) => {
       if (event.origin !== siteOrigin || event.source !== window) return;
       if (event.data?.type === usageMessages.request) void post();
       if (event.data?.type === usageMessages.account) void link(event.data.account);
-      if (event.data?.type === usageMessages.clear) void clear();
+      // The background writes it, in the same queue as new replies.
+      if (event.data?.type === usageMessages.restore) {
+        const { account, records } = event.data;
+        void browser.runtime.sendMessage({ type: usageMessages.restore, account, records });
+      }
     });
     browser.storage.onChanged.addListener((changes) => {
       if (Object.keys(changes).some((key) => key === "account" || key.startsWith("records:"))) void post();

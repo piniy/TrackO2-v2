@@ -18,9 +18,9 @@ export function UsageChart({ series, hourly }: { series: ReturnType<typeof energ
   const full = date(hourly ? { hour: "2-digit", minute: "2-digit" } : { weekday: "long", day: "numeric", month: "long" });
 
   return (
-    <figure>
+    <figure className="flex h-full flex-col">
       <figcaption className="font-semibold">{t(hourly ? "perHour" : "perDay")}</figcaption>
-      <div className="mt-4 h-52 text-sm" aria-hidden>
+      <div className="mt-4 min-h-52 flex-1 text-sm" aria-hidden>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={series} margin={{ top: 4, right: 4, bottom: 0, left: 0 }} barCategoryGap={2} accessibilityLayer={false}>
             <CartesianGrid vertical={false} stroke="var(--border)" />

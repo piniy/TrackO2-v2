@@ -15,7 +15,7 @@ Migrasi [learning_state](../../supabase/tracker/migrations/20261229053000_accoun
 
 - Saat masuk, progres, rencana, posisi baca, catatan, jurnal, badge, kemenangan, dan perubahan profil disinkronkan. Untuk profil lama, buka editor dan simpan. Percobaan latihan sementara tetap di tab.
 - Tamu tetap memakai kunci asli. Di profil, salin data tamu hanya jika itu milikmu. Salinan tamu tetap ada di browser. Data akun disimpan juga di cache lokal per ID untuk melanjutkan perubahan yang tertunda saat situs dibuka kembali.
-- Ekstensi 0.3.0 menghubungkan akun lewat https://tracko2-web.vercel.app. Muat ulang ekstensi dan situs setelah memperbarui berkas. Aktifkan sinkronisasi di bagian pemakaian untuk menyalin hingga 5.000 estimasi terbaru saat situs terbuka. Teks percakapan tidak ikut disimpan. Mematikan opsi menghentikan unggahan dari browser itu. Penghapusan memakai batas waktu agar catatan lama dari perangkat lain tidak muncul lagi di dasbor. Salinan lokal ekstensi di perangkat lain perlu dihapus di sana.
+- Ekstensi 0.3.1 menghubungkan akun lewat https://tracko2-web.vercel.app. Muat ulang ekstensi dan situs setelah memperbarui berkas. Selama masuk, hingga 5.000 estimasi terbaru disinkronkan otomatis saat situs terbuka, dan situs mengirim riwayat akun ke ekstensi yang belum memilikinya. Teks percakapan tidak ikut disimpan. Dasbor hanya menampilkan data.
 
 ## Situs lama Vite dengan OTP Edukasi
 

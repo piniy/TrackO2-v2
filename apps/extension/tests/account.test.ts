@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { siteOrigin, addRecord, linkAccount, recordsKey } from "../src/account.ts";
+import { siteOrigin, addRecord, linkAccount, recordsKey, restoreRecords } from "../src/account.ts";
 import { makeRecord } from "../src/record.ts";
 
 const record = makeRecord({ rawModel: "gpt-4o", tokens: 1000, hiddenReasoning: false, partial: false }, "IDN", 0);
@@ -36,4 +36,10 @@ test("an unchanged or malformed account changes nothing", () => {
 
 test("the popup connects to the production site", () => {
   assert.equal(siteOrigin, "https://tracko2-web.vercel.app");
+});
+
+test("a fresh install gets the account's history back, but no other account's", () => {
+  assert.equal(restoreRecords({ account: "a" }, "b", [record]), null);
+  assert.deepEqual(restoreRecords({ account: "a" }, "a", [record])?.[recordsKey("a")].map((item) => item.time), [record.time]);
+  assert.equal(restoreRecords({ account: "a", [recordsKey("a")]: [record] }, "a", [record]), null);
 });

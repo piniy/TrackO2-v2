@@ -4,7 +4,8 @@
 export const usageMessages = {
   request: "tracko2:usage-request",
   data: "tracko2:usage",
-  clear: "tracko2:usage-clear",
+  /** Page to extension: records of this account that the browser lacks. */
+  restore: "tracko2:usage-restore",
   /** Page to extension: the signed-in user id, or null. */
   account: "tracko2:account",
   accountRequest: "tracko2:account-request",
@@ -20,7 +21,14 @@ export type Usage = {
   /** CarbsCulator V2 model id and reply length. */
   model: string;
   length: string;
+  /** Missing on records synced before 0.3.1. */
+  site?: Site;
+  rawModel?: string | null;
+  tokens?: number;
+  country?: string;
 };
+
+export type Site = "chatgpt" | "claude" | "gemini";
 
 const isAmount = (value: unknown) => typeof value === "number" && Number.isFinite(value) && value >= 0;
 
@@ -37,6 +45,39 @@ export function parseRecords(value: unknown): Usage[] {
       [item.model, item.length].every((name) => typeof name === "string") &&
       [item.approximated, item.hiddenReasoning, item.partial].every((flag) => typeof flag === "boolean"),
   );
+}
+
+const isName = (value: unknown): value is string => typeof value === "string" && value.length <= 80;
+
+/** Only the known fields, so nothing else (such as chat text) is ever stored or synced. */
+export function cleanRecords(value: unknown): Usage[] {
+  return parseRecords(value).map((record) => {
+    const { time, energy, carbon, model, length, approximated, hiddenReasoning, partial, site, rawModel, tokens, country } = record;
+    return {
+      time,
+      energy,
+      carbon,
+      model,
+      length,
+      approximated,
+      hiddenReasoning,
+      partial,
+      ...((site === "chatgpt" || site === "claude" || site === "gemini") && { site }),
+      ...(isName(rawModel) && { rawModel }),
+      ...(isAmount(tokens) && { tokens }),
+      ...(isName(country) && { country }),
+    };
+  });
+}
+
+/** One record per reply, oldest first. Of two copies, the one with more detail wins. */
+export function uniqueRecords(records: readonly Usage[]): Usage[] {
+  const byTime = new Map<number, Usage>();
+  for (const record of records) {
+    const known = byTime.get(record.time);
+    if (!known || Object.keys(record).length > Object.keys(known).length) byTime.set(record.time, record);
+  }
+  return [...byTime.values()].sort((a, b) => a.time - b.time).slice(-5000);
 }
 
 /** Energy per hour for one day, else per calendar day. Empty slots stay, so gaps are visible. */

@@ -40,3 +40,10 @@ test("usage strips extra data, deduplicates and respects deletion on another dev
   assert.ok(!value.includes("private"));
   assert.equal(historyOf(mergeValue(usageKey, '{"cleared":25}', local)).records.length, 0);
 });
+
+test("a synced record keeps its source and tokens, and replaces the thinner old copy", () => {
+  const thin = { time: 20, model: "m", length: "short", energy: 1, carbon: 2, approximated: false, hiddenReasoning: false, partial: false };
+  const full = { ...thin, site: "claude", tokens: 300, rawModel: null };
+  const value = mergeValue(usageKey, JSON.stringify({ records: [thin] }), JSON.stringify({ records: [full] }));
+  assert.deepEqual(historyOf(value).records, [{ ...thin, site: "claude", tokens: 300 }]);
+});
