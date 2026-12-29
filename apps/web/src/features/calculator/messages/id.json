@@ -1,4 +1,5 @@
 {
+  "usage": "Lihat pemakaian saya",
   "intro": "Perkirakan energi dan emisi listrik dari pemakaian AI.",
   "submit": "Lihat hasil",
   "model": "Model",

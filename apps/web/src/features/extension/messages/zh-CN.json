@@ -1,0 +1,42 @@
+{
+  "title": "AI 使用记录扩展",
+  "intro": "查看你收到的 ChatGPT、Claude 和 Gemini 回复所对应的能耗和碳排放估算。",
+  "download": "下载扩展",
+  "version": "测试版 0.2.0，适用于电脑上的 Chrome 和 Edge。",
+  "dashboard": "打开仪表板",
+  "demo": "工作方式",
+  "example": "示例：一条中等长度的 GPT-4o 回复，印度尼西亚电力。",
+  "play": "播放",
+  "pause": "暂停",
+  "steps": {
+    "chat": "你提问",
+    "count": "统计回复长度",
+    "popup": "弹窗更新",
+    "dashboard": "仪表板汇总"
+  },
+  "prompt": "请解释水循环。",
+  "reply": "水蒸发后形成云，以雨的形式落下，再流回大海。",
+  "model": "模型",
+  "length": "回复长度",
+  "medium": "中等",
+  "discarded": "统计后文本即丢弃。不读取你的提示词。",
+  "popupTitle": "今天",
+  "install": "安装",
+  "installSteps": {
+    "unzip": "下载 zip 文件并解压。",
+    "open": "打开 chrome://extensions 或 edge://extensions。",
+    "developer": "开启开发者模式。",
+    "load": "选择“加载已解压的扩展程序”，然后选中 tracko2-extension 文件夹。",
+    "signIn": "在本浏览器中登录 TraCkO₂ 账户。未登录时扩展不会记录。",
+    "use": "刷新 ChatGPT、Claude 或 Gemini，然后发送一个问题。"
+  },
+  "limits": "限制",
+  "limitList": {
+    "account": "必须使用 TraCkO₂ 账户。记录保存在本浏览器中，不会同步到其他设备。",
+    "sites": "可记录 ChatGPT、Claude 和 Gemini，暂不支持其他 AI 网站。",
+    "estimate": "数值是根据回复长度得出的估算，并非实测。",
+    "language": "弹窗跟随浏览器语言：印尼语、英语或中文。",
+    "dashboard": "仪表板目前只能连接 localhost:3000 上的网站。"
+  },
+  "credit": "基于 ecologits-extension 开发（MPL-2.0）。"
+}

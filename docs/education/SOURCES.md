@@ -30,8 +30,8 @@ Takarir “otomatis” dibuat YouTube dan bisa keliru.
 | [`9IZ4qPAL-vA`](https://www.youtube.com/watch?v=9IZ4qPAL-vA) | Google data center, 2.56. Pendinginan 1.56 | Inggris | `pusat-data`, `pendingin` |
 | [`h9Z4oGN89MU`](https://www.youtube.com/watch?v=h9Z4oGN89MU) | How do graphics cards work?, Branch Education. GPU dan CPU 2.15 | Inggris | `prosesor` |
 | [`LfdK-v0SbGI`](https://www.youtube.com/watch?v=LfdK-v0SbGI) † | GPUs: Explained, IBM, 7.29 | Inggris | Cadangan `prosesor` |
-| [`SMPhh8gT_1E`](https://www.youtube.com/watch?v=SMPhh8gT_1E) † | What is a kWh, The Engineering Mindset, 6.02 | Inggris | `daya` |
-| [`vZkA0z9JRgw`](https://www.youtube.com/watch?v=vZkA0z9JRgw) † | Data center cooling, The Engineering Mindset, 10.25 | Inggris otomatis | `panas` |
+| [`SMPhh8gT_1E`](https://www.youtube.com/watch?v=SMPhh8gT_1E) | What is a kWh, The Engineering Mindset, 6.02. Cuplikan tagihan 00.27 diperiksa | Inggris | `daya` |
+| [`vZkA0z9JRgw`](https://www.youtube.com/watch?v=vZkA0z9JRgw) | Data center cooling, The Engineering Mindset, 10.25. Cuplikan rak 02.00 diperiksa | Inggris otomatis | `panas` |
 | [`N0UEfQfdalQ`](https://www.youtube.com/watch?v=N0UEfQfdalQ) † | Kenapa data center AI haus air?, MetroMinds, 7.18. Berbahasa Indonesia, angkanya wajib diperiksa | Indonesia otomatis | `pendingin` |
 | [`DQ-SVFxE8lE`](https://www.youtube.com/watch?v=DQ-SVFxE8lE) † | What is PUE?, FLUIXAI, 3.23. Kanal perusahaan | Inggris dan Indonesia otomatis | Cadangan `pusat-data` |
 | [`rKoY1MLfFpE`](https://www.youtube.com/watch?v=rKoY1MLfFpE) † | What is embodied carbon?, 5.26. Contohnya bangunan | Inggris otomatis | Opsional `perangkat` |
@@ -118,6 +118,7 @@ Takarir “otomatis” dibuat YouTube dan bisa keliru.
 | Energi GPU = 1,72 × token jawaban − 6,48 J | [2512.01644](https://arxiv.org/abs/2512.01644), bagian 4.3.1 | Satu A100, 64 token masukan. Hanya GPU |
 | LLaMA 65B sekitar 3–4 J per token | From Words to Watts | Perangkat yang diuji |
 | BLOOM: produksi 11,2 t (22,2%), dinamis 24,69 t (48,9%), menganggur 14,6 t (28,9%), total 50,5 t CO₂e | BLOOM, Tabel 3 | Pelatihan akhir satu model |
+| Kalor jenis air cair sekitar 4,2 kJ/kg·K | [USGS Water Science School (2026)](https://www.usgs.gov/special-topics/water-science-school/science/specific-heat-capacity-and-water) | Pembulatan untuk simulasi dekat suhu ruang |
 | Partisi A100 Jean Zay: infrastruktur 27 kWh (13,5%), menganggur 64 (32%), dinamis 109 (54,5%) | BLOOM, Tabel 2 | Satu klaster |
 | Produksi sekitar 10% dan operasi 90% emisi umur pakai sistem AI | 2502.01671 | Aturan praktis tanpa memperhitungkan pembelian listrik bebas karbon |
 | Emisi produksi per TPU 386–1.101 kg CO₂e selama 6 tahun | 2502.01671 | Termasuk CPU dan bangunan. Cocokkan kolom generasi TPU sebelum menulis tiap nilai |
@@ -135,13 +136,16 @@ Takarir “otomatis” dibuat YouTube dan bisa keliru.
 | GraphCast: lebih baik pada 90% dari 1.380 target | 2212.12794, abstrak | Dibanding sistem deterministik operasional terbaik saat itu |
 | Kebiasaan: 18–254 hari untuk 95% otomatisasi | Lally dkk., abstrak | 96 peserta, model cocok pada 62 orang, 39 di antaranya baik |
 | Indonesia 270,20 juta jiwa, September 2020 | [BPS](https://sensus.bps.go.id/berita_resmi/detail/sp2020/34/hasil-sensus-penduduk-sp2020-pada-september-2020-mencatat-jumlah-penduduk-sebesar-270-20-juta-jiwa) | Rilis 21 Januari 2021 |
-| Pengisian ponsel 19 Wh | [EPA](https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references) | Dipakai CarbsCulator |
+| Pengisian ponsel 19 Wh | [EPA](https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references) | Dipakai CarbsCulator dan dashboard pemakaian |
+| Motor rata-rata 0,11367 kg CO₂e/km | [DESNZ/DEFRA 2025](https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025), berkas flat format, Scope 1 Motorbike Average | Inggris, hanya emisi saat berjalan |
+| Mobil rata-rata 3,93 × 10⁻⁴ t CO₂e/mil (244 g/km) | [EPA](https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references) | AS, hanya emisi saat berjalan |
+| Streaming video 0,077 kWh/jam | [IEA, 2020](https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines) | Netflix 2019, termasuk perangkat dan jaringan |
 
 ## Yang masih harus diperiksa
 
 | Bahan | Untuk | Yang dicari |
 | --- | --- | --- |
-| IPCC AR5 WG3 Annex III | `karbon` | Median daur hidup tiap pembangkit |
+| IPCC AR5 WG3 Annex III, Tabel A.III.2 | `karbon`, dipakai | PDF asli menolak akses otomatis. Median 820, 490, 24, 48 dicocokkan dengan [tabel kutipan di Wikipedia](https://en.wikipedia.org/wiki/Life-cycle_greenhouse_gas_emissions_of_energy_sources). Cocokkan dengan PDF sebelum rilis |
 | UNEP Food Waste Index 2024 | `manfaat` | Total dan porsi makanan terbuang |
 | WMO, normal iklim 30 tahun | `iklim` | Definisi dan periode acuan |
 | UU 27/2022 | `privasi` | Naskah resmi dan pasal |

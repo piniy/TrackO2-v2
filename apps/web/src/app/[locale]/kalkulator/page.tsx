@@ -28,6 +28,9 @@ export default async function CalculatorPage({ searchParams }: PageProps<"/[loca
           <h2 className="text-lg font-semibold">{t.limitsTitle}</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t.limits}</p>
         </div>
+        <Button asChild variant="outline" className="h-auto min-h-12 whitespace-normal">
+          <Link href="/profil#pemakaian">{t.usage}</Link>
+        </Button>
         <Button asChild className="h-auto min-h-12 whitespace-normal">
           <Link href="/belajar/lab">{t.lab} <ArrowRight aria-hidden /></Link>
         </Button>

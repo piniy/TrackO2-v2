@@ -3,7 +3,7 @@
 import { AudioLinesIcon, CpuIcon, FileTextIcon, NetworkIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Activity, Choice, Flow, Row, useMoves } from "./activity";
-import { runPipeline, type Clip } from "./machine";
+import { deliveryCalls, runPipeline, type Clip } from "./machine";
 
 const icons = [AudioLinesIcon, NetworkIcon, CpuIcon, FileTextIcon];
 const needs = { upload: "needUpload", model: "needModel", return: "needReturn" } as const;
@@ -12,6 +12,8 @@ export function Pipeline() {
   const t = useTranslations("Activity.pipeline");
   const shared = useTranslations("Activity.shared");
   const { moves, act, set } = useMoves("pipeline");
+  const delivery = useMoves("delivery");
+  const option = delivery.moves[0];
   const { steps, marks, missing, calls, done, audited, passed } = runPipeline(moves);
   const clip = (number: number) => t("clip", { number });
   const events: { id: Clip; label: string }[] = [
@@ -20,16 +22,44 @@ export function Pipeline() {
     { id: "second", label: `${clip(2)} · ${t("model")}` },
   ];
 
+  if (passed) {
+    const selected = option === "resend" || option === "redo" ? option : undefined;
+    const total = selected ? deliveryCalls(calls, selected) : calls;
+    return (
+      <Activity
+        practice
+        solved={!selected}
+        hint={t(selected === "redo" ? "processed" : selected === "resend" ? "reused" : "done")}
+        onReset={() => {
+          delivery.set();
+          set();
+        }}
+        stage={
+          <>
+            <strong>{t("request")}</strong>
+            <Row label={t("original")}>{calls}</Row>
+            <Row label={t("extra")}>{selected ? `+${total - calls}` : "—"}</Row>
+            <Row label={t("total")}>{selected ? total : "—"}</Row>
+          </>
+        }
+      >
+        {(["resend", "redo"] as const).map((choice) => (
+          <Choice key={choice} action={choice} aria-pressed={selected === choice} onClick={() => delivery.set(choice)}>
+            {t(choice)}
+          </Choice>
+        ))}
+      </Activity>
+    );
+  }
+
   let hint = "";
-  if (passed) hint = t("done");
-  else if (audited) hint = t(marks.has("failed") ? "markedFailed" : "missed");
+  if (audited) hint = t(marks.has("failed") ? "markedFailed" : "missed");
   else if (missing && moves.length)
     hint = (moves.at(-1) === "train" ? `${t("trained")} ` : "") + t(needs[missing]);
 
   return (
     <Activity
       practice
-      solved={passed}
       hint={hint}
       onReset={moves.length ? () => set() : undefined}
       stage={

@@ -45,12 +45,10 @@
     "measuredOrder": "Measured order",
     "same": "Your order matches exactly.",
     "spreadTitle": "Do all images use the same energy?",
-    "spreadLead": "The black line shows how much the test results vary.",
+    "spreadLead": "Standard deviation measures how far results spread around their mean. For images it is 3.31 Wh, larger than the mean of 2.907 Wh. A few energy-intensive models can produce such a wide spread.",
     "perRequest": "Energy per request",
     "spreadQuestion": "What does this data support?",
-    "whyTitle": "Why is the gap so large?",
-    "why": "Sorting text only has to produce one label. Writing text produces many tokens, one at a time. Making an image computes the whole picture, often over and over until the details appear.",
-    "rule": "more output, more computation",
+    "why": "Classifying text produces one label. Writing a reply takes repeated token predictions. A diffusion model starts with random noise. At each step the network estimates what noise to remove. The result becomes the next input, so the network repeatedly processes many parts of the image.",
     "limits": "The researchers ran open models on their own servers and recorded the energy. The service you use may run different models and hardware.",
     "cafeTitle": "Help the café save energy",
     "images": "Images",
@@ -65,7 +63,20 @@
       "1": "find the task that uses the most energy,",
       "2": "cut unnecessary attempts there,",
       "3": "make sure the result still meets the need."
-    }
+    },
+    "video": "Welch Labs · 8:16. Watch shapes emerge as the noise fades.",
+    "conversion": "Luccioni et al. (2024) report 2.907 kWh per 1,000 images. Since 1 kWh equals 1,000 Wh, the mean is 2,907 Wh ÷ 1,000 = 2.907 Wh per image. Text generation averages 0.047 Wh. The ratio is about 62 to 1.",
+    "spreadToggle": "Show one standard deviation on each side of the mean",
+    "deviation": "The image line stops at zero because 2.907 − 3.31 is negative. Zero is a display limit. The endpoints do not represent measured extremes. For text, the standard deviation is 0.03 Wh.",
+    "plotAlt": "Image generation models span several emissions levels above most text generation models.",
+    "plot": "Each dot represents one model. The horizontal axis shows parameter count. The vertical axis shows emissions in g CO₂e per 1,000 requests on a log scale. Compare the heights of the red image generation dots. Emissions vary even for the same task. Cropped from",
+    "example": "Multiply attempts by mean energy for each task, then add. A simulated run with 2 images and 10 texts uses 2 × 2.907 + 10 × 0.047 = 6.284 Wh.",
+    "finalTitle": "Estimate energy for a school exhibition",
+    "finalPrompt": "The team generates {images} images and {texts} texts. Use 2.907 Wh per image and 0.047 Wh per text. What is the estimated total in Wh? Round to one decimal place at the end.",
+    "onlyImage": "That covers images only. Add the text count times 0.047 Wh.",
+    "onlyText": "That covers text only. Add the image count times 2.907 Wh.",
+    "retry": "Find both subtotals in Wh. Add them before rounding.",
+    "correct": "Images account for 116.28 Wh and text for 23.5 Wh. The estimate is 139.78 Wh, about 139.8 Wh. To estimate emissions we also need the electricity source."
   },
   "gridLocation": {
     "guesses": {
@@ -125,7 +136,19 @@
       "1": "the electricity used in each place,",
       "2": "the grid factor and its year,",
       "3": "which emissions are not counted."
-    }
+    },
+    "methodsTitle": "Location or market",
+    "methods": "A location-based factor uses the average of the grid where the electricity is used. A market-based factor uses the electricity bought through contracts or energy certificates.",
+    "certificates": "An energy certificate records that an amount of renewable electricity was generated and is claimed by its buyer. It does not change what flows to the server. A market-based report can therefore be much lower than a location-based one.",
+    "datasetsTitle": "Why do two datasets differ?",
+    "datasets": "Ember 2025 gives Indonesia {indonesia} and Singapore {singapore} g CO₂e/kWh. These differ from Google Cloud 2024 because the year, area covered, input data and method can all differ.",
+    "datasetsRule": "Compare two places using the same dataset and year.",
+    "finalTitle": "Match the emissions",
+    "finalPrompt": "Google Cloud 2024 factors: Jakarta {jakarta} and Singapore {singapore} g CO₂e/kWh. How many kWh in Singapore emit as much as 1 kWh in Jakarta? Give two decimals.",
+    "correct": "560.55 g ÷ 366.85 g/kWh ≈ 1.53 kWh. Lower-emission electricity allows more use for the same emissions.",
+    "inverted": "The ratio is upside down. Find the emissions of 1 kWh in Jakarta, then divide by the Singapore factor.",
+    "difference": "That is the difference between the factors. You need a number of kWh, so divide.",
+    "retry": "Find the kWh that gives 560.55 when multiplied by 366.85."
   },
   "threeNumbers": {
     "guesses": {
@@ -227,7 +250,21 @@
         },
         "hint": "Look for the organization named in the source note."
       }
-    }
+    },
+    "finalTitle": "How far off is the claim?",
+    "checklistLead": "Before trusting a number, ask five things:",
+    "checklist": {
+      "what": "What is measured: energy, emissions or water?",
+      "boundary": "What is the boundary: chip, server or facility?",
+      "when": "When was the data collected?",
+      "model": "Which model and request?",
+      "average": "Median or average?"
+    },
+    "finalPrompt": "A poster says “one prompt equals a full phone charge”. A phone charge is {phone} Wh, while the median Gemini text prompt is {prompt} Wh. How many times too large is the claim?",
+    "correct": "19 ÷ 0.24 ≈ 79 times. This holds only for the median Gemini text prompt, not for every model or request.",
+    "multiplied": "You multiplied the two numbers. To find how many times, divide the claimed value by the reported one.",
+    "subtracted": "That is the difference in Wh. You need a ratio.",
+    "retry": "Divide the energy of a phone charge by the energy of one prompt."
   },
   "modelSize": {
     "guesses": {
@@ -295,7 +332,17 @@
       "2": "where the model runs,",
       "3": "whether the number was measured or estimated."
     },
-    "guessWrong": "Your guess: <b>{guess}</b>. The average estimate is actually higher for GPT-4o mini."
+    "guessWrong": "Your guess: <b>{guess}</b>. The average estimate is actually higher for GPT-4o mini.",
+    "factorsTitle": "What else decides it?",
+    "parameters": "Parameters are the numbers a model has learned. A model with more of them does more calculation for each token. The total still depends on the hardware and how the model is run.",
+    "tokens": "Each output token needs one pass through the model. In one Llama 3.1 8B test, 512 input and 4,096 output tokens used {longAnswer} J. With the lengths swapped, it used {longPrompt} J.",
+    "batch": "Batch size is the number of requests handled together. In a Qwen 3 32B test on H100 GPUs, raising the batch limit from 4 to 64 cut energy per answer from {small} J to {large} J. Other models may differ.",
+    "finalTitle": "From tokens to Wh",
+    "finalPrompt": "Illustrative example: a model uses {joules} J per output token and writes {tokens} tokens. How many Wh is that? 1 Wh = 3,600 J. Give three decimals.",
+    "correct": "3.5 × 400 = 1,400 J, then 1,400 ÷ 3,600 ≈ 0.389 Wh.",
+    "kilojoules": "That is the value in kilojoules. Divide joules by 3,600 to get Wh.",
+    "joules": "That is still in joules. Divide by 3,600.",
+    "retry": "Multiply joules per token by the number of tokens, then divide by 3,600."
   },
   "water": {
     "guesses": {
@@ -392,7 +439,16 @@
       "1": "whether power plant water is counted,",
       "2": "whether it is an estimate or a projection,",
       "3": "which data is missing."
-    }
+    },
+    "scarcityTitle": "Same litre, different pressure",
+    "scarcity": "A litre taken where water is contested matters more than a litre where it is plentiful. WRI Aqueduct 4.0 maps water risk by river sub-basin. Use it to choose which sites to examine, then add local data.",
+    "numbersTitle": "Why do popular figures differ?",
+    "numbers": "Two figures can both be right and count different things: the model, answer length, location, and whether power plant water is included. Match all four before comparing.",
+    "finalTitle": "How many requests make one bottle?",
+    "finalPrompt": "One GPT-3 request in Sweden is estimated to consume {site} mL at the data center and {plant} mL at power plants. How many requests equal {bottle} mL of water? Give one decimal.",
+    "correct": "500 ÷ (0.36 + 27.93) ≈ 17.7 requests. This holds only for GPT-3 under the conditions Li et al. calculated.",
+    "onlySite": "That counts only water at the data center. Add power plant water before dividing.",
+    "retry": "Add both water paths, then divide 500 mL by that sum."
   },
   "tasks": {
     "image": "Generating an image",

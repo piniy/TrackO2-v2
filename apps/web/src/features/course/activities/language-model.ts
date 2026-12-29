@@ -13,6 +13,11 @@ export function draw(probabilities: number[], random: number) {
   return index < 0 ? probabilities.length - 1 : index;
 }
 
+export function sampleWord(choices: { next: string; share: number }[], random = Math.random()) {
+  const index = draw(choices.map(({ share }) => share), random);
+  return choices[index]?.next;
+}
+
 /** Where the words that matter sit in the example sentence. The last word is `last`. */
 export type Roles = { subject: number; verb: number; object: number; last: number };
 

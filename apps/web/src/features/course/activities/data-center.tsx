@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useParams } from "next/navigation";
 import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
@@ -57,15 +58,18 @@ export function Incident() {
   const t = useTranslations("Activity.incident");
   const shared = useTranslations("Activity.shared");
   const id = useId();
-  const { moves, set } = useMoves();
+  const { moves, set } = useMoves("incident");
+  const { lesson } = useParams<{ lesson: string }>();
+  const lab = lesson === "tantangan";
   // Someone who earned the badge on the Vite site keeps this lesson as completed.
-  const earlier = Number(useStoredItem("local", "tracko2:inside-data-center:v1:dc-explorer")) > 0;
+  const badge = useStoredItem("local", "tracko2:inside-data-center:v1:dc-explorer");
+  const earlier = lesson === "pusat-data" && Number(badge) > 0;
   const answer = Object.fromEntries(fields.map((field, index) => [field, moves[index] ?? ""])) as Answer;
   const variant = moves[fields.length] === "1" ? 1 : 0;
   // "" while matching, "match" once that is checked, "case" once the diagnosis is.
   const stage = moves[stageSlot] ?? "";
   const wrong = wrongJob(answer);
-  const diagnosing = stage !== "" && !wrong;
+  const diagnosing = lab || (stage !== "" && !wrong);
   const diagnosed = stage === "case" && isDiagnosed(answer, variant);
   const visible = diagnosing ? (["fault", "evidence"] as const) : systems;
   const save = (next: Partial<Answer>, nextStage: string, nextVariant = variant) =>
@@ -73,27 +77,28 @@ export function Incident() {
 
   const optionsOf = (field: (typeof fields)[number]) =>
     field === "evidence"
-      ? clues.map((clue) => [clue, t(`clues.${clue}`)])
+      ? clues.map((clue) => [clue, lab ? t(`labClues.${clue}`) : t(`clues.${clue}`)])
       : field === "fault"
         ? systems.map((system) => [system, t(`systems.${system}`)])
         : jobs.map((job) => [job, t(`jobs.${job}`)]);
 
   const hint = diagnosed
-    ? t("done")
+    ? t(lab ? "labDone" : "done")
     : stage === "case"
-      ? t("compare")
-      : stage === "match" && wrong
+      ? t(lab ? "labRetry" : "compare")
+      : !lab && stage === "match" && wrong
         ? t("mismatch", { system: t(`systems.${wrong}`) })
         : undefined;
 
   return (
     <Activity
+      practice={!earlier}
       solved={diagnosed || (earlier && moves.length === 0)}
       hint={hint}
       onReset={moves.length ? () => set() : undefined}
       stage={
         <>
-          {diagnosing && <p className="font-semibold">{t(variant ? "cases.servers" : "cases.link")}</p>}
+          {diagnosing && <p className="font-semibold">{t(lab ? "labCase" : variant ? "cases.servers" : "cases.link")}</p>}
           {visible.map((field) => (
             <div key={field}>
               <label htmlFor={`${id}-${field}`} className="mb-2 block font-semibold">
@@ -127,7 +132,7 @@ export function Incident() {
       >
         {shared("check")}
       </Button>
-      {diagnosing && (
+      {diagnosing && !lab && (
         <Choice action="another" onClick={() => save({ fault: "", evidence: "" }, "match", 1 - variant)}>
           {t("another")}
         </Choice>

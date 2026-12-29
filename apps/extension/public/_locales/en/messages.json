@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "TraCkO₂"
+  },
+  "extDescription": {
+    "message": "Energy and carbon estimates for ChatGPT, Claude and Gemini replies."
+  },
+  "signedOut": {
+    "message": "Sign in to your TraCkO₂ account to start recording. Nothing is recorded while you are signed out."
+  },
+  "signIn": {
+    "message": "Sign in to TraCkO₂"
+  },
+  "today": {
+    "message": "Today"
+  },
+  "replies": {
+    "message": "Replies"
+  },
+  "energy": {
+    "message": "Energy"
+  },
+  "carbon": {
+    "message": "Carbon"
+  },
+  "approximated": {
+    "message": "$1 with an approximated model"
+  },
+  "lowerBound": {
+    "message": "$1 lower bound (hidden reasoning)"
+  },
+  "partial": {
+    "message": "$1 stopped replies"
+  },
+  "failed": {
+    "message": "The last reply could not be read. Reload the chat tab and send again."
+  },
+  "country": {
+    "message": "Country for the carbon factor"
+  },
+  "basis": {
+    "message": "Estimated from reply length with CarbsCulator V2 data. Conversations are not stored."
+  }
+}

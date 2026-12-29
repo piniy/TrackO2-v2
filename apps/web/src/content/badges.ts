@@ -1,12 +1,13 @@
 import type { Locale } from "next-intl";
 import { courses } from "./courses/index.ts";
+import { gameEntries, type GameId } from "./games.ts";
 
 type Text = Record<Locale, string>;
 type Entry = { id: string; name: Text; how: Text; got: Text };
 
 export type Badge = {
   id: string;
-  kind: "course" | "skill" | "path";
+  kind: "course" | "skill" | "game" | "path";
   name: string;
   /** How to earn it. */
   how: string;
@@ -127,6 +128,29 @@ const skillBadges: (Entry & { lesson: string })[] = [
   },
 ];
 
+const gameBadges: (Entry & { id: GameId })[] = [
+  {
+    id: "blok-prompt",
+    name: { id: "Perancang Alur", en: "Flow Designer", "zh-CN": "流程设计师" },
+    how: { id: "Selesaikan 4 level Blok Prompt.", en: "Complete all 4 levels of Prompt Blocks.", "zh-CN": "完成“指令积木”的全部 4 关。" },
+    got: {
+      id: "Kamu menyusun alur yang memilih alat ringan untuk setiap permintaan.",
+      en: "You built flows that pick a light tool for each request.",
+      "zh-CN": "你设计了能为每个请求选择轻量工具的流程。",
+    },
+  },
+  {
+    id: "jalur-bersih",
+    name: { id: "Juara Jalur", en: "Route Champion", "zh-CN": "路线冠军" },
+    how: { id: "Kalahkan bot di Jalur Bersih.", en: "Beat the bot in Clean Route.", "zh-CN": "在“清洁之路”中战胜机器人。" },
+    got: {
+      id: "Kamu mencapai kotak 50 lebih dulu daripada bot.",
+      en: "You reached square 50 before the bot.",
+      "zh-CN": "你先于机器人到达第 50 格。",
+    },
+  },
+];
+
 /** Saved like a course with one lesson, so the project only has to call `completeLesson`. */
 export const finalProject = "proyek-akhir/audit";
 
@@ -161,6 +185,12 @@ export function badgesFor(locale: Locale): Badge[] {
       ...text(entry),
       kind: "skill" as const,
       steps: [[entry.lesson]],
+      available: true,
+    })),
+    ...gameBadges.map((entry) => ({
+      ...text(entry),
+      kind: "game" as const,
+      steps: gameEntries[entry.id].parts.map((part) => [`${gameEntries[entry.id].key}/${part}`]),
       available: true,
     })),
     {

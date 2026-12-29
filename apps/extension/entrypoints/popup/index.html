@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>TraCkO₂</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <img class="logo" src="/logo.png" alt="TraCkO₂" />
+    <div id="signed-out" hidden>
+      <p data-i18n="signedOut"></p>
+      <a id="signin" class="button" target="_blank" rel="noreferrer" data-i18n="signIn"></a>
+    </div>
+    <div id="usage" hidden>
+    <h1 data-i18n="today"></h1>
+    <dl>
+      <div><dt data-i18n="replies"></dt><dd id="count">0</dd></div>
+      <div><dt data-i18n="energy"></dt><dd id="energy">0 Wh</dd></div>
+      <div><dt data-i18n="carbon"></dt><dd id="carbon">0 gCO₂e</dd></div>
+    </dl>
+    <p id="notes"></p>
+    <p id="failed" role="alert" data-i18n="failed" hidden></p>
+    <label for="country" data-i18n="country"></label>
+    <select id="country"></select>
+    <p class="note" data-i18n="basis"></p>
+    <p class="note">Powered by EcoLogits</p>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

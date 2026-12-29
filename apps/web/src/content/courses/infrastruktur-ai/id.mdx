@@ -1,8 +1,100 @@
 <Chapter id="perjalanan">
 
-Tim radio sekolah mengirim klip kicau ke layanan AI di cloud. Perangkat mengirim audio lewat jaringan. Server menjalankan model untuk memperkirakan jenis burung, lalu mengirim hasilnya kembali.
+Kamu mengirim transkrip radio sekolah dari ponsel dan meminta ringkasan. Layar kosong sebentar, lalu teks muncul sedikit demi sedikit. Ke mana prompt pergi selama kamu menunggu?
 
-<Check prompt="Server sudah menerima klip. Belum ada prediksi. Di mana inferensi berlangsung dalam contoh ini?" options={["Mikrofon","Server layanan AI","Kabel jaringan"]} correct={1} success="Server menjalankan model. Pada aplikasi lain, model juga bisa berjalan langsung di perangkat." retry="Bedakan alat perekam, jalur pengiriman, dan mesin yang menghitung." />
+## 1. Dari ponsel ke antrean
+
+Dalam contoh ini, model berjalan di pusat data. Ponsel mengirim permintaan lewat jaringan. Saat permintaan tiba, **pembagi beban** memilih server yang akan menangani pekerjaan itu. Server yang dituju mungkin masih sibuk.
+
+Bayangkan lima siswa mengirim prompt bersamaan. Server bisa mengelompokkan beberapa permintaan agar cip mengerjakannya bersama. Satu kelompok disebut **batch**. Jika satu batch memuat empat permintaan, siswa kelima menunggu giliran berikutnya. Setiap siswa tetap mendapat jawaban sendiri.
+
+## 2. Mengapa teks muncul bertahap?
+
+Saat giliranmu tiba, model membaca token masukan bersama-sama dan menghitung informasi yang diperlukan untuk memilih token pertama. Tahap ini disebut **prefill**.
+
+Setelah itu model memakai konteks dan token yang sudah dihasilkan untuk memilih token berikutnya. Proses ini disebut **decode**. Server bisa langsung mengirim potongan teks yang siap ditampilkan. Cara pengiriman bertahap ini disebut **streaming**.
+
+## 3. Ikuti prompt terakhir
+
+Dalam simulasi ini, setiap pengguna mengirim satu prompt. Promptmu masuk terakhir. Satu batch membutuhkan 300 ms untuk prefill. Decode berjalan terpisah, jadi batch berikutnya bisa mulai sebelum jawaban sebelumnya selesai. Semua waktu di sini angka ilustrasi.
+
+Pilih tahap pada garis waktu. Dengan lima pengguna, ubah ukuran batch dari empat menjadi delapan. Apa yang berubah saat promptmu masuk batch pertama?
+
+<Journey />
+
+Dengan empat slot, satu batch penuh mendahuluimu. Dengan delapan slot, lima prompt langsung masuk bersama. Batang menunjukkan slot yang terisi pada batch terakhir. Persentase slot terisi tidak mengukur daya listrik atau seberapa sibuk seluruh cip.
+
+## 4. Dua cara membaca waktu
+
+**Waktu ke token pertama** dihitung sejak kamu mengirim prompt sampai token pertama terlihat. **Kecepatan menulis** menyatakan berapa token berikutnya yang muncul setiap detik. Antrean panjang bisa membuat jawaban terlambat dimulai meskipun teks berikutnya muncul cepat.
+
+Untuk menghitung waktu total, ubah milidetik menjadi detik dengan membagi 1.000. Tambahkan waktu menulis sisa jawaban. Misalnya, jika token pertama terlihat setelah 0,6 detik dan tersisa 100 token dengan laju 50 token per detik, totalnya 0,6 + 100 ÷ 50 = **2,6 detik**.
+
+Waktu saja belum cukup untuk menghitung energi. Perhatikan bagian grafik yang tetap memakai listrik saat mesin menganggur.
+
+<Figure src="/images/papers/google-2025-fig3.webp" width={894} height={378} alt="Batang energi per prompt: akselerator AI 58 persen, CPU dan memori 24 persen, server menganggur 10 persen, kebutuhan fasilitas 8 persen.">
+
+Pembagian energi untuk prompt teks median di Gemini Apps, Mei 2025, dengan total 0,24 Wh. Cip AI hanya menyumbang 58%. Gambar 3, [Google 2025](https://arxiv.org/abs/2508.15734), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+</Figure>
+
+## 5. Kapan ringkasan selesai?
+
+Pada contoh baru ini, perjalanan data melalui jaringan memakan 40 ms, antrean 100 ms, dan pemrosesan hingga token pertama 300 ms. Setelah itu masih ada **200 token** dengan laju tetap 50 token per detik. Abaikan waktu lain.
+
+<Solve prompt="Berapa detik sejak prompt dikirim sampai seluruh ringkasan tampil?" unit="detik" answer={4.44} traps={[{ value: 0.44, hint: "Token pertama baru saja tampil. Tambahkan waktu untuk 200 token berikutnya." }, { value: 4, hint: "Itu waktu menulis 200 token. Tambahkan waktu jaringan, antrean, dan pemrosesan awal dalam detik." }]} success="Token pertama terlihat setelah (40 + 100 + 300) ÷ 1.000 = 0,44 detik. Sisanya perlu 200 ÷ 50 = 4 detik. Totalnya 4,44 detik." retry="Jumlahkan tiga waktu dalam milidetik lalu bagi 1.000. Tambahkan jumlah token tersisa dibagi laju penulisan." />
+
+</Chapter>
+
+<Chapter id="pusat-data">
+
+Ringkasan siaran sekolah sudah muncul di ponsel. Di pusat data, cip yang menulis ringkasan tadi hanya memakai sebagian listrik yang masuk. Ke mana sisanya mengalir?
+
+## 1. Ikuti data dan listrik
+
+**Jaringan** membawa permintaan ke rak server. Di dalam rak, **server** menjalankan model dengan bantuan cip akselerator. **Penyimpanan** menyediakan berkas seperti bobot model yang dimuat ke memori. Ketiganya termasuk peralatan teknologi informasi (TI).
+
+**Catu daya** menyalurkan listrik dan mengubah tegangan agar sesuai dengan kebutuhan perangkat. Sebagian energi hilang sebagai panas saat konversi. **Pendingin** memakai listrik untuk memindahkan panas dari ruang server. Kipas dan pompa dapat tetap bekerja setelah ringkasanmu selesai.
+
+Pada gambar, ikuti aliran data, lalu aliran panas. Di bagian mana keduanya bertemu?
+
+<Example name="dataCenter" />
+
+<Video id="9IZ4qPAL-vA" title="How does Google design its data centers?" start={116}>
+
+Google Cloud Tech · Mulai 01.56, bahasa Inggris. Perhatikan bagaimana udara panas keluar dari rak server.
+
+</Video>
+
+## 2. Cari sumber gangguan
+
+Jika komputasi lokal tetap berjalan tetapi pengguna di luar gedung tidak bisa masuk, periksa koneksi jaringan. Jika koneksi normal tetapi beberapa server mati, jumlah tugas yang bisa diproses bersamaan turun. Suhu membantu membedakan kedua kasus itu dari masalah pendinginan.
+
+Pasangkan tiap sistem dengan tugasnya. Lalu tentukan penyebab gangguan lab sekolah dan bukti yang mendukungnya.
+
+<Example name="incident" />
+
+## 3. Baca dua meter listrik
+
+Bayangkan satu meter mencatat listrik yang masuk ke seluruh fasilitas. Meter kedua hanya mencatat listrik peralatan TI. Bandingkan keduanya selama **periode yang sama**. Rasionya disebut **Power Usage Effectiveness** (PUE).
+
+<Formula label="PUE sama dengan energi seluruh fasilitas dibagi energi peralatan TI">
+  <mi>PUE</mi><mo>=</mo><mfrac><mtext>Energi fasilitas</mtext><mtext>Energi TI</mtext></mfrac>
+</Formula>
+
+Misalnya, jika peralatan TI memakai 100 kWh dan fasilitas memakai 125 kWh, PUE = 125 ÷ 100 = 1,25. Selisih 25 kWh mencakup pendinginan, rugi konversi listrik, dan kebutuhan pendukung lain. Satuan kWh saling menghapus saat dibagi, jadi PUE tidak punya satuan.
+
+Dalam simulasi ini, pemakaian TI tetap 600 kWh. Geser PUE dari 1,00 ke 2,00. Lebar setiap cabang menunjukkan energi yang mengalir ke bagian itu.
+
+<PueFlow />
+
+Pada PUE 1,00, seluruh listrik masuk ke peralatan TI. Ini batas ideal. Pada 2,00, sistem pendukung memakai energi sebanyak peralatan TI. Pusat data dengan PUE rendah tetap bisa memakai lebih banyak listrik jika beban TI jauh lebih besar.
+
+## 4. Dari satu gedung ke skala dunia
+
+[Google](https://datacenters.google/efficiency/) melaporkan rata-rata PUE tahunan 1,09 untuk armada pusat datanya pada 2025. Nilai ini menggambarkan armada tersebut. PUE tiap gedung bisa berbeda.
+
+[IEA dalam Energy and AI (2025)](https://www.iea.org/reports/energy-and-ai/executive-summary) memperkirakan pusat data di seluruh dunia memakai sekitar 415 TWh listrik pada 2024. Angka itu mencakup penyimpanan berkas, video, layanan AI, dan layanan digital lain. Kita tidak bisa menentukan bagian AI dari angka total itu saja.
 
 <Reading title="Baca artikel · Listrik di balik layar">
 
@@ -28,77 +120,217 @@ Data pusat data mencakup beragam layanan digital, bukan seluruhnya AI. Proyeksi 
 
 </Reading>
 
-</Chapter>
+## 5. Bandingkan dua fasilitas
 
-<Chapter id="pusat-data">
+Dalam contoh ini, peralatan TI di fasilitas A dan B masing-masing memakai 600 kWh selama sehari. PUE A sebesar 1,50 dan PUE B sebesar 1,09. Gunakan **energi fasilitas = energi TI × PUE** untuk masing-masing gedung.
 
-Layanan pengenal suara bekerja karena listrik, server, jaringan, dan pendingin berjalan bersama. Telusuri bagian dan aliran di fasilitas ini.
+<Solve part="pue" prompt="Berapa kWh lebih banyak listrik yang dipakai fasilitas A selama sehari?" unit="kWh" answer={246} traps={[{ value: 900, hint: "Itu total listrik A. Kurangi dengan total listrik B." }, { value: 654, hint: "Itu total listrik B. Hitung total A, lalu kurangi dengan angka ini." }, { value: 0.41, hint: "Itu selisih PUE. Kalikan dengan 600 kWh untuk mendapat selisih energi." }]} success="A memakai 900 kWh dan B memakai 654 kWh. Selisihnya 246 kWh. Karena beban TI sama, seluruh selisih berasal dari sistem pendukung." retry="Kalikan 600 kWh dengan PUE tiap fasilitas, lalu kurangi total A dengan total B." />
 
-<Example name="dataCenter" />
-
-Pada beban 25%, fasilitas contoh membutuhkan 56 kW. Naikkan ke 75%. Mengapa daya total bertambah lebih besar daripada daya komputasi? Angkanya ilustratif. Daya komputasi = 20 + 0,8 × beban (%). Pendingin memakai 20% dari daya komputasi dan peralatan lain 8 kW.
-
-<Experiment name="load" />
-
-[Google Cloud Tech · Pendinginan di pusat data, mulai menit 01.51 (EN)](https://www.youtube.com/watch?v=9IZ4qPAL-vA&t=111s)
-
-Sekolahmu membutuhkan lab AI yang bisa diakses dari luar. Pasangkan setiap sistem dengan fungsinya, lalu cari penyebab gangguan berdasarkan bukti.
-
-<Example name="incident" />
+Selanjutnya, kita lihat apa yang terjadi di dalam server saat GPU membagi pekerjaan ke banyak jalur.
 
 </Chapter>
 
 <Chapter id="prosesor">
 
-Bayangkan 12 klip yang bisa diperiksa secara terpisah. CPU serbaguna dapat menangani beragam instruksi. GPU dirancang untuk menjalankan banyak operasi serupa secara paralel. Keduanya bisa bekerja paralel.
+Saat server meringkas siaran sekolah, model mengolah banyak angka untuk memilih satu token. Mengapa server sering menyerahkan bagian ini ke GPU?
 
-Pada simulasi sederhana ini, tiap jalur memproses satu klip per putaran. Setiap baris adalah satu putaran. Waktu transfer dan perbedaan ukuran klip diabaikan.
+## 1. Membagi pekerjaan di dalam server
 
-<Experiment name="parallel" />
+**CPU** menangani beragam instruksi, termasuk memeriksa permintaan dan menentukan pekerjaan berikutnya. Setiap inti CPU dirancang untuk menangani alur instruksi yang rumit. CPU dengan beberapa inti juga bisa bekerja paralel.
 
-<Check prompt="Mengapa lima jalur masih butuh tiga putaran?" options={["Semua klip harus diulang.","GPU hanya punya lima inti.","Dua putaran baru menyelesaikan sepuluh klip."]} correct={2} success="Dua klip tersisa. Jumlah putaran saja belum menentukan konsumsi listrik." retry="Atur lima jalur dan hitung isi dua baris pertama." />
+**GPU** memiliki banyak unit hitung yang dapat menjalankan operasi serupa pada data berbeda secara bersamaan. Ini cocok untuk perkalian matriks yang berulang di dalam model. Satu inti GPU dan satu inti CPU punya kemampuan berbeda, jadi jumlah inti saja tidak cukup untuk membandingkan keduanya.
+
+<Video id="h9Z4oGN89MU" title="How do graphics cards work?" start={135}>
+
+Branch Education · Mulai 02.15, bahasa Inggris. Perhatikan bagaimana CPU dan GPU membagi pekerjaan.
+
+</Video>
+
+## 2. Menghitung 64 sel
+
+Matriks adalah susunan angka dalam baris dan kolom. Untuk menghitung satu sel hasil perkalian, ambil satu baris dari matriks pertama dan satu kolom dari matriks kedua. Kalikan angka yang posisinya sama, lalu jumlahkan.
+
+Dalam contoh ini, baris pertama berisi **1 dan 2**. Kolom pertama berisi **3 dan 1**. Sel kiri atas bernilai 1 × 3 + 2 × 1 = **5**. Kolom kedua berisi 3 dan 2, sehingga sel di sebelahnya bernilai 7. Kedua sel itu bisa dihitung bersamaan karena yang satu tidak membutuhkan hasil yang lain.
+
+Kisi berikut memakai delapan baris berbentuk (*i*, 2) dan delapan kolom berbentuk (3, *j*). Huruf *i* dan *j* adalah nomor baris dan kolom, mulai dari 1. Satu unit menghitung satu sel per putaran. Sel terang menunjukkan hasil putaran terbaru.
+
+<MatrixGrid />
+
+Coba enam unit. Sepuluh putaran mengisi 60 sel. Empat sel tersisa memerlukan satu putaran lagi, sehingga dua unit menganggur pada putaran terakhir. Ini simulasi pembagian kerja, bukan jumlah inti pada GPU tertentu.
+
+## 3. Saat unit hitung menunggu data
+
+Sebelum mengalikan angka, unit hitung harus mendapatkannya dari memori. **Bandwidth memori** menyatakan banyaknya data yang bisa dipindahkan tiap detik. Jika semua unit menunggu angka berikutnya, menambah unit belum tentu mempercepat pekerjaan. Memakai kembali satu baris untuk beberapa kolom dapat mengurangi perpindahan data.
+
+Ada batas lain. Saat menulis ringkasan, model perlu memilih token saat ini sebelum memakainya untuk menghitung token berikutnya. Walaupun operasi dalam satu langkah berjalan paralel, urutan antar token tetap penting.
+
+## 4. Seberapa cepat seluruh pekerjaan selesai?
+
+Bayangkan tugas yang semula memerlukan 100 detik. Sebanyak 20 detik harus berjalan berurutan dan 80 detik bisa dibagi rata. Dengan empat unit, waktu barunya 20 + 80 ÷ 4 = 40 detik. **Percepatan** adalah waktu awal dibagi waktu baru, yaitu 100 ÷ 40 = **2,5 kali**.
+
+[Hukum Amdahl](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#strong-scaling-and-amdahls-law) menyatakan batas percepatan untuk pekerjaan yang ukurannya tetap. Jika *p* adalah bagian waktu awal yang bisa dibagi dan *N* jumlah unit, bagian berurutan tetap 1 − *p*. Bagian paralel menjadi *p* ÷ *N* jika pembagian sempurna dan tidak ada waktu tambahan.
+
+<Formula label="Percepatan sama dengan satu dibagi jumlah bagian berurutan dan p per N">
+  <mi>S</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo><mo>+</mo><mfrac><mi>p</mi><mi>N</mi></mfrac></mrow></mfrac>
+</Formula>
+
+Pada grafik ini, *p* tetap 0,8. Bandingkan kenaikan dari satu ke empat unit dengan kenaikan dari 32 ke 64 unit.
+
+<SpeedCurve />
+
+Bahkan jika bagian paralel selesai seketika, masih ada 20 detik. Itulah asal batas 100 ÷ 20 = 5 kali. Percepatan juga belum memberi tahu kita berapa listrik yang dipakai. Pelajaran berikutnya menghubungkan daya dengan waktu.
+
+## 5. Hitung percepatan delapan unit
+
+Dalam simulasi baru, 90% waktu awal bisa dibagi rata ke delapan unit. Sisanya berjalan berurutan. Abaikan waktu pemindahan data dan koordinasi.
+
+<Solve prompt="Berapa kali lebih cepat seluruh tugas selesai?" unit="kali" answer={4.71} traps={[{ value: 8, hint: "Delapan unit hanya mempercepat bagian paralel. Sisakan 10% waktu untuk langkah berurutan." }, { value: 7.2, hint: "Kamu mengalikan 0,9 dengan 8. Bagi waktu paralel dengan 8, lalu tambahkan waktu berurutan." }, { value: 10, hint: "Itu batas jika bagian paralel selesai seketika. Dengan delapan unit, bagian itu masih memerlukan 0,9 ÷ 8 dari waktu awal." }]} success="Waktu baru adalah 0,1 + 0,9 ÷ 8 = 0,2125 dari waktu awal. Percepatannya 1 ÷ 0,2125 ≈ 4,71 kali." retry="Anggap waktu awal 100 detik. Tambahkan 10 detik dengan 90 ÷ 8 detik, lalu bagi 100 dengan waktu baru." />
 
 </Chapter>
 
 <Chapter id="daya">
 
-Server contoh menarik daya rata-rata 500 watt. Watt menyatakan laju pemakaian energi. Untuk mendapatkan energi dalam watt-jam, kalikan daya rata-rata dengan waktu dalam jam.
+Server lab suara selesai memproses klip sebelum makan siang. Jika server tetap menyala sampai besok, berapa listrik yang tercatat di meter selama 24 jam?
 
-<Experiment name="energy" />
+## 1. Daya sesaat dan energi yang terkumpul
 
-<Check prompt="Server lain memakai rata-rata 300 W selama 30 menit. Berapa energinya?" options={["150 Wh","300 Wh","9 000 Wh"]} correct={0} success="Setengah jam × 300 W = 150 Wh atau 0,15 kWh. Ini hanya energi server." retry="Bagi menit dengan 60 sebelum mengalikan." />
+**Daya** menyatakan seberapa cepat alat memakai energi. Satu watt (W) berarti satu joule setiap detik. **Energi** menyatakan jumlah yang terpakai selama selang waktu tertentu. Jika daya berubah, gunakan daya rata-rata selama selang itu.
+
+<Formula label="Energi sama dengan daya rata-rata dikali waktu">
+  <mi>E</mi><mo>=</mo><mi>P</mi><mo>×</mo><mi>t</mi>
+</Formula>
+
+Daya dalam watt dikali waktu dalam jam menghasilkan watt-jam (Wh). Misalnya, server 600 W yang bekerja selama 30 menit memakai 600 × 0,5 = **300 Wh**, setara dengan 0,3 kWh.
+
+Satu kilowatt sama dengan 1.000 watt. Karena satu jam ada 3.600 detik, 1 kWh sama dengan 1.000 × 3.600 joule, yaitu **3,6 megajoule** (MJ).
+
+<Video id="SMPhh8gT_1E" title="What is a kWh?" start={27}>
+
+The Engineering Mindset · Mulai 00.27, bahasa Inggris. Cari satuan kWh pada tagihan. Mengapa tagihan mencatat energi selama satu periode?
+
+</Video>
+
+## 2. Baca luas di bawah kurva
+
+**Beban kerja** adalah tugas yang harus diproses. Saat beban berhenti, memori, kipas, dan komponen lain masih membutuhkan daya. Daya saat server menyala tanpa memproses tugas disebut **daya menganggur**.
+
+Dalam simulasi ini, server menarik 5 kW saat aktif dan 1 kW saat menganggur. Sumbu mendatar menunjukkan waktu dan tinggi kurva menunjukkan daya. Luas setiap bagian adalah daya dikali durasi. Jumlahkan luas semua bagian untuk mendapat energi sehari.
+
+<PowerDay />
+
+**Faktor utilisasi** dalam contoh dua keadaan ini adalah bagian waktu saat server aktif. Jika aktif 6 dari 24 jam, utilisasinya 25%. Energinya 5 × 6 + 1 × 18 = 48 kWh. Bahkan saat utilisasi 0%, server contoh tetap memakai 24 kWh sehari. Pada server nyata, tingkat pemakaian prosesor juga bisa berubah saat aktif.
+
+## 3. Apa yang tetap menyala saat perhitungan berhenti?
+
+Saat meneliti pelatihan model BLOOM, peneliti membandingkan beberapa keadaan pada bagian klaster Jean Zay yang memakai GPU A100. Amati porsi listrik saat server menyala tanpa tugas dan porsi infrastruktur seperti jaringan serta pendingin.
+
+<BloomEnergy />
+
+Dari 200 kWh yang dirangkum dalam [Tabel 2, Luccioni dkk. (2022)](https://arxiv.org/abs/2211.02001), kegiatan komputasi menyumbang 109 kWh (54,5%), kondisi menganggur 64 kWh (32%), dan infrastruktur 27 kWh (13,5%). Grafik digambar ulang dari data eksperimen tersebut. Angka 200 kWh hanya mencakup perbandingan ini. Pelatihan lengkap BLOOM berlangsung jauh lebih lama.
+
+## 4. Hitung listrik lab selama sehari
+
+Pada hari rekaman, server contoh bekerja pada 5 kW selama 2 jam. Selama 22 jam sisanya, server menyala pada 1 kW. Hitung listrik server saja. Pendingin gedung dihitung terpisah.
+
+<Solve prompt="Berapa energi yang dipakai server selama 24 jam?" unit="kWh" answer={32} traps={[{ value: 10, hint: "Itu energi selama dua jam aktif. Tambahkan pemakaian selama 22 jam menganggur." }, { value: 120, hint: "Kamu memakai 5 kW untuk semua jam. Selama 22 jam, dayanya turun menjadi 1 kW." }]} success="Saat aktif, server memakai 5 × 2 = 10 kWh. Saat menganggur, server memakai 1 × 22 = 22 kWh. Totalnya 32 kWh. Dalam contoh ini, server memakai lebih banyak energi saat menganggur karena waktunya jauh lebih lama." retry="Kalikan daya dengan durasi untuk setiap keadaan. Jumlahkan kedua hasilnya." />
+
+Listrik yang masuk ke cip akhirnya menghangatkan rak server. Ke mana panas itu harus dipindahkan?
 
 </Chapter>
 
 <Chapter id="panas">
 
-Saat cip bekerja, sebagian besar energi listrik akhirnya menjadi panas. Bayangkan ruang server menerima panas 4 kW secara konstan. Ubah laju pembuangan panas. Simulasi mengabaikan perpindahan lain dan tidak memprediksi suhu.
+Kipas di belakang rak mengembuskan udara hangat saat server mengolah suara. Jika kita mengganti aliran udara itu dengan air di dalam pipa, berapa banyak air yang harus mengalir setiap menit?
 
-<Experiment name="heat" />
+## 1. Ikuti energi dari cip
 
-<Check prompt="Jika 3 kW dilepas selama satu jam, berapa energi yang bertambah?" options={["7 kWh","1 kWh","3 kWh"]} correct={1} success="Selisih daya 1 kW selama satu jam menghasilkan tambahan 1 kWh." retry="Kurangi daya keluar dari daya masuk." />
+Saat arus mengalir dan transistor berganti keadaan, cip melepaskan panas. Hampir seluruh energi listrik yang masuk ke cip akhirnya menjadi panas. Menurut **hukum kekekalan energi**, energi yang masuk harus keluar atau tersimpan di dalam sistem.
+
+Bayangkan rak menghasilkan panas 4 kW, sedangkan pendingin hanya memindahkan 3 kW. Setiap detik, 1 kJ energi tertinggal karena 1 kW sama dengan 1 kJ per detik. Jika selisih ini bertahan, suhu rak akan naik. Untuk menjaga suhu tetap stabil, pendingin perlu memindahkan panas secepat panas itu dihasilkan.
+
+<Video id="vZkA0z9JRgw" title="Data Center Cooling" start={120}>
+
+The Engineering Mindset · Mulai 02.00, bahasa Inggris. Temukan rak server pada diagram. Ke mana panas dari rak harus berpindah?
+
+</Video>
+
+## 2. Berapa panas yang dibawa air?
+
+**Kalor jenis** (*c*) menyatakan energi yang diperlukan untuk menaikkan suhu satu kilogram bahan sebesar satu derajat. Untuk air cair di sekitar suhu ruang, kita bulatkan nilainya menjadi **4,2 kJ per kg per °C** dari [USGS Water Science School (2026)](https://www.usgs.gov/special-topics/water-science-school/science/specific-heat-capacity-and-water). Kenaikan 1 °C sama besar dengan kenaikan 1 kelvin.
+
+<Formula label="Kalor sama dengan massa dikali kalor jenis dikali kenaikan suhu">
+  <mi>Q</mi><mo>=</mo><mi>m</mi><mo>×</mo><mi>c</mi><mo>×</mo><mi>ΔT</mi>
+</Formula>
+
+*Massa* air (*m*) diukur dalam kilogram. Kenaikan suhu (*ΔT*) adalah suhu keluar dikurangi suhu masuk. Jika 2 kg air masuk pada 20 °C dan keluar pada 25 °C, air itu membawa 2 × 4,2 × 5 = **42 kJ** kalor (*Q*).
+
+Untuk volume yang sama, air cair jauh lebih berat daripada udara dan kalor jenis per kilogramnya juga lebih besar. Karena itu, udara perlu mengalir dalam volume lebih besar untuk membawa panas yang sama pada kenaikan suhu yang sama.
+
+## 3. Atur aliran di rak
+
+**Laju alir massa** adalah massa yang melewati pipa setiap detik. Untuk mencari daya panas yang dipindahkan, ganti massa dalam rumus tadi dengan massa per detik. Jika air mengalir 2 kg per detik dan suhunya naik 5 °C, air membawa 42 kJ setiap detik, yaitu 42 kW.
+
+Simulasi ini menganggap semua panas rak masuk ke air, suhu masuk tetap 20 °C, dan 1 liter air bermassa sekitar 1 kg. Batas suhu keluar 35 °C hanya contoh untuk membaca grafik. Coba gandakan laju alir saat daya tetap.
+
+<HeatRack />
+
+Ketika aliran digandakan, setiap kilogram air hanya perlu membawa separuh kalor semula. Kenaikan suhunya juga tinggal separuh. Angka liter per menit di pipa menunjukkan air yang **mengalir**. Sebagian air itu bisa berputar berkali-kali.
+
+## 4. Hitung kebutuhan aliran
+
+Dalam contoh baru, air harus memindahkan panas 42 kW dan suhunya boleh naik 10 °C. Gunakan kalor jenis 4,2 kJ per kg per °C. Cari massa air per detik dengan membagi daya panas dengan *c* × *ΔT*. Ubah kilogram per detik menjadi liter per menit dengan pendekatan 1 kg per liter dan 60 detik per menit.
+
+<Solve prompt="Berapa liter air yang perlu mengalir setiap menit?" unit="L/menit" answer={60} traps={[{ value: 1, hint: "Itu aliran per detik. Kalikan dengan 60 untuk mendapat volume per menit." }, { value: 600, hint: "Kamu baru membagi daya dengan kalor jenis. Bagi juga dengan kenaikan suhu 10 °C." }]} success="Setiap kilogram air membawa 4,2 × 10 = 42 kJ. Daya 42 kJ per detik memerlukan 1 kg air per detik, sekitar 60 L per menit. Untuk mengetahui air yang habis, kita perlu mengikuti jalurnya setelah keluar dari rak." retry="Hitung dulu berapa kJ yang dibawa 1 kg air saat suhunya naik 10 °C. Bagi 42 kW dengan hasil itu, lalu ubah ke liter per menit." />
 
 </Chapter>
 
 <Chapter id="pendingin">
 
-Udara hangat dari rak melewati penukar panas. Pada salah satu desain Google, panas berpindah ke air dalam pipa lalu dilepas melalui menara pendingin. Sebagian air menguap. Air lain bersirkulasi kembali. Desain fasilitas bisa berbeda.
+Air di dalam pipa bisa melewati rak yang sama berkali-kali. Mengapa pengelola pusat data masih perlu mengambil air baru?
 
-<Check prompt="Pilih dua kesimpulan yang didukung contoh ini." options={["Panas berpindah dari udara ke air.","Semua air dalam pipa habis sekali pakai.","Volume sirkulasi saja belum memberi tahu jumlah yang menguap."]} correct={[0,2]} success="Untuk menghitung konsumsi air, periksa air yang hilang dari sistem." retry="Ikuti air yang kembali dan air yang menguap secara terpisah." />
+## 1. Tiga cara melepas panas
 
-[Google · How does Google design its data centers? (EN)](https://datacenters.google/discovering-data-centers/how-does-google-design-its-data-centers/)
+Di rak server, udara atau cairan menyerap panas dari perangkat. Setelah itu, panas perlu dilepas ke lingkungan. Cara melepas panas menentukan berapa banyak air yang harus diganti.
 
-<Reading title="Baca artikel · Mengapa AI juga berkaitan dengan air?">
+- **Pendingin udara kering.** Kipas mengalirkan udara luar melewati permukaan penukar panas. Udara membawa panas pergi tanpa perlu menguapkan air.
+- **Sirkuit air tertutup.** Air membawa panas dari rak menuju penukar panas, lalu kembali ke rak. Jika sisi luarnya memakai udara kering, air dalam pipa bisa dipakai lagi tanpa penguapan rutin.
+- **Menara penguapan.** Sebagian air berubah menjadi uap. Proses ini membutuhkan energi yang diambil dari air yang tersisa, sehingga suhunya turun. Air yang menguap perlu diganti.
 
-Jejak lingkungan AI juga berkaitan dengan air. Penelitian Li dan rekan membahas penggunaan air dalam pengoperasian infrastruktur AI, termasuk pendinginan dan keterkaitannya dengan pembangkitan listrik.
+Satu fasilitas bisa menggabungkan beberapa cara. Pada contoh Google berikut, perhatikan jalur panas dari udara di rak ke air dalam pipa, lalu ke menara.
 
-Perhatikan perbedaan pengambilan air (water withdrawal) dan konsumsi air (water consumption). Air yang diambil dari suatu sumber tidak selalu seluruhnya dikonsumsi; sebagian dapat dikembalikan. Menyamakan keduanya dapat membuat informasi menyesatkan.
+<Video id="9IZ4qPAL-vA" title="How does Google design its data centers?" start={116}>
 
-Efisiensi air dapat berubah menurut lokasi, waktu, dan kondisi operasi. Koefisien dalam studi hanya berlaku pada skenarionya sendiri, dengan model, panjang permintaan, dan batas perhitungan yang ditentukan. Angka itu bukan konversi tetap untuk semua prompt.
+Google Cloud Tech · Mulai 01.56, bahasa Inggris. [Transkrip dan penjelasan rancangan](https://datacenters.google/discovering-data-centers/how-does-google-design-its-data-centers/).
 
-**Jejak air bergantung pada konteks, bukan hanya jumlah prompt.**
+</Video>
 
-</Reading>
+## 2. Bedakan air yang diambil dan dikonsumsi
+
+**Pengambilan** adalah volume air yang masuk dari sumber. **Konsumsi** adalah bagian yang tidak kembali ke sumber air setempat selama periode yang dihitung. Air yang berputar lagi di dalam pipa belum keluar dari fasilitas.
+
+Pada simulasi ini, persediaan air di fasilitas tetap dan seluruh air yang hilang menguap. Jadi, **konsumsi = pengambilan − air yang dikembalikan ke sumber**. Angka berikut adalah ilustrasi untuk beban TI yang sama, 2.000 kWh.
+
+<CoolingTower />
+
+Bandingkan jenis pendingin saat cuaca panas. Pendinginan kering bisa mengurangi konsumsi air langsung, tetapi kipas atau mesin pendingin mungkin perlu bekerja lebih keras. Periksa pemakaian listrik juga. Hasilnya bergantung pada cuaca dan rancangan fasilitas.
+
+## 3. Hitung konsumsi per kWh
+
+Dalam pelajaran ini, **Water Usage Effectiveness** (WUE) di lokasi memakai volume air yang dikonsumsi fasilitas dibagi energi peralatan TI pada periode yang sama. Penyebutnya memakai kWh peralatan TI, seperti pada perhitungan PUE.
+
+<Formula label="WUE sama dengan liter air yang dikonsumsi di lokasi dibagi energi peralatan TI dalam kilowatt-jam">
+  <mi>WUE</mi><mo>=</mo><mfrac><mtext>Konsumsi air (L)</mtext><mtext>Energi TI (kWh)</mtext></mfrac>
+</Formula>
+
+Misalnya, jika konsumsi air 800 L dan energi TI 1.000 kWh, WUE = 0,8 L/kWh. Sebaliknya, untuk memperkirakan konsumsi air, kalikan WUE dengan energi TI. Pada WUE yang sama, 100 kWh memerlukan 80 L air.
+
+## 4. Air di pembangkit listrik
+
+Pembangkit listrik yang memasok pusat data juga bisa mengonsumsi air. Bandingkan bagian di lokasi dan bagian pembangkit untuk tiap negara. Apakah lokasi yang menggunakan paling sedikit air untuk pendinginan juga memiliki total terkecil?
+
+<WaterSites />
+
+Grafik digambar ulang dari [Li dkk., Tabel 1 (revisi 2025)](https://arxiv.org/abs/2304.03271v5). Angka dalam mililiter adalah estimasi per permintaan GPT-3 berukuran sedang dengan asumsi energi server 0,004 kWh. PUE dan WUE di lokasi untuk Indonesia serta India memakai proyeksi. Nilainya khusus untuk skenario tersebut dan tidak mencakup pembuatan perangkat.
 
 <Reading title="Paper penelitian · A Water Efficiency Dataset for African Data Centers">
 
@@ -112,22 +344,94 @@ Asumsi inferensi berasal dari 2024; revisi 2026 memperbaiki pengolahan WUE. Sken
 
 </Reading>
 
+## 5. Baca catatan menara
+
+Dalam contoh satu hari, menara mengambil 5.000 L dan mengembalikan 1.200 L ke sumber setempat. Persediaan air di fasilitas tidak berubah. Peralatan TI memakai 2.000 kWh pada hari yang sama.
+
+<Solve prompt="Berapa WUE di lokasi pada hari itu?" unit="L/kWh" answer={1.9} traps={[{ value: 2.5, hint: "Kamu membagi seluruh pengambilan dengan energi TI. Kurangi dulu air yang kembali ke sumber." }, { value: 0.6, hint: "Itu air yang dikembalikan per kWh. Hitung volume yang tidak kembali sebelum membagi." }]} success="Air yang dikonsumsi 5.000 − 1.200 = 3.800 L. WUE di lokasi adalah 3.800 ÷ 2.000 = 1,9 L/kWh. Air yang dikonsumsi pembangkit belum masuk hitungan." retry="Kurangi pengambilan dengan volume yang dikembalikan. Bagi hasilnya dengan energi TI dalam kWh." />
+
+Air dan listrik tadi terkait dengan pemakaian server. Bagaimana dengan dampak membuat server penggantinya?
+
 </Chapter>
 
 <Chapter id="perangkat">
 
-Membuat server baru memerlukan bahan dan energi. Dalam contoh fiktif, produksi menambah 200 kg CO₂e, sedangkan pemakaian server baru menghindari 50 kg CO₂e per tahun untuk pekerjaan yang sama. Bandingkan mengganti sekarang dengan mempertahankan server lama. Abaikan transportasi dan akhir masa pakai.
+Server lab sekolah masih berfungsi. Server baru bisa memproses rekaman yang sama dengan listrik lebih sedikit, tetapi pembuatannya menghasilkan emisi. Berapa lama penghematan itu perlu berlangsung agar penggantian mengurangi emisi total?
 
-<Experiment name="lifetime" />
+## 1. Bandingkan dua pilihan mulai hari ini
 
-<Check prompt="Pada akhir tahun keempat, apa hasil perbandingannya?" options={["Server baru tidak menghasilkan emisi.","Server lama pasti rusak.","Selisih emisi kumulatif mencapai nol."]} correct={2} success="Penghematan empat tahun mengimbangi produksi. Keputusan nyata juga perlu mempertimbangkan perbaikan dan limbah elektronik." retry="Bandingkan 4 × 50 dengan 200." />
+**Emisi produksi** muncul saat bahan ditambang, cip dibuat, dan perangkat dirakit. **Emisi pemakaian** muncul antara lain saat pembangkit memasok listrik ke server. Keduanya dapat dinyatakan dalam kilogram setara karbon dioksida (kg CO₂e), satuan yang menyatukan dampak berbagai gas rumah kaca.
+
+Jika kita mempertahankan server lama, emisi pembuatannya sudah terjadi. Emisi itu tetap sama untuk kedua pilihan. Dalam perbandingan mulai hari ini, kita hanya perlu menambahkan emisi produksi baru pada pilihan penggantian.
+
+[Studi daur hidup perangkat TPU (2025)](https://arxiv.org/abs/2502.01671) menelusuri dampak perangkat komputasi sejak produksi hingga akhir pemakaian. Perhitungan kelas berikut lebih sederhana. Kita membandingkan produksi server baru dan listrik pemakaian untuk jumlah pekerjaan yang sama. Transportasi, perbaikan, dan pengolahan limbah belum masuk hitungan.
+
+## 2. Ubah listrik menjadi emisi
+
+**Intensitas emisi listrik** menyatakan emisi per kWh listrik yang dihasilkan. Jika faktor listrik memakai gram CO₂e per kWh, kalikan dengan kWh yang dihemat per tahun lalu bagi 1.000 untuk memperoleh kg CO₂e per tahun.
+
+Dalam ilustrasi ini, server lama memakai 6.000 kWh setahun. Server baru memakai 3.000 kWh untuk tugas yang sama. Produksi server baru menambah 1.500 kg CO₂e.
+
+Gunakan rata-rata pembangkitan listrik nasional tahun 2025 dari [Ember](https://ember-energy.org/data/yearly-electricity-data/), dibulatkan menjadi **705,3 g CO₂e/kWh** untuk Indonesia dan **35,6 g CO₂e/kWh** untuk Swedia. Angka tahunan ini tidak menunjukkan sumber listrik sebuah lab pada jam tertentu.
+
+## 3. Temukan titik impas
+
+Untuk contoh Indonesia, penghematan emisi setahun adalah 3.000 × 705,3 ÷ 1.000 = **2.115,9 kg CO₂e**. Titik impas tercapai saat penghematan yang terkumpul menyamai tambahan emisi produksi.
+
+<Formula label="Waktu impas dalam tahun sama dengan emisi produksi tambahan dibagi penghematan emisi per tahun">
+  <mi>t</mi><mo>=</mo><mfrac><mtext>Tambahan emisi produksi</mtext><mtext>Penghematan emisi per tahun</mtext></mfrac>
+</Formula>
+
+Dengan asumsi pemakaian dan intensitas listrik tetap, waktu impasnya 1.500 ÷ 2.115,9 ≈ **0,71 tahun**. Pada grafik, garis server baru mulai lebih tinggi karena produksi. Setelah kedua garis berpotongan, pilihan dengan garis lebih rendah memiliki emisi kumulatif lebih kecil.
+
+<Replacement />
+
+Ubah negara tanpa mengubah kedua server. Penghematan kWh tetap sama, tetapi setiap kWh yang dihemat menghindari emisi lebih sedikit saat listriknya lebih rendah karbon. Akibatnya kedua garis bertemu lebih lambat.
+
+## 4. Periksa sisa umur perangkat
+
+Jika lab akan tutup sebelum titik impas, penghematan selama masa pakai di lab belum menutup tambahan emisi produksi. Periksa juga apakah menambah memori atau memperbaiki komponen yang rusak sudah cukup. Memperpanjang masa pakai dapat menunda munculnya limbah elektronik. Jika server lama digunakan di tempat lain, masukkan pemakaian itu saat menilai dampak keseluruhan.
+
+## 5. Hitung untuk Swedia
+
+Gunakan ilustrasi yang sama. Produksi menambah 1.500 kg CO₂e, listrik yang dihemat 3.000 kWh per tahun, dan intensitas listrik Swedia 35,6 g CO₂e/kWh. Anggap ketiganya tetap selama periode perbandingan.
+
+<Solve prompt="Berapa tahun hingga titik impas, dibulatkan ke tahun terdekat?" unit="tahun" answer={14} traps={[{ value: 0.5, hint: "Kamu membagi kilogram dengan kWh. Ubah dulu penghematan listrik menjadi kg CO₂e per tahun." }, { value: 0.71, hint: "Itu hasil untuk Indonesia. Pakai faktor Swedia 35,6 g CO₂e/kWh." }]} success="Setiap tahun, 3.000 × 35,6 ÷ 1.000 = 106,8 kg CO₂e dapat dihindari. Waktu impas 1.500 ÷ 106,8 ≈ 14 tahun. Periksa apakah server baru akan dipakai selama itu sebelum mengambil keputusan." retry="Kalikan kWh yang dihemat dengan faktor Swedia. Bagi 1.000 untuk mengubah gram ke kilogram. Terakhir, bagi emisi produksi dengan penghematan emisi tahunan." />
+
+Pada tantangan berikutnya, kamu akan merancang satu sesi lab dengan server yang tersedia.
 
 </Chapter>
 
 <Chapter id="tantangan">
 
-Lab suara sekolah memproses 24 klip independen dalam enam jalur. Setiap jalur menangani satu klip per putaran. Server rata-rata memakai 600 W selama 20 menit. Proses lokal selesai, tetapi sambungan internet putus. Daya pendingin belum dicatat.
+Tim radio sekolah punya 24 klip untuk ditranskripsikan sebelum siaran. Bagaimana kamu merancang satu sesi lab agar pekerjaan selesai tepat waktu dan kebutuhan listrik serta airnya tercatat? Semua angka dalam kasus ini adalah ilustrasi.
 
-<Check prompt="Pilih semua catatan teknis yang benar." options={["Pemrosesan butuh empat putaran.","Seluruh fasilitas pasti memakai tepat 200 Wh.","Energi server 200 Wh.","Periksa koneksi sebelum mengulang komputasi."]} correct={[0,2,3]} success="24 ÷ 6 = 4 putaran. 600 W × ⅓ jam = 200 Wh. Pisahkan kebutuhan server, pendingin, dan jaringan." retry="Periksa kapasitas tiap putaran, waktu dalam jam, dan batas pengukuran. Apa yang sebenarnya terputus?" />
+## 1. Pulihkan pengiriman hasil
+
+Sebelum sesi dimulai, tim menguji satu klip. Periksa dua hal secara terpisah. Apakah server berhasil membuat berkas lokal? Apakah berkas itu sampai ke penerima?
+
+Jika berkas bisa dibuka di server tetapi gagal terkirim, periksa jalur pengiriman lebih dahulu. Menjalankan model lagi hanya membuat transkrip kedua. Sebaliknya, jika beberapa server mati, jaringan yang normal pun tidak bisa mengembalikan kapasitas hitung yang hilang.
+
+<Example name="incident" />
+
+## 2. Bagi klip dan hitung air
+
+Semua klip dapat diproses secara terpisah. Satu jalur mengerjakan satu klip tiap putaran. Jika sebuah putaran belum penuh, sisa klip tetap memerlukan satu putaran. Misalnya, 10 klip dengan tiga jalur butuh empat putaran karena setelah tiga putaran masih ada satu klip.
+
+Pilih **jumlah jalur paling sedikit** untuk menyelesaikan 24 klip dalam paling banyak empat putaran. Setiap baris pada kisi mewakili satu putaran. Kolom menunjukkan jalur kerja, bukan jumlah server fisik.
+
+Untuk sesi yang direncanakan, tiga server masing-masing menarik daya rata-rata 600 W selama 20 menit. Anggap ketiganya mencakup seluruh beban TI. Waktu sesi dan daya rata-rata tetap saat kamu mencoba susunan jalur.
+
+Hitung energi TI dengan mengalikan jumlah server, daya tiap server, dan waktu dalam jam. Bagi Wh dengan 1.000 untuk memperoleh kWh. Kalikan hasilnya dengan WUE di lokasi **1,9 L/kWh** untuk memperkirakan konsumsi air.
+
+<AudioLab />
+
+## 3. Lengkapi catatan listrik fasilitas
+
+Meter utama juga mencatat listrik pendingin dan sistem pendukung. Untuk menghitung totalnya, kalikan energi TI dengan PUE. Gunakan nilai PUE **1,4** untuk sesi ini. Karena PUE adalah rasio, kamu bisa langsung mengalikannya dengan energi TI dalam Wh.
+
+<Solve part="labEnergy" prompt="Berapa Wh listrik seluruh fasilitas untuk satu sesi tiga server selama 20 menit?" unit="Wh" answer={840} traps={[{ value: 200, hint: "Itu energi satu server. Hitung untuk tiga server, lalu kalikan dengan PUE." }, { value: 280, hint: "PUE sudah masuk, tetapi kamu baru menghitung satu server. Ada tiga server dengan beban sama." }, { value: 600, hint: "Itu energi peralatan TI. Kalikan dengan PUE 1,4 untuk memasukkan sistem pendukung." }]} success="Tiga server memakai 3 × 600 × (20 ÷ 60) = 600 Wh. Seluruh fasilitas memakai 600 × 1,4 = 840 Wh. Selisih 240 Wh mencakup pendinginan dan kebutuhan pendukung lain. Untuk air di lokasi, gunakan 0,6 kWh energi TI agar kebutuhan pendukung tidak dihitung dua kali." retry="Ubah 20 menit menjadi jam. Kalikan dengan 600 W, jumlah server, dan PUE 1,4." />
+
+Simpan batas perhitungan itu saat membandingkan dua layanan. Pada course berikutnya, kamu akan menelusuri bagaimana pilihan batas mengubah perkiraan jejak lingkungan AI.
 
 </Chapter>

@@ -12,6 +12,7 @@
     "calculator": "CarbsCulator",
     "games": "Games",
     "references": "References",
+    "extension": "Extension",
     "team": "Team",
     "profile": "Profile",
     "signIn": "Sign in",
@@ -159,20 +160,17 @@
     "close": "Close",
     "continue": "Keep learning",
     "next": "Next badge",
-    "profile": "View in profile"
+    "profile": "View in profile",
+    "game": "Games",
+    "all": "Show all",
+    "less": "Show fewer"
   },
   "NotFound": {
     "title": "Page not found",
     "home": "Back to home"
   },
   "Core": {
-    "guess": "On average, making one image with AI uses as much energy as writing how many texts?",
-    "few": "About 2 texts",
-    "some": "About 10 texts",
-    "many": "About 60 texts",
-    "answer": "<b>About 62 texts</b>, for the models tested by <source>Luccioni et al. 2024</source>. Parts 1 to 3 explain why.",
     "lab": "Open Footprint Lab",
-    "begin": "Start with part 1",
     "lessons": "{count} lessons"
   },
   "Lesson": {
@@ -214,5 +212,33 @@
     "remove": "Remove scenario B",
     "limitsTitle": "Not included",
     "limits": "Model training, hardware manufacturing, the internet and your own device. Ranges show one standard deviation. Electricity factors are 2025 country averages from Ember."
+  },
+  "Study": {
+    "continueTitle": "Continue learning",
+    "startTitle": "Start learning",
+    "lessonsDone": "Lessons done",
+    "coursesDone": "Courses done",
+    "courseProgress": "{done} of {total} lessons",
+    "courseDone": "Course complete",
+    "lessonDone": "Done",
+    "lessonTodo": "Not done",
+    "prev": "Previous lesson",
+    "next": "Next lesson",
+    "words": "Words",
+    "time": "Reading time",
+    "marks": "Highlights",
+    "course": "This course",
+    "notes": "Highlights and notes",
+    "note": "Note",
+    "remove": "Delete highlight",
+    "noNotes": "Select text in a lesson, then press Highlight.",
+    "save": "Save",
+    "comment": "Comment",
+    "saved": "Saved to your profile",
+    "view": "View",
+    "cancel": "Cancel",
+    "finishTitle": "Reading done!",
+    "stay": "Stay here",
+    "badges": "Badges to collect"
   }
 }

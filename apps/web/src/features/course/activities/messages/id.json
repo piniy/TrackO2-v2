@@ -1,4 +1,16 @@
 {
+  "boundary": {
+    "label": "Batas pengukuran energi",
+    "chip": "Cip AI",
+    "host": "Server aktif",
+    "idle": "Semua server",
+    "facility": "Fasilitas",
+    "chipPart": "Cip AI aktif",
+    "hostPart": "CPU dan memori",
+    "idlePart": "Server cadangan",
+    "facilityPart": "Sistem pendukung",
+    "note": "Persentase yang dibulatkan dalam teks berjumlah 101%. Panjang batang mengikuti Wh."
+  },
   "shared": {
     "reset": "Ulangi",
     "undo": "Urungkan",
@@ -54,49 +66,20 @@
     "needReturn": "Transkrip tertahan di server. Kirim hasilnya.",
     "markedFailed": "Apakah data sudah tiba saat unggahan gagal?",
     "missed": "Telusuri kedua transkrip sampai ke audionya.",
-    "done": "Setiap klip baru perlu diproses. Unggahan gagal tidak mencapai model."
+    "done": "Setiap klip baru perlu diproses. Unggahan gagal tidak mencapai model.",
+    "request": "Guru meminta salinan transkrip klip 2. Server masih menyimpan hasilnya. Bandingkan kedua cara berikut.",
+    "original": "Inferensi untuk dua klip",
+    "extra": "Inferensi tambahan",
+    "total": "Total inferensi",
+    "resend": "Kirim salinan",
+    "redo": "Transkripsi ulang",
+    "reused": "Server mengirim teks yang tersimpan. Pengiriman tetap memakai jaringan, tetapi model tidak berjalan lagi.",
+    "processed": "Model mengolah audio klip 2 sekali lagi. Untuk salinan yang sama, cukup kirim teks tersimpan."
   },
   "experiment": {
     "energy": {
       "title": "Durasi (menit)",
       "server": "Energi server"
-    },
-    "heat": {
-      "title": "Panas yang dilepas (kW)",
-      "in": "Panas masuk",
-      "out": "Panas keluar",
-      "rising": "Energi tersimpan bertambah.",
-      "falling": "Energi tersimpan berkurang.",
-      "balanced": "Seimbang."
-    },
-    "parallel": {
-      "title": "Jalur paralel",
-      "rounds": "{rounds} putaran untuk {clips} klip"
-    },
-    "lifetime": {
-      "title": "Pemakaian (tahun)",
-      "production": "Emisi produksi",
-      "avoided": "Emisi operasi yang dihindari"
-    },
-    "load": {
-      "title": "Beban",
-      "compute": "Komputasi",
-      "cooling": "Pendingin",
-      "other": "Lainnya",
-      "total": "Total"
-    },
-    "intensity": {
-      "title": "Intensitas listrik",
-      "emissions": "Emisi listrik"
-    },
-    "schedule": {
-      "title": "Jam mulai",
-      "emissions": "Emisi listrik"
-    },
-    "requests": {
-      "title": "Jumlah permintaan A",
-      "a": "A",
-      "b": "B · 1 permintaan"
     },
     "retries": {
       "title": "Jumlah revisi A",
@@ -227,6 +210,14 @@
     }
   },
   "incident": {
+    "labCase": "Transkrip uji bisa dibuka di server lab. Saat dikirim ke kelas, koneksi terputus dan berkas tidak tiba. Suhu dan daya normal.",
+    "labClues": {
+      "link": "Transkrip ada, koneksi putus",
+      "capacity": "Server kehabisan kapasitas",
+      "temperature": "Suhu rak meningkat"
+    },
+    "labDone": "Model sudah menghasilkan transkrip. Pulihkan koneksi ke kelas lalu kirim berkas yang tersimpan.",
+    "labRetry": "Periksa apakah transkrip sudah ada di server. Pada tahap mana pengiriman terhenti?",
     "systems": {
       "server": "Rak server",
       "power": "Listrik",
@@ -374,23 +365,273 @@
   },
   "breakeven": {
     "title": "Titik impas BLOOMz-7B",
-    "training": "Pelatihan dan penyesuaian, sekali",
-    "using": "Pemakaian, total",
+    "training": "Pelatihan dan penyesuaian",
+    "using": "Total inferensi",
     "uses": "Jumlah inferensi",
-    "below": "Pelatihan masih lebih besar.",
-    "above": "Pemakaian sudah melewati pelatihan, dan terus bertambah."
+    "below": "Energi inferensi masih {gap} kWh di bawah energi pelatihan dan penyesuaian.",
+    "above": "Energi inferensi sudah melampaui energi pelatihan dan penyesuaian sebesar {gap} kWh.",
+    "equal": "Titik impas tercapai. Kedua tahap memakai energi yang sama.",
+    "match": "Tampilkan titik impas"
   },
   "guessing": {
     "title": "Menebak atau mengaku tidak tahu",
-    "answer": "Menjawab",
-    "abstain": "“Tidak tahu”",
+    "batch": "Simulasi 100 soal",
+    "right": "{count} benar",
+    "wrong": "{count} salah",
+    "deduction": "Poin hilang · {wrong} × {penalty} = {lost}",
     "points": "{value} poin",
+    "average": "Rata-rata per soal · {value}",
     "confidence": "Peluang jawabannya benar",
     "exam": "Salah: 0 poin",
     "penalty": "Salah: −3 poin",
-    "free": "Menebak menguntungkan, berapa pun keyakinannya. Kejujuran tidak mendapat nilai.",
-    "none": "Peluangnya nol, jadi hasilnya sama.",
-    "worth": "Keyakinannya cukup tinggi untuk menjawab.",
-    "stop": "Lebih baik mengaku tidak tahu."
+    "tie": "Menjawab atau memilih “tidak tahu” sama-sama memberi 0 poin.",
+    "worth": "Menjawab memberi nilai rata-rata lebih tinggi.",
+    "stop": "“Tidak tahu” memberi nilai lebih tinggi."
+  },
+  "journey": {
+    "title": "Simulasi prompt",
+    "elapsed": "Sejak dikirim",
+    "device": "Ponsel",
+    "network": "Jaringan",
+    "router": "Pembagi beban",
+    "queue": "Keluar antrean",
+    "prefill": "Token pertama",
+    "decode": "Jawaban lengkap",
+    "deviceInfo": "Ponsel mengirim transkrip dan permintaan untuk meringkasnya.",
+    "networkInfo": "Paket data tiba di layanan AI. Jaringan membawa teks ke server.",
+    "routerInfo": "Pembagi beban memilih server. Promptmu berada di urutan terakhir.",
+    "queueInfo": "Setiap batch sebelumnya menambah waktu tunggu 300 ms. Slot kosong berarti batch terakhir belum penuh.",
+    "prefillInfo": "Prefill selesai. Model memilih token pertama dan server mulai mengirim jawaban.",
+    "decodeInfo": "Server mengirim 200 token berikutnya pada 50 token per detik. Tahap ini memakan waktu 4 detik.",
+    "slots": "Batch terakhir terisi {occupied} dari {batch} slot. Antrean {wait} ms. Token pertama pada {first} ms.",
+    "users": "Pengguna bersamaan",
+    "batch": "Ukuran batch"
+  },
+  "pue": {
+    "title": "Aliran listrik pusat data",
+    "total": "Seluruh fasilitas",
+    "it": "Peralatan TI",
+    "support": "Sistem pendukung"
+  },
+  "processor": {
+    "matrix": "Perkalian matriks",
+    "round": "Putaran {round}/{rounds}",
+    "filled": "{end}/64 sel terisi",
+    "first": "Sel pertama putaran ini · baris {row}, kolom {column}",
+    "results": "Putaran {round} dari {rounds}. Hasilnya {values}.",
+    "units": "Unit hitung",
+    "again": "Ulangi",
+    "next": "Lanjut",
+    "previous": "Mundur",
+    "last": "Putaran terakhir",
+    "curve": "Kurva percepatan",
+    "factor": "Percepatan dengan {units} unit",
+    "limit": "Garis putus-putus menunjukkan batas 5×. Sebanyak 20% waktu awal tetap dibutuhkan untuk langkah berurutan."
+  },
+  "infrastructure": {
+    "day": "Daya server selama 24 jam",
+    "hours": "Waktu aktif",
+    "active": "Aktif",
+    "idle": "Menganggur",
+    "daily": "Energi harian",
+    "heat": "Air pendingin rak server",
+    "power": "Daya panas",
+    "flow": "Laju alir",
+    "min": "menit",
+    "inlet": "Masuk",
+    "outlet": "Keluar",
+    "rise": "Kenaikan suhu",
+    "under": "Suhu keluar masih dalam batas contoh 35 °C.",
+    "over": "Suhu keluar melebihi batas contoh 35 °C. Naikkan laju alir.",
+    "cooling": "Neraca air pendingin",
+    "weather": "Cuaca",
+    "mild": "Sejuk",
+    "hot": "Panas",
+    "system": "Sistem pendingin",
+    "dry": "Udara kering",
+    "closed": "Air sirkuit tertutup",
+    "tower": "Menara penguapan",
+    "intake": "Diambil",
+    "returned": "Dikembalikan",
+    "evaporated": "Menguap",
+    "electricity": "Listrik pendingin",
+    "dryNote": "Udara membawa panas keluar. Kipas memakai listrik.",
+    "closedNote": "Air yang sama berputar kembali. Panas dilepas ke udara tanpa penguapan.",
+    "towerNote": "Dalam contoh ini, hanya air yang menguap yang dihitung sebagai konsumsi.",
+    "replacement": "Emisi kumulatif server",
+    "keep": "Pertahankan",
+    "replace": "Ganti",
+    "country": "Lokasi operasi",
+    "IDN": "Indonesia",
+    "SWE": "Swedia",
+    "saved": "Listrik yang dihemat per tahun",
+    "production": "Emisi produksi server baru",
+    "parity": "Titik impas",
+    "years": "tahun",
+    "avoided": "Emisi yang dihindari per tahun",
+    "lab": "Jadwal 24 klip",
+    "lanes": "Jalur paralel",
+    "rounds": "Putaran",
+    "few": "Lebih dari empat putaran. Tambah jalur.",
+    "many": "Batas waktu terpenuhi. Kurangi jalur sampai tidak ada yang berlebih.",
+    "fit": "Enam jalur menyelesaikan 24 klip dalam empat putaran tanpa slot kosong.",
+    "water": "Konsumsi air sesi ini (L)",
+    "check": "Periksa air",
+    "correct": "0,6 kWh × 1,9 L/kWh = 1,14 L.",
+    "retry": "Ubah 600 Wh menjadi kWh, lalu kalikan dengan WUE. Gunakan energi TI saja."
+  },
+  "figures": {
+    "bloom": "Pembagian energi klaster A100 · 200 kWh",
+    "dynamic": "Komputasi aktif",
+    "idle": "Menganggur",
+    "facility": "Infrastruktur",
+    "water": "Estimasi air per permintaan GPT-3 (mL)",
+    "indonesia": "Indonesia",
+    "sweden": "Swedia",
+    "india": "India",
+    "onsite": "Di lokasi",
+    "power": "Pembangkit"
+  },
+  "powerMix": {
+    "label": "Bauran listrik",
+    "intensity": "Intensitas bauran",
+    "coal": "Batu bara",
+    "gas": "Gas",
+    "hydro": "Air",
+    "solar": "Surya"
+  },
+  "shift": {
+    "label": "Jadwal pekerjaan 24 jam",
+    "start": "Jam mulai",
+    "duration": "Durasi",
+    "hours": "{n} jam",
+    "deadline": "Tenggat",
+    "now": "Jika langsung dijalankan pukul 07.00: {grams} g CO₂e",
+    "onTime": "Selesai sebelum tenggat {deadline}.",
+    "late": "Melewati tenggat {deadline}.",
+    "note": "Batang hijau menandai jam kerja. Garis kuning menandai tenggat. Kurva ilustrasi."
+  },
+  "embodied": {
+    "label": "Emisi produksi satu server",
+    "chips": "Cip dan memori",
+    "hardware": "Papan, rangka, dan daya",
+    "transport": "Pengiriman",
+    "building": "Porsi bangunan",
+    "lifetime": "Umur server",
+    "years": "{n} tahun",
+    "share": "Porsimu setahun",
+    "yours": "Bagianmu: {kg} kg CO₂e",
+    "note": "Rincian komponen ilustrasi."
+  },
+  "lifecycle": {
+    "label": "Emisi pelatihan BLOOM",
+    "embodied": "Produksi perangkat",
+    "dynamic": "Listrik dinamis",
+    "idle": "Listrik menganggur",
+    "counted": "Tercatat: {tonnes} t CO₂e · {share}%",
+    "note": "Persentase terhadap total 50,5 t CO₂e, pelatihan akhir."
+  },
+  "sensitivity": {
+    "label": "Pengaruh tiap pilihan",
+    "length": "Panjang prompt",
+    "model": "Model",
+    "country": "Negara",
+    "short": "Pendek",
+    "medium": "Sedang",
+    "long": "Panjang",
+    "ratio": "terbesar {ratio}× terkecil",
+    "start": "titik awal",
+    "note": "Satu permintaan. Angka perkiraan dari data CarbsCulator.",
+    "ownServer": "server DeepSeek"
+  },
+  "audit": {
+    "label": "Audit dua laporan lab",
+    "server": "batas server",
+    "facility": "batas fasilitas",
+    "include": "Hitung Lab A sebagai fasilitas (PUE {pue})",
+    "note": "Angka ilustrasi."
+  },
+  "capacity": {
+    "label": "Volume sampah lima hari",
+    "day": "H{n}",
+    "overflow": "Hari meluap: {n}",
+    "capacity": "Kapasitas tempat sampah",
+    "note": "Data ilustrasi, dalam kg. Garis putus-putus menandai kapasitas."
+  },
+  "chain": {
+    "label": "Rantai langkah",
+    "result": "Semua langkah benar: {percent}",
+    "accuracy": "Ketepatan tiap langkah",
+    "steps": "Jumlah langkah",
+    "note": "Angka ilustrasi. Tiap batang: peluang benar sampai langkah itu."
+  },
+  "cascade": {
+    "label": "Kaskade model kecil ke besar",
+    "quality": "Tugas diterima",
+    "energy": "Energi per tugas",
+    "share": "Diteruskan ke model besar",
+    "saving": "Hemat {n}% dibanding selalu model besar",
+    "extra": "Lebih boros {n}% daripada selalu model besar",
+    "note": "Ilustrasi: model kecil {small} Wh, model besar {large} Wh."
+  },
+  "retriever": {
+    "label": "Pengambilan dokumen",
+    "context": "Masuk ke konteks",
+    "queries": {
+      "pickup": "Kapan penjemputan?",
+      "poster": "Berapa ukuran poster?"
+    },
+    "count": "Jumlah dokumen diambil",
+    "docs": {
+      "monday": "Pengumuman Senin: penjemputan Jumat pukul 08.00.",
+      "wednesday": "Pengumuman Rabu: jadwal diganti, Sabtu pukul 09.00.",
+      "poster": "Aturan pameran: poster berukuran A2."
+    },
+    "note": "Simulasi. Urutan hanya berdasarkan kemiripan topik, bukan tanggal."
+  },
+  "redact": {
+    "prompt": "Berkas panitia (rekaan):",
+    "mask": "Samarkan bagian",
+    "parts": {
+      "event": "Pameran daur ulang",
+      "place": "Aula sekolah",
+      "time": "Sabtu pukul 09.00",
+      "name": "Relawan: Sari",
+      "role": "Ketua regu",
+      "class": "Kelas 7B",
+      "phone": "Telepon 0800-0000-0000",
+      "code": "Kode ruang persiapan 4821"
+    },
+    "labels": {
+      "event": "Acara",
+      "place": "Lokasi",
+      "time": "Waktu",
+      "name": "Nama",
+      "role": "Jabatan",
+      "class": "Kelas",
+      "phone": "Telepon",
+      "code": "Kode akses"
+    },
+    "guess": {
+      "direct": "Orangnya langsung dikenali dari namanya.",
+      "combination": "Masih bisa ditebak: ketua regu kelas 7B hanya satu orang.",
+      "none": "Relawan tidak bisa ditebak dari gabungan data ini."
+    },
+    "hints": {
+      "needed": "Poster masih perlu acara, lokasi, dan waktu. Buka lagi bagian itu.",
+      "excess": "Masih ada data yang tidak dibutuhkan poster: cek nama, jabatan, kelas, telepon, dan kode.",
+      "ok": "Draf hanya memuat acara, lokasi, dan waktu."
+    }
+  },
+  "pareto": {
+    "label": "Pilihan menurut mutu dan energi",
+    "axes": "Sumbu datar: energi per hasil diterima. Sumbu tegak: peluang diterima.",
+    "row": "{id}: {wh} Wh per hasil, diterima {accept}%, {minutes} menit",
+    "best": "Lolos dan paling hemat: {id}",
+    "none": "Tidak ada pilihan yang lolos.",
+    "deadline": "Tenggat",
+    "minutes": "{n} menit",
+    "quality": "Peluang diterima minimum",
+    "note": "Simulasi. Garis putus-putus: mutu minimum."
   }
 }

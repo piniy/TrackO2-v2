@@ -5,6 +5,7 @@ import { Inter } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { badgesFor } from "@/content/badges";
+import { ExtensionLink } from "@/features/account/extension-link";
 import { BadgeAward } from "@/features/badges/badge-award";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
@@ -44,6 +45,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
             {children}
           </main>
           <SiteFooter />
+          <ExtensionLink />
           <BadgeAward badges={badgesFor(locale)} />
         </NextIntlClientProvider>
       </body>

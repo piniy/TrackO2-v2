@@ -96,7 +96,7 @@ function AwardDialog({ badge, last, onClose }: { badge: Badge; last: boolean; on
             className="bg-highlight text-night hover:bg-highlight/85"
             onClick={() => dialog.current?.close()}
           >
-            {last ? t("continue") : t("next")}
+            {!last ? t("next") : t(badge.kind === "game" ? "close" : "continue")}
           </Button>
           {last && (
             <Button asChild variant="ghost" className="hover:bg-night-foreground/10 hover:text-night-foreground">

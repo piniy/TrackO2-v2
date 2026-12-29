@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { readItem, useIsUnsaved, useStoredItem, writeItem } from "@/lib/browser-storage";
-import { parsePlan, parseProgress, progressKey, withCompleted, withPlan, withPosition } from "./progress";
+import { lastCourseKey, parsePlan, parseProgress, progressKey, withCompleted, withPlan, withPosition } from "./progress";
 
 export function useProgress(course: string) {
   const raw = useStoredItem("local", progressKey(course));
@@ -16,6 +16,7 @@ export function useProgressUnsaved(course: string) {
 export function savePosition(course: string, lesson: string) {
   const key = progressKey(course);
   writeItem("local", key, withPosition(readItem("local", key), lesson));
+  writeItem("local", lastCourseKey, course);
 }
 
 export function completeLesson(course: string, lesson: string) {

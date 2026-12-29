@@ -2,17 +2,22 @@
 
 import { useFormatter, useMessages, useTranslations } from "next-intl";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { completeLesson } from "@/features/course/use-progress";
 import { Bars } from "@/features/lab/bars";
 import { exact, taskWh } from "@/lib/science/cases";
 import { findModel } from "@/lib/science/footprint";
+import { checkTimes, phoneWh, promptWh } from "../claim-answer";
 import { LessonEnd } from "../lesson-end";
 import { LessonShell } from "../lesson-shell";
 import { Panel } from "../parts";
 import { Feedback, Question, useQuestion, toOptions } from "../question";
 
-const total = 5;
+const total = 6;
+const epa = "https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references";
+const checklist = ["what", "boundary", "when", "model", "average"] as const;
 
 const methods = ["lab", "provider", "outside"] as const;
 
@@ -58,6 +63,8 @@ export function ThreeNumbersLesson() {
   const reason = useQuestion(reasons);
   const [words, setWords] = useState(["1", "1", "1"]);
   const [wordsChecked, setWordsChecked] = useState(false);
+  const [answer, setAnswer] = useState("");
+  const [result, setResult] = useState<ReturnType<typeof checkTimes>>();
 
   const word = (index: number) =>
     (lessons.threeNumbers.slots[slots[index].id].options as Record<string, string>)[words[index]];
@@ -221,10 +228,7 @@ export function ThreeNumbersLesson() {
           solved
             ? {
                 label: t("next"),
-                onClick: () => {
-                  completeLesson("jejak-lingkungan-ai", "klaim");
-                  setStep(5);
-                },
+                onClick: go(5),
               }
             : { label: t("check"), onClick: () => setWordsChecked(true), disabled: wordsChecked }
         }
@@ -246,6 +250,36 @@ export function ThreeNumbersLesson() {
             </Feedback>
           )}
         </div>
+      </LessonShell>
+    );
+  }
+
+  if (step === 5) {
+    const passed = result === "correct";
+    return (
+      <LessonShell {...shell} title={copy("finalTitle")} action={passed ? next : undefined}>
+        <p>{copy("checklistLead")}</p>
+        <ol className="list-decimal space-y-1 pl-6">
+          {checklist.map((id) => <li key={id}>{copy(`checklist.${id}`)}</li>)}
+        </ol>
+        <form className="space-y-4" onSubmit={(event) => {
+          event.preventDefault();
+          const feedback = checkTimes(answer);
+          setResult(feedback);
+          if (feedback === "correct") completeLesson("jejak-lingkungan-ai", "klaim");
+        }}>
+          <label htmlFor="times-too-big" className="block">
+            {copy("finalPrompt", { phone: phoneWh, prompt: format.number(promptWh) })}
+          </label>
+          <Input id="times-too-big" className="max-w-40" inputMode="decimal" value={answer}
+            onChange={(event) => { setAnswer(event.target.value); setResult(undefined); }} />
+          {!passed && <Button type="submit" size="lg">{t("check")}</Button>}
+          <div role="status">{result && <Feedback correct={passed}>{copy(result)}</Feedback>}</div>
+        </form>
+        <p className="text-sm">
+          <a className="underline" href={epa} target="_blank" rel="noreferrer">EPA</a>
+          {" · "}<a className="underline" href={reports[1].href} target="_blank" rel="noreferrer">Google 2025</a>
+        </p>
       </LessonShell>
     );
   }

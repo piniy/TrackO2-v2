@@ -1,14 +1,13 @@
-import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { Button } from "@/components/ui/button";
 import { courses, findCourse } from "@/content/courses";
 import { chapterIllustration } from "@/content/courses/illustrations";
 import { StudyHeading } from "@/features/course/study-heading";
 import { LessonContent } from "@/features/course/lesson-content";
 import { ListenButton } from "@/features/course/listen-button";
-import { Link } from "@/i18n/navigation";
+import { Highlighter } from "@/features/course/highlighter";
+import { LessonFinish } from "@/features/course/lesson-finish";
 
 type Props = PageProps<"/[locale]/belajar/[course]/[lesson]">;
 
@@ -45,16 +44,17 @@ export default async function LessonPage({ params }: Props) {
       >
         <ListenButton key={lesson.id} />
       </StudyHeading>
-      <LessonContent course={course} lesson={lesson.id} />
-      <Button asChild className="mt-5 h-auto min-h-12 w-full py-3 text-base whitespace-normal sm:w-fit sm:px-6">
-        {next ? (
-          <Link href={`/belajar/${course.id}/${next.id}`}>
-            {t("next")} · {next.title[locale]} <ArrowRight aria-hidden />
-          </Link>
-        ) : (
-          <Link href="/belajar">{t("back")}</Link>
-        )}
-      </Button>
+      <Highlighter key={`${course.id}/${lesson.id}`} course={course.id} lesson={lesson.id}>
+        <LessonContent course={course} lesson={lesson.id} />
+      </Highlighter>
+      <LessonFinish
+        key={lesson.id}
+        course={course.id}
+        lesson={lesson.id}
+        lessons={course.lessons.map(({ id }) => id)}
+        href={next ? `/belajar/${course.id}/${next.id}` : "/belajar"}
+        label={next ? `${t("next")} · ${next.title[locale]}` : t("back")}
+      />
     </>
   );
 }

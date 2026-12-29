@@ -11,6 +11,19 @@ Berkas ini berlaku untuk setiap agen AI dan setiap sesi. TraCkO₂ adalah situs 
 
 Instruksi terbaru pengguna menentukan mandat. Rencana dan backlog bukan izin untuk mulai bekerja.
 
+## Nama singkat skill
+
+Jika pengguna menyebut nama berikut, baca SKILL.md yang sesuai. Gunakan hanya bagian yang relevan dengan tugas.
+
+- `caveman` memakai `caveman` untuk jawaban ringkas di chat. Pertahankan kedalaman materi pelajaran.
+- `bmad` memakai `bmad` untuk memilih alur kerja sesuai tugas.
+- `leonxlnx` memakai `design-taste-frontend` untuk tampilan atau `taste-copywriting` untuk teks antarmuka.
+- `askemil` memakai `ask-emil` untuk memilih panduan interaksi dan animasi.
+- `askmat` atau `askmatt` memakai `ask-matt` dari instalasi global untuk memilih alur pengembangan.
+- `vercel` memakai `vercel-composition-patterns` untuk struktur komponen atau `vercel-react-best-practices` untuk performa React dan Next.js.
+
+Konfigurasi BMAD ada di [`_bmad/config.toml`](_bmad/config.toml). Untuk alur Ask Matt, ikuti [pelacak lokal](docs/agents/issue-tracker.md), [label triase](docs/agents/triage-labels.md), dan [dokumen domain](docs/agents/domain.md).
+
 ## Kode yang aktif
 
 - Kerjakan situs baru di `apps/web` (Next.js App Router, React, TypeScript, MDX, next-intl).

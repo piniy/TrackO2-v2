@@ -9,6 +9,10 @@ export type Step = "upload" | "model" | "return";
 const route: Step[] = ["upload", "model", "return"];
 const clips = ["first", "failed", "second"];
 
+/** Compare alternatives from the same completed pair of transcripts. */
+export const deliveryCalls = (calls: number, option: "resend" | "redo") =>
+  option === "redo" ? calls + 1 : calls;
+
 export function runPipeline(moves: string[]) {
   const steps: Step[] = [];
   const marks = new Set<Clip>();

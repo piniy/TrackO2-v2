@@ -5,8 +5,15 @@ Diperbarui: 29 Desember 2026. Baca berkas ini dulu sebelum melanjutkan pekerjaan
 ## Posisi sekarang
 
 - **Pekerjaan aktif:** memindahkan situs dari Vite ke Next.js di `apps/web`, cabang `rapikan-web`.
-- **Terakhir dikerjakan:** Course 01 In Review. Uji Chrome otomatis `contoh` lulus pada 390 px (ID, EN, zh-CN) dan 320 px (ID). Tiga laju belajar, koreksi label dan pelatihan ulang lewat keyboard, serta empat petunjuk jawaban salah berfungsi. Latihan tengah tidak menandai selesai. Jawaban 1,8 menandai selesai dan progres tamu bertahan setelah muat ulang tanpa memutar video.
-- **Berikutnya:** uji `generatif` di 390 px sesuai [rencana course](docs/education/COURSE_PLAN.md). Lima pelajaran masih menunggu uji browser. Typecheck lulus. Lint gagal di `concept-scenes.tsx:173` pada `Math.random()` di `generatif`.
+- **Terakhir dikerjakan:** Course 04, 6/7 In Review. `prioritas` mendapat teori syarat wajib, garis Pareto, energi per hasil diterima, diagram sebar (data simulasi), dan latihan 4,44 Wh. Course 03 12/12 In Review. Tes course 45/45 dan typecheck lulus. Alur ID 375 px dicoba. EN dan zh-CN, lint dan build belum diperiksa. Faktor IPCC di `karbon` baru dicocokkan lewat Wikipedia. Pasal UU 27/2022 belum diperiksa.
+- **Game Blok Prompt (In Review):** 4 level logika (ulangi, jika/kalau tidak, batas blok, anggaran) di `/game/blok-prompt`. Level 1 dimenangkan di lebar 390 px; level 2–4 hanya lewat tes. Belum: keyboard, EN dan zh-CN, build.
+- **Game Jalur Bersih (In Review):** jawaban diketik dalam 30 detik, AI memakai 20 energi, ada tangga, ular, baterai, tunas, dan perisai. Soal tampil di lebar 390 px; belum dimainkan sampai selesai. Belum: keyboard, EN dan zh-CN, build. Poin energi tidak lagi diberi label angka permainan.
+- **Menu game, badge game, dan profil (In Review):** `/game` berisi menu dua kartu. Kemenangan disimpan di `tracko2:game-blok-prompt:v1` dan `tracko2:game-jalur-bersih:v1` (ID di `src/content/games.ts`, jangan diganti). Badge didapat setelah 4 level Blok Prompt atau menang lawan bot. Pelacak kaca hijau putih ada di `/profil#pemakaian`; `/pemakaian` dialihkan ke sana. Dicoba dalam ID di desktop dan 375 px dengan data contoh. Belum: menang lawan bot di browser, EN dan zh-CN, keyboard, build.
+- **UI belajar (In Review):** kartu lanjutkan dan progres di `/belajar`, bar mengambang di ponsel, statistik akhir bacaan, serta sorotan dan catatan (`tracko2:highlights:v1`) yang tampil di `/profil`. Gesture geser belum dibuat.
+- **Ekstensi pelacak (In Review):** `apps/extension`, tahap 1–4 dari [spec](.scratch/pelacak-ekstensi/spec.md). Balasan ChatGPT, Claude, dan Gemini dihitung dengan rumus CarbsCulator V2, tampil di popup dan dashboard di `/profil`. Tes dan build ekstensi lulus. Pemilik memastikan ketiga situs tercatat di akun asli (29 Desember 2026). Belum dipastikan: dashboard dengan data asli, hapus data, popup dan halaman EN/zh-CN, ponsel. Sejak 0.2.0 akun TraCkO₂ wajib: tanpa masuk tidak ada yang dicatat, dan catatan dipisah per akun (`src/account.ts`). Masuk, ganti akun, dan keluar dicoba di Chromium dengan sesi tiruan; akun asli belum. Alamat produksi belum ada di `src/account.ts` dan `entrypoints/site.content.ts`. Pemetaan model di `src/record.ts` perlu ditinjau pemilik.
+- **Wawasan pemakaian (In Review):** dashboard di `/profil` menampilkan perbandingan (motor, mobil, streaming, lampu, ponsel), intensitas per balasan, dan saran yang membuka pelajaran. Logika di `src/features/usage/insight.ts`, aturan di METHODOLOGY. Dicoba di Chromium dengan data contoh (ID 390 px, EN 1280 px, teks zh-CN). Belum: data asli, keyboard, build.
+- **Halaman ekstensi (In Review):** menu Ekstensi di `/ekstensi` berisi unduhan zip (`npm.cmd run pack` di `apps/extension`), demo animasi 4 langkah, cara pasang, dan batas. Dicoba dalam ID di desktop dan 375 px. Belum: EN dan zh-CN di browser, memasang zip di Chrome, alamat produksi untuk dasbor.
+- **Berikutnya:** Course 04 `tantangan` sesuai [rencana course](docs/education/COURSE_PLAN.md). Course 01–03 menunggu tinjauan pemilik.
 - **Commit:** perubahan Course 01, jalur belajar, beranda, akun, dan dokumentasi disimpan di cabang `rapikan-web`. Tangkapan layar dan skrip sementara di `.scratch/` tetap lokal.
 - **Situs lama** di root tetap berjalan dan tidak diubah sampai langkah 9.
 
@@ -19,8 +26,8 @@ Rancangan lengkap, temuan audit, dan peta course lama ada di [spec](.scratch/rap
 | 1 | Pekerjaan lokal di-commit di cabang baru | - | Selesai (`fdf2ef8`) |
 | 2 | Kerangka Next.js: token, header, footer, tiga bahasa, pengalihan URL | 1 | Selesai |
 | 3 | Pembaca course, Course 01 lengkap, progres tamu | 2 | Dibuat. Tampilan ditinjau pemilik |
-| 4 | Course 02–07 dan penggabungan 9 course lama | 3 | Pemilik meminta perombakan materi. 8 pelajaran Course 01 memakai standar baru, course lain belum |
-| 5 | Satu akun: masuk, daftar, lupa kata sandi, dashboard | 2 | Belum |
+| 4 | Course 02–07 dan penggabungan 9 course lama | 3 | Pemilik meminta perombakan materi. 16 pelajaran Course 01 dan 02 memakai standar baru |
+| 5 | Satu akun: masuk, daftar, lupa kata sandi, dashboard | 2 | Masuk, daftar, dan lupa kata sandi dibuat (In Review). Dashboard belum |
 | 6 | Progres belajar tersimpan ke akun, diuji di Supabase lokal | 3, 5 | Belum |
 | 7 | CarbsCulator dan Games | 2 | Dibuat. Tampilan ditinjau pemilik |
 | 8 | Beranda ringkas, Referensi, Tim | 2 | Dibuat. Tampilan ditinjau pemilik |
@@ -51,7 +58,7 @@ Minta izin sebelum push, mengubah database hosted, mengatur Vercel, atau merilis
 
 - Header, footer, menu samping, dan pemilih bahasa untuk `/id`, `/en`, dan `/zh-CN`.
 - Pengalihan 30 URL `.html` lama. `android.html` sementara menuju beranda.
-- Beranda dengan animasi "Di balik satu prompt" dan satu ronde game, CarbsCulator V2, dua game, Referensi, Tim, dan halaman 404. Hanya `/masuk` dan `/akun` yang masih penanda dari `src/app/[locale]/[...slug]/page.tsx`. Hapus berkas itu setelah semua halaman aslinya ada.
+- Beranda dengan animasi "Di balik satu prompt" dan satu ronde game, CarbsCulator V2, dua game, Referensi, Tim, dan halaman 404. Hanya `/akun` yang masih penanda dari `src/app/[locale]/[...slug]/page.tsx`. Hapus berkas itu setelah semua halaman aslinya ada.
 - Katalog `/belajar` dan pembaca course untuk tujuh course. Semuanya berisi materi dalam ID, EN, dan zh-CN.
 - Course 01 lengkap: delapan aktivitas dalam ID, EN, dan zh-CN, bacaan, serta tombol Dengarkan. Progres memakai kunci lokal yang sama dengan situs lama.
 - Materi course ada di `src/content/courses/<id>/<bahasa>.mdx` dan latihannya di `src/features/course/activities/`. Lima pelajaran `jejak-lingkungan-ai` (tugas, lokasi, air, prompt, klaim) memakai halaman Jalur Inti, jadi tidak ada di MDX.
@@ -107,4 +114,6 @@ Tes enam tahap ID/EN/zh-CN gagal sebelum perubahan dan lulus sesudahnya. Di gsta
 
 Perbarui "Posisi sekarang", tabel langkah, dan "Masalah terbuka" setiap satu langkah selesai atau pekerjaan berhenti di tengah. Ganti isi yang lama, jangan menumpuk catatan. Riwayat sebelum 28 Desember 2026 bisa dibaca dengan `git show fdf2ef8:PROGRESS.md`.
 
-**Profil bergaya game · In Review, 29 Desember 2026.** `/profil` menampilkan foto, nama, level, XP, dan jumlah pelajaran, course, serta badge. Gelar mengikuti badge terbaru. XP dihitung dari progres yang sudah tersimpan: 10 per pelajaran dan 50 per badge. Nama dan foto disimpan di browser (`tracko2:profile:v1`), foto dipotong menjadi 256 × 256 di perangkat. Avatar juga tampil di header. 40 tes, typecheck, dan lint berkas terkait lulus. Di gstack /browse lokal, unggah foto dan simpan diperiksa pada ID 1366 × 900, tampilan EN pada 390 × 844. Belum diperiksa: tampilan zh-CN, seluruh alur keyboard, dan perangkat fisik.
+**Profil bergaya game · In Review, 29 Desember 2026.** `/profil` menampilkan foto, nama, level, XP, dan jumlah pelajaran, course, serta badge. Gelar mengikuti badge terbaru. XP dihitung dari progres yang sudah tersimpan: 10 per pelajaran dan 50 per badge. Nama dan foto disimpan di browser per akun (`tracko2:profile:v1:<id pengguna>`), foto dipotong menjadi 256 × 256 di perangkat. Avatar juga tampil di header. 40 tes, typecheck, dan lint berkas terkait lulus. Di gstack /browse lokal, unggah foto dan simpan diperiksa pada ID 1366 × 900, tampilan EN pada 390 × 844. Belum diperiksa: tampilan zh-CN, seluruh alur keyboard, dan perangkat fisik.
+
+**Login untuk profil · In Review.** Tamu yang menekan foto atau pensil di `/profil` diarahkan ke `/masuk`. Belajar, badge, dan level tetap terbuka tanpa akun. Akun memakai Supabase Tracker dengan kunci sesi yang sama seperti situs lama. Butuh `NEXT_PUBLIC_TRACKER_SUPABASE_URL` dan `NEXT_PUBLIC_TRACKER_SUPABASE_PUBLISHABLE_KEY` di `apps/web/.env.local` serta di Vercel saat rilis. 42 tes, typecheck, dan lint berkas terkait lulus. Alur tamu, kata sandi salah, masuk, simpan nama, dan keluar diuji di /browse dengan respons Supabase tiruan. Belum diuji: akun asli, pendaftaran, tautan email, dan tampilan ponsel halaman masuk. Alamat `<situs>/login.html` harus diizinkan di Redirect URLs Supabase, termasuk `http://localhost:3000/login.html` untuk uji lokal.

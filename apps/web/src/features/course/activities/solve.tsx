@@ -14,6 +14,8 @@ export function Solve({
   prompt,
   unit,
   answer,
+  relativeTolerance,
+  part,
   traps,
   success,
   retry,
@@ -21,17 +23,19 @@ export function Solve({
   prompt: string;
   unit: string;
   answer: number;
+  relativeTolerance?: number;
+  part?: string;
   traps: Trap[];
   success: string;
   retry: string;
 }) {
   const t = useTranslations("Activity.shared");
   const id = useId();
-  const { moves, set } = useMoves();
+  const { moves, set } = useMoves(part);
   const last = moves.at(-1);
   const [draft, setDraft] = useState<string>();
   const value = last === undefined ? undefined : Number(last);
-  const solved = value !== undefined && within(value, answer);
+  const solved = value !== undefined && within(value, answer, relativeTolerance);
   const trap = value === undefined ? undefined : traps.find((item) => within(value, item.value));
   const typed = readNumber(draft ?? "");
 

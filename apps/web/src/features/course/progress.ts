@@ -41,3 +41,18 @@ export function parsePlan(raw: string | null): string[] {
 export function withPlan(raw: string | null, plan: string[]) {
   return JSON.stringify({ ...read(raw), completed: parseProgress(raw).completed, plan });
 }
+
+export const lastCourseKey = "tracko2:last-course:v1";
+
+/** The lesson to continue: the last course read, else one already started, else the first. */
+export function pickContinue(courses: { id: string; lessons: string[] }[], read: (key: string) => string | null) {
+  const progress = (id: string) => parseProgress(read(progressKey(id)));
+  const last = read(lastCourseKey);
+  const course =
+    courses.find(({ id }) => id === last) ??
+    courses.find(({ id }) => progress(id).position !== undefined) ??
+    courses[0];
+  const { position } = progress(course.id);
+  const lesson = position && course.lessons.includes(position) ? position : course.lessons[0];
+  return { course: course.id, lesson, started: position !== undefined };
+}

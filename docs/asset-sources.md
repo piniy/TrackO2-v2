@@ -128,7 +128,6 @@ User-provided C:/Users/DELL/Downloads/TrackO2 Video.mp4 supplies public/assets/v
 | Berkas di `apps/web/public` | Asal | Pemakai |
 | --- | --- | --- |
 | `images/journey/*.webp` | Salinan tanpa perubahan dari `public/assets/images/journey/`. Sumber dan lisensinya tercatat di atas, teks lisensinya ada di `licenses/`. | Beranda, kartu game |
-| `images/game/water.webp` | Salinan `water-drop-3d.webp`, Microsoft Fluent Emoji, MIT. | Kartu game |
 | `images/team/{hisyam,rafi,carissa,salma,azzam,danish}.webp` | Foto tim di `public/assets/images/`, dipotong 4:5 menjadi 640 × 800. | Tim |
 | `videos/tracko2.mp4` | Video tim `tracko2-education.mp4`, dikompres ke lebar 960 px (28 MB). Durasi dan suara tetap. | Tim |
 | `images/team/video-poster.webp` | Poster video yang sama, lebar 960 px. | Tim |
@@ -142,8 +141,15 @@ User-provided C:/Users/DELL/Downloads/TrackO2 Video.mp4 supplies public/assets/v
 
 | Berkas di `apps/web/public/images/papers` | Asal | Lisensi |
 | --- | --- | --- |
+| `luccioni-2024-fig2.webp` | Potongan Gambar 2, hlm. 7, [Power Hungry Processing](https://arxiv.org/pdf/2311.16863#page=7), Luccioni, Jernite & Strubell (2024). Emisi per model, tanpa keterangan asli, dikonversi ke WebP. | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `luccioni-2024-fig6.webp` | Gambar 6, [Power Hungry Processing](https://arxiv.org/abs/2311.16863), Luccioni, Jernite & Strubell | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | `google-2025-fig3.webp` | Gambar 3, [Measuring the environmental impact of delivering AI at Google Scale](https://arxiv.org/abs/2508.15734) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `kadavath-2022-fig4.webp` | Gambar 4 kiri, [Language Models (Mostly) Know What They Know](https://arxiv.org/abs/2207.05221), Kadavath dkk. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 Semuanya hanya diberi latar putih dan diubah ke WebP tanpa kompresi yang merusak. Dua gambar pertama dipakai di `memahami-ai/prediksi`, yang ketiga di `memahami-ai/kesalahan`.
+
+- `apps/web/public/images/game/blok/{robot,party,crash,star}.webp` — Google [Noto Animated Emoji](https://googlefonts.github.io/noto-emoji-animation/) 1F916, 1F389, 1F4A5, 2B50 (`https://fonts.gstatic.com/s/e/notoemoji/latest/<kode>/512.webp`), CC BY 4.0, tanpa perubahan.
+- `apps/web/public/images/game/blok/robot-still.png` — Microsoft [Fluent Emoji 3D Robot](https://github.com/microsoft/fluentui-emoji/tree/main/assets/Robot), MIT. Dipakai saat gerak dikurangi.
+- `apps/web/public/images/game/board/{cat,fox,frog,die}.webp` — Google Noto Animated Emoji 1F431, 1F98A, 1F438, 1F3B2, CC BY 4.0. `ladder.png` — Microsoft Fluent Emoji 3D Ladder, MIT.
+- `apps/web/public/images/game/board/{snake,battery}.webp` — Google Noto Animated Emoji 1F40D, 1F50B, CC BY 4.0. `shield.png` — Microsoft Fluent Emoji 3D Shield, MIT.
+- `apps/web/public/images/game/board/{cat,fox,die}-still.webp` — bingkai pertama berkas di atas, dikecilkan ke 256 px. CC BY 4.0, diubah. Dipakai di gambar menu game.

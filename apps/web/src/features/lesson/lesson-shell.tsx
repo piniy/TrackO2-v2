@@ -6,7 +6,8 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { lessonImages } from "@/content/courses/illustrations";
 import { StudyHeading } from "@/features/course/study-heading";
-import type { CoreLesson } from "./core-path";
+import { Highlighter } from "@/features/course/highlighter";
+import { coreCourse, type CoreLesson } from "./core-path";
 import { Link } from "@/i18n/navigation";
 
 type Props = {
@@ -63,10 +64,12 @@ export function LessonShell({ lesson, step, total, title, lead, visual, children
       <StudyHeading title={title} image={`/images/${lessonImages[lesson]}.webp`} headingRef={heading}>
         {lead}
       </StudyHeading>
+      <Highlighter key={lesson} course={coreCourse} lesson={lesson}>
       <div className={visual ? "mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" : "mt-5"}>
         {visual && <div className="min-w-0">{visual}</div>}
         <div className="min-w-0 space-y-5">{children}</div>
       </div>
+      </Highlighter>
 
       <div className="study-actions sticky bottom-0 z-30 mt-4 flex items-center justify-between gap-3 bg-background py-3">
         {onBack && (

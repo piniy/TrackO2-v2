@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "TraCkO₂"
+  },
+  "extDescription": {
+    "message": "Estimasi energi dan karbon dari balasan ChatGPT, Claude, dan Gemini."
+  },
+  "signedOut": {
+    "message": "Masuk ke akun TraCkO₂ untuk mulai mencatat. Selama kamu keluar, tidak ada yang dicatat."
+  },
+  "signIn": {
+    "message": "Masuk ke TraCkO₂"
+  },
+  "today": {
+    "message": "Hari ini"
+  },
+  "replies": {
+    "message": "Balasan"
+  },
+  "energy": {
+    "message": "Energi"
+  },
+  "carbon": {
+    "message": "Karbon"
+  },
+  "approximated": {
+    "message": "$1 model diperkirakan"
+  },
+  "lowerBound": {
+    "message": "$1 batas bawah (penalaran tersembunyi)"
+  },
+  "partial": {
+    "message": "$1 balasan terhenti"
+  },
+  "failed": {
+    "message": "Balasan terakhir gagal dibaca. Muat ulang tab obrolan, lalu kirim lagi."
+  },
+  "country": {
+    "message": "Negara untuk faktor karbon"
+  },
+  "basis": {
+    "message": "Estimasi dari panjang balasan dengan data CarbsCulator V2. Isi percakapan tidak disimpan."
+  }
+}

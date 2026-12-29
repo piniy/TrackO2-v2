@@ -1,101 +1,243 @@
 <Chapter id="energi">
 
-An example server processes audio at an average 500 W. Vary the duration. Multiply watts by hours for Wh, then divide by 1,000 for kWh.
+<Video id="eXdVDhOGqoE" title="AI Is Dangerous, but Not for the Reasons You Think">
 
-<Experiment name="energy" />
+Course opener · TED · English. Notice which impacts Sasha Luccioni names.
 
-<Check prompt="How much energy does the server use in 90 minutes?" options={["0.5 kWh","0.75 kWh","45 kWh"]} correct={1} success="500 W × 1.5 hours = 750 Wh. Cooling is excluded." retry="Convert minutes to hours first." />
+</Video>
 
-<Reading title="Read article · The electricity behind the screen">
+A meter on an AI chip records the electricity used to compute a reply. Fans spin in the same room. Does your report include their electricity?
 
-Data centers house servers, storage, networks, and supporting equipment. The IEA report Energy and AI explains that both servers and cooling systems contribute to these facilities’ electricity demand.
+<Video id="9IZ4qPAL-vA" title="How does Google design its data centers?" start={116}>
 
-Data center energy demand varies with equipment, efficiency, and the services being run. Figures for all data centers should not automatically be treated as figures for AI alone.
+Google Cloud Tech · 01:56 · English. Follow the hot air out of the rack. What equipment moves it?
 
-When reading electricity demand projections, check the year and scenario. A projection is an estimate based on assumptions, not a guaranteed measurement of the future.
+</Video>
 
-**Distinguish AI data, data center data, and energy projections.**
+## 1. Set the measurement boundary
 
-</Reading>
+The **measurement boundary** determines which equipment counts. On the active server, the CPU schedules work and memory holds data for the AI chip. Spare servers draw power while waiting for demand to rise. The facility also uses electricity for cooling and loses some during power distribution.
+
+Start with the chip and widen the boundary. Each step includes the previous layers.
+
+<EnergyBoundary />
+
+Google reported a median of 0.24 Wh per Gemini Apps text prompt in May 2025. This result applies to that service and period. The chart uses the paper’s text value of 25% for CPU and memory. Figure 3 shows 24%. [Google, 2025 (p. 7)](https://arxiv.org/pdf/2508.15734#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+## 2. Choose what to divide by
+
+Suppose ten text requests use 3 Wh and produce 500 tokens, or pieces of text. In this example each request runs one inference, the process of generating a reply.
+
+- Per prompt, the average is 3 ÷ 10 = **0.3 Wh**.
+- Per output token, it is 3 ÷ 500 = **0.006 Wh**.
+- For 1,000 similar inferences, the estimate is 0.3 × 1,000 = **300 Wh**.
+
+Longer replies can change the token count per prompt. Compare services using the same boundary and denominator.
+
+## 3. Compare the median and the mean
+
+Suppose three prompts use 0.1 Wh, 0.2 Wh and 0.9 Wh. The **median** is the middle value in order, 0.2 Wh. The **mean** divides total energy by the number of prompts, giving 1.2 ÷ 3 = 0.4 Wh.
+
+Multiplying the median by three gives only 0.6 Wh. The Gemini median alone cannot tell you how much electricity a class used.
+
+## 4. Recover the total from a share
+
+If the chip accounts for half the facility energy, a reading of 0.2 Wh implies 0.2 ÷ 0.5 = 0.4 Wh in total. In general, **total energy = chip energy ÷ chip share**. Convert the percentage to a decimal first.
+
+<Solve prompt="In a separate simulation, the chip uses 0.29 Wh, or 58% of the total. How many Wh does the facility use?" unit="Wh" answer={0.5} traps={[{ value: 0.168, hint: "Multiplying by 0.58 finds a share of a total. You already know the share in Wh. Divide by 0.58." }, { value: 0.41, hint: "The remaining 42% refers to the facility total. Check whether 58% of your answer equals 0.29 Wh." }]} success="0.29 ÷ 0.58 = 0.5 Wh. The chip uses 0.29 Wh and everything else uses 0.21 Wh. Keep the same boundary when estimating electricity emissions." retry="Write 58% as 0.58. What number times 0.58 gives 0.29?" />
 
 </Chapter>
 
 <Chapter id="karbon">
 
-Two facilities each use 2 kWh. Grid intensity expresses emissions per kWh. Vary the illustrative factor to see operational electricity emissions.
+Two labs each use 2 kWh. One gets its electricity mostly from coal, the other from hydropower. Are their emissions the same?
 
-<Experiment name="intensity" />
+## 1. Measure in CO₂e
 
-<Check prompt="What halves if intensity halves at constant energy?" options={["Electricity used.","Chip manufacturing emissions.","Electricity-related emissions."]} correct={2} success="The calculation covers operating electricity alone." retry="Which input changes with the slider?" />
+Greenhouse gases do not all warm the planet equally. **CO₂e** (carbon dioxide equivalent) expresses them in one unit. **Carbon intensity** is the grams of CO₂e per kWh of electricity. Emissions = energy × intensity. At 400 g CO₂e/kWh, 2 kWh gives 800 g CO₂e.
 
-<Reading title="Read article · Digital answers, real processes">
+## 2. Direct or lifecycle
 
-When you send a request to AI, computers run a model to produce an answer. Running a model this way is called inference. The energy used and associated emissions can vary with the model, task, hardware, and electricity source.
+**Direct** emissions are released when a power plant burns fuel. **Lifecycle** emissions also count building the plant, supplying fuel and taking the plant down. That is why solar and hydropower are not zero.
 
-Luccioni and colleagues studied energy use and emissions for 1,000 inferences using specific models and tasks. This comparison helps us understand that AI tasks do not all require the same resources.
+Lifecycle medians, in g CO₂e/kWh: coal 820, combined-cycle gas 490, utility-scale solar 48, hydropower 24. Individual plants can differ widely, especially hydropower because of reservoirs. [IPCC, 2014, Annex III, Table A.III.2](https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf#page=7)
 
-**Read estimates alongside their units, assumptions, and sources.**
+## 3. Mix and weighted average
 
-</Reading>
+The **electricity mix** is the share of energy from each source. The intensity of a mix is a **weighted average**: multiply each share (s) by its factor (f), then add. Half coal and half hydropower gives 0.5 × 820 + 0.5 × 24 = 422 g CO₂e/kWh.
+
+<Formula label="Intensity equals the sum of each source share times its factor">
+  <mi>I</mi><mo>=</mo><mo>∑</mo><mo>(</mo><msub><mi>s</mi><mi>i</mi></msub><mo>×</mo><msub><mi>f</mi><mi>i</mi></msub><mo>)</mo>
+</Formula>
+
+Build your own mix. It always totals 100%, so raising one source lowers others. This mix is illustrative, not a country's data.
+
+<PowerMix />
+
+For real emissions, use the intensity for the region and year. CarbsCulator uses 705.3 g CO₂e/kWh for Indonesia (Ember, 2025), calculated differently from the medians above.
+
+## 4. Calculate a mix
+
+<Solve prompt="A grid uses 60% coal, 25% gas and 15% hydropower. What is its carbon intensity?" unit="g CO₂e/kWh" answer={618} relativeTolerance={0.0002} traps={[{ value: 445, hint: "That is the plain average of the three factors. Multiply each factor by its share first." }, { value: 820, hint: "That is the coal factor alone. Gas and hydropower also count by their shares." }]} success="0.6 × 820 + 0.25 × 490 + 0.15 × 24 = 618.1 g CO₂e/kWh. For 2 kWh, that is about 1.24 kg CO₂e." retry="Turn each percent into a decimal, multiply by its factor, then add." />
 
 </Chapter>
 
 <Chapter id="waktu">
 
-The electricity mix can change during the day. In this fictional schedule a one-hour job uses 3 kWh. Try starting at 08:00, 14:00 and 20:00.
+Electricity is not equally clean all day. If a job can wait, does moving it cut emissions?
 
-<Experiment name="schedule" />
+## 1. Intensity changes during the day
 
-<Check prompt="Which gives the lowest estimate here?" options={["08:00","14:00","20:00"]} correct={1} success="14:00 gives 600 g CO₂e. Real scheduling requires local time-specific data." retry="Find the smallest factor among those times." />
+When the sun is strong, solar panels supply a lot of electricity and other plants turn down. Towards evening solar fades just as use rises. The demand left for other plants dips at midday and climbs steeply late in the day. Its shape is nicknamed the **duck curve**.
+
+<Video id="YYLzss58CLs" title="The duck curve">
+
+Vox · English. Notice why the evening climb is hard for grid operators.
+
+</Video>
+
+## 2. Pick work that can wait
+
+A chat reply must come now. Training a model, backing up files or labelling thousands of photos can often wait until a **deadline**. A looser deadline leaves more hours to choose from.
+
+The curve below is illustrative, not a country's data. A 1 kW job is ready at 07:00. Move the start, duration and deadline.
+
+<ShiftJob />
+
+## 3. Average and marginal
+
+**Average** intensity is all emissions divided by all electricity in that hour. **Marginal** intensity is the emissions of the plants that add power because of new demand. They can differ: the average looks clean while the extra load is met by gas or coal.
+
+Where coal dominates all day, the curve is nearly flat. Moving work saves little.
+
+## 4. How much did research find?
+
+A simulation using 2020 data found emissions savings of about 5% for training work delayed without disturbing working hours. For nightly jobs allowed to move by ±2 hours, the result was 3.0% in France and 4.3% in Great Britain. [Wiesner et al., 2021](https://arxiv.org/abs/2110.13234)
+
+Google also delays flexible data center work according to intensity forecasts. [Radovanovic et al., 2021](https://arxiv.org/abs/2106.11750)
+
+## 5. Calculate the saving
+
+These illustrative numbers have a large gap between hours, so the result is far above what the research found.
+
+<Solve prompt="A 2 kWh job moves from an hour at 550 g CO₂e/kWh to one at 200 g CO₂e/kWh. By what percent do its emissions fall?" unit="%" answer={63.6} traps={[{ value: 36.4, hint: "That is the share that remains. Subtract it from 100%." }, { value: 700, hint: "That is the saving in grams. Divide it by the original emissions." }]} success="Emissions go from 1,100 g to 400 g, a fall of 700 g. 700 ÷ 1,100 ≈ 63.6%." retry="Find the old and new emissions, then divide the difference by the old." />
 
 </Chapter>
 
 <Chapter id="produksi">
 
-In this replacement simulation manufacturing adds 200 kg CO₂e. Operating the new server avoids 50 kg CO₂e annually for equal work versus the old one. Negative change means lower cumulative emissions. Transport and disposal are excluded.
+Before it runs a single prompt, a server has already caused emissions. How much, and how much of that is fairly yours?
 
-<Experiment name="lifetime" />
+## 1. Where the emissions come from
 
-<Check prompt="Which full year first shows a negative change?" options={["Third","Fourth","Fifth"]} correct={2} success="Year four breaks even. Year five reaches −50 kg CO₂e." retry="When do savings exceed 200 kg?" />
+**Operational** emissions arise while the server runs. **Embodied** emissions arise outside its use: mining materials, making chips and memory, assembly, shipping, building the data center and handling old hardware.
+
+## 2. Divide by lifetime
+
+Manufacturing happens once, but a server works for years. **Allocation** spreads it evenly over that life. A 1,200 kg CO₂e server used for 4 years carries 300 kg per year. The longer it is used, the smaller each year's share.
+
+## 3. Divide by share of use
+
+Many people and projects use one server. If your project uses 10% of its capacity for a year, your share is 10% of 300 kg, or 30 kg CO₂e.
+
+Open the server into its parts, then change its lifetime and your share. All numbers below are illustrative.
+
+<ServerShare />
+
+## 4. Why do studies seem to differ?
+
+Google researchers give a rule of thumb: about 10% of an AI system's lifetime emissions are embodied and 90% operational, if carbon-free electricity purchases are not counted. If they are counted, operations shrink and manufacturing rises to about 25%. [Schneider et al., 2025](https://arxiv.org/abs/2502.01671)
+
+Another study concluded that manufacturing dominates for battery-powered devices, and for data centers that buy renewable energy. [Gupta et al., 2020](https://arxiv.org/abs/2011.02839)
+
+The two use different boundaries. Check the type of hardware and how electricity was counted before comparing.
+
+## 5. Calculate your share
+
+<Solve prompt="Making a server emits 1,200 kg CO₂e and it lasts 4 years. Your project uses 2% of it for one year. How many kg CO₂e of manufacturing are yours?" unit="kg CO₂e" answer={6} traps={[{ value: 24, hint: "That is 2% of all the emissions. Divide by the server's lifetime first." }, { value: 300, hint: "That is one year for the whole server. Take only 2%." }]} success="1,200 ÷ 4 = 300 kg per year, and 2% × 300 = 6 kg CO₂e." retry="Divide by the lifetime, then multiply by 0.02." />
 
 </Chapter>
 
 <Chapter id="siklus">
 
-A school team records electricity for training and inference over a year. Before calling it a lifecycle footprint, check what is missing.
+A report states a model's training emissions from the electricity used for computation alone. What is left out?
 
-<Check prompt="Select two missing stages." options={["Hardware production","Running the model during the study year","End-of-life treatment"]} correct={[0,2]} success="Manufacturing and retirement matter. State the boundaries and how shared hardware impacts are allocated." retry="Look before and after operation." />
+## 1. Four phases of lifecycle assessment
 
-<Reading title="Read article · Training a model and using it: what is the difference?">
+**Lifecycle assessment** counts impacts across a product's life. Its phases are: set the **goal and scope**, collect **input and output data**, calculate the **impacts**, then **interpret** the result and its limits.
 
-Training changes a model’s parameters using data and computing. Inference runs a trained model to produce an output, such as a topic explanation or image caption. Sending a question does not mean retraining the whole model.
+## 2. Boundary, functional unit, allocation
 
-Both need resources. To compare them, check the denominator: one training run, 1,000 test inferences, and one median prompt in a production service are different measures.
+The **system boundary** states which processes are counted. The **functional unit** is the result being compared, such as one trained model or 1,000 answers. **Allocation** divides the impact of shared equipment, such as a server used by many projects.
 
-Resource requirements during use also depend on task, model, and configuration. Luccioni’s experiments do not establish one factor for every modern chatbot answer.
+## 3. BLOOM: the boundary changes the total
 
-**Identify the process and denominator before comparing figures.**
+BLOOM is a language model with 176 billion parameters. Table 3 of its study splits final training emissions into hardware manufacturing, dynamic power for computing, and idle power, including cluster cooling and networking. Switch each part on or off.
 
-</Reading>
+<BloomStages />
+
+These figures cover the final training run only. Inference, other experiments, hardware disposal and the manufacturing of some infrastructure are not included. [Luccioni et al., 2022](https://arxiv.org/abs/2211.02001)
+
+## 4. Calculate what is missing
+
+<Solve prompt="A report records only BLOOM's dynamic electricity, 24.69 t out of a 50.5 t CO₂e total. What percent of the emissions is not recorded?" unit="%" answer={51.1} traps={[{ value: 48.9, hint: "That is the recorded share. Find the rest." }, { value: 28.9, hint: "That is idle power only. Hardware manufacturing is missing too." }, { value: 22.2, hint: "That is hardware manufacturing only. Idle power is missing too." }]} success="(11.2 + 14.6) ÷ 50.5 ≈ 51.1%. More than half the emissions are missing from the report." retry="Add the unrecorded parts, then divide by the total." />
 
 </Chapter>
 
 <Chapter id="kalkulator">
 
-CarbsCulator multiplies energy per request from Jegham et al. (2025) by the number of requests, then by the country's grid intensity from Ember (2025). This example uses GPT-4o, a medium prompt and electricity in Indonesia. B asks once. Change the number of requests in A.
+CarbsCulator gives one number. If you want to lower it, which choice matters most?
 
-<Experiment name="requests" />
+## 1. Factors that multiply
 
-[Open A with five requests in CarbsCulator](/en/kalkulator?model=gpt-4o&length=medium&count=5&country=IDN)
+CarbsCulator computes **emissions = energy per request × number of requests × grid intensity**. Energy per request from Jegham et al. (2025) depends on the model and prompt length. Country intensity comes from Ember (2025). Because they multiply, doubling one factor doubles the result. Five requests give five times the estimate of one.
 
-<Check prompt="A asks five times. Which conclusion is defensible?" options={["Real server emissions were measured.","A is estimated at five times B.","Every model uses the same energy per request."]} correct={1} success="The model, prompt length and country match, so the ratio follows the number of requests. Actual server emissions were not measured." retry="Does the calculator receive request counts or meter readings?" />
+## 2. Sensitivity analysis
+
+**Sensitivity analysis** changes one input, holds the others and compares how the result moves. The starting point is GPT-4o, a medium prompt, one request, in Indonesia. Choose each factor to see how far apart its options are.
+
+<Sensitivity />
+
+This ranking holds only for the options shown. A different list of options could give a different order.
+
+## 3. Uncertainty and limits
+
+Energy per request is an **estimate** with a range, not a server measurement. CarbsCulator does not count training, hardware manufacturing or water. An error in one factor carries into the result.
+
+## 4. Compare two scenarios
+
+Open both scenarios and compare their emissions.
+
+- [Scenario A: GPT-4o, 50 long prompts](/en/kalkulator?model=gpt-4o&length=long&count=50&country=IDN)
+- [Scenario B: GPT-4o, 100 short prompts](/en/kalkulator?model=gpt-4o&length=short&count=100&country=IDN)
+
+<ScenarioRatio prompt="A's emissions are how many times B's? Give one decimal." unit="times" inverted="The ratio is upside down. Divide A's emissions by B's." perRequest="That compares single requests. A has 50 requests and B has 100." success="Correct. A has half as many requests as B, yet long prompts still make its emissions much larger." retry="Read both emissions in the same unit, then divide A by B." />
 
 </Chapter>
 
 <Chapter id="tantangan">
 
-Two labs deliver transcripts of equal quality. A uses 2 kWh of facility electricity at 400 g CO₂e/kWh. B uses 3 kWh at 200 g CO₂e/kWh. Both report only direct cooling water. All figures are illustrative.
+Two labs produce transcripts of the same quality. Which one has lower emissions? All numbers on this page are illustrative.
 
-<Check prompt="Select every supported audit finding." options={["A uses less electricity.","B definitely consumes less total water.","B emits 200 g CO₂e less from electricity.","Hardware production emissions remain unknown."]} correct={[0,2,3]} success="A yields 800 g and B 600 g CO₂e from electricity. Total water and manufacturing require more data." retry="Calculate both products and check water and hardware boundaries." />
+## 1. Read both reports
+
+- **Lab A:** the servers use 2 kWh. The facility's PUE is 1.5. Grid intensity is 400 g CO₂e/kWh.
+- **Lab B:** the whole facility uses 3 kWh. Grid intensity is 200 g CO₂e/kWh.
+
+Both report only direct cooling water.
+
+## 2. Match the boundaries
+
+Lab A measured servers, Lab B measured its facility. **PUE** is facility electricity divided by server electricity, so facility electricity = server electricity × PUE. Turn on the switch to see A on the same boundary as B.
+
+<LabAudit />
+
+## 3. Calculate the difference
+
+<Solve prompt="On the same boundary, how many more grams of CO₂e does A's electricity emit than B's?" unit="g CO₂e" answer={600} traps={[{ value: 200, hint: "You compared A's servers with B's facility. Multiply A's electricity by the PUE first." }, { value: 1200, hint: "That is A alone. Subtract B's emissions." }]} success="A: 2 × 1.5 × 400 = 1,200 g. B: 3 × 200 = 600 g. The difference is 600 g CO₂e." retry="Find A's facility electricity, both emissions, then the difference." />
+
+## 4. Missing data
+
+This difference is not the whole footprint. Ask for **water used at power plants** and **hardware manufacturing emissions** before concluding which lab has the smaller impact.
 
 </Chapter>

@@ -2,7 +2,11 @@
 
 import { FileText, ImageIcon, ScanText, Tags } from "lucide-react";
 import { useLocale, useMessages, useTranslations } from "next-intl";
-import { useState } from "react";
+import Image from "next/image";
+import { Input } from "@/components/ui/input";
+import { VideoPlayer } from "@/features/course/media";
+import { assignment, checkBudget, taskBudget } from "../task-budget";
+import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { completeLesson } from "@/features/course/use-progress";
@@ -11,7 +15,7 @@ import { exact, spread, taskSpread, taskWh, tasks, type TaskId } from "@/lib/sci
 import { LessonEnd } from "../lesson-end";
 import { LessonShell } from "../lesson-shell";
 import { Evidence, LabeledSlider, Panel } from "../parts";
-import { Question, useQuestion, toOptions } from "../question";
+import { Feedback, Question, useQuestion, toOptions } from "../question";
 
 const total = 6;
 const source = "https://arxiv.org/abs/2311.16863";
@@ -22,13 +26,16 @@ const answer = [...toRank].sort((a, b) => taskWh(b) - taskWh(a));
 const limitWh = 30;
 const logAxis = { from: 0.001, to: 10 };
 
-export function TaskTypeLesson() {
+export function TaskTypeLesson({ diffusion }: { diffusion: ReactNode }) {
   const t = useTranslations("Lesson");
   const copy = useTranslations("Lessons.taskType");
   const lessons = useMessages().Lessons;
   const conclusions = toOptions(lessons.taskType.conclusions, "2");
   const advice = toOptions(lessons.taskType.advice, "2");
   const locale = useLocale();
+  const [value, setValue] = useState("");
+  const [result, setResult] = useState<ReturnType<typeof checkBudget>>();
+  const [showSpread, setShowSpread] = useState(true);
   const [step, setStep] = useState(1);
   const [ranking, setRanking] = useState<TaskId[]>([]);
   const [hideImage, setHideImage] = useState(false);
@@ -50,9 +57,14 @@ export function TaskTypeLesson() {
       <LessonShell
         {...shell}
         title={copy("rankTitle")}
-        lead={copy("rankLead")}
+        lead={copy("why")}
         action={{ ...next, disabled: ranking.length < toRank.length }}
       >
+        {diffusion}
+        <VideoPlayer id="iv-5mZ_9CPY" title="But how do AI images and videos actually work?" start={496}>
+          {copy("video")}
+        </VideoPlayer>
+        <p>{copy("rankLead")}</p>
         <ul className="grid gap-3">
           {toRank.map((id) => {
             const Icon = taskIcons[id];
@@ -91,9 +103,10 @@ export function TaskTypeLesson() {
       <LessonShell
         {...shell}
         title={copy("dataTitle")}
-        lead={copy("dataLead")}
+        lead={copy("conversion")}
         visual={
           <Panel>
+            <p>{copy("dataLead")}</p>
             <div className="flex min-h-11 items-center gap-3">
               <Switch id="hide-image" checked={hideImage} onCheckedChange={setHideImage} />
               <label htmlFor="hide-image">{copy("hide")}</label>
@@ -143,12 +156,16 @@ export function TaskTypeLesson() {
         lead={copy("spreadLead")}
         visual={
           <Panel>
+            <div className="flex min-h-11 items-center gap-3">
+              <Switch id="spread" checked={showSpread} onCheckedChange={setShowSpread} />
+              <label htmlFor="spread">{copy("spreadToggle")}</label>
+            </div>
             <Bars
               title={copy("perRequest")}
               units={["Wh", "kWh"]}
               values={[spread(taskWh("image"), taskSpread.image), spread(taskWh("text"), taskSpread.text)]}
               names={[nameOf("image"), nameOf("text")]}
-              range
+              range={showSpread}
             />
             <Evidence kind={copy("measured")} source={copy("source")} href={source} />
           </Panel>
@@ -159,25 +176,25 @@ export function TaskTypeLesson() {
             : { label: t("check"), onClick: conclusion.check, disabled: conclusion.value === null }
         }
       >
+        <p>{copy("deviation")}</p>
+        <figure className="space-y-2">
+          <a href="/images/papers/luccioni-2024-fig2.webp" target="_blank" rel="noreferrer">
+            <Image src="/images/papers/luccioni-2024-fig2.webp" width={1410} height={450} alt={copy("plotAlt")} unoptimized />
+          </a>
+          <figcaption className="text-sm">
+            {copy("plot")}{" "}
+            <a className="underline" href={source} target="_blank" rel="noreferrer">Luccioni, Jernite &amp; Strubell (2024), Fig. 2</a>
+            {" · "}<a className="underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>
+          </figcaption>
+        </figure>
         <Question prompt={copy("spreadQuestion")} {...conclusion.props} />
       </LessonShell>
     );
   }
 
   if (step === 4) {
-    return (
-      <LessonShell {...shell} title={copy("whyTitle")} action={next}>
-        <p>{copy("why")}</p>
-        <p className="rounded-lg bg-secondary p-4 text-center font-semibold">{copy("rule")}</p>
-        <p>{copy("limits")}</p>
-      </LessonShell>
-    );
-  }
-
-  if (step === 5) {
-    const imageWh = images * taskWh("image");
-    const textWh = texts * taskWh("text");
-    const solved = imageWh + textWh <= limitWh;
+    const { image: imageWh, text: textWh, total: estimate } = taskBudget(images, texts);
+    const solved = estimate <= limitWh;
     return (
       <LessonShell
         {...shell}
@@ -190,7 +207,7 @@ export function TaskTypeLesson() {
         visual={
           <Panel>
             <Bars
-              title={copy("total", { wh: format(imageWh + textWh) })}
+              title={copy("total", { wh: format(estimate) })}
               units={["Wh", "kWh"]}
               values={[exact(imageWh), exact(textWh)]}
               names={[copy("images"), copy("texts")]}
@@ -224,17 +241,41 @@ export function TaskTypeLesson() {
           disabled: !solved || plan.value === null,
           onClick: () => {
             if (!plan.passed) return plan.check();
-            completeLesson("jejak-lingkungan-ai", "tugas");
-            setStep(6);
+            setStep(5);
           },
         }}
       >
+        <p>{copy("example")}</p>
         {!solved && texts === 30 && (
           <p role="status" className="rounded-lg bg-notice p-4">
             {copy("fewestTexts", { limit: limitWh })}
           </p>
         )}
         {solved && <Question prompt={copy("adviceQuestion")} {...plan.props} />}
+      </LessonShell>
+    );
+  }
+
+  if (step === 5) {
+    const passed = result === "correct";
+    return (
+      <LessonShell {...shell} title={copy("finalTitle")} lead={copy("limits")} action={passed ? next : undefined}>
+        <form className="space-y-4" onSubmit={(event) => {
+          event.preventDefault();
+          const feedback = checkBudget(value);
+          setResult(feedback);
+          if (feedback === "correct") completeLesson("jejak-lingkungan-ai", "tugas");
+        }}>
+          <label htmlFor="task-wh" className="block">{copy("finalPrompt", assignment)}</label>
+          <div className="flex items-center gap-3">
+            <Input id="task-wh" className="max-w-40" inputMode="decimal" value={value}
+              onChange={(event) => { setValue(event.target.value); setResult(undefined); }} />
+            Wh
+          </div>
+          {!passed && <Button type="submit" size="lg">{t("check")}</Button>}
+          <div role="status">{result && <Feedback correct={passed}>{copy(result)}</Feedback>}</div>
+        </form>
+        <Evidence kind={copy("simulated")} source={copy("source")} href={source} />
       </LessonShell>
     );
   }

@@ -2,15 +2,21 @@
 
 import { useLocale, useMessages, useTranslations } from "next-intl";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { completeLesson } from "@/features/course/use-progress";
 import { Bars } from "@/features/lab/bars";
 import { exact, grid } from "@/lib/science/cases";
+import { findCountry } from "@/lib/science/footprint";
+import { checkEqualKwh } from "../grid-answer";
 import { LessonEnd } from "../lesson-end";
 import { LessonShell } from "../lesson-shell";
 import { Evidence, LabeledSlider, Panel } from "../parts";
 import { Feedback, Question, useQuestion, toOptions } from "../question";
 
-const total = 5;
+const total = 6;
+const scope2 = "https://ghgprotocol.org/scope-2-guidance";
+const ember = ["IDN", "SGP"].map((code) => findCountry(code)!.cif);
 const source = "https://github.com/GoogleCloudPlatform/region-carbon-info/blob/main/data/yearly/2024.csv";
 // Transfer case: the largest slider value that keeps Jakarta at or below Singapore.
 const singaporeKwh = 10;
@@ -32,6 +38,8 @@ export function GridLocationLesson() {
   const [proposal, setProposal] = useState(slider.max);
   const [proposalChecked, setProposalChecked] = useState(false);
   const report = useQuestion(reports);
+  const [answer, setAnswer] = useState("");
+  const [result, setResult] = useState<ReturnType<typeof checkEqualKwh>>();
 
   const go = (to: number) => () => setStep(to);
   const next = { label: t("next"), onClick: go(step + 1) };
@@ -119,6 +127,13 @@ export function GridLocationLesson() {
         <p className="text-sm text-muted-foreground">{copy("factorUnit")}</p>
         <p>{copy("factorMeaning")}</p>
         <p>{copy("factorLimits")}</p>
+        <h2 className="text-lg font-semibold">{copy("methodsTitle")}</h2>
+        <p>{copy("methods")}</p>
+        <p>{copy("certificates")}</p>
+        <a className="text-sm underline" href={scope2} target="_blank" rel="noreferrer">GHG Protocol, Scope 2 Guidance</a>
+        <h2 className="text-lg font-semibold">{copy("datasetsTitle")}</h2>
+        <p>{copy("datasets", { indonesia: format(ember[0]), singapore: format(ember[1]) })}</p>
+        <p>{copy("datasetsRule")}</p>
       </LessonShell>
     );
   }
@@ -171,7 +186,6 @@ export function GridLocationLesson() {
                 disabled: report.value === null,
                 onClick: () => {
                   if (!report.passed) return report.check();
-                  completeLesson("jejak-lingkungan-ai", "lokasi");
                   setStep(5);
                 },
               }
@@ -190,6 +204,32 @@ export function GridLocationLesson() {
           )}
         </div>
         {solved && <Question prompt={copy("reportQuestion")} {...report.props} />}
+      </LessonShell>
+    );
+  }
+
+  if (step === 5) {
+    const passed = result === "correct";
+    return (
+      <LessonShell {...shell} title={copy("finalTitle")} action={passed ? next : undefined}>
+        <form className="space-y-4" onSubmit={(event) => {
+          event.preventDefault();
+          const feedback = checkEqualKwh(answer);
+          setResult(feedback);
+          if (feedback === "correct") completeLesson("jejak-lingkungan-ai", "lokasi");
+        }}>
+          <label htmlFor="equal-kwh" className="block">
+            {copy("finalPrompt", { jakarta: format(grid.jakarta, 2), singapore: format(grid.singapore, 2) })}
+          </label>
+          <div className="flex items-center gap-3">
+            <Input id="equal-kwh" className="max-w-40" inputMode="decimal" value={answer}
+              onChange={(event) => { setAnswer(event.target.value); setResult(undefined); }} />
+            kWh
+          </div>
+          {!passed && <Button type="submit" size="lg">{t("check")}</Button>}
+          <div role="status">{result && <Feedback correct={passed}>{copy(result)}</Feedback>}</div>
+        </form>
+        {sourceNote}
       </LessonShell>
     );
   }

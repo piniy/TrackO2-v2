@@ -73,6 +73,19 @@ export function mergePair(words: string[][]) {
 /** kWh for BLOOMz-7B. Luccioni et al. 2024, Table 5. */
 export const trainingEnergy = 51686 + 7571;
 export const useEnergy = 1e-4;
+export const parityUses = Math.round(trainingEnergy / useEnergy);
+// Keep the logarithmic range, with whole kWh at each stop and an exact match.
+export const inferenceStops = [
+  ...Array.from({ length: 41 }, (_, i) => Math.round(10 ** (2 + i / 10)) * 10_000),
+  parityUses,
+].sort((a, b) => a - b);
 
 /** Expected points for answering: 1 when right, minus the penalty when wrong. */
 export const expected = (confidence: number, penalty: number) => confidence - (1 - confidence) * penalty;
+
+/** Illustrative batch of 100 questions, one point per correct answer. */
+export function examScore(correctCount: number, penalty: number) {
+  const wrong = 100 - correctCount;
+  const lost = wrong * penalty;
+  return { wrong, lost, total: correctCount - lost };
+}

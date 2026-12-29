@@ -1,23 +1,27 @@
 "use client";
 
-import { ArrowLeftIcon, CheckIcon, PanelLeftIcon, Trophy, XIcon } from "lucide-react";
+import { ArrowLeftIcon, CheckIcon, ChevronLeftIcon, ChevronRightIcon, PanelLeftIcon, XIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useParams } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { AnimatedCircularProgressBar } from "@/components/magicui/animated-circular-progress-bar";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Link } from "@/i18n/navigation";
+import { BadgePreview, type PreviewBadge } from "@/features/badges/badge-preview";
+import { useCompactOnScroll } from "./use-compact-on-scroll";
 import { savePosition, useProgress, useProgressUnsaved } from "./use-progress";
 
 type Lesson = { id: string; title: string };
-type Props = { course: string; title: string; lessons: Lesson[]; children: ReactNode };
+type Props = { course: string; title: string; lessons: Lesson[]; badges: PreviewBadge[]; children: ReactNode };
 
-export function ReaderShell({ course, title, lessons, children }: Props) {
+export function ReaderShell({ course, title, lessons, badges, children }: Props) {
   const t = useTranslations("Course");
+  const study = useTranslations("Study");
   const { lesson } = useParams<{ lesson?: string }>();
   const { completed } = useProgress(course);
   const done = lessons.filter(({ id }) => completed.includes(id)).length;
+  const compact = useCompactOnScroll();
+  const index = lessons.findIndex(({ id }) => id === lesson);
   const unsaved = useProgressUnsaved(course);
   const [sidebar, setSidebar] = useState(true);
   const [sheet, setSheet] = useState(false);
@@ -29,20 +33,46 @@ export function ReaderShell({ course, title, lessons, children }: Props) {
   const list = <LessonList course={course} lessons={lessons} current={lesson} onNavigate={() => setSheet(false)} />;
 
   return (
-    <div className="study-reader -mt-7" data-topic={course === "memahami-ai" ? lesson : course}>
+    <div className="study-reader -mt-7 max-lg:pb-16" data-topic={course === "memahami-ai" ? lesson : course}>
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <Button asChild variant="secondary" size="icon">
+        <Button asChild variant="secondary" size="icon" className="max-lg:hidden">
           <Link href="/belajar" aria-label={t("back")} title={t("back")}>
             <ArrowLeftIcon />
           </Link>
         </Button>
         <Sheet open={sheet} onOpenChange={setSheet}>
-          <SheetTrigger asChild>
-            <Button variant="secondary" className="lg:hidden">
-              <PanelLeftIcon />
-              {t("chapters")}
+          <div
+            data-compact={compact || undefined}
+            className="group/bar fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-1/2 z-40 flex -translate-x-1/2 items-center gap-1 rounded-full border bg-card p-1.5 shadow-lg lg:hidden"
+          >
+            <Button asChild variant="ghost" size="icon" className="size-11 rounded-full group-data-compact/bar:hidden">
+              <Link href="/belajar" aria-label={t("back")}>
+                <ArrowLeftIcon />
+              </Link>
             </Button>
-          </SheetTrigger>
+            <SheetTrigger asChild>
+              <Button variant="secondary" className="h-11 rounded-full px-4">
+                <PanelLeftIcon />
+                <span className="group-data-compact/bar:sr-only">{t("chapters")}</span>
+              </Button>
+            </SheetTrigger>
+            {[
+              { item: lessons[index - 1], label: study("prev"), Icon: ChevronLeftIcon },
+              { item: lessons[index + 1], label: study("next"), Icon: ChevronRightIcon },
+            ].map(({ item, label, Icon }) =>
+              item && index >= 0 ? (
+                <Button key={label} asChild variant="ghost" size="icon" className="size-11 rounded-full group-data-compact/bar:hidden">
+                  <Link href={`/belajar/${course}/${item.id}`} aria-label={`${label}: ${item.title}`}>
+                    <Icon />
+                  </Link>
+                </Button>
+              ) : (
+                <Button key={label} variant="ghost" size="icon" className="size-11 rounded-full group-data-compact/bar:hidden" aria-label={label} disabled>
+                  <Icon />
+                </Button>
+              ),
+            )}
+          </div>
           <SheetContent
             side="left"
             showCloseButton={false}
@@ -71,10 +101,7 @@ export function ReaderShell({ course, title, lessons, children }: Props) {
           {t("chapters")}
         </Button>
         <div className="ml-auto flex items-center gap-2 text-sm font-semibold text-primary tabular-nums">
-          <AnimatedCircularProgressBar label={title} value={done} max={lessons.length}>
-            <Trophy className="size-4" aria-hidden />
-          </AnimatedCircularProgressBar>
-          {done}/{lessons.length} <span className="max-sm:sr-only">{t("done")}</span>
+          <BadgePreview badges={badges} label={title} done={done} total={lessons.length} />
         </div>
         <p role="status" className="w-full text-sm text-muted-foreground empty:hidden">
           {unsaved && t("unsaved")}
