@@ -1,4 +1,16 @@
 {
+  "boundary": {
+    "label": "Measurement boundary",
+    "chip": "AI chip",
+    "host": "Active server",
+    "idle": "All servers",
+    "facility": "Facility",
+    "chipPart": "Active AI chip",
+    "hostPart": "CPU and memory",
+    "idlePart": "Idle servers",
+    "facilityPart": "Facility overhead",
+    "note": "The rounded shares in the paper’s text add up to 101%. Bar widths use Wh."
+  },
   "shared": {
     "reset": "Reset",
     "undo": "Undo",
@@ -54,49 +66,20 @@
     "needReturn": "The transcript is on the server. Deliver it.",
     "markedFailed": "Did the failed upload reach the model?",
     "missed": "Trace both transcripts back to their audio.",
-    "done": "Each new clip needed processing. The failed upload never reached the model."
+    "done": "Each new clip needed processing. The failed upload never reached the model.",
+    "request": "A teacher wants a copy of the transcript for clip 2. The server still has it. Compare the two options.",
+    "original": "Inferences for both clips",
+    "extra": "Extra inferences",
+    "total": "Total inferences",
+    "resend": "Send a copy",
+    "redo": "Transcribe again",
+    "reused": "The server sends the saved text. This uses the network without running the model again.",
+    "processed": "The model processes clip 2 again. Sending the saved text is enough for an identical copy."
   },
   "experiment": {
     "energy": {
       "title": "Duration (minutes)",
       "server": "Server energy"
-    },
-    "heat": {
-      "title": "Heat removed (kW)",
-      "in": "Heat in",
-      "out": "Heat out",
-      "rising": "Stored energy rises.",
-      "falling": "Stored energy falls.",
-      "balanced": "Balanced."
-    },
-    "parallel": {
-      "title": "Parallel lanes",
-      "rounds": "{rounds} rounds for {clips} clips"
-    },
-    "lifetime": {
-      "title": "Use (years)",
-      "production": "Production emissions",
-      "avoided": "Operating emissions avoided"
-    },
-    "load": {
-      "title": "Load",
-      "compute": "Computing",
-      "cooling": "Cooling",
-      "other": "Other",
-      "total": "Total"
-    },
-    "intensity": {
-      "title": "Grid intensity",
-      "emissions": "Electricity emissions"
-    },
-    "schedule": {
-      "title": "Start time",
-      "emissions": "Electricity emissions"
-    },
-    "requests": {
-      "title": "Requests in A",
-      "a": "A",
-      "b": "B · 1 request"
     },
     "retries": {
       "title": "Revisions to A",
@@ -227,6 +210,14 @@
     }
   },
   "incident": {
+    "labCase": "The test transcript opens on the lab server. The connection drops during delivery to the classroom and the file never arrives. Temperature and power are normal.",
+    "labClues": {
+      "link": "Transcript ready, connection lost",
+      "capacity": "Server capacity exhausted",
+      "temperature": "Rack temperature rising"
+    },
+    "labDone": "The model already produced the transcript. Restore the classroom connection and send the saved file.",
+    "labRetry": "Check whether the transcript exists on the server. Where did delivery stop?",
     "systems": {
       "server": "Server racks",
       "power": "Power",
@@ -374,23 +365,273 @@
   },
   "breakeven": {
     "title": "BLOOMz-7B break-even point",
-    "training": "Training and fine-tuning, once",
-    "using": "Use, in total",
+    "training": "Training and fine-tuning",
+    "using": "Cumulative inference",
     "uses": "Number of inferences",
-    "below": "Training is still larger.",
-    "above": "Use has passed training, and keeps growing."
+    "below": "Inference is still {gap} kWh below training and fine-tuning.",
+    "above": "Inference has used {gap} kWh more than training and fine-tuning.",
+    "equal": "Break-even reached. Both stages have used the same amount of energy.",
+    "match": "Show break-even point"
   },
   "guessing": {
     "title": "Guess or admit you do not know",
-    "answer": "Answer",
-    "abstain": "“I don’t know”",
+    "batch": "100 sample questions",
+    "right": "{count} correct",
+    "wrong": "{count} wrong",
+    "deduction": "Points lost · {wrong} × {penalty} = {lost}",
     "points": "{value} points",
+    "average": "Average per question · {value}",
     "confidence": "Chance the answer is right",
     "exam": "Wrong: 0 points",
     "penalty": "Wrong: −3 points",
-    "free": "Guessing pays, however unsure the model is. Honesty earns nothing.",
-    "none": "The chance is zero, so both score the same.",
-    "worth": "The confidence is high enough to answer.",
-    "stop": "Admitting you do not know is better."
+    "tie": "Answering and choosing “I don’t know” both score zero.",
+    "worth": "Answering gives a higher average score.",
+    "stop": "“I don’t know” scores higher."
+  },
+  "journey": {
+    "title": "Prompt simulation",
+    "elapsed": "Elapsed time",
+    "device": "Phone",
+    "network": "Network",
+    "router": "Load balancer",
+    "queue": "Leave queue",
+    "prefill": "First token",
+    "decode": "Full answer",
+    "deviceInfo": "Your phone sends the transcript and your request for a summary.",
+    "networkInfo": "Data packets reach the AI service. The network carries the text to the server.",
+    "routerInfo": "The load balancer selects a server. Your prompt is last in line.",
+    "queueInfo": "Each earlier batch adds 300 ms. Empty slots mean the last batch is only partly full.",
+    "prefillInfo": "Prefill ends. The model selects the first token and the server starts streaming the answer.",
+    "decodeInfo": "The server streams another 200 tokens at 50 tokens per second. That takes 4 seconds.",
+    "slots": "Last batch: {occupied} of {batch} slots used. Queue: {wait} ms. First token at {first} ms.",
+    "users": "Simultaneous users",
+    "batch": "Batch size"
+  },
+  "pue": {
+    "title": "Data center electricity flow",
+    "total": "Whole facility",
+    "it": "IT equipment",
+    "support": "Support systems"
+  },
+  "processor": {
+    "matrix": "Matrix multiplication",
+    "round": "Round {round}/{rounds}",
+    "filled": "{end}/64 cells filled",
+    "first": "First cell this round · row {row}, column {column}",
+    "results": "Round {round} of {rounds}. Results: {values}.",
+    "units": "Compute units",
+    "again": "Restart",
+    "next": "Next",
+    "previous": "Back",
+    "last": "Last round",
+    "curve": "Speedup curve",
+    "factor": "Speedup with {units, plural, one {# unit} other {# units}}",
+    "limit": "The dashed line marks the 5× limit. Sequential steps still take 20% of the original time."
+  },
+  "infrastructure": {
+    "day": "Server power over 24 hours",
+    "hours": "Active hours",
+    "active": "Active",
+    "idle": "Idle",
+    "daily": "Daily energy",
+    "heat": "Server rack coolant",
+    "power": "Heat output",
+    "flow": "Flow rate",
+    "min": "min",
+    "inlet": "Inlet",
+    "outlet": "Outlet",
+    "rise": "Temperature rise",
+    "under": "The outlet is within the illustrative 35 °C limit.",
+    "over": "The outlet exceeds the illustrative 35 °C limit. Increase the flow rate.",
+    "cooling": "Cooling water balance",
+    "weather": "Weather",
+    "mild": "Mild",
+    "hot": "Hot",
+    "system": "Cooling system",
+    "dry": "Dry cooling",
+    "closed": "Closed water loop",
+    "tower": "Evaporative tower",
+    "intake": "Withdrawn",
+    "returned": "Returned",
+    "evaporated": "Evaporated",
+    "electricity": "Cooling electricity",
+    "dryNote": "Air carries heat away. Fans use electricity.",
+    "closedNote": "The same water circulates. Heat passes to the air without evaporation.",
+    "towerNote": "In this example, only evaporated water counts as consumption.",
+    "replacement": "Cumulative server emissions",
+    "keep": "Keep",
+    "replace": "Replace",
+    "country": "Operating location",
+    "IDN": "Indonesia",
+    "SWE": "Sweden",
+    "saved": "Annual electricity savings",
+    "production": "New server production emissions",
+    "parity": "Break-even time",
+    "years": "years",
+    "avoided": "Annual emissions avoided",
+    "lab": "Schedule for 24 clips",
+    "lanes": "Parallel lanes",
+    "rounds": "Rounds",
+    "few": "More than four rounds. Add lanes.",
+    "many": "Within the time limit. Try using fewer lanes.",
+    "fit": "Six lanes finish 24 clips in four rounds without empty slots.",
+    "water": "Water consumed in this session (L)",
+    "check": "Check water use",
+    "correct": "0.6 kWh × 1.9 L/kWh = 1.14 L.",
+    "retry": "Convert 600 Wh to kWh and multiply by WUE. Use IT energy only."
+  },
+  "figures": {
+    "bloom": "A100 cluster energy breakdown · 200 kWh",
+    "dynamic": "Active computation",
+    "idle": "Idle",
+    "facility": "Infrastructure",
+    "water": "Estimated water per GPT-3 request (mL)",
+    "indonesia": "Indonesia",
+    "sweden": "Sweden",
+    "india": "India",
+    "onsite": "On site",
+    "power": "Power generation"
+  },
+  "powerMix": {
+    "label": "Electricity mix",
+    "intensity": "Mix intensity",
+    "coal": "Coal",
+    "gas": "Gas",
+    "hydro": "Hydropower",
+    "solar": "Solar"
+  },
+  "shift": {
+    "label": "24-hour job schedule",
+    "start": "Start time",
+    "duration": "Duration",
+    "hours": "{n, plural, one {# hour} other {# hours}}",
+    "deadline": "Deadline",
+    "now": "If run at once at 07:00: {grams} g CO₂e",
+    "onTime": "Finishes by the {deadline} deadline.",
+    "late": "Misses the {deadline} deadline.",
+    "note": "Green bars mark the job. The yellow line marks the deadline. Illustrative curve."
+  },
+  "embodied": {
+    "label": "Manufacturing emissions of one server",
+    "chips": "Chips and memory",
+    "hardware": "Boards, chassis and power",
+    "transport": "Shipping",
+    "building": "Share of the building",
+    "lifetime": "Server lifetime",
+    "years": "{n, plural, one {# year} other {# years}}",
+    "share": "Your share of one year",
+    "yours": "Your share: {kg} kg CO₂e",
+    "note": "The part breakdown is illustrative."
+  },
+  "lifecycle": {
+    "label": "BLOOM training emissions",
+    "embodied": "Hardware manufacturing",
+    "dynamic": "Dynamic power",
+    "idle": "Idle power",
+    "counted": "Counted: {tonnes} t CO₂e · {share}%",
+    "note": "Percent of the 50.5 t CO₂e total for final training."
+  },
+  "sensitivity": {
+    "label": "Effect of each choice",
+    "length": "Prompt length",
+    "model": "Model",
+    "country": "Country",
+    "short": "Short",
+    "medium": "Medium",
+    "long": "Long",
+    "ratio": "largest is {ratio}× smallest",
+    "start": "starting point",
+    "note": "One request. Estimates from CarbsCulator data.",
+    "ownServer": "DeepSeek servers"
+  },
+  "audit": {
+    "label": "Audit of two lab reports",
+    "server": "server boundary",
+    "facility": "facility boundary",
+    "include": "Count Lab A as a facility (PUE {pue})",
+    "note": "Illustrative numbers."
+  },
+  "capacity": {
+    "label": "Waste volume over five days",
+    "day": "D{n}",
+    "overflow": "Overflow days: {n}",
+    "capacity": "Bin capacity",
+    "note": "Illustrative data in kg. The dashed line marks capacity."
+  },
+  "chain": {
+    "label": "Chain of steps",
+    "result": "All steps right: {percent}",
+    "accuracy": "Accuracy per step",
+    "steps": "Number of steps",
+    "note": "Illustrative numbers. Each bar: the chance of being right up to that step."
+  },
+  "cascade": {
+    "label": "Small-to-large model cascade",
+    "quality": "Tasks accepted",
+    "energy": "Energy per task",
+    "share": "Forwarded to the large model",
+    "saving": "Saves {n}% against always using the large model",
+    "extra": "Uses {n}% more than always using the large model",
+    "note": "Illustration: small model {small} Wh, large model {large} Wh."
+  },
+  "retriever": {
+    "label": "Document retrieval",
+    "context": "Enters the context",
+    "queries": {
+      "pickup": "When is the pickup?",
+      "poster": "What size is the poster?"
+    },
+    "count": "Documents retrieved",
+    "docs": {
+      "monday": "Monday notice: pickup Friday at 08:00.",
+      "wednesday": "Wednesday notice: rescheduled to Saturday at 09:00.",
+      "poster": "Exhibition rules: posters are A2."
+    },
+    "note": "Simulation. The order follows topic similarity only, not date."
+  },
+  "redact": {
+    "prompt": "Committee file (invented):",
+    "mask": "Mask parts",
+    "parts": {
+      "event": "Recycling exhibition",
+      "place": "School hall",
+      "time": "Saturday at 09:00",
+      "name": "Volunteer: Sari",
+      "role": "Team leader",
+      "class": "Class 7B",
+      "phone": "Phone 0800-0000-0000",
+      "code": "Prep room code 4821"
+    },
+    "labels": {
+      "event": "Event",
+      "place": "Place",
+      "time": "Time",
+      "name": "Name",
+      "role": "Role",
+      "class": "Class",
+      "phone": "Phone",
+      "code": "Access code"
+    },
+    "guess": {
+      "direct": "The person is identified directly by name.",
+      "combination": "Still guessable: class 7B has only one team leader.",
+      "none": "The volunteer cannot be guessed from what remains."
+    },
+    "hints": {
+      "needed": "The poster still needs the event, place and time. Show those again.",
+      "excess": "Some data the poster does not need remains: check name, role, class, phone and code.",
+      "ok": "The draft holds only the event, place and time."
+    }
+  },
+  "pareto": {
+    "label": "Options by quality and energy",
+    "axes": "Across: energy per accepted result. Up: chance of acceptance.",
+    "row": "{id}: {wh} Wh per result, {accept}% accepted, {minutes} minutes",
+    "best": "Passes and uses least: {id}",
+    "none": "No option passes.",
+    "deadline": "Deadline",
+    "minutes": "{n} minutes",
+    "quality": "Minimum chance of acceptance",
+    "note": "Simulation. Dashed line: minimum quality."
   }
 }

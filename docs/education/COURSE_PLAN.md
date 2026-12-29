@@ -8,10 +8,10 @@ Isi teori, visual, dan latihan di bawah adalah usulan yang siap dikerjakan. Pemi
 
 | Urutan | Course | Pelajaran | Status |
 | --- | --- | --- | --- |
-| 1 | `memahami-ai` | 8 | Ditulis, In Review. Lima pelajaran belum dimainkan di browser |
-| 2 | `infrastruktur-ai` | 8 | Format lama, berikutnya |
-| 3 | `jejak-lingkungan-ai` | 12 | Format lama. Lima di antaranya halaman React |
-| 4 | `memilih-alat` | 7 | Format lama |
+| 1 | `memahami-ai` | 8 | In Review. Delapan pelajaran sudah diuji di browser |
+| 2 | `infrastruktur-ai` | 8 | In Review. Delapan pelajaran sudah diuji di browser |
+| 3 | `jejak-lingkungan-ai` | 12 | 12/12 In Review. `energi` dan `tugas` diuji di tiga bahasa, `karbon`, `lokasi`, `waktu`, `air`, `produksi`, `siklus`, `prompt`, `klaim`, `kalkulator` dan `tantangan` di ID 375 px. |
+| 4 | `memilih-alat` | 7 | 6/7 In Review. `tujuan`, `alat`, `model`, `akurasi`, `privasi` dan `prioritas` di ID 375 px. |
 | 5 | `ai-efisien` | 9 | Format lama |
 | 6 | `kebiasaan-berkelanjutan` | 7 | Format lama |
 | 7 | `ai-untuk-keberlanjutan` | 8 | Format lama |
@@ -20,10 +20,8 @@ Kerjakan satu course sampai selesai, minta tinjauan pemilik, lalu lanjut. Setela
 
 ## Pekerjaan pertama
 
-1. Pemeriksaan di `apps/web` sudah dijalankan. Typecheck lulus. Lint gagal di `concept-scenes.tsx:173` (`Math.random()` pada aktivitas `generatif`). Jalankan ulang setelah diperbaiki.
-2. Mainkan `generatif`, `token`, `inferensi`, `kesalahan`, dan `tantangan` di browser pada lebar 390 px. Periksa satu jawaban salah, jawaban benar, dan tanda selesai. `kenali`, `contoh`, dan `prediksi` sudah diperiksa.
-3. Perbaiki yang rusak, lalu minta pemilik meninjau Course 01.
-4. Mulai Course 02 dari `perjalanan`.
+1. Course 03 selesai ditulis, menunggu tinjauan pemilik. Lanjutkan Course 04 dari `tantangan`.
+2. Course 01 dan Course 02 masih menunggu tinjauan pemilik.
 
 ## Cara membuat satu pelajaran
 
@@ -82,7 +80,7 @@ Cara membaca, batas, sumber, dan lisensi.
 
 ### Batas komponen `Solve`
 
-- Jawaban positif saja, toleransi 3%. Jangan membuat jebakan yang selisihnya di bawah 3% dari jawaban.
+- Jawaban positif saja, toleransi bawaan 3%. Gunakan `relativeTolerance={0}` untuk jawaban yang harus tepat seperti jumlah halaman utuh. Jangan membuat jebakan yang selisihnya di bawah 3% dari jawaban.
 - `1.456` dibaca sebagai 1,456. Pilih satuan yang membuat jawaban di bawah 1.000.
 - Pelajaran dengan lebih dari satu aktivitas memerlukan nama bagian di `useMoves`. Aktivitas tengah memakai mode `practice` agar tidak menandai pelajaran selesai.
 
@@ -94,7 +92,11 @@ Bagian 1 jalur belajar. Rincian materi yang sudah ditulis ada di [LESSON_REWORK.
 
 - [x] `kenali` · Uji browser lulus. Menunggu tinjauan pemilik.
 - [x] `contoh` · Uji browser lulus. Menunggu tinjauan pemilik.
-- [ ] `generatif` · [ ] `token` · [ ] `inferensi` · [ ] `kesalahan` · [ ] `tantangan`: mainkan di browser
+- [x] `generatif` · Uji browser dan lint lulus. Menunggu tinjauan pemilik.
+- [x] `token` · Uji browser lulus. Menunggu tinjauan pemilik.
+- [x] `inferensi` · Uji browser ID 390 px lulus. Menunggu tinjauan pemilik.
+- [x] `kesalahan` · Uji browser ID 390 px lulus. Menunggu tinjauan pemilik.
+- [x] `tantangan` · Uji browser ID 390 px lulus. Menunggu tinjauan pemilik.
 - [x] `prediksi`: format disetujui pemilik
 
 ---
@@ -103,23 +105,23 @@ Bagian 1 jalur belajar. Rincian materi yang sudah ditulis ada di [LESSON_REWORK.
 
 **Benang merah:** ikuti satu prompt dari ponsel ke cip, lalu ikuti listriknya menjadi panas dan air. Setiap pelajaran menambah satu lapisan ke sistem yang sama.
 
-### [ ] `perjalanan` · Ke mana prompt pergi setelah dikirim?
+### [x] `perjalanan` · Ke mana prompt pergi setelah dikirim?
 
 - **Teori:** perangkat, jaringan, pembagi beban, antrean dan batching, pemrosesan prompt (*prefill*), penulisan token (*decode*), pengiriman bertahap. Bedakan waktu tunggu token pertama dan kecepatan menulis.
 - **Visual:** satu prompt bergerak melewati enam stasiun dengan garis waktu. Pelajar mengubah jumlah pengguna dan ukuran batch, lalu melihat antrean dan pemakaian cip.
-- **Bahan:** gambar pembagian energi Google 2025. Bacaan IEA lama dipindahkan ke `pusat-data`.
+- **Bahan:** gambar pembagian energi Google 2025. Bacaan IEA lama sudah dipindahkan ke `pusat-data`.
 - **Latihan:** jaringan 40 ms, antrean 100 ms, token pertama 300 ms, lalu 200 token pada 50 token/detik. Berapa detik sampai selesai? **4,44 detik.** Jebakan: 0,44 (lupa waktu menulis), 4 (hanya waktu menulis). Angka ilustrasi.
 - **Kode lama:** `Check` dihapus. `pipeline.tsx` dipakai Course 01, jangan diubah untuk pelajaran ini.
 
-### [ ] `pusat-data` · Apa saja yang memakai listrik di pusat data?
+### [x] `pusat-data` · Apa saja yang memakai listrik di pusat data?
 
 - **Teori:** server, penyimpanan, jaringan, catu daya, pendingin. PUE = listrik fasilitas ÷ listrik peralatan TI. Data pusat data mencakup semua layanan digital, bukan AI saja.
 - **Visual:** aliran listrik yang melebar atau menyempit saat PUE diubah dari 1,0 ke 2,0. Pertahankan `Example name="dataCenter"` dan `incident` sebagai latihan tengah.
 - **Bahan:** video Google Cloud Tech `9IZ4qPAL-vA`, PUE armada Google 1,09 (2025), data IEA untuk skala global.
-- **Latihan:** server memakai 600 kWh. Berapa kWh lebih banyak pada PUE 1,5 dibanding 1,09? **246 kWh.** Jebakan: 900, 654, 0,41.
+- **Latihan:** peralatan TI memakai 600 kWh. Berapa kWh lebih banyak pada PUE 1,5 dibanding 1,09? **246 kWh.** Jebakan: 900, 654, 0,41.
 - **Kode lama:** `Experiment name="load"` diganti visual PUE.
 
-### [ ] `prosesor` · Mengapa AI memakai GPU?
+### [x] `prosesor` · Mengapa AI memakai GPU?
 
 - **Teori:** perkalian matriks terdiri dari banyak operasi yang bisa dikerjakan bersamaan. Inti CPU, inti GPU, bandwidth memori, dan hukum Amdahl.
 - **Visual:** kisi matriks 8 × 8 yang dihitung satu per satu atau bersamaan, dengan penggeser jumlah unit. Kurva percepatan berhenti naik saat bagian berurutan mendominasi.
@@ -127,7 +129,7 @@ Bagian 1 jalur belajar. Rincian materi yang sudah ditulis ada di [LESSON_REWORK.
 - **Latihan:** 90% pekerjaan bisa diparalelkan ke 8 unit. Berapa kali lebih cepat? 1 ÷ (0,1 + 0,9 ÷ 8) = **4,71 kali.** Jebakan: 8, 7,2, 10 (batas saat unit tak terhingga).
 - **Kode lama:** `Experiment name="parallel"` diganti kisi matriks.
 
-### [ ] `daya` · Berapa listrik yang dipakai server dalam sehari?
+### [x] `daya` · Berapa listrik yang dipakai server dalam sehari?
 
 - **Teori:** watt adalah laju, watt-jam adalah jumlah. Beban, daya saat menganggur, faktor utilisasi, 1 kWh = 3,6 MJ.
 - **Visual:** kurva daya 24 jam yang bisa ditarik. Luas di bawah kurva berubah menjadi kWh.
@@ -135,7 +137,7 @@ Bagian 1 jalur belajar. Rincian materi yang sudah ditulis ada di [LESSON_REWORK.
 - **Latihan:** server memakai 5 kW selama 2 jam dan 1 kW selama 22 jam sisanya. Berapa kWh? **32 kWh.** Jebakan: 10 (lupa daya menganggur), 120 (dianggap penuh seharian).
 - **Kode lama:** `Experiment name="energy"` masih dipakai `jejak-lingkungan-ai/energi` sampai pelajaran itu ditulis ulang.
 
-### [ ] `panas` · Ke mana listrik pergi setelah dipakai menghitung?
+### [x] `panas` · Ke mana listrik pergi setelah dipakai menghitung?
 
 - **Teori:** hampir semua listrik cip menjadi panas. Kekekalan energi, Q = m × c × ΔT, laju alir air dan udara, mengapa air membawa panas lebih banyak daripada udara.
 - **Visual:** rak server dengan aliran air. Ubah daya dan laju alir, lihat suhu keluar. Tampilkan batas aman sebagai ilustrasi.
@@ -143,23 +145,23 @@ Bagian 1 jalur belajar. Rincian materi yang sudah ditulis ada di [LESSON_REWORK.
 - **Latihan:** berapa liter air per menit untuk membawa panas 42 kW jika suhu air naik 10 °C? 42 ÷ (4,2 × 10) = 1 kg/detik = **60 L/menit.** Jebakan: 1 (masih per detik), 600 (lupa membagi ΔT).
 - **Kode lama:** `Experiment name="heat"` diganti visual rak.
 
-### [ ] `pendingin` · Mengapa pendinginan bisa menghabiskan air?
+### [x] `pendingin` · Mengapa pendinginan bisa menghabiskan air?
 
 - **Teori:** pendingin udara, air tertutup, dan penguapan. Pengambilan air berbeda dari konsumsi air. WUE = liter dikonsumsi ÷ kWh server. Pertukaran antara hemat air dan hemat listrik.
 - **Visual:** menara pendingin dengan tiga aliran: masuk, menguap, kembali. Pelajar mengubah cuaca dan jenis pendingin.
-- **Bahan:** video MetroMinds `N0UEfQfdalQ` berbahasa Indonesia, isinya harus ditonton dan angkanya diperiksa sebelum dipakai. Cadangan `9IZ4qPAL-vA` mulai 1.56. Tabel 1 Li dkk. digambar ulang.
+- **Bahan:** video Google Cloud Tech `9IZ4qPAL-vA` mulai 1.56. Tabel 1 Li dkk. digambar ulang.
 - **Latihan:** menara mengambil 5.000 L dan mengembalikan 1.200 L untuk 2.000 kWh server. Berapa WUE? **1,9 L/kWh.** Jebakan: 2,5 (memakai pengambilan), 0,6 (memakai air yang kembali).
 - **Kode lama:** gabungkan dua `Reading` ke teori. Dataset pusat data Afrika menjadi bacaan lanjutan.
 
-### [ ] `perangkat` · Kapan server lama sebaiknya diganti?
+### [x] `perangkat` · Kapan server lama sebaiknya diganti?
 
 - **Teori:** emisi produksi dan emisi pemakaian, titik impas, pengaruh intensitas listrik, perbaikan dan limbah elektronik.
 - **Visual:** dua garis emisi kumulatif. Ubah negara, penghematan listrik, dan emisi produksi untuk menggeser titik impas. Pakai ulang gagasan `Breakeven`.
-- **Bahan:** studi daur hidup TPU 2502.01671 (CC BY 4.0). Video `rKoY1MLfFpE` opsional.
+- **Bahan:** studi daur hidup TPU 2502.01671 (CC BY 4.0). Video opsional tidak dipasang.
 - **Latihan:** server baru menambah 1.500 kg CO₂e dan menghemat 3.000 kWh per tahun. Contoh terpandu: Indonesia 705,3 g/kWh, impas 0,71 tahun. Pelajar menghitung Swedia 35,6 g/kWh: 1.500 ÷ 106,8 = **14 tahun.** Jebakan: 0,5 (kg dibagi kWh), 0,71 (memakai Indonesia).
 - **Kode lama:** `Experiment name="lifetime"` juga dipakai `jejak-lingkungan-ai/produksi`.
 
-### [ ] `tantangan` · Rancang lab suara sekolah
+### [x] `tantangan` · Rancang lab suara sekolah
 
 - **Tugas:** diagnosis gangguan jaringan, pilih jalur paralel untuk 24 klip, lalu hitung listrik dan air satu sesi. Aktivitas tengah memakai `incident` dengan bukti baru.
 - **Latihan akhir:** tiga server, masing-masing rata-rata 600 W selama 20 menit, PUE 1,4. Berapa Wh listrik fasilitas? **840 Wh.** Jebakan: 200 (satu server), 280 (satu server dengan PUE), 600 (lupa PUE).
@@ -172,34 +174,34 @@ Bagian 1 jalur belajar. Rincian materi yang sudah ditulis ada di [LESSON_REWORK.
 
 **Lima pelajaran bertanda React** ada di `src/features/lesson/lessons/`, bukan MDX. Pertahankan pertanyaan prediksi dan grafiknya, lalu tambahkan bagian teori dan latihan hitung di halaman yang sama. Urutan dan `afterCore` di `core-path.ts` tetap.
 
-### [ ] `energi` · Sampai mana listrik satu prompt dihitung?
+### [x] `energi` · Sampai mana listrik satu prompt dihitung?
 
 - **Teori:** batas ukur cip, server, dan fasilitas. Energi per prompt, per token, dan per 1.000 inferensi. Median berbeda dari rata-rata.
-- **Visual:** tombol batas ukur yang menambah lapisan ke satu batang energi memakai data Google: cip AI 58%, CPU dan memori 25%, cadangan menganggur 10%, overhead 8%. Totalnya 101% karena pembulatan, tulis di dekat grafik.
+- **Visual:** tombol batas ukur yang menambah lapisan ke satu batang energi memakai nilai Wh dalam teks Google (hlm. 7): cip AI 58%, CPU dan memori 25% (24% di Gambar 3), cadangan menganggur 10%, overhead 8%. Totalnya 101% karena pembulatan, tulis di dekat grafik.
 - **Bahan:** `google-2025-fig3`. Median prompt teks Gemini 0,24 Wh.
 - **Latihan:** alat ukur pada cip menunjukkan 0,29 Wh. Jika cip mencakup 58%, berapa energi seluruhnya? **0,5 Wh.** Jebakan: 0,168 (dikali 58%), 0,41.
 - **Kode lama:** setelah ini `Experiment name="energy"` boleh dihapus jika tidak dipakai.
 
-### [ ] `tugas` · Teks atau gambar? (React)
+### [x] `tugas` · Teks atau gambar? (React)
 
 - **Teori tambahan:** mengapa difusi menjalankan model berulang kali, arti simpangan baku yang lebih besar dari rata-rata, dan skala logaritmik.
-- **Visual:** grafik yang ada ditambah sebaran antarmodel dari gambar Luccioni dkk.
+- **Visual:** grafik energi dan simpangan baku dari Tabel 2, lalu sebaran emisi antarmodel dari Gambar 2 Luccioni dkk. (2024).
 - **Latihan:** 40 gambar dan 500 teks menurut Tabel 2. 40 × 2,907 + 500 × 0,047 = **139,8 Wh.** Jebakan: 23,5 (hanya teks), 116,3 (hanya gambar).
 
-### [ ] `karbon` · Mengapa 1 kWh tidak selalu menghasilkan emisi yang sama?
+### [x] `karbon` · Mengapa 1 kWh tidak selalu menghasilkan emisi yang sama?
 
 - **Teori:** CO₂e, intensitas karbon, bauran pembangkit, rata-rata tertimbang, emisi langsung dan daur hidup.
 - **Visual:** susun bauran listrik dengan empat penggeser yang selalu berjumlah 100%. Intensitas dan emisi satu tugas berubah bersama.
-- **Bahan:** faktor median IPCC 2014 Annex III: batu bara 820, gas 490, air 24, surya skala besar 48 g CO₂e/kWh (**periksa** tabel aslinya). Intensitas negara dari Ember sudah ada di `country-cif.json`.
+- **Bahan:** faktor median IPCC 2014 Annex III: batu bara 820, gas 490, air 24, surya skala besar 48 g CO₂e/kWh (cocok dengan kutipan Tabel A.III.2 di Wikipedia, PDF asli belum dibuka). Intensitas negara dari Ember sudah ada di `country-cif.json`.
 - **Latihan:** 60% batu bara, 25% gas, 15% air. Berapa intensitasnya? **618 g/kWh.** Jebakan: 445 (rata-rata biasa), 820 (hanya batu bara).
 - **Kode lama:** `Experiment name="intensity"` diganti bauran listrik.
 
-### [ ] `lokasi` · Listrik sama, emisi sama? (React)
+### [x] `lokasi` · Listrik sama, emisi sama? (React)
 
 - **Teori tambahan:** faktor lokasi dan faktor pasar, sertifikat energi, mengapa dua dataset memberi angka berbeda. Google Cloud 2024: Jakarta 560,55, Singapura 366,85. Ember 2025: Indonesia 705,3, Singapura 497.
 - **Latihan:** berapa kWh di Singapura yang emisinya sama dengan 1 kWh di Jakarta? Pakai data Google. **1,53 kWh.** Jebakan: 0,65 (terbalik), 194 (selisih intensitas).
 
-### [ ] `waktu` · Bisakah AI bekerja saat listrik lebih bersih?
+### [x] `waktu` · Bisakah AI bekerja saat listrik lebih bersih?
 
 - **Teori:** kurva harian, kurva bebek, tugas yang bisa ditunda, emisi rata-rata dan marginal, keterbatasan sistem listrik yang didominasi batu bara.
 - **Visual:** kurva intensitas 24 jam. Seret blok kerja berdurasi 1–4 jam dengan tenggat, lihat emisinya.
@@ -207,45 +209,45 @@ Bagian 1 jalur belajar. Rincian materi yang sudah ditulis ada di [LESSON_REWORK.
 - **Latihan:** pekerjaan 2 kWh dipindah dari jam berintensitas 550 ke 200 g/kWh. Turun berapa persen? **63,6%.** Jebakan: 36,4 (sisa emisi), 700 (gram). Jelaskan bahwa angka ilustrasi ini jauh lebih besar dari temuan paper.
 - **Kode lama:** `Experiment name="schedule"` diganti kurva dengan tenggat.
 
-### [ ] `air` · Air yang mana? (React)
+### [x] `air` · Air yang mana? (React)
 
 - **Teori tambahan:** air langsung di fasilitas, air tidak langsung di pembangkit, kelangkaan air setempat, dan mengapa angka populer berbeda.
 - **Bahan:** Tabel 1 Li dkk. sudah ada di `cases.ts`. Video BBC `b0C56yqIkbk` atau Hank Green `H_c6MWk7PQc`, pilih satu setelah ditonton. WRI Aqueduct 4.0 dipindahkan dari Course 07.
 - **Latihan:** permintaan di Swedia memakai 0,36 mL di fasilitas dan 27,93 mL di pembangkit. Berapa permintaan untuk 500 mL? **17,7.** Jebakan: 1.389 (hanya air fasilitas). Tulis bahwa modelnya GPT-3.
 
-### [ ] `produksi` · Berapa emisi sebelum server menyala?
+### [x] `produksi` · Berapa emisi sebelum server menyala?
 
 - **Teori:** bahan, pabrik cip, transportasi, bangunan. Membagi emisi produksi menurut umur dan porsi pemakaian.
 - **Visual:** satu server dibuka menjadi komponennya, lalu emisinya dibagi ke tahun dan pengguna.
 - **Bahan:** 2502.01671: sekitar 10% emisi umur pakai berasal dari produksi jika pembelian listrik bebas karbon tidak dihitung. *Chasing Carbon* 2011.02839 menyimpulkan porsi produksi dominan. Bahas perbedaan batas perhitungannya.
 - **Latihan:** produksi 1.200 kg CO₂e, umur 4 tahun, proyekmu memakai 2% selama setahun. Berapa bagianmu? **6 kg.** Jebakan: 24 (lupa umur), 300 (lupa porsi).
 
-### [ ] `siklus` · Apa yang hilang jika hanya menghitung listrik?
+### [x] `siklus` · Apa yang hilang jika hanya menghitung listrik?
 
 - **Teori:** empat tahap analisis daur hidup, batas sistem, unit fungsional, alokasi.
 - **Visual:** tahap daur hidup BLOOM yang bisa dinyalakan dan dimatikan. Total berubah sesuai batas.
 - **Bahan:** Tabel 3 BLOOM: produksi 11,2 t (22,2%), dinamis 24,69 t (48,9%), menganggur 14,6 t (28,9%), total 50,5 t. Gambar ulang, lisensi NC-SA. Video Indonesia `2mSsyfeEDRU` atau `2s8wqa_lvoQ`.
 - **Latihan:** laporan hanya mencatat listrik dinamis BLOOM. Berapa persen emisi yang hilang? **51,1%.** Jebakan: 48,9 (yang tercatat), 28,9 (hanya menganggur), 22,2 (hanya produksi).
 
-### [ ] `prompt` · Model kecil, energi kecil? (React)
+### [x] `prompt` · Model kecil, energi kecil? (React)
 
 - **Teori tambahan:** parameter, jumlah token keluaran, perangkat keras, dan ukuran batch. Panjang jawaban lebih berpengaruh daripada panjang prompt pada pengujian yang dikutip.
 - **Bahan:** *From Words to Watts* 2310.03003 dan ML.ENERGY 2505.06371.
 - **Latihan:** model memakai 3,5 J per token dan menulis 400 token. Berapa Wh? **0,389 Wh.** Jebakan: 1,4 (kilojoule), 1.400 (joule).
 
-### [ ] `klaim` · Satu prompt, tiga angka (React)
+### [x] `klaim` · Satu prompt, tiga angka (React)
 
 - **Teori tambahan:** lima pertanyaan untuk klaim angka: apa yang diukur, batasnya, kapan, model apa, dan median atau rata-rata.
 - **Latihan:** poster menulis “satu prompt setara mengisi penuh ponsel”. Pengisian ponsel 19 Wh (EPA), median Gemini 0,24 Wh. Berapa kali klaimnya terlalu besar? **79 kali.** Jebakan: 4,56 (dikali), 18,8 (selisih). Tulis bahwa kesimpulan ini hanya berlaku untuk prompt median Gemini.
 
-### [ ] `kalkulator` · Pilihan mana yang paling mengubah hasil?
+### [x] `kalkulator` · Pilihan mana yang paling mengubah hasil?
 
 - **Teori:** analisis sensitivitas, ketidakpastian, faktor yang dikalikan, dan batas CarbsCulator.
 - **Visual:** ubah satu input pada satu waktu dan urutkan pengaruhnya. Pakai fungsi `alternatives` di `src/lib/science/compare.ts`.
 - **Latihan:** bandingkan dua skenario CarbsCulator dan hitung rasio emisinya. Ambil jawaban dari `calculate()` di kode agar tetap sama dengan halaman kalkulator. Jangan mengetik angka hasil.
 - **Kode lama:** tautan `/id/kalkulator?…` di MDX selalu membuka tab baru. Sesuaikan bahasanya di tiap berkas.
 
-### [ ] `tantangan` · Audit dua laporan
+### [x] `tantangan` · Audit dua laporan
 
 - **Tugas:** Lab A melaporkan listrik server 2 kWh dengan PUE 1,5 pada 400 g/kWh. Lab B melaporkan listrik fasilitas 3 kWh pada 200 g/kWh. Samakan batasnya sebelum membandingkan.
 - **Latihan akhir:** berapa gram emisi A lebih tinggi dari B? 1.200 − 600 = **600 g.** Jebakan: 200 (lupa PUE), 1.200 (hanya A).
@@ -257,40 +259,40 @@ Bagian 1 jalur belajar. Rincian materi yang sudah ditulis ada di [LESSON_REWORK.
 
 **Benang merah:** satu pameran sekolah. Tentukan tujuan, pilih alat, pilih model, lalu periksa hasil. Kuis `Decision` berurutan diganti kecuali disebut tetap dipakai.
 
-### [ ] `tujuan` · Masalah apa yang sebenarnya ingin diselesaikan?
+### [x] `tujuan` · Masalah apa yang sebenarnya ingin diselesaikan?
 
 - **Teori:** dari permintaan kabur ke keputusan, metrik, data, dan syarat berhasil.
 - **Visual:** diagram batang volume sampah lima hari dengan garis kapasitas yang bisa digeser. Jumlah hari meluap ikut berubah.
 - **Latihan:** volume 14, 22, 19, 27, dan 24 kg. Berapa kapasitas terkecil agar paling banyak satu hari meluap? **24 kg.** Jebakan: 27 (tidak pernah meluap), 21,2 (rata-rata).
 
-### [ ] `alat` · Kapan kalkulator lebih tepat daripada AI?
+### [x] `alat` · Kapan kalkulator lebih tepat daripada AI?
 
 - **Teori:** alat deterministik dan probabilistik, pencarian, basis data, model yang memanggil alat, serta galat yang menumpuk.
 - **Visual:** rantai langkah dengan penggeser ketepatan per langkah dan jumlah langkah.
 - **Latihan:** setiap langkah benar 98% dan 30 langkah saling bebas. Berapa peluang semuanya benar? **54,5%.** Jebakan: 98, 40 (100 dikurangi 30 × 2).
 
-### [ ] `model` · Haruskah selalu memakai model terbesar?
+### [x] `model` · Haruskah selalu memakai model terbesar?
 
 - **Teori:** ukuran model, kuantisasi, distilasi, *mixture of experts*, dan kaskade dari model kecil ke besar.
 - **Visual:** kaskade dengan penggeser porsi tugas yang diteruskan ke model besar. Tampilkan mutu dan energi bersamaan.
 - **Bahan:** video IBM `sYDlVVyJYn4` atau distilasi `jrJKRYAdh7I` (takarir Indonesia otomatis). FrugalGPT 2305.05176: biaya turun sampai 98% pada pengujiannya. Itu biaya API, bukan energi.
 - **Latihan:** model kecil memakai 2 Wh untuk setiap tugas, dan 20% tugas diteruskan ke model besar seharga 10 Wh. Berapa persen hemat dibanding semua memakai model besar? **60%.** Jebakan: 80 (lupa model kecil tetap jalan), 40 (sisa energi).
 
-### [ ] `akurasi` · Bagaimana AI menjawab tentang kejadian terbaru?
+### [x] `akurasi` · Bagaimana AI menjawab tentang kejadian terbaru?
 
 - **Teori:** batas waktu data latih, *retrieval-augmented generation*, pecahan dokumen, kutipan, dan kegagalan saat sumber lama ikut terambil.
 - **Visual:** mesin pengambil dokumen. Pelajar mengubah pertanyaan dan jumlah dokumen, lalu melihat pengumuman Senin dan Rabu masuk ke konteks.
 - **Bahan:** video IBM `T-D1OfcDW1M`. RAG 2005.11401 dan FreshLLMs 2310.03214.
 - **Latihan:** perbaiki draf jadwal yang mencampur dua revisi, lalu pasangkan setiap fakta dengan sumbernya. Jawaban: Sabtu pukul 09.00, pengumuman Rabu. Buat komponen `Repair` yang bisa dipakai ulang.
 
-### [ ] `privasi` · Data apa yang aman dikirim ke AI?
+### [x] `privasi` · Data apa yang aman dikirim ke AI?
 
 - **Teori:** jalur data ke penyedia, penyimpanan dan pelatihan, minimisasi data, penyamaran, identifikasi ulang. UU 27/2022 tentang Pelindungan Data Pribadi (**periksa** pasal yang dikutip).
 - **Visual:** berkas panitia yang bisa disamarkan per kata. Tampilkan apa yang masih bisa ditebak dari gabungan data.
 - **Bahan:** 2012.07805 mengekstrak ratusan potongan data latih dari GPT-2, termasuk nama, telepon, dan email.
 - **Latihan:** samarkan berkas sampai poster tetap bisa dibuat dan tidak ada data pribadi atau kode akses yang tersisa. Berikan petunjuk berbeda untuk data yang berlebih dan data yang masih diperlukan.
 
-### [ ] `prioritas` · Bagaimana memilih antara mutu, waktu, dan energi?
+### [x] `prioritas` · Bagaimana memilih antara mutu, waktu, dan energi?
 
 - **Teori:** syarat wajib dahulu, lalu optimasi. Garis Pareto. Energi per hasil yang diterima = energi per percobaan ÷ peluang diterima.
 - **Visual:** diagram sebar pilihan. Geser tenggat dan mutu minimum untuk menyisakan pilihan yang lolos.

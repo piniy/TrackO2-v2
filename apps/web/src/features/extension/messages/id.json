@@ -1,0 +1,42 @@
+{
+  "title": "Ekstensi pelacak AI",
+  "intro": "Lihat perkiraan energi dan karbon dari balasan ChatGPT, Claude, dan Gemini yang kamu terima.",
+  "download": "Unduh ekstensi",
+  "version": "Versi uji 0.3.0 untuk Chrome dan Edge di komputer.",
+  "dashboard": "Buka dasbor",
+  "demo": "Cara kerjanya",
+  "example": "Contoh: satu balasan GPT-4o sedang, listrik Indonesia.",
+  "play": "Putar",
+  "pause": "Jeda",
+  "steps": {
+    "chat": "Kamu bertanya",
+    "count": "Panjang balasan dihitung",
+    "popup": "Popup diperbarui",
+    "dashboard": "Dasbor merangkum"
+  },
+  "prompt": "Jelaskan siklus air.",
+  "reply": "Air menguap, menjadi awan, turun sebagai hujan, lalu mengalir kembali ke laut.",
+  "model": "Model",
+  "length": "Panjang balasan",
+  "medium": "sedang",
+  "discarded": "Teks dibuang setelah dihitung. Prompt tidak diambil.",
+  "popupTitle": "Hari ini",
+  "install": "Pasang",
+  "installSteps": {
+    "unzip": "Unduh berkas zip, lalu ekstrak.",
+    "open": "Buka chrome://extensions atau edge://extensions.",
+    "developer": "Nyalakan Mode pengembang.",
+    "load": "Pilih Muat yang belum dikemas, lalu pilih folder tracko2-extension.",
+    "signIn": "Masuk ke akun TraCkO₂ di browser ini. Ekstensi tidak mencatat selama kamu keluar.",
+    "use": "Muat ulang ChatGPT, Claude, atau Gemini, lalu kirim pertanyaan."
+  },
+  "limits": "Batas",
+  "limitList": {
+    "account": "Masuk untuk mencatat pemakaian. Sinkronisasi bisa diaktifkan di profil.",
+    "sites": "Mencatat ChatGPT, Claude, dan Gemini. Situs AI lain belum.",
+    "estimate": "Angka adalah estimasi dari panjang balasan, bukan hasil ukur.",
+    "language": "Popup mengikuti bahasa browser: Indonesia, Inggris, atau Mandarin.",
+    "dashboard": "Buka tracko2-web.vercel.app di profil browser yang sama dengan ekstensi."
+  },
+  "credit": "Dibangun di atas ecologits-extension (MPL-2.0)."
+}

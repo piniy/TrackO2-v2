@@ -1,14 +1,13 @@
 {
-  "energy": "Tebak Energinya",
-  "energyText": "Pilih kegiatan yang memakai lebih banyak listrik.",
-  "water": "Isi Botolnya",
-  "waterText": "Tebak berapa banyak air yang dipakai untuk menjawab permintaan AI.",
-  "play": "Main",
-  "exit": "Keluar dari game",
   "round": "Ronde {round} dari {total}",
   "energyQuestion": "Mana yang memakai lebih banyak listrik?",
   "waterQuestion": "{count, plural, other {# permintaan}} ke GPT‑3, {place}. Berapa air yang dikonsumsi?",
-  "places": { "us": "rata-rata AS", "texas": "Texas", "indonesia": "Indonesia (proyeksi)", "washington": "Washington" },
+  "places": {
+    "us": "rata-rata AS",
+    "texas": "Texas",
+    "indonesia": "Indonesia (proyeksi)",
+    "washington": "Washington"
+  },
   "right": "Tebakanmu tepat.",
   "wrong": "Belum tepat. Jawabannya: {answer}.",
   "energyTitle": "Pemakaian listrik",
@@ -18,10 +17,6 @@
   "waterTotal": "Totalnya sekitar {amount}, setara {bottles} botol 500 mL.",
   "bottles": "{count} botol",
   "next": "Lanjut",
-  "finish": "Lihat hasil",
-  "score": "{correct} dari {total} tebakan tepat",
-  "again": "Main lagi",
-  "other": "Main {name}",
   "measured": "Rata-rata terukur",
   "estimated": "Diperkirakan",
   "energySource": "Luccioni dkk. 2024, Tabel 2",
@@ -29,10 +24,185 @@
   "energyLimits": "Angka AI adalah rata-rata model yang diuji. Lampu, kipas, dan laptop dianggap memakai daya tetap.",
   "waterLimits": "Skenario GPT‑3 dengan 0,004 kWh per permintaan. Angka Indonesia adalah proyeksi fasilitas pada 2023, dan layanan AI sekarang bisa berbeda.",
   "rounds": {
-    "e1": { "a": "Membuat 1 gambar dengan AI", "b": "Mengisi penuh 1 ponsel (22 Wh)", "why": "Satu gambar memakai sekitar sepertujuh energi satu kali pengisian ponsel." },
-    "e2": { "a": "Membuat 10 gambar dengan AI", "b": "Lampu LED 9 W selama 1 jam", "why": "Satu gambar terlihat kecil, tetapi sepuluh gambar melampaui lampu yang menyala satu jam." },
-    "e3": { "a": "Membuat 2 gambar dengan AI", "b": "Lampu LED 9 W selama 30 menit", "why": "Selisihnya tipis. Dua gambar sedikit melampaui lampu yang menyala setengah jam." },
-    "e4": { "a": "Membuat 5 gambar dengan AI", "b": "Kipas angin 30 W selama 1 jam", "why": "Kipas memakai sekitar dua kali energi lima gambar." },
-    "e5": { "a": "Menulis keterangan untuk 1.000 foto dengan AI", "b": "Laptop 40 W selama 1 jam", "why": "Satu keterangan foto hanya memakai sekitar 0,06 Wh. Jumlahnya yang membuat totalnya besar." }
+    "e1": {
+      "a": "Membuat 1 gambar dengan AI",
+      "b": "Mengisi penuh 1 ponsel (22 Wh)",
+      "why": "Satu gambar memakai sekitar sepertujuh energi satu kali pengisian ponsel."
+    },
+    "e2": {
+      "a": "Membuat 10 gambar dengan AI",
+      "b": "Lampu LED 9 W selama 1 jam",
+      "why": "Satu gambar terlihat kecil, tetapi sepuluh gambar melampaui lampu yang menyala satu jam."
+    },
+    "e3": {
+      "a": "Membuat 2 gambar dengan AI",
+      "b": "Lampu LED 9 W selama 30 menit",
+      "why": "Selisihnya tipis. Dua gambar sedikit melampaui lampu yang menyala setengah jam."
+    },
+    "e4": {
+      "a": "Membuat 5 gambar dengan AI",
+      "b": "Kipas angin 30 W selama 1 jam",
+      "why": "Kipas memakai sekitar dua kali energi lima gambar."
+    },
+    "e5": {
+      "a": "Menulis keterangan untuk 1.000 foto dengan AI",
+      "b": "Laptop 40 W selama 1 jam",
+      "why": "Satu keterangan foto hanya memakai sekitar 0,06 Wh. Jumlahnya yang membuat totalnya besar."
+    }
+  },
+  "blok": {
+    "title": "Blok Prompt",
+    "text": "Susun blok, jalankan robot, hemat energi.",
+    "levels": "Level",
+    "level": "Level {level}",
+    "queue": "Antrean permintaan",
+    "repeat": "Ulangi semua",
+    "when": "Jika",
+    "run": "Jalankan",
+    "stop": "Berhenti",
+    "clear": "Bersihkan",
+    "energy": "Energi",
+    "tools": {
+      "calc": "Kalkulator",
+      "search": "Cari",
+      "model": "Model besar",
+      "memory": "Ingatan",
+      "mini": "Model kecil"
+    },
+    "kinds": {
+      "math": "Hitungan",
+      "fact": "Fakta",
+      "idea": "Ide",
+      "seen": "Pernah ditanya",
+      "hard": "Sulit"
+    },
+    "goals": {
+      "1": "Antrean bergantian. Hanya 4 blok.",
+      "2": "Tiga jenis. Susun jika di dalam kalau tidak.",
+      "3": "Yang pernah ditanya bisa dari ingatan, gratis.",
+      "4": "Acak dan menjebak. Hanya ide sulit butuh model besar."
+    },
+    "results": {
+      "win": "Antrean selesai, energi pas!",
+      "wrongTool": "Alat itu tidak bisa mengerjakan permintaan ini. Ganti bloknya.",
+      "unfinished": "Masih ada permintaan belum terlayani. Tambahkan blok.",
+      "overBudget": "Semua terjawab, tapi boros. Pakai alat yang lebih ringan.",
+      "tooLong": "Bloknya melebihi batas. Pakai ulangi dan jika."
+    },
+    "examples": {
+      "math": {
+        "1": "17 × 24 = ?",
+        "2": "Berapa 15% dari 80?",
+        "3": "Akar dari 144?"
+      },
+      "fact": {
+        "1": "Ibu kota Jepang?",
+        "2": "Tahun Indonesia merdeka?",
+        "3": "Rumus kimia air?"
+      },
+      "idea": {
+        "1": "Usulkan tema pensi sekolah.",
+        "2": "Tulis puisi tentang hujan."
+      }
+    },
+    "add": "Tambah blok",
+    "winTitle": "Hebat!",
+    "else": "Kalau tidak",
+    "blocks": "Blok {used}/{max}"
+  },
+  "board": {
+    "title": "Jalur Bersih",
+    "rules": "Lempar dadu lalu ketik jawabannya dalam {seconds} detik. Salah berarti tidak maju. AI bisa menjawabkan, tapi memakai {cost} energi. Yang pertama di kotak {size} menang.",
+    "solo": "Lawan bot",
+    "players": "{count} pemain",
+    "bot": "Bot",
+    "player": "Pemain {number}",
+    "roll": "{name}, lempar dadu",
+    "rolled": "Dadu: {roll}",
+    "wins": "{name} menang!",
+    "new": "Main baru",
+    "news": {
+      "right": "Benar!",
+      "wrong": "Belum tepat, jawabannya {answer}. Tetap di tempat.",
+      "ladder": "Benar! Naik tangga.",
+      "snake": "Kena ular! Turun.",
+      "blocked": "Perisai menahan ular.",
+      "battery": "Energi terisi +25.",
+      "boost": "Bonus maju 4 kotak.",
+      "shield": "Dapat perisai."
+    },
+    "legend": {
+      "ladder": "Tangga: naik",
+      "snake": "Ular: turun",
+      "battery": "Baterai: energi +25",
+      "boost": "Tunas: maju 4",
+      "shield": "Perisai: tahan ular"
+    },
+    "turn": "{name}, jawab untuk ke kotak {square}",
+    "answer": "Jawabanmu",
+    "submit": "Jawab",
+    "ai": "Pakai AI (−{cost} energi)",
+    "facts": [
+      [
+        "Tahun berapa Indonesia merdeka?",
+        "1945"
+      ],
+      [
+        "Ibu kota Jepang?",
+        "Tokyo"
+      ],
+      [
+        "Ibu kota Australia?",
+        "Canberra"
+      ],
+      [
+        "Rumus kimia air?",
+        "H2O"
+      ],
+      [
+        "Planet terdekat dari Matahari?",
+        "Merkurius"
+      ],
+      [
+        "Berapa provinsi di Pulau Jawa?",
+        "6|enam"
+      ],
+      [
+        "Gas yang diserap tumbuhan saat fotosintesis?",
+        "karbon dioksida|CO2|karbondioksida"
+      ],
+      [
+        "Gunung tertinggi di dunia?",
+        "Everest|Gunung Everest"
+      ],
+      [
+        "Samudra terluas?",
+        "Pasifik|Samudra Pasifik"
+      ],
+      [
+        "Lambang kimia emas?",
+        "Au"
+      ],
+      [
+        "Siapa proklamator selain Soekarno?",
+        "Hatta|Mohammad Hatta|Moh Hatta|Bung Hatta"
+      ],
+      [
+        "Berapa sisi segi enam?",
+        "6|enam"
+      ]
+    ],
+    "text": "Lempar dadu, jawab soal, dan capai kotak 50 lebih dulu.",
+    "together": "Main bersama",
+    "how": "Cara main"
+  },
+  "menu": {
+    "back": "Semua game",
+    "play": "Main",
+    "continue": "Lanjutkan",
+    "again": "Main lagi",
+    "level": "Level {level} dari {total}",
+    "done": "{total} level selesai",
+    "modes": "1–4 pemain"
   }
 }

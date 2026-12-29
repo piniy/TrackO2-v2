@@ -1,12 +1,11 @@
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
-import { findCourse, parts } from "@/content/courses";
+import { courses, findCourse, parts } from "@/content/courses";
 import { courseIllustration } from "@/content/courses/illustrations";
-import { CourseLink } from "@/features/course/course-link";
-import { CoreEntry } from "@/features/lesson/core-entry";
+import { ContinueCard, CourseCard } from "@/features/course/learn-progress";
 import { Link } from "@/i18n/navigation";
 import "./learn.css";
 
@@ -20,11 +19,18 @@ export default async function LearnPage() {
   const pages = await getTranslations("Pages");
   const core = await getTranslations("Core");
   const lab = await getTranslations("Lab");
-  const first = findCourse(parts[0].courses[0])!;
 
   return (
     <div className="learn-page">
-      <CoreEntry title={pages("belajar")} start={`/belajar/${first.id}/${first.lessons[0].id}`} />
+      <h1 className="text-display font-bold tracking-tight text-primary">{pages("belajar")}</h1>
+      <ContinueCard
+        courses={courses.map(({ id, title, lessons }) => ({
+          id,
+          title: title[locale],
+          image: courseIllustration(id),
+          lessons: lessons.map((lesson) => ({ id: lesson.id, title: lesson.title[locale] })),
+        }))}
+      />
 
       <ol className="learn-parts">
         {parts.map((part, index) => (
@@ -38,33 +44,14 @@ export default async function LearnPage() {
               {part.courses.map((id) => {
                 const course = findCourse(id)!;
                 return (
-                  <article key={id} className="learn-row">
-                    <Image src={courseIllustration(id)} width={96} height={96} alt="" />
-                    <div className="min-w-0">
-                      <h3 className="text-lg leading-snug font-bold text-primary">{course.title[locale]}</h3>
-                      <p className="mt-1 text-pretty">{course.summary[locale]}</p>
-                    </div>
-                    <CourseLink
-                      course={id}
-                      title={course.title[locale]}
-                      lessons={course.lessons.map((lesson) => lesson.id)}
-                    />
-                    <details className="col-span-full">
-                      <summary>
-                        {core("lessons", { count: course.lessons.length })} <ChevronDown aria-hidden className="size-4" />
-                      </summary>
-                      <ol className="mt-1 grid sm:grid-cols-2">
-                        {course.lessons.map((lesson, number) => (
-                          <li key={lesson.id}>
-                            <Link href={`/belajar/${id}/${lesson.id}`}>
-                              <span className="w-5 shrink-0 text-muted-foreground tabular-nums">{number + 1}</span>
-                              {lesson.title[locale]}
-                            </Link>
-                          </li>
-                        ))}
-                      </ol>
-                    </details>
-                  </article>
+                  <CourseCard
+                    key={id}
+                    id={id}
+                    title={course.title[locale]}
+                    summary={course.summary[locale]}
+                    image={courseIllustration(id)}
+                    lessons={course.lessons.map((lesson) => ({ id: lesson.id, title: lesson.title[locale] }))}
+                  />
                 );
               })}
             </div>

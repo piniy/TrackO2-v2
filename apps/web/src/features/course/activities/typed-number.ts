@@ -5,4 +5,5 @@ export function readNumber(text: string) {
 }
 
 /** Allows for rounding along the way. */
-export const within = (value: number, target: number) => Math.abs(value - target) <= target * 0.03;
+export const within = (value: number, target: number, relativeTolerance = 0.03) =>
+  Math.abs(value - target) <= target * relativeTolerance;

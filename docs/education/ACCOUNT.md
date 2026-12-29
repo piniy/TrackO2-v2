@@ -1,5 +1,24 @@
 # Arsitektur Akun Edukasi TraCkO₂
 
+## Situs aktif Next.js di apps/web
+
+[Halaman masuk](https://tracko2-web.vercel.app/id/masuk) memakai email dan kata sandi melalui Supabase Tracker (`jvvfskotiwgzgovxsvpb`). Di proyek Vercel `tracko2-web`, pastikan lingkungan yang akan dirilis memiliki kedua variabel berikut sebelum build.
+
+- `NEXT_PUBLIC_TRACKER_SUPABASE_URL` berisi URL proyek Tracker.
+- `NEXT_PUBLIC_TRACKER_SUPABASE_PUBLISHABLE_KEY` berisi kunci publik `sb_publishable_` dari proyek yang sama. Jangan pakai kunci rahasia.
+
+Jika pesan layanan akun tidak tersedia muncul begitu halaman dibuka, [klien akun](../../apps/web/src/features/account/auth.ts) gagal dibuat sebelum ada permintaan ke Supabase. Periksa variabel pada proyek dan lingkungan yang tepat, lalu build ulang setelah perubahan. Buka halaman masuk sebagai tamu dan pastikan pesan hilang. Verifikasi masuk dan keluar secara terpisah dengan akun uji. Untuk tautan email, periksa izin redirect ke `https://tracko2-web.vercel.app/login.html`.
+
+### Sinkronisasi akun
+
+Migrasi [learning_state](../../supabase/tracker/migrations/20261229053000_account_learning_state.sql) khusus proyek Tracker. Satu baris per akun dan kunci menyimpan data beserta nomor revisi. Kebijakan RLS membatasi akses ke pemilik. Jika revisi berubah, klien membaca ulang sebelum menggabungkan perubahan. Penyelesaian pelajaran dan game digabung, catatan dibandingkan per ID, jurnal per hari. Jika dua perangkat mengubah bidang yang sama, perubahan yang disinkronkan terakhir berlaku.
+
+- Saat masuk, progres, rencana, posisi baca, catatan, jurnal, badge, kemenangan, dan perubahan profil disinkronkan. Untuk profil lama, buka editor dan simpan. Percobaan latihan sementara tetap di tab.
+- Tamu tetap memakai kunci asli. Di profil, salin data tamu hanya jika itu milikmu. Salinan tamu tetap ada di browser. Data akun disimpan juga di cache lokal per ID untuk melanjutkan perubahan yang tertunda saat situs dibuka kembali.
+- Ekstensi 0.3.0 menghubungkan akun lewat https://tracko2-web.vercel.app. Muat ulang ekstensi dan situs setelah memperbarui berkas. Aktifkan sinkronisasi di bagian pemakaian untuk menyalin hingga 5.000 estimasi terbaru saat situs terbuka. Teks percakapan tidak ikut disimpan. Mematikan opsi menghentikan unggahan dari browser itu. Penghapusan memakai batas waktu agar catatan lama dari perangkat lain tidak muncul lagi di dasbor. Salinan lokal ekstensi di perangkat lain perlu dihapus di sana.
+
+## Situs lama Vite dengan OTP Edukasi
+
 **Keputusan** — gunakan [TraCkO₂ Edukasi](https://supabase.com/dashboard/project/wihnraoqcwykvabatgkz), proyek Supabase hosted paket Free di Singapura. Identitas dan data belajar dimulai dari basis data kosong. Situs tetap memakai Vite, materi MDX, dan latihan di browser. Bahasa akun adalah ID, EN, dan 简体中文.
 
 ## Pengalaman pengguna

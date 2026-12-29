@@ -12,6 +12,7 @@
     "calculator": "CarbsCulator",
     "games": "Game",
     "references": "Referensi",
+    "extension": "Ekstensi",
     "team": "Tim",
     "profile": "Profil",
     "signIn": "Masuk",
@@ -125,7 +126,13 @@
     "picture": "Gambar",
     "photo": "Fotomu",
     "upload": "Unggah foto",
-    "private": "Nama dan fotomu hanya tersimpan di browser ini.",
+    "private": "Nama dan foto akan disimpan di akunmu.",
+    "saving": "Menyinkronkan…",
+    "saved": "Akun tersinkron",
+    "offline": "Perubahan tertunda. Sinkronisasi akan dicoba lagi otomatis.",
+    "retrySync": "Coba lagi",
+    "importGuest": "Salin progres dan catatan tamu",
+    "copied": "Data tamu disalin.",
     "failed": "Berkas ini tidak bisa dibuka. Coba JPG atau PNG.",
     "cancel": "Batal",
     "save": "Simpan",
@@ -147,7 +154,6 @@
     }
   },
   "Badges": {
-    "local": "Profil dan badge tersimpan di browser ini.",
     "course": "Course",
     "skill": "Kemampuan",
     "path": "Proyek akhir",
@@ -159,20 +165,17 @@
     "close": "Tutup",
     "continue": "Lanjut belajar",
     "next": "Badge berikutnya",
-    "profile": "Lihat di profil"
+    "profile": "Lihat di profil",
+    "game": "Game",
+    "all": "Lihat semua",
+    "less": "Ringkas"
   },
   "NotFound": {
     "title": "Halaman tidak ditemukan",
     "home": "Kembali ke beranda"
   },
   "Core": {
-    "guess": "Membuat satu gambar dengan AI rata-rata memakai energi sebanyak menulis berapa teks?",
-    "few": "Sekitar 2 teks",
-    "some": "Sekitar 10 teks",
-    "many": "Sekitar 60 teks",
-    "answer": "<b>Sekitar 62 teks</b>, pada model yang diuji <source>Luccioni dkk. 2024</source>. Bagian 1 sampai 3 menjelaskan sebabnya.",
     "lab": "Buka Lab Jejak",
-    "begin": "Mulai dari bagian 1",
     "lessons": "{count} pelajaran"
   },
   "Lesson": {
@@ -214,5 +217,33 @@
     "remove": "Hapus skenario B",
     "limitsTitle": "Yang belum termasuk",
     "limits": "Pelatihan model, pembuatan perangkat, jaringan internet, dan perangkatmu. Rentang menunjukkan satu simpangan baku. Faktor listrik memakai rata-rata negara tahun 2025 dari Ember."
+  },
+  "Study": {
+    "continueTitle": "Lanjutkan belajar",
+    "startTitle": "Mulai belajar",
+    "lessonsDone": "Pelajaran tuntas",
+    "coursesDone": "Course tuntas",
+    "courseProgress": "{done} dari {total} pelajaran",
+    "courseDone": "Course selesai",
+    "lessonDone": "Tuntas",
+    "lessonTodo": "Belum",
+    "prev": "Pelajaran sebelumnya",
+    "next": "Pelajaran berikutnya",
+    "words": "Kata",
+    "time": "Waktu baca",
+    "marks": "Sorotan",
+    "course": "Course ini",
+    "notes": "Sorotan dan catatan",
+    "note": "Catatan",
+    "remove": "Hapus sorotan",
+    "noNotes": "Pilih teks di pelajaran, lalu tekan Sorot.",
+    "save": "Simpan",
+    "comment": "Komentar",
+    "saved": "Tersimpan di profil",
+    "view": "Lihat",
+    "cancel": "Batal",
+    "finishTitle": "Selesai dibaca!",
+    "stay": "Tetap di sini",
+    "badges": "Badge yang bisa dikumpulkan"
   }
 }

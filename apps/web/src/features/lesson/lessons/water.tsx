@@ -2,6 +2,8 @@
 
 import { useLocale, useMessages, useTranslations } from "next-intl";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Switch } from "@/components/ui/switch";
 import { completeLesson } from "@/features/course/use-progress";
@@ -11,8 +13,10 @@ import { LessonEnd } from "../lesson-end";
 import { LessonShell } from "../lesson-shell";
 import { Evidence, Panel } from "../parts";
 import { Feedback, Question, toOptions, useQuestion } from "../question";
+import { bottleMl, checkRequests } from "../water-answer";
 
-const total = 6;
+const total = 7;
+const aqueduct = "https://www.wri.org/research/aqueduct-40-updated-decision-relevant-global-water-risk-indicators";
 const source = "https://arxiv.org/abs/2304.03271";
 const units: [string, string] = ["mL", "L"];
 const places = ["site", "plant", "outside"] as const;
@@ -29,6 +33,7 @@ export function WaterLesson() {
   const lessons = useMessages().Lessons;
   const locale = useLocale();
   const format = (value: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value);
+  const format2 = (value: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value);
   const guesses = toOptions(lessons.water.guesses);
   const { india, indonesia, sweden } = requestWater;
   const ads = toOptions(lessons.water.ads, "1");
@@ -41,6 +46,8 @@ export function WaterLesson() {
   const [compared, setCompared] = useState(false);
   const ad = useQuestion(ads);
   const missing = useQuestion(toOptions(lessons.water.missing, "3"));
+  const [answer, setAnswer] = useState("");
+  const [result, setResult] = useState<ReturnType<typeof checkRequests>>();
 
   const go = (to: number) => () => setStep(to);
   const next = { label: t("next"), onClick: go(step + 1) };
@@ -171,6 +178,11 @@ export function WaterLesson() {
         <p>{copy("consumption")}</p>
         <p>{copy("factors")}</p>
         <p>{copy("limits")}</p>
+        <h2 className="text-lg font-semibold">{copy("scarcityTitle")}</h2>
+        <p>{copy("scarcity")}</p>
+        <a className="text-sm underline" href={aqueduct} target="_blank" rel="noreferrer">WRI Aqueduct 4.0</a>
+        <h2 className="text-lg font-semibold">{copy("numbersTitle")}</h2>
+        <p>{copy("numbers")}</p>
       </LessonShell>
     );
   }
@@ -198,16 +210,36 @@ export function WaterLesson() {
           missing.passed && ad.passed
             ? {
                 label: t("next"),
-                onClick: () => {
-                  completeLesson("jejak-lingkungan-ai", "air");
-                  setStep(6);
-                },
+                onClick: go(6),
               }
             : { label: t("check"), onClick: question.check, disabled: question.value === null || question.props.checked }
         }
       >
         <Question prompt={copy("adQuestion")} {...ad.props} />
         {ad.passed && <Question prompt={copy("missingQuestion")} {...missing.props} />}
+      </LessonShell>
+    );
+  }
+
+  if (step === 6) {
+    const passed = result === "correct";
+    return (
+      <LessonShell {...shell} title={copy("finalTitle")} action={passed ? next : undefined}>
+        <form className="space-y-4" onSubmit={(event) => {
+          event.preventDefault();
+          const feedback = checkRequests(answer);
+          setResult(feedback);
+          if (feedback === "correct") completeLesson("jejak-lingkungan-ai", "air");
+        }}>
+          <label htmlFor="water-requests" className="block">
+            {copy("finalPrompt", { site: format2(sweden.cooling), plant: format2(sweden.power), bottle: bottleMl })}
+          </label>
+          <Input id="water-requests" className="max-w-40" inputMode="decimal" value={answer}
+            onChange={(event) => { setAnswer(event.target.value); setResult(undefined); }} />
+          {!passed && <Button type="submit" size="lg">{t("check")}</Button>}
+          <div role="status">{result && <Feedback correct={passed}>{copy(result)}</Feedback>}</div>
+        </form>
+        {sourceNote}
       </LessonShell>
     );
   }

@@ -28,6 +28,8 @@ test("all languages define the same messages", () => {
     "features/lesson/messages",
     "features/calculator/messages",
     "features/game/messages",
+    "features/extension/messages",
+    "features/usage/messages",
     "features/home/messages",
   ]) {
     assert.deepEqual(load(`${folder}/en`), load(`${folder}/id`));

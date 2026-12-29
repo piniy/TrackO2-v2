@@ -1,108 +1,94 @@
 <Chapter id="tujuan">
 
-Tim pameran meminta, “Pakai AI untuk laporan sampah.” Setelah ditanya, panitia ternyata ingin tahu kelas mana yang perlu tambahan tempat sampah. Kamu punya data volume harian dan kapasitas tempat sampah tiap kelas.
+Tim pameran meminta, “Pakai AI untuk laporan sampah.” Apa yang sebenarnya perlu diputuskan?
 
-<Decision steps={[
-  {
-    "prompt": "Apa yang harus diketahui lebih dulu?",
-    "options": [
-      "Kelas yang paling sering meluap",
-      "Judul laporan yang menarik",
-      "Jumlah poster tiap kelas"
-    ],
-    "feedback": [
-      "",
-      "Judul bisa menunggu sampai hasil analisis tersedia.",
-      "Jumlah poster tidak menunjukkan kekurangan kapasitas."
-    ]
-  },
-  {
-    "prompt": "Ukuran keberhasilan",
-    "options": [
-      "Banyaknya halaman",
-      "Jumlah hari volume melebihi kapasitas"
-    ],
-    "feedback": [
-      "Laporan panjang belum tentu menjawab pertanyaan panitia.",
-      ""
-    ]
-  }
-]} success="Kamu sekarang punya ukuran yang bisa dihitung. Bandingkan kelas pada periode pengamatan yang sama." />
+## 1. Dari permintaan ke keputusan
+
+Permintaan itu menyebut alat, belum menyebut masalah. Setelah ditanya, panitia ingin tahu apakah tempat sampah tiap kelas perlu diperbesar. Itulah **keputusannya**. Jawab dulu keputusan apa yang akan berubah, baru pilih alat.
+
+## 2. Ukuran, data, dan syarat berhasil
+
+- **Ukuran (metrik):** jumlah hari sampah melebihi kapasitas.
+- **Data:** volume harian dan kapasitas, pada periode yang sama.
+- **Syarat berhasil:** misalnya paling banyak satu hari meluap dalam seminggu.
+
+Menghitung hari meluap cukup dengan perbandingan angka. Model AI tidak diperlukan.
+
+## 3. Geser kapasitasnya
+
+Volume di bawah ini ilustrasi untuk satu kelas. Geser garis kapasitas dan lihat jumlah hari meluap.
+
+<Capacity />
+
+Data lima hari belum tentu mewakili minggu lain, misalnya saat ada acara sekolah.
+
+## 4. Tentukan kapasitas
+
+<Solve prompt="Volume lima hari adalah 14, 22, 19, 27, dan 24 kg. Berapa kapasitas terkecil agar paling banyak satu hari meluap?" unit="kg" answer={24} relativeTolerance={0} traps={[{ value: 27, hint: "Dengan 27 kg tidak ada hari yang meluap. Syaratnya membolehkan satu hari." }, { value: 21.2, hint: "Itu rata-rata volume. Hitung berapa hari yang melebihi angka itu." }]} success="Kapasitas 24 kg hanya meluap pada hari bervolume 27 kg. Pada 23 kg sudah dua hari." retry="Urutkan volumenya, lalu cari batas yang hanya dilewati satu hari." />
 
 </Chapter>
 
 <Chapter id="alat">
 
-Kelas A mengumpulkan 14, 17, dan 11 kg kertas. Panitia perlu total berat, jadwal penjemputan terbaru, dan ide judul poster. Pilih alat untuk setiap pekerjaan.
+Panitia perlu total berat kertas, jadwal penjemputan terbaru, dan ide judul poster. Alat mana untuk pekerjaan mana?
 
-<Decision steps={[
-  {
-    "prompt": "Total berat",
-    "options": [
-      "Chatbot tanpa alat hitung",
-      "Kalkulator"
-    ],
-    "feedback": [
-      "Gunakan operasi yang dapat diulang dan diperiksa langsung.",
-      ""
-    ]
-  },
-  {
-    "prompt": "Jadwal terbaru",
-    "options": [
-      "Pengumuman resmi pengelola",
-      "Ingatan model"
-    ],
-    "feedback": [
-      "",
-      "Jadwal bisa berubah setelah pelatihan model."
-    ]
-  },
-  {
-    "prompt": "Ide judul",
-    "options": [
-      "Diskusi tim",
-      "AI untuk curah gagasan",
-      "Kalkulator"
-    ],
-    "feedback": [
-      "",
-      "",
-      "Kalkulator cocok untuk operasi angka."
-    ]
-  }
-]} success="Totalnya 42 kg. Diskusi dan AI sama-sama bisa menghasilkan ide. Periksa fakta dalam judul sebelum dicetak." />
+## 1. Hasil pasti atau hasil mungkin
+
+Alat **deterministik**, seperti kalkulator, memberi keluaran yang sama untuk masukan yang sama. Model bahasa bersifat **probabilistik**: ia memilih kata berdasarkan peluang, sehingga jawabannya bisa berbeda dan bisa salah. Kertas 14 + 17 + 11 kg cukup dihitung kalkulator: 42 kg.
+
+## 2. Fakta yang berubah
+
+Jadwal penjemputan tidak boleh mengandalkan ingatan model. Cari di **pengumuman resmi** atau **basis data** pengelola, lalu catat tanggalnya. Untuk ide judul, diskusi tim atau AI sama-sama bisa dipakai.
+
+## 3. Model yang memanggil alat
+
+Model bisa diberi akses ke kalkulator, pencarian, atau basis data. Hasil alatnya mungkin tepat, tetapi model tetap harus memilih alat, mengisi masukan, dan membaca keluarannya. Tiap langkah itu bisa gagal.
+
+## 4. Galat yang menumpuk
+
+Jika setiap langkah harus benar, peluang seluruh rantai adalah hasil kali peluang tiap langkah. Angka di sini ilustrasi dan mengandaikan langkah saling bebas.
+
+<ToolChain />
+
+## 5. Hitung rantainya
+
+<Solve prompt="Sebuah asisten menjalankan 30 langkah. Setiap langkah benar 98% dan saling bebas. Berapa persen peluang semuanya benar?" unit="%" answer={54.5} traps={[{ value: 98, hint: "Itu peluang satu langkah. Ada 30 langkah yang semuanya harus benar." }, { value: 40, hint: "Galat tidak dijumlahkan. Kalikan peluang benar tiap langkah." }]} success="0,98 pangkat 30 ≈ 54,5%. Periksa hasil di tengah rantai, jangan hanya di akhir." retry="Kalikan 0,98 dengan dirinya sendiri sebanyak 30 kali." />
 
 </Chapter>
 
 <Chapter id="model">
 
-Dua model diuji pada sepuluh label sampah yang sama. Model A mengenali 8 dengan benar dan memakai 2 Wh. Model B mengenali 9 dan memakai 5 Wh. Ini data simulasi untuk satu kelompok uji.
+Model besar sering lebih mampu. Apakah setiap tugas perlu memakainya?
 
-<Decision steps={[
-  {
-    "prompt": "Target minimal 9 benar",
-    "options": [
-      "Model A",
-      "Model B"
-    ],
-    "feedback": [
-      "A baru mengenali 8 dari 10.",
-      ""
-    ]
-  },
-  {
-    "prompt": "Target minimal 8 benar dengan energi terendah",
-    "options": [
-      "Model A",
-      "Model B"
-    ],
-    "feedback": [
-      "",
-      "Keduanya mencapai target. Bandingkan energi per kelompok uji."
-    ]
-  }
-]} success="Pilihan berubah saat syarat mutu berubah. Sepuluh contoh belum membuktikan hasil untuk semua jenis sampah." />
+## 1. Ukuran model
+
+Model dengan lebih banyak parameter biasanya perlu lebih banyak komputasi untuk setiap token. Mutunya sering lebih tinggi, tetapi untuk tugas sederhana model kecil bisa sudah cukup. Ujilah pada tugasmu sendiri.
+
+## 2. Cara membuat model lebih ringan
+
+- **Kuantisasi:** bobot disimpan dengan angka berpresisi lebih rendah.
+- **Distilasi:** model kecil dilatih meniru model besar.
+- **Mixture of experts:** hanya sebagian jaringan yang aktif untuk setiap token.
+
+Ketiganya bisa menghemat komputasi, tetapi mutunya tetap perlu diuji.
+
+<Video id="sYDlVVyJYn4" title="What is Mixture of Experts?">
+
+Video IBM Technology, bahasa Inggris. Perhatikan bagian mana dari model yang aktif.
+
+</Video>
+
+## 3. Kaskade: kecil dulu, besar bila perlu
+
+Dalam **kaskade**, model kecil mengerjakan semua tugas. Hanya tugas yang gagal atau meragukan diteruskan ke model besar. Penelitian FrugalGPT melaporkan **biaya API** turun sampai 98% pada pengujiannya ([Chen dkk., 2023](https://arxiv.org/abs/2305.05176)). Itu biaya uang, bukan energi.
+
+<Cascade />
+
+Kaskade perlu cara mengenali jawaban yang meragukan. Jika hampir semua tugas diteruskan, energinya malah lebih besar daripada langsung memakai model besar.
+
+## 4. Hitung hematnya
+
+<Solve prompt="Model kecil memakai 2 Wh untuk setiap tugas, dan 20% tugas diteruskan ke model besar seharga 10 Wh. Berapa persen hemat dibanding semua tugas memakai model besar?" unit="%" answer={60} traps={[{ value: 80, hint: "Model kecil tetap berjalan untuk semua tugas, termasuk yang diteruskan." }, { value: 40, hint: "Itu energi yang masih dipakai. Yang ditanya bagian yang dihemat." }]} success="Rata-rata 2 + 20% × 10 = 4 Wh. Dibanding 10 Wh, hematnya 60%. Angka ilustrasi." retry="Hitung energi rata-rata per tugas, lalu bandingkan dengan 10 Wh." />
 
 <Reading title="Paper penelitian · Power Hungry Processing: Watts Driving the Cost of AI Deployment?">
 
@@ -120,102 +106,122 @@ Hasil berlaku pada konfigurasi pengujian penelitian. Paper ini tidak menetapkan 
 
 <Chapter id="akurasi">
 
-Senin, panitia mengumumkan penjemputan Jumat pukul 08.00. Rabu, panitia memperbaruinya menjadi Sabtu pukul 09.00. Draf AI menggabungkan keduanya menjadi Jumat pukul 09.00.
+Senin, panitia mengumumkan penjemputan Jumat pukul 08.00. Rabu, jadwal diubah menjadi Sabtu pukul 09.00. Bagaimana AI bisa tahu?
 
-<Decision steps={[
+## 1. Batas data latih
+
+Model bahasa dilatih dari teks sampai waktu tertentu. Kejadian sesudahnya tidak ada dalam bobotnya, tetapi model tetap bisa menjawab dengan yakin.
+
+## 2. Ambil dokumen dulu
+
+Dalam **retrieval-augmented generation (RAG)**, sistem mencari dokumen yang relevan, memasukkannya ke konteks, lalu model menjawab berdasarkan isinya ([Lewis dkk., 2020](https://arxiv.org/abs/2005.11401)). Dokumen panjang dipecah menjadi potongan agar bisa dicari. Penelitian [FreshLLMs](https://arxiv.org/abs/2310.03214) juga menambahkan hasil mesin pencari untuk pertanyaan yang faktanya berubah.
+
+<Video id="T-D1OfcDW1M" title="What is Retrieval-Augmented Generation (RAG)?">
+
+Video IBM Technology, bahasa Inggris. Perhatikan dari mana jawaban mengambil faktanya.
+
+</Video>
+
+## 3. Apa yang masuk ke konteks
+
+Ubah pertanyaan dan jumlah dokumen yang diambil.
+
+<Retriever />
+
+Dengan satu dokumen, hanya pengumuman lama yang terambil. Dengan dua, keduanya masuk dan model bisa mencampurnya. Tanggal revisi harus ikut diperiksa. Sertakan **kutipan** agar pembaca bisa memastikannya.
+
+## 4. Perbaiki draf
+
+<Repair draft="Draf AI: “Penjemputan Jumat pukul 09.00.”" fields={[
   {
-    "prompt": "Jadwal yang akan dicetak",
+    "label": "Hari",
     "options": [
-      "Jumat 08.00",
-      "Jumat 09.00",
-      "Sabtu 09.00"
+      "Jumat",
+      "Sabtu"
     ],
-    "feedback": [
-      "Itu jadwal sebelum revisi.",
-      "Jamnya baru, harinya masih lama.",
-      ""
-    ]
+    "answer": 1,
+    "hint": "Jumat berasal dari pengumuman Senin yang sudah diubah."
   },
   {
-    "prompt": "Bukti yang dicantumkan",
+    "label": "Jam",
     "options": [
-      "Pengumuman Rabu",
-      "Tangkapan layar draf AI"
+      "08.00",
+      "09.00"
     ],
-    "feedback": [
-      "",
-      "Draf mengandung kesalahan yang sedang diperiksa."
-    ]
+    "answer": 1,
+    "hint": "Jam 08.00 adalah jadwal lama."
+  },
+  {
+    "label": "Sumber hari",
+    "options": [
+      "Pengumuman Senin",
+      "Pengumuman Rabu",
+      "Draf AI"
+    ],
+    "answer": 1,
+    "hint": "Hari harus berasal dari revisi terbaru."
+  },
+  {
+    "label": "Sumber jam",
+    "options": [
+      "Pengumuman Senin",
+      "Pengumuman Rabu",
+      "Draf AI"
+    ],
+    "answer": 1,
+    "hint": "Draf AI bukan bukti. Pakai revisi terbaru."
   }
-]} success="Hari dan jam harus berasal dari revisi yang sama. Simpan tautan atau tanggal revisi agar pembaca bisa memeriksanya." />
+]} success="Sabtu pukul 09.00, sesuai pengumuman Rabu." />
 
 </Chapter>
 
 <Chapter id="privasi">
 
-Kamu ingin membuat poster publik. Berkas panitia berisi lokasi acara, jam buka, nomor pribadi relawan, dan kode akses ruang persiapan. Pilih bahan untuk membuat draf tanpa memasukkan data asli.
+Kamu ingin AI membuat draf poster dari berkas panitia. Bagian mana yang boleh ikut dikirim?
 
-<Decision steps={[
-  {
-    "prompt": "Bahan draf",
-    "options": [
-      "Seluruh berkas",
-      "Lokasi dan jam publik"
-    ],
-    "feedback": [
-      "Berkas mentah juga memuat nomor pribadi dan kode akses.",
-      ""
-    ]
-  },
-  {
-    "prompt": "Kontak di poster",
-    "options": [
-      "Nomor pribadi relawan",
-      "Kanal resmi untuk publik",
-      "Tanpa kontak jika tidak diperlukan"
-    ],
-    "feedback": [
-      "Relawan belum menyetujui publikasi nomornya.",
-      "",
-      ""
-    ]
-  }
-]} success="Batasi informasi sesuai tujuan. Kode akses tetap di luar draf dan poster." />
+## 1. Ke mana data pergi
+
+Saat kamu mengirim prompt ke layanan AI di internet, isinya diproses di server penyedia. Tergantung layanan dan pengaturannya, percakapan bisa disimpan atau dipakai untuk pelatihan. Baca kebijakan privasinya sebelum mengirim.
+
+## 2. Mengapa ini berisiko
+
+Penelitian menunjukkan model bisa memunculkan kembali potongan data latihnya. Peneliti mengekstrak ratusan potongan dari GPT-2, termasuk nama, nomor telepon, dan email yang tersedia publik ([Carlini dkk., 2020](https://arxiv.org/abs/2012.07805)). Di Indonesia, pelindungan data pribadi diatur dalam UU 27/2022.
+
+## 3. Minimisasi dan identifikasi ulang
+
+**Minimisasi data:** kirim hanya yang dibutuhkan tugas. Menyamarkan nama belum tentu cukup. Gabungan petunjuk lain, misalnya jabatan dan kelas, masih bisa menunjuk satu orang. Ini disebut **identifikasi ulang**.
+
+## 4. Samarkan berkasnya
+
+Data berikut rekaan. Samarkan sampai poster tetap bisa dibuat tanpa data pribadi atau kode akses.
+
+<Redact />
 
 </Chapter>
 
 <Chapter id="prioritas">
 
-Poster harus selesai dalam 15 menit dan semua fakta harus diperiksa. Simulasi A memakai 2 Wh dalam 8 menit tanpa pemeriksaan. B memakai 4 Wh dalam 12 menit termasuk pemeriksaan. C memakai 3 Wh dalam 18 menit termasuk pemeriksaan. Angka hanya mencakup komputasi contoh.
+Poster harus akurat, cepat selesai, dan hemat energi. Mana yang didahulukan?
 
-<Decision steps={[
-  {
-    "prompt": "Tenggat 15 menit",
-    "options": [
-      "A",
-      "B",
-      "C"
-    ],
-    "feedback": [
-      "Belum ada pemeriksaan fakta.",
-      "",
-      "C melewati tenggat tiga menit."
-    ]
-  },
-  {
-    "prompt": "Tenggat berubah menjadi 20 menit. Pilih yang paling hemat energi dan tetap terverifikasi.",
-    "options": [
-      "A",
-      "B",
-      "C"
-    ],
-    "feedback": [
-      "Pemeriksaan tetap wajib.",
-      "Sekarang ada pilihan terverifikasi yang memakai 1 Wh lebih sedikit.",
-      ""
-    ]
-  }
-]} success="Terapkan syarat mutu dan waktu lebih dahulu. Bandingkan energi di antara pilihan yang lolos." />
+## 1. Syarat wajib dahulu
+
+Pisahkan **syarat** dari **hal yang dioptimalkan**. Tenggat dan mutu minimum adalah syarat: pilihan yang gagal disingkirkan, sehemat apa pun. Baru di antara yang lolos, bandingkan energi.
+
+## 2. Garis Pareto
+
+Sebuah pilihan **terdominasi** jika ada pilihan lain yang tidak lebih lambat, tidak lebih buruk mutunya, dan tidak lebih boros. Pilihan yang tidak terdominasi membentuk **garis Pareto**. Memilih di antara mereka berarti menukar satu keunggulan dengan yang lain.
+
+## 3. Energi per hasil yang diterima
+
+Hasil yang ditolak harus diulang. Jika peluang diterima sama pada setiap percobaan, rata-ratanya: **energi per hasil = energi per percobaan ÷ peluang diterima**.
+
+## 4. Geser syaratnya
+
+<Tradeoff />
+
+## 5. Hitung pilihan yang lebih hemat
+
+<Solve prompt="A memakai 2 Wh dan diterima 40%. B memakai 4 Wh dan diterima 90%. Berapa Wh per hasil yang diterima untuk pilihan yang lebih hemat?" unit="Wh" answer={4.44} traps={[{ value: 5, hint: "Itu hasil A. Bandingkan dengan B." }, { value: 2, hint: "Itu energi satu percobaan. Masukkan peluang diterima." }, { value: 3.6, hint: "Bagi dengan peluang diterima, jangan dikali." }]} success="B: 4 ÷ 0,9 ≈ 4,44 Wh, lebih hemat daripada A: 2 ÷ 0,4 = 5 Wh." retry="Bagi energi tiap percobaan dengan peluang diterima, lalu pilih yang terkecil." />
 
 </Chapter>
 

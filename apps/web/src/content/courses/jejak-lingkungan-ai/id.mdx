@@ -1,101 +1,243 @@
 <Chapter id="energi">
 
-Sebuah server contoh mengolah rekaman dengan daya rata-rata 500 W. Geser durasi. Energi dalam Wh adalah daya dikali waktu dalam jam. Bagi 1.000 untuk mengubah Wh ke kWh.
+<Video id="eXdVDhOGqoE" title="AI Is Dangerous, but Not for the Reasons You Think">
 
-<Experiment name="energy" />
+Pembuka course · TED · Bahasa Inggris, ada takarir Indonesia. Perhatikan dampak apa saja yang disebut Sasha Luccioni.
 
-<Check prompt="Berapa energi server selama 90 menit?" options={["0,5 kWh","0,75 kWh","45 kWh"]} correct={1} success="500 W × 1,5 jam = 750 Wh. Pendingin belum dihitung." retry="Ubah menit ke jam sebelum mengalikan." />
+</Video>
 
-<Reading title="Baca artikel · Listrik di balik layar">
+Meter pada cip AI mencatat listrik untuk menghitung jawaban. Di ruangan yang sama, kipas tetap berputar. Apakah listrik kipas masuk ke angka yang kamu laporkan?
 
-Pusat data menampung server, perangkat penyimpanan, jaringan, dan peralatan pendukung. Laporan Energy and AI dari IEA menjelaskan bahwa server serta sistem pendinginan sama-sama menjadi bagian dari kebutuhan listrik fasilitas ini.
+<Video id="9IZ4qPAL-vA" title="How does Google design its data centers?" start={116}>
 
-Kebutuhan energi pusat data berbeda menurut peralatan, efisiensi, dan layanan yang dijalankan. Data seluruh pusat data juga tidak boleh langsung dianggap sebagai data AI saja.
+Google Cloud Tech · 01:56 · Bahasa Inggris. Ikuti aliran udara panas dari rak. Peralatan apa yang menggerakkan udara itu?
 
-Saat membaca proyeksi kebutuhan listrik, periksa tahun dan skenarionya. Proyeksi adalah perkiraan berdasarkan asumsi, bukan pengukuran masa depan yang sudah pasti.
+</Video>
 
-**Bedakan data AI, data pusat data, dan proyeksi energi.**
+## 1. Tentukan batas pengukuran
 
-</Reading>
+**Batas pengukuran** menentukan peralatan yang ikut dihitung. Pada server aktif, CPU mengatur pekerjaan dan memori menyimpan data untuk cip AI. Server cadangan tetap memakai listrik saat menunggu lonjakan permintaan. Di tingkat fasilitas, pendinginan dan distribusi listrik juga ikut dihitung.
+
+Mulai dari cip, lalu perluas batasnya. Setiap pilihan mencakup semua lapisan sebelumnya.
+
+<EnergyBoundary />
+
+Google melaporkan median 0,24 Wh per prompt teks Gemini Apps pada Mei 2025. Angka ini berlaku untuk layanan dan periode tersebut. Grafik memakai 25% untuk CPU dan memori sesuai teks penelitian. Gambar 3 menampilkan 24%. [Google, 2025 (p. 7)](https://arxiv.org/pdf/2508.15734#page=7) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+## 2. Pilih pembagi yang sesuai
+
+Contoh ilustratif. Sepuluh permintaan teks memakai 3 Wh dan menghasilkan 500 token, yaitu potongan teks. Satu permintaan di sini menjalankan satu inferensi, proses model menghasilkan jawaban.
+
+- Per prompt, rata-ratanya 3 ÷ 10 = **0,3 Wh**.
+- Per token keluaran, 3 ÷ 500 = **0,006 Wh**.
+- Untuk 1.000 inferensi serupa, perkiraannya 0,3 × 1.000 = **300 Wh**.
+
+Jika jawaban makin panjang, jumlah token per prompt ikut berubah. Bandingkan layanan dengan batas ukur dan pembagi yang sama.
+
+## 3. Bedakan median dan rata-rata
+
+Misalkan tiga prompt memakai 0,1 Wh, 0,2 Wh dan 0,9 Wh. Setelah diurutkan, nilai tengah atau **median** adalah 0,2 Wh. **Rata-rata** menghitung semua energi lalu membaginya dengan tiga, yaitu 1,2 ÷ 3 = 0,4 Wh.
+
+Mengalikan median dengan tiga hanya memberi 0,6 Wh. Itu sebabnya median Gemini saja belum cukup untuk menghitung total listrik satu kelas.
+
+## 4. Hitung dari sebagian ke keseluruhan
+
+Jika cip memakai separuh energi fasilitas, bacaan 0,2 Wh berarti totalnya 0,2 ÷ 0,5 = 0,4 Wh. Secara umum, **energi total = energi cip ÷ porsi cip**. Ubah persen menjadi pecahan desimal dahulu.
+
+<Solve prompt="Dalam simulasi lain, cip memakai 0,29 Wh atau 58% dari total. Berapa Wh yang dipakai seluruh fasilitas?" unit="Wh" answer={0.5} traps={[{ value: 0.168, hint: "Mengalikan dengan 0,58 mencari bagian dari total. Kamu sudah tahu bagiannya. Bagi bacaan cip dengan 0,58." }, { value: 0.41, hint: "Selisih 42% dihitung dari total fasilitas. Periksa apakah 58% dari jawabanmu sama dengan 0,29 Wh." }]} success="0,29 ÷ 0,58 = 0,5 Wh. Cip memakai 0,29 Wh dan sisanya 0,21 Wh. Untuk menghitung emisi listrik, gunakan energi sesuai batas yang kamu pilih." retry="Ubah 58% menjadi 0,58. Berapa angka yang jika dikali 0,58 menghasilkan 0,29?" />
 
 </Chapter>
 
 <Chapter id="karbon">
 
-Dua fasilitas masing-masing menggunakan 2 kWh. Intensitas listrik menyatakan emisi per kWh. Ubah faktor ilustratif di bawah untuk melihat emisi listrik operasional.
+Dua laboratorium sama-sama memakai 2 kWh. Yang satu mendapat listrik terutama dari batu bara, yang lain dari air. Apakah emisinya sama?
 
-<Experiment name="intensity" />
+## 1. Ukur dalam CO₂e
 
-<Check prompt="Jika intensitas turun separuh dengan energi tetap, apa yang terjadi?" options={["Energi pasti turun separuh.","Emisi produksi cip turun separuh.","Emisi listrik turun separuh."]} correct={2} success="Perkalian ini hanya mencakup listrik selama operasi." retry="Variabel mana yang berubah saat penggeser dipindah?" />
+Gas rumah kaca tidak memanaskan bumi sama kuat. **CO₂e** (setara karbon dioksida) menyatakan semuanya dalam satu satuan. **Intensitas karbon** adalah jumlah g CO₂e untuk setiap kWh listrik. Emisi = energi × intensitas. Pada 400 g CO₂e/kWh, 2 kWh menghasilkan 800 g CO₂e.
 
-<Reading title="Baca artikel · Jawaban digital, proses yang nyata">
+## 2. Langsung atau daur hidup
 
-Saat kamu mengirim permintaan ke AI, komputer menjalankan model untuk menghasilkan jawaban. Proses menjalankan model ini disebut inferensi. Energi yang dipakai dan emisi yang terkait dapat berbeda menurut model, jenis tugas, perangkat keras, serta sumber listrik.
+Emisi **langsung** keluar saat bahan bakar dibakar di pembangkit. Emisi **daur hidup** juga menghitung pembangunan pembangkit, pasokan bahan bakar, dan pembongkaran. Karena itu surya dan air tidak bernilai nol.
 
-Luccioni dan rekan meneliti energi serta emisi untuk 1.000 inferensi pada konfigurasi model dan tugas tertentu. Perbandingan ini membantu kita memahami bahwa tugas AI tidak selalu memiliki kebutuhan sumber daya yang sama.
+Median daur hidup, dalam g CO₂e/kWh: batu bara 820, gas siklus gabungan 490, surya skala besar 48, air 24. Nilai tiap pembangkit bisa jauh berbeda, terutama air karena waduknya. [IPCC, 2014, Annex III, Table A.III.2](https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf#page=7)
 
-**Baca estimasi bersama satuan, asumsi, dan sumbernya.**
+## 3. Bauran dan rata-rata tertimbang
 
-</Reading>
+**Bauran listrik** adalah porsi energi dari setiap pembangkit. Intensitas bauran adalah **rata-rata tertimbang**: kalikan porsi (s) dengan faktor (f), lalu jumlahkan. Separuh batu bara dan separuh air memberi 0,5 × 820 + 0,5 × 24 = 422 g CO₂e/kWh.
+
+<Formula label="Intensitas sama dengan jumlah porsi kali faktor setiap sumber">
+  <mi>I</mi><mo>=</mo><mo>∑</mo><mo>(</mo><msub><mi>s</mi><mi>i</mi></msub><mo>×</mo><msub><mi>f</mi><mi>i</mi></msub><mo>)</mo>
+</Formula>
+
+Susun bauran sendiri. Jumlahnya selalu 100%, jadi menambah satu sumber mengurangi sumber lain. Bauran ini ilustrasi, bukan data suatu negara.
+
+<PowerMix />
+
+Untuk menghitung emisi nyata, pakai intensitas wilayah dan tahunnya. CarbsCulator memakai 705,3 g CO₂e/kWh untuk Indonesia (Ember, 2025), dengan metode yang berbeda dari median di atas.
+
+## 4. Hitung intensitas bauran
+
+<Solve prompt="Sebuah jaringan memakai 60% batu bara, 25% gas, dan 15% air. Berapa intensitas karbonnya?" unit="g CO₂e/kWh" answer={618} relativeTolerance={0.0002} traps={[{ value: 445, hint: "Itu rata-rata biasa ketiga faktor. Kalikan dahulu tiap faktor dengan porsinya." }, { value: 820, hint: "Itu faktor batu bara saja. Gas dan air juga menyumbang sesuai porsinya." }]} success="0,6 × 820 + 0,25 × 490 + 0,15 × 24 = 618,1 g CO₂e/kWh. Untuk 2 kWh, emisinya sekitar 1,24 kg CO₂e." retry="Ubah tiap persen menjadi desimal, kalikan dengan faktornya, lalu jumlahkan." />
 
 </Chapter>
 
 <Chapter id="waktu">
 
-Campuran pembangkit listrik dapat berubah sepanjang hari. Dalam jadwal fiktif ini, satu pekerjaan berdurasi satu jam memakai 3 kWh. Coba mulai pukul 08.00, 14.00, dan 20.00.
+Listrik tidak selalu sama bersihnya sepanjang hari. Kalau sebuah pekerjaan bisa menunggu, apakah memindahkannya menurunkan emisi?
 
-<Experiment name="schedule" />
+## 1. Intensitas berubah sepanjang hari
 
-<Check prompt="Jam berapa estimasi terendah pada simulasi ini?" options={["08.00","14.00","20.00"]} correct={1} success="Pukul 14.00 menghasilkan 600 g CO₂e. Penjadwalan nyata memerlukan data wilayah dan waktu setempat." retry="Cari faktor paling kecil pada tiga jam itu." />
+Saat matahari terik, panel surya memasok banyak listrik sehingga pembangkit lain diturunkan. Menjelang malam surya hilang tepat ketika pemakaian naik. Kurva sisa kebutuhan yang harus dipenuhi pembangkit lain turun di siang hari dan melonjak sore hari. Bentuknya dijuluki **kurva bebek**.
+
+<Video id="YYLzss58CLs" title="The duck curve">
+
+Vox · Bahasa Inggris. Perhatikan mengapa lonjakan sore menyulitkan operator jaringan.
+
+</Video>
+
+## 2. Pilih tugas yang bisa ditunda
+
+Jawaban obrolan harus keluar sekarang. Pelatihan model, pencadangan, atau memberi label ribuan foto sering bisa menunggu sampai **tenggat**. Makin longgar tenggatnya, makin banyak jam yang bisa dipilih.
+
+Kurva di bawah ini ilustrasi, bukan data suatu negara. Pekerjaan berdaya 1 kW siap pukul 07.00. Geser jam mulai, durasi, dan tenggat.
+
+<ShiftJob />
+
+## 3. Rata-rata dan marginal
+
+Intensitas **rata-rata** adalah seluruh emisi dibagi seluruh listrik pada jam itu. Intensitas **marginal** adalah emisi dari pembangkit yang menambah daya karena ada beban baru. Keduanya bisa berbeda: listrik rata-rata terlihat bersih, tetapi tambahan beban dipenuhi pembangkit gas atau batu bara.
+
+Di sistem yang didominasi batu bara sepanjang hari, kurvanya hampir datar. Memindahkan jam kerja hanya menghemat sedikit.
+
+## 4. Seberapa besar hasilnya di penelitian?
+
+Simulasi dengan data 2020 menemukan penghematan emisi sekitar 5% untuk pekerjaan pelatihan yang ditunda tanpa mengganggu jam kerja. Untuk tugas malam yang boleh bergeser ±2 jam, hasilnya 3,0% di Prancis dan 4,3% di Britania Raya. [Wiesner et al., 2021](https://arxiv.org/abs/2110.13234)
+
+Google juga menunda beban kerja pusat data yang fleksibel menurut perkiraan intensitas. [Radovanovic et al., 2021](https://arxiv.org/abs/2106.11750)
+
+## 5. Hitung penghematannya
+
+Angka berikut ilustrasi dengan selisih jam yang besar, jadi hasilnya jauh di atas temuan penelitian.
+
+<Solve prompt="Pekerjaan 2 kWh dipindahkan dari jam berintensitas 550 g CO₂e/kWh ke jam 200 g CO₂e/kWh. Emisinya turun berapa persen?" unit="%" answer={63.6} traps={[{ value: 36.4, hint: "Itu emisi yang tersisa. Kurangi dari 100%." }, { value: 700, hint: "Itu penghematan dalam gram. Bagi dengan emisi awal." }]} success="Dari 1.100 g menjadi 400 g, turun 700 g. 700 ÷ 1.100 ≈ 63,6%." retry="Hitung emisi awal dan baru, lalu bagi selisihnya dengan emisi awal." />
 
 </Chapter>
 
 <Chapter id="produksi">
 
-Simulasi penggantian server. Produksi unit baru menambah 200 kg CO₂e. Operasinya menghindari 50 kg CO₂e per tahun untuk pekerjaan yang sama dibanding unit lama. Selisih negatif berarti emisi kumulatif lebih rendah. Transportasi dan pembuangan belum dihitung.
+Sebelum menjalankan satu prompt pun, server sudah menyebabkan emisi. Seberapa besar, dan berapa yang pantas dihitung sebagai bagianmu?
 
-<Experiment name="lifetime" />
+## 1. Dari mana emisinya
 
-<Check prompt="Kapan selisih pertama kali negatif dalam pilihan tahun penuh?" options={["Tahun ketiga","Tahun keempat","Tahun kelima"]} correct={2} success="Pada tahun keempat selisih nol. Tahun kelima mencapai −50 kg CO₂e." retry="Cari tahun pertama saat penghematan melebihi 200 kg." />
+Emisi **operasional** muncul saat server dipakai. Emisi **terkandung** muncul di luar pemakaian: menambang bahan, membuat cip dan memori, merakit, mengirim, membangun pusat data, dan menangani perangkat bekas.
+
+## 2. Bagi menurut umur
+
+Emisi produksi terjadi sekali, tetapi server bekerja bertahun-tahun. **Alokasi** membaginya rata ke umur pakai. Server 1.200 kg CO₂e yang dipakai 4 tahun menanggung 300 kg per tahun. Makin lama dipakai, makin kecil bagian tiap tahun.
+
+## 3. Bagi menurut porsi pemakaian
+
+Server dipakai banyak orang dan proyek. Jika proyekmu memakai 10% kapasitasnya selama setahun, bagianmu 10% dari 300 kg, yaitu 30 kg CO₂e.
+
+Buka server menjadi komponennya, lalu ubah umur dan porsimu. Semua angka di bawah ini ilustrasi.
+
+<ServerShare />
+
+## 4. Mengapa penelitian tampak berbeda?
+
+Para peneliti Google menyebut aturan praktis sekitar 10% emisi umur pakai sistem AI berasal dari emisi terkandung dan 90% dari operasi, jika pembelian listrik bebas karbon tidak dihitung. Jika dihitung, porsi operasi mengecil sehingga porsi produksi naik menjadi sekitar 25%. [Schneider et al., 2025](https://arxiv.org/abs/2502.01671)
+
+Studi lain menyimpulkan produksi mendominasi perangkat berbaterai, dan pusat data yang membeli energi terbarukan. [Gupta et al., 2020](https://arxiv.org/abs/2011.02839)
+
+Keduanya memakai batas hitung berbeda. Periksa jenis perangkat dan cara menghitung listriknya sebelum membandingkan.
+
+## 5. Hitung bagianmu
+
+<Solve prompt="Produksi sebuah server 1.200 kg CO₂e dan umurnya 4 tahun. Proyekmu memakai 2% server itu selama setahun. Berapa kg CO₂e produksi bagianmu?" unit="kg CO₂e" answer={6} traps={[{ value: 24, hint: "Itu 2% dari seluruh emisi. Bagi dulu dengan umur server." }, { value: 300, hint: "Itu bagian satu tahun untuk seluruh server. Ambil 2% saja." }]} success="1.200 ÷ 4 = 300 kg per tahun, dan 2% × 300 = 6 kg CO₂e." retry="Bagi dengan umur pakai, lalu kalikan 0,02." />
 
 </Chapter>
 
 <Chapter id="siklus">
 
-Tim sekolah membuat model pengenal suara. Mereka mencatat listrik pelatihan dan inferensi selama setahun. Sebelum menyebutnya jejak sepanjang daur hidup, periksa tahap yang belum masuk.
+Sebuah laporan menulis emisi pelatihan model hanya dari listrik yang dipakai untuk menghitung. Apa yang tidak ikut?
 
-<Check prompt="Pilih dua tahap yang belum tercakup." options={["Pembuatan perangkat","Menjalankan model selama tahun pengamatan","Pengolahan perangkat setelah pensiun"]} correct={[0,2]} success="Produksi dan akhir masa pakai perlu dipertimbangkan. Nyatakan batas dan cara membagi dampak perangkat bersama." retry="Cari tahap sebelum dan sesudah periode operasi." />
+## 1. Empat tahap analisis daur hidup
 
-<Reading title="Baca artikel · Melatih model dan memakai model: apa bedanya?">
+**Analisis daur hidup** menghitung dampak sepanjang hidup suatu produk. Tahapnya: tentukan **tujuan dan batas**, kumpulkan **data masukan dan keluaran**, hitung **dampaknya**, lalu **tafsirkan** hasil beserta keterbatasannya.
 
-Pelatihan mengubah parameter model menggunakan data dan komputasi. Inferensi menjalankan model yang sudah dilatih untuk menghasilkan keluaran, misalnya penjelasan materi atau keterangan gambar. Mengirim satu pertanyaan tidak sama dengan melatih ulang seluruh model.
+## 2. Batas, unit fungsional, alokasi
 
-Keduanya membutuhkan sumber daya. Untuk membandingkannya, periksa penyebut: satu proses pelatihan, 1.000 inferensi pengujian, atau satu prompt median dalam layanan produksi adalah ukuran yang berbeda.
+**Batas sistem** menyatakan proses yang dihitung. **Unit fungsional** adalah hasil yang dibandingkan, misalnya satu model terlatih atau 1.000 jawaban. **Alokasi** membagi dampak peralatan bersama, seperti server yang dipakai banyak proyek.
 
-Kebutuhan dalam pemakaian juga bergantung pada tugas, model, dan konfigurasi. Data eksperimen Luccioni tidak menetapkan satu faktor untuk seluruh jawaban chatbot modern.
+## 3. BLOOM: batas mengubah total
 
-**Sebutkan proses dan penyebutnya sebelum membandingkan angka.**
+BLOOM adalah model bahasa 176 miliar parameter. Tabel 3 penelitinya memecah emisi pelatihan akhir menjadi produksi perangkat, listrik dinamis untuk menghitung, dan listrik menganggur, termasuk pendinginan dan jaringan di klaster. Nyalakan atau matikan tiap bagian.
 
-</Reading>
+<BloomStages />
+
+Angka ini hanya pelatihan akhir. Inferensi, percobaan lain, pembuangan perangkat, dan produksi sebagian infrastruktur tidak masuk. [Luccioni et al., 2022](https://arxiv.org/abs/2211.02001)
+
+## 4. Hitung yang hilang
+
+<Solve prompt="Laporan hanya mencatat listrik dinamis BLOOM, 24,69 t dari total 50,5 t CO₂e. Berapa persen emisi yang tidak tercatat?" unit="%" answer={51.1} traps={[{ value: 48.9, hint: "Itu porsi yang tercatat. Yang dicari sisanya." }, { value: 28.9, hint: "Itu hanya listrik menganggur. Produksi perangkat juga hilang." }, { value: 22.2, hint: "Itu hanya produksi perangkat. Listrik menganggur juga hilang." }]} success="(11,2 + 14,6) ÷ 50,5 ≈ 51,1%. Lebih dari separuh emisi hilang dari laporan." retry="Jumlahkan bagian yang tidak tercatat, lalu bagi dengan total." />
 
 </Chapter>
 
 <Chapter id="kalkulator">
 
-CarbsCulator mengalikan energi per permintaan dari studi Jegham dkk. (2025) dengan jumlah permintaan, lalu dengan intensitas listrik negara dari Ember (2025). Contoh ini memakai GPT-4o, prompt sedang, dan listrik Indonesia. B meminta jawaban satu kali. Ubah jumlah permintaan A.
+CarbsCulator memberi satu angka. Kalau kamu ingin menurunkannya, pilihan mana yang paling berpengaruh?
 
-<Experiment name="requests" />
+## 1. Faktor yang dikalikan
 
-[Buka A dengan lima permintaan di CarbsCulator](/id/kalkulator?model=gpt-4o&length=medium&count=5&country=IDN)
+CarbsCulator menghitung **emisi = energi per permintaan × jumlah permintaan × intensitas listrik**. Energi per permintaan dari Jegham dkk. (2025) bergantung pada model dan panjang prompt. Intensitas negara dari Ember (2025). Karena dikalikan, melipatduakan satu faktor melipatduakan hasil. Lima permintaan memberi estimasi lima kali satu permintaan.
 
-<Check prompt="A meminta lima kali. Kesimpulan mana yang layak dilaporkan?" options={["Emisi nyata server telah diukur.","Estimasi A lima kali B.","Semua model punya energi per permintaan yang sama."]} correct={1} success="Model, panjang prompt, dan negaranya sama, jadi rasionya mengikuti jumlah permintaan. Emisi server yang sebenarnya belum diukur." retry="Periksa apakah kalkulator menerima jumlah permintaan atau bacaan meter." />
+## 2. Analisis sensitivitas
+
+**Analisis sensitivitas** mengubah satu masukan dan menahan yang lain, lalu membandingkan perubahan hasilnya. Titik awalnya GPT-4o, prompt sedang, satu permintaan, di Indonesia. Pilih tiap faktor untuk melihat jaraknya.
+
+<Sensitivity />
+
+Peringkat ini hanya berlaku untuk pilihan yang ditampilkan. Daftar pilihan yang lain bisa memberi urutan lain.
+
+## 3. Ketidakpastian dan batas
+
+Angka energi per permintaan adalah **perkiraan** dengan rentang, bukan hasil ukur server. CarbsCulator tidak menghitung pelatihan, produksi perangkat, atau air. Kesalahan pada satu faktor ikut terbawa ke hasil.
+
+## 4. Bandingkan dua skenario
+
+Buka kedua skenario, lalu bandingkan emisinya.
+
+- [Skenario A: GPT-4o, 50 prompt panjang](/id/kalkulator?model=gpt-4o&length=long&count=50&country=IDN)
+- [Skenario B: GPT-4o, 100 prompt pendek](/id/kalkulator?model=gpt-4o&length=short&count=100&country=IDN)
+
+<ScenarioRatio prompt="Berapa kali emisi A dibanding emisi B? Tulis satu angka desimal." unit="kali" inverted="Perbandingannya terbalik. Bagi emisi A dengan emisi B." perRequest="Itu perbandingan per permintaan. A berisi 50 permintaan dan B 100." success="Benar. A berisi setengah jumlah permintaan B, tetapi prompt panjang membuat emisinya tetap jauh lebih besar." retry="Baca emisi kedua skenario dengan satuan yang sama, lalu bagi A dengan B." />
 
 </Chapter>
 
 <Chapter id="tantangan">
 
-Dua lab menghasilkan transkrip dengan mutu setara. Lab A memakai 2 kWh listrik fasilitas pada 400 g CO₂e/kWh. Lab B memakai 3 kWh pada 200 g CO₂e/kWh. Keduanya hanya melaporkan air pendingin langsung. Semua angka ilustratif.
+Dua lab menghasilkan transkrip dengan mutu setara. Laporan mana yang emisinya lebih rendah? Semua angka di halaman ini ilustrasi.
 
-<Check prompt="Pilih semua temuan audit yang didukung data." options={["A memakai listrik lebih sedikit.","B pasti mengonsumsi air total lebih sedikit.","Emisi listrik B lebih rendah 200 g CO₂e.","Emisi produksi perangkat belum diketahui."]} correct={[0,2,3]} success="A menghasilkan 800 g dan B 600 g CO₂e dari listrik. Kesimpulan tentang air total dan produksi perlu data tambahan." retry="Hitung kedua hasil kali, lalu periksa batas data air dan perangkat." />
+## 1. Baca kedua laporan
+
+- **Lab A:** server memakai 2 kWh. PUE fasilitasnya 1,5. Intensitas listrik 400 g CO₂e/kWh.
+- **Lab B:** seluruh fasilitas memakai 3 kWh. Intensitas listrik 200 g CO₂e/kWh.
+
+Keduanya hanya melaporkan air pendingin langsung.
+
+## 2. Samakan batasnya
+
+Lab A mengukur server, Lab B mengukur fasilitas. **PUE** adalah listrik fasilitas dibagi listrik server, jadi listrik fasilitas = listrik server × PUE. Nyalakan sakelar untuk melihat A pada batas yang sama dengan B.
+
+<LabAudit />
+
+## 3. Hitung selisihnya
+
+<Solve prompt="Setelah batasnya sama, berapa gram CO₂e emisi listrik A lebih tinggi daripada B?" unit="g CO₂e" answer={600} traps={[{ value: 200, hint: "Kamu membandingkan server A dengan fasilitas B. Kalikan dahulu listrik A dengan PUE." }, { value: 1200, hint: "Itu emisi A saja. Kurangi dengan emisi B." }]} success="A: 2 × 1,5 × 400 = 1.200 g. B: 3 × 200 = 600 g. Selisihnya 600 g CO₂e." retry="Hitung listrik fasilitas A, emisi kedua lab, lalu selisihnya." />
+
+## 4. Data yang masih kurang
+
+Selisih ini belum menunjukkan jejak keseluruhan. Minta data **air di pembangkit listrik** dan **emisi produksi perangkat** sebelum menyimpulkan lab mana yang lebih ringan dampaknya.
 
 </Chapter>

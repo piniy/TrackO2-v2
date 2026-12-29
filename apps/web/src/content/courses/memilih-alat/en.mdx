@@ -1,108 +1,94 @@
 <Chapter id="tujuan">
 
-The exhibition team asks for an AI waste report. Their real decision is which classroom needs another bin. You have daily waste volumes and bin capacities for each classroom.
+The exhibition team asks, “Use AI for a waste report.” What actually needs to be decided?
 
-<Decision steps={[
-  {
-    "prompt": "What do you need to identify first?",
-    "options": [
-      "Frequent overflows",
-      "A catchy headline",
-      "Poster counts"
-    ],
-    "feedback": [
-      "",
-      "Headlines can wait for the analysis.",
-      "Poster counts tell you nothing about capacity."
-    ]
-  },
-  {
-    "prompt": "Measure of success",
-    "options": [
-      "Report length",
-      "Days over capacity"
-    ],
-    "feedback": [
-      "A longer report may still miss the decision.",
-      ""
-    ]
-  }
-]} success="You have a measurable criterion. Compare classrooms over the same period." />
+## 1. From request to decision
+
+The request names a tool, not a problem. When asked, the organizers want to know whether each class needs a bigger bin. That is the **decision**. First say which decision will change, then choose a tool.
+
+## 2. Metric, data and success condition
+
+- **Metric:** the number of days waste exceeds capacity.
+- **Data:** daily volume and capacity over the same period.
+- **Success condition:** for example, at most one overflow day in a week.
+
+Counting overflow days only needs a comparison of numbers. No AI model is required.
+
+## 3. Move the capacity
+
+The volumes below are illustrative, for one class. Move the capacity line and watch the number of overflow days.
+
+<Capacity />
+
+Five days may not represent other weeks, such as one with a school event.
+
+## 4. Choose the capacity
+
+<Solve prompt="Volumes over five days are 14, 22, 19, 27 and 24 kg. What is the smallest capacity with at most one overflow day?" unit="kg" answer={24} relativeTolerance={0} traps={[{ value: 27, hint: "With 27 kg no day overflows. The condition allows one." }, { value: 21.2, hint: "That is the average volume. Count how many days exceed it." }]} success="A 24 kg bin overflows only on the 27 kg day. At 23 kg there are two such days." retry="Sort the volumes, then find the limit that only one day passes." />
 
 </Chapter>
 
 <Chapter id="alat">
 
-Class A collected 14, 17 and 11 kg of paper. The team needs a total, the latest pickup time and ideas for a poster title. Match tools to tasks.
+The organizers need the total weight of paper, the latest pickup schedule and ideas for a poster title. Which tool fits which job?
 
-<Decision steps={[
-  {
-    "prompt": "Total weight",
-    "options": [
-      "Chatbot without arithmetic tools",
-      "Calculator"
-    ],
-    "feedback": [
-      "Choose a directly reproducible calculation.",
-      ""
-    ]
-  },
-  {
-    "prompt": "Latest schedule",
-    "options": [
-      "Official operator notice",
-      "Model memory"
-    ],
-    "feedback": [
-      "",
-      "Schedules can change after training."
-    ]
-  },
-  {
-    "prompt": "Title ideas",
-    "options": [
-      "Team brainstorm",
-      "AI brainstorming",
-      "Calculator"
-    ],
-    "feedback": [
-      "",
-      "",
-      "Calculators perform numerical operations."
-    ]
-  }
-]} success="The total is 42 kg. Either people or AI can suggest titles. Check any factual claims before printing." />
+## 1. Certain or probable results
+
+A **deterministic** tool, such as a calculator, gives the same output for the same input. A language model is **probabilistic**: it picks words by likelihood, so answers can differ and can be wrong. 14 + 17 + 11 kg of paper only needs a calculator: 42 kg.
+
+## 2. Facts that change
+
+A pickup schedule must not rely on a model's memory. Look it up in the manager's **official notice** or **database**, and record its date. For title ideas, a team discussion or AI can both work.
+
+## 3. Models that call tools
+
+A model can be given a calculator, search or a database. The tool may be exact, but the model still has to choose it, fill in the input and read the output. Each of those steps can fail.
+
+## 4. Errors that compound
+
+If every step must be right, the chance for the whole chain is the product of the chance for each step. The numbers here are illustrative and assume independent steps.
+
+<ToolChain />
+
+## 5. Calculate the chain
+
+<Solve prompt="An assistant runs 30 steps. Each is right 98% of the time, independently. What is the percent chance that all are right?" unit="%" answer={54.5} traps={[{ value: 98, hint: "That is one step. All 30 steps must be right." }, { value: 40, hint: "Errors are not added up. Multiply the success chance of every step." }]} success="0.98 to the power of 30 ≈ 54.5%. Check results along the chain, not only at the end." retry="Multiply 0.98 by itself 30 times." />
 
 </Chapter>
 
 <Chapter id="model">
 
-Two models process the same ten waste labels. A gets 8 right using 2 Wh. B gets 9 right using 5 Wh. These are simulated batch totals.
+Large models are often more capable. Does every task need one?
 
-<Decision steps={[
-  {
-    "prompt": "At least 9 correct",
-    "options": [
-      "Model A",
-      "Model B"
-    ],
-    "feedback": [
-      "A identified only 8 out of 10.",
-      ""
-    ]
-  },
-  {
-    "prompt": "At least 8 correct with least energy",
-    "options": [
-      "Model A",
-      "Model B"
-    ],
-    "feedback": [
-      "",
-      "Both qualify. Compare energy per batch."
-    ]
-  }
-]} success="The quality threshold changes the choice. Ten examples cannot establish performance on every waste type." />
+## 1. Model size
+
+A model with more parameters usually needs more computation for each token. Quality is often higher, but a small model can be enough for a simple task. Test it on your own task.
+
+## 2. Making models lighter
+
+- **Quantization:** weights are stored with lower-precision numbers.
+- **Distillation:** a small model is trained to imitate a large one.
+- **Mixture of experts:** only part of the network is active for each token.
+
+All three can save computation, but quality still has to be tested.
+
+<Video id="sYDlVVyJYn4" title="What is Mixture of Experts?">
+
+IBM Technology video, in English. Notice which parts of the model are active.
+
+</Video>
+
+## 3. Cascade: small first, large when needed
+
+In a **cascade**, a small model handles every task. Only failed or doubtful tasks are forwarded to a large model. The FrugalGPT study reports **API cost** falling by up to 98% in its tests ([Chen et al., 2023](https://arxiv.org/abs/2305.05176)). That is money, not energy.
+
+<Cascade />
+
+A cascade needs a way to recognize doubtful answers. If nearly every task is forwarded, it uses more energy than going straight to the large model.
+
+## 4. Calculate the saving
+
+<Solve prompt="A small model uses 2 Wh for every task, and 20% of tasks are forwarded to a large model that uses 10 Wh. What percent is saved compared with using the large model for everything?" unit="%" answer={60} traps={[{ value: 80, hint: "The small model still runs for every task, including forwarded ones." }, { value: 40, hint: "That is the energy still used. The question asks for the share saved." }]} success="On average 2 + 20% × 10 = 4 Wh. Against 10 Wh, the saving is 60%. Illustrative numbers." retry="Find the average energy per task, then compare it with 10 Wh." />
 
 <Reading title="Research paper · Power Hungry Processing: Watts Driving the Cost of AI Deployment?">
 
@@ -120,102 +106,122 @@ Results apply to the configurations tested in the study. The paper does not esta
 
 <Chapter id="akurasi">
 
-On Monday the organizers announced Friday pickup at 08:00. On Wednesday they moved it to Saturday at 09:00. The AI draft says Friday at 09:00.
+On Monday the organizers announced a pickup on Friday at 08:00. On Wednesday it moved to Saturday at 09:00. How would an AI know?
 
-<Decision steps={[
+## 1. Training cutoff
+
+A language model is trained on text up to a certain time. Later events are not in its weights, yet it can still answer confidently.
+
+## 2. Retrieve documents first
+
+In **retrieval-augmented generation (RAG)**, a system finds relevant documents, puts them in the context, and the model answers from them ([Lewis et al., 2020](https://arxiv.org/abs/2005.11401)). Long documents are split into chunks so they can be searched. The [FreshLLMs](https://arxiv.org/abs/2310.03214) study also adds search engine results for questions whose facts change.
+
+<Video id="T-D1OfcDW1M" title="What is Retrieval-Augmented Generation (RAG)?">
+
+IBM Technology video, in English. Notice where the answer gets its facts.
+
+</Video>
+
+## 3. What enters the context
+
+Change the question and the number of documents retrieved.
+
+<Retriever />
+
+With one document, only the old notice is retrieved. With two, both enter and the model may mix them. Revision dates still have to be checked. Include a **citation** so readers can confirm.
+
+## 4. Repair the draft
+
+<Repair draft="AI draft: “Pickup is Friday at 09:00.”" fields={[
   {
-    "prompt": "Schedule to print",
+    "label": "Day",
     "options": [
-      "Friday 08:00",
-      "Friday 09:00",
-      "Saturday 09:00"
+      "Friday",
+      "Saturday"
     ],
-    "feedback": [
-      "That was before the revision.",
-      "New time, old day.",
-      ""
-    ]
+    "answer": 1,
+    "hint": "Friday comes from the Monday notice, which was changed."
   },
   {
-    "prompt": "Evidence to cite",
+    "label": "Time",
     "options": [
-      "Wednesday notice",
-      "AI draft screenshot"
+      "08:00",
+      "09:00"
     ],
-    "feedback": [
-      "",
-      "That draft contains the error you are investigating."
-    ]
+    "answer": 1,
+    "hint": "08:00 is the old time."
+  },
+  {
+    "label": "Source for the day",
+    "options": [
+      "Monday notice",
+      "Wednesday notice",
+      "AI draft"
+    ],
+    "answer": 1,
+    "hint": "The day must come from the latest revision."
+  },
+  {
+    "label": "Source for the time",
+    "options": [
+      "Monday notice",
+      "Wednesday notice",
+      "AI draft"
+    ],
+    "answer": 1,
+    "hint": "An AI draft is not evidence. Use the latest revision."
   }
-]} success="Use the day and time from the same revision. Keep a link or revision date so others can check." />
+]} success="Saturday at 09:00, according to the Wednesday notice." />
 
 </Chapter>
 
 <Chapter id="privasi">
 
-You are preparing a public poster. The organizer file contains the venue, hours, volunteers’ personal numbers and a preparation room access code. Choose what to use without entering real data.
+You want AI to draft a poster from the committee file. Which parts may be sent?
 
-<Decision steps={[
-  {
-    "prompt": "Draft inputs",
-    "options": [
-      "The whole file",
-      "Public venue and hours"
-    ],
-    "feedback": [
-      "The raw file includes private numbers and an access code.",
-      ""
-    ]
-  },
-  {
-    "prompt": "Contact on poster",
-    "options": [
-      "Volunteer’s private number",
-      "Official public channel",
-      "Omit if unnecessary"
-    ],
-    "feedback": [
-      "The volunteer did not agree to publish their number.",
-      "",
-      ""
-    ]
-  }
-]} success="Limit information to the task. Keep access codes out of drafts and posters." />
+## 1. Where data goes
+
+When you send a prompt to an online AI service, it is processed on the provider's servers. Depending on the service and settings, chats may be stored or used for training. Read the privacy policy before sending.
+
+## 2. Why this is risky
+
+Research shows that models can reproduce pieces of their training data. Researchers extracted hundreds of sequences from GPT-2, including publicly available names, phone numbers and email addresses ([Carlini et al., 2020](https://arxiv.org/abs/2012.07805)). In Indonesia, personal data protection is governed by Law 27/2022.
+
+## 3. Minimization and re-identification
+
+**Data minimization:** send only what the task needs. Masking a name may not be enough. Other clues combined, such as role and class, can still point to one person. This is **re-identification**.
+
+## 4. Mask the file
+
+The data below is invented. Mask it so the poster can still be made without personal data or access codes.
+
+<Redact />
 
 </Chapter>
 
 <Chapter id="prioritas">
 
-Finish a verified poster within 15 minutes. Simulated workflow A uses 2 Wh in 8 minutes without checks. B uses 4 Wh in 12 minutes including checks. C uses 3 Wh in 18 minutes including checks. Energy covers example computation only.
+A poster must be accurate, finished quickly and light on energy. Which comes first?
 
-<Decision steps={[
-  {
-    "prompt": "15-minute deadline",
-    "options": [
-      "A",
-      "B",
-      "C"
-    ],
-    "feedback": [
-      "Facts remain unchecked.",
-      "",
-      "C is three minutes late."
-    ]
-  },
-  {
-    "prompt": "With 20 minutes, minimize energy while keeping verification.",
-    "options": [
-      "A",
-      "B",
-      "C"
-    ],
-    "feedback": [
-      "Verification is still required.",
-      "A verified option now uses 1 Wh less.",
-      ""
-    ]
-  }
-]} success="Filter by quality and deadline first. Compare energy among eligible workflows." />
+## 1. Requirements first
+
+Separate **requirements** from **what you optimize**. A deadline and a minimum quality are requirements: an option that fails them is removed, however efficient. Only then compare the energy of those that pass.
+
+## 2. The Pareto front
+
+An option is **dominated** if another is no slower, no worse in quality and no more energy hungry. The options that are not dominated form the **Pareto front**. Choosing among them means trading one advantage for another.
+
+## 3. Energy per accepted result
+
+Rejected results must be redone. If every attempt has the same chance of being accepted, on average: **energy per result = energy per attempt ÷ chance of acceptance**.
+
+## 4. Move the requirements
+
+<Tradeoff />
+
+## 5. Calculate the leaner option
+
+<Solve prompt="A uses 2 Wh and is accepted 40% of the time. B uses 4 Wh and is accepted 90% of the time. How many Wh per accepted result does the leaner option use?" unit="Wh" answer={4.44} traps={[{ value: 5, hint: "That is A. Compare it with B." }, { value: 2, hint: "That is the energy of one attempt. Include the chance of acceptance." }, { value: 3.6, hint: "Divide by the chance of acceptance, do not multiply." }]} success="B: 4 ÷ 0.9 ≈ 4.44 Wh, leaner than A: 2 ÷ 0.4 = 5 Wh." retry="Divide each attempt's energy by its chance of acceptance, then pick the smallest." />
 
 </Chapter>
 

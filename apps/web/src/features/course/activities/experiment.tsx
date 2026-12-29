@@ -5,7 +5,7 @@ import { useState, type ReactNode } from "react";
 import { Card } from "@/components/ui/card";
 import { LabeledSlider } from "@/features/lesson/parts";
 import { Bars } from "./activity";
-import { clips, experiments, type ExperimentModel, type ExperimentName } from "./experiments";
+import { experiments, type ExperimentModel, type ExperimentName } from "./experiments";
 
 /** Something to explore. Unlike `Activity`, it never completes the lesson. */
 export function Board({ stage, children }: { stage: ReactNode; children: ReactNode }) {
@@ -36,7 +36,6 @@ export function Experiment({ name }: { name: ExperimentName }) {
       stage={
         <>
           {rows.length > 0 && <Bars max={max} rows={rows} />}
-          {name === "parallel" && <Lanes count={n} />}
           <div role="status">
             {formula && <p className="font-semibold tabular-nums">{formula(n, format)}</p>}
             {note && <p>{text(...note(n))}</p>}
@@ -46,18 +45,5 @@ export function Experiment({ name }: { name: ExperimentName }) {
     >
       <LabeledSlider label={text("title")} text={setting?.(n) ?? format(n)} value={n} min={min} max={most} step={step} onChange={setN} />
     </Board>
-  );
-}
-
-/** One row per round. The result is written out below it. */
-function Lanes({ count }: { count: number }) {
-  return (
-    <div className="grid gap-1" style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }} aria-hidden>
-      {Array.from({ length: clips }, (_, index) => (
-        <span key={index} className="rounded-lg bg-card py-1 text-center font-semibold tabular-nums">
-          {index + 1}
-        </span>
-      ))}
-    </div>
   );
 }

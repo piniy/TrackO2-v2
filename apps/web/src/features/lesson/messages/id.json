@@ -45,12 +45,10 @@
     "measuredOrder": "Urutan hasil pengukuran",
     "same": "Urutanmu sama persis.",
     "spreadTitle": "Apakah semua gambar sama borosnya?",
-    "spreadLead": "Garis hitam menunjukkan seberapa beragam hasil pengujiannya.",
+    "spreadLead": "Simpangan baku mengukur seberapa jauh hasil tersebar dari rata-rata. Untuk gambar nilainya 3,31 Wh, lebih besar dari rata-rata 2,907 Wh. Beberapa model yang sangat boros bisa memperlebar sebaran ini.",
     "perRequest": "Energi per permintaan",
     "spreadQuestion": "Apa yang didukung data ini?",
-    "whyTitle": "Mengapa bedanya sejauh itu?",
-    "why": "Mengelompokkan teks cukup menghasilkan satu label. Menulis teks menghasilkan banyak token, satu per satu. Membuat gambar menghitung seluruh gambar, sering kali berulang kali sampai detailnya terbentuk.",
-    "rule": "makin banyak yang dihasilkan, makin banyak perhitungan",
+    "why": "Mengelompokkan teks menghasilkan satu label. Menulis jawaban membutuhkan prediksi token demi token. Model difusi memulai gambar dari derau acak. Pada tiap langkah, jaringan memperkirakan derau yang perlu dikurangi. Hasilnya menjadi masukan langkah berikutnya, sehingga jaringan bekerja berulang kali pada banyak bagian gambar.",
     "limits": "Peneliti menjalankan model terbuka di server mereka dan mencatat energinya. Layanan yang kamu pakai bisa memakai model dan perangkat yang berbeda.",
     "cafeTitle": "Bantu kafe berhemat",
     "images": "Gambar",
@@ -65,7 +63,20 @@
       "1": "cari tugas yang paling besar energinya,",
       "2": "kurangi percobaan yang tidak perlu di sana,",
       "3": "pastikan hasilnya tetap memenuhi kebutuhan."
-    }
+    },
+    "video": "Welch Labs · 08.16. Amati bagaimana bentuk muncul saat derau berkurang.",
+    "conversion": "Luccioni dkk. (2024) melaporkan 2,907 kWh per 1.000 gambar. Karena 1 kWh = 1.000 Wh, rata-ratanya 2.907 Wh ÷ 1.000 = 2,907 Wh per gambar. Untuk teks, rata-ratanya 0,047 Wh. Perbandingannya sekitar 62 kali.",
+    "spreadToggle": "Tampilkan satu simpangan baku di kedua sisi rata-rata",
+    "deviation": "Garis gambar berhenti di nol karena 2,907 − 3,31 bernilai negatif. Nol hanya batas tampilan. Garis ini tidak menunjukkan nilai minimum dan maksimum hasil pengukuran. Untuk teks, simpangan bakunya 0,03 Wh.",
+    "plotAlt": "Titik model pembuat gambar tersebar pada beberapa tingkat emisi, di atas sebagian besar model pembuat teks.",
+    "plot": "Satu titik mewakili satu model. Sumbu mendatar menunjukkan jumlah parameter. Sumbu tegak menunjukkan emisi per 1.000 permintaan dalam g CO₂e dengan skala logaritmik. Bandingkan tinggi titik merah pembuat gambar. Emisinya berbeda meski tugasnya sama. Potongan gambar dari",
+    "example": "Kalikan jumlah percobaan dengan energi rata-rata tiap tugas, lalu jumlahkan. Contoh simulasi untuk 2 gambar dan 10 teks menghasilkan 2 × 2,907 + 10 × 0,047 = 6,284 Wh.",
+    "finalTitle": "Hitung energi untuk pameran sekolah",
+    "finalPrompt": "Panitia membuat {images} gambar dan {texts} teks. Gunakan 2,907 Wh per gambar dan 0,047 Wh per teks. Berapa estimasi totalnya dalam Wh? Bulatkan ke satu angka desimal di akhir.",
+    "onlyImage": "Itu baru energi gambar. Tambahkan jumlah teks dikali 0,047 Wh.",
+    "onlyText": "Itu baru energi teks. Tambahkan jumlah gambar dikali 2,907 Wh.",
+    "retry": "Hitung kedua subtotal dalam Wh. Jumlahkan sebelum membulatkan.",
+    "correct": "Gambar memakai 116,28 Wh dan teks 23,5 Wh. Estimasinya 139,78 Wh atau sekitar 139,8 Wh. Untuk menghitung emisi, kita juga perlu tahu sumber listriknya."
   },
   "gridLocation": {
     "guesses": {
@@ -125,7 +136,19 @@
       "1": "jumlah listrik di masing-masing tempat,",
       "2": "faktor jaringan beserta tahunnya,",
       "3": "bagian emisi yang belum dihitung."
-    }
+    },
+    "methodsTitle": "Lokasi atau pasar",
+    "methods": "Faktor lokasi memakai rata-rata jaringan tempat listrik dipakai. Faktor pasar memakai listrik yang dibeli lewat kontrak atau sertifikat energi.",
+    "certificates": "Sertifikat energi mencatat bahwa sejumlah listrik terbarukan sudah dibangkitkan dan diklaim pembelinya. Sertifikat tidak mengubah aliran listrik ke server. Karena itu, laporan pasar bisa jauh lebih rendah daripada laporan lokasi.",
+    "datasetsTitle": "Mengapa dua dataset berbeda?",
+    "datasets": "Ember 2025 mencatat Indonesia {indonesia} dan Singapura {singapore} g CO₂e/kWh. Angkanya berbeda dari Google Cloud 2024 karena tahun, cakupan wilayah, data masukan, dan cara menghitungnya bisa berbeda.",
+    "datasetsRule": "Bandingkan dua tempat dengan dataset dan tahun yang sama.",
+    "finalTitle": "Samakan emisinya",
+    "finalPrompt": "Faktor Google Cloud 2024: Jakarta {jakarta} dan Singapura {singapore} g CO₂e/kWh. Berapa kWh di Singapura yang emisinya sama dengan 1 kWh di Jakarta? Tulis dua angka desimal.",
+    "correct": "560,55 g ÷ 366,85 g/kWh ≈ 1,53 kWh. Listrik yang lebih rendah emisinya memberi ruang pemakaian lebih banyak untuk emisi yang sama.",
+    "inverted": "Perbandingannya terbalik. Hitung emisi 1 kWh di Jakarta, lalu bagi dengan faktor Singapura.",
+    "difference": "Itu selisih kedua faktor. Yang dicari jumlah kWh, jadi gunakan pembagian.",
+    "retry": "Cari kWh yang jika dikali 366,85 menghasilkan 560,55."
   },
   "threeNumbers": {
     "guesses": {
@@ -227,7 +250,21 @@
         },
         "hint": "Lihat nama lembaga pada catatan sumber."
       }
-    }
+    },
+    "finalTitle": "Seberapa jauh klaimnya?",
+    "checklistLead": "Sebelum mempercayai sebuah angka, tanyakan lima hal:",
+    "checklist": {
+      "what": "Apa yang diukur: energi, emisi, atau air?",
+      "boundary": "Apa batasnya: cip, server, atau fasilitas?",
+      "when": "Kapan datanya diambil?",
+      "model": "Model dan permintaan apa?",
+      "average": "Median atau rata-rata?"
+    },
+    "finalPrompt": "Sebuah poster menulis “satu prompt setara mengisi penuh ponsel”. Satu pengisian ponsel {phone} Wh, sedangkan median prompt teks Gemini {prompt} Wh. Berapa kali klaim itu terlalu besar?",
+    "correct": "19 ÷ 0,24 ≈ 79 kali. Kesimpulan ini hanya berlaku untuk prompt teks median Gemini, bukan untuk semua model atau permintaan.",
+    "multiplied": "Kamu mengalikan kedua angka. Untuk mencari berapa kali, bagi yang diklaim dengan yang dilaporkan.",
+    "subtracted": "Itu selisihnya dalam Wh. Yang dicari perbandingan.",
+    "retry": "Bagi energi pengisian ponsel dengan energi satu prompt."
   },
   "modelSize": {
     "guesses": {
@@ -295,7 +332,17 @@
       "2": "tempat model dijalankan,",
       "3": "apakah angkanya diukur atau diperkirakan."
     },
-    "guessWrong": "Dugaanmu: <b>{guess}</b>. Rata-rata estimasinya justru lebih tinggi untuk GPT-4o mini."
+    "guessWrong": "Dugaanmu: <b>{guess}</b>. Rata-rata estimasinya justru lebih tinggi untuk GPT-4o mini.",
+    "factorsTitle": "Apa lagi yang menentukan?",
+    "parameters": "Parameter adalah angka yang dipelajari model. Model dengan parameter lebih banyak menjalankan lebih banyak hitungan untuk tiap token. Totalnya masih bergantung pada perangkat dan cara model dijalankan.",
+    "tokens": "Tiap token keluaran membutuhkan satu putaran model. Pada satu uji Llama 3.1 8B, masukan 512 dan keluaran 4.096 token memakai {longAnswer} J. Saat panjangnya ditukar, energinya {longPrompt} J.",
+    "batch": "Ukuran batch adalah jumlah permintaan yang dikerjakan bersamaan. Pada uji Qwen 3 32B di GPU H100, menaikkan batas batch dari 4 ke 64 menurunkan energi per jawaban dari {small} J menjadi {large} J. Hasil model lain bisa berbeda.",
+    "finalTitle": "Dari token ke Wh",
+    "finalPrompt": "Contoh ilustrasi: sebuah model memakai {joules} J per token keluaran dan menulis {tokens} token. Berapa Wh energinya? 1 Wh = 3.600 J. Tulis tiga angka desimal.",
+    "correct": "3,5 × 400 = 1.400 J, lalu 1.400 ÷ 3.600 ≈ 0,389 Wh.",
+    "kilojoules": "Itu nilainya dalam kilojoule. Bagi joule dengan 3.600 untuk mendapat Wh.",
+    "joules": "Itu masih joule. Bagi dengan 3.600.",
+    "retry": "Kalikan joule per token dengan jumlah token, lalu bagi 3.600."
   },
   "water": {
     "guesses": {
@@ -392,7 +439,16 @@
       "1": "apakah air pembangkit listrik ikut dihitung,",
       "2": "apakah angkanya perkiraan atau proyeksi,",
       "3": "bagian mana yang datanya belum ada."
-    }
+    },
+    "scarcityTitle": "Liter yang sama, tekanan berbeda",
+    "scarcity": "Satu liter di daerah yang airnya diperebutkan lebih berdampak daripada satu liter di daerah yang airnya melimpah. WRI Aqueduct 4.0 memetakan risiko air per daerah aliran. Pakai untuk memilih lokasi yang perlu diperiksa, lalu lengkapi dengan data setempat.",
+    "numbersTitle": "Mengapa angka populer berbeda?",
+    "numbers": "Dua angka bisa sama-sama benar tetapi menghitung hal berbeda: model, panjang jawaban, lokasi, dan apakah air pembangkit ikut. Cocokkan keempatnya sebelum membandingkan.",
+    "finalTitle": "Berapa permintaan untuk satu botol?",
+    "finalPrompt": "Satu permintaan GPT-3 di Swedia diperkirakan memakai {site} mL di pusat data dan {plant} mL di pembangkit. Berapa permintaan yang setara {bottle} mL air? Tulis satu angka desimal.",
+    "correct": "500 ÷ (0,36 + 27,93) ≈ 17,7 permintaan. Angka ini hanya untuk model GPT-3 dalam kondisi yang dihitung Li dkk.",
+    "onlySite": "Itu baru air di pusat data. Tambahkan air pembangkit sebelum membagi.",
+    "retry": "Jumlahkan kedua jalur air, lalu bagi 500 mL dengan jumlah itu."
   },
   "tasks": {
     "image": "Membuat gambar",

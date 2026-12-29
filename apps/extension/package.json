@@ -1,0 +1,23 @@
+{
+  "name": "tracko2-extension",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "pack": "wxt build && node scripts/pack.mjs",
+    "test": "node --test tests/record.test.ts tests/account.test.ts && vitest run src recorded",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "gpt-tokenizer": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.4"
+  }
+}

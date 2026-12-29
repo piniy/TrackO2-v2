@@ -30,7 +30,8 @@ test("the slider reaches every allowed size of count", () => {
 });
 
 test("everyday equivalents and the range follow the energy", () => {
-  assert.deepEqual(equivalents(19), { phoneCharges: 1, lampMinutes: 114 });
+  const { phoneCharges, lampMinutes } = equivalents(19);
+  assert.deepEqual({ phoneCharges, lampMinutes }, { phoneCharges: 1, lampMinutes: 114 });
   const range = energyRange(defaultScenario)!;
   assert.ok(Math.abs(range.low - 3.38) < 1e-9 && Math.abs(range.high - 5.08) < 1e-9);
   assert.equal(energyRange({ model: "gemini-apps-reference", length: "published", count: 1, country: "IDN" }), null);

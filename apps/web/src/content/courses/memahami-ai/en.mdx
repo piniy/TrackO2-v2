@@ -204,9 +204,9 @@ The **context window** is the largest number of tokens a model can process at on
 
 ## 5. Work it out
 
-One page of English text is 500 tokens. You give a model with an 8,000-token window the Indonesian translation. Use the ratio 1.55.
+In this example, one English page contains 500 tokens. Assume its Indonesian translation uses 1.55 times as many tokens. The full 8,000-token window is available for the document. Ignore the space needed for the question and answer.
 
-<Solve prompt="How many whole pages fit?" unit="pages" answer={10} traps={[{ value: 16, hint: "That is for English pages. First multiply the tokens per page by 1.55." }, { value: 24.8, hint: "Indonesian text uses more tokens, so fewer pages fit." }, { value: 11, hint: "11 pages need 8,525 tokens, which is more than the window." }]} success="500 × 1.55 = 775 tokens per page. 8,000 ÷ 775 = 10.3, so 10 whole pages. In English, 16 pages fit. And this leaves almost no room for the answer." retry="Find the tokens per Indonesian page, divide 8,000 by it and round down." />
+<Solve prompt="How many whole pages fit?" unit="pages" answer={10} relativeTolerance={0} traps={[{ value: 16, hint: "That is for English pages. First multiply the tokens per page by 1.55." }, { value: 24.8, hint: "Indonesian text uses more tokens, so fewer pages fit." }, { value: 11, hint: "11 pages need 8,525 tokens, which is more than the window." }]} success="500 × 1.55 = 775 tokens per page. 8,000 ÷ 775 = 10.3, so 10 whole pages. In English, 16 pages fit. Ten Indonesian pages leave 250 tokens unused." retry="Find the tokens per Indonesian page, divide 8,000 by it and round down." />
 
 </Chapter>
 
@@ -343,7 +343,9 @@ The point where use matches training is the **break-even point**: *n* = *E* trai
 
 <Breakeven />
 
-The data is from [Luccioni et al. 2024](https://arxiv.org/abs/2311.16863), Table 5. Training energy includes the original training and the fine-tuning. The break-even point is about 593 million inferences. A service with hundreds of millions of requests a day could reach that within days.
+In [Luccioni et al. 2024](https://arxiv.org/abs/2311.16863), Table 5, BLOOMz-7B used 51,686 kWh for training and 7,571 kWh for fine-tuning. Inference averaged 0.0001 kWh per run. These figures apply to the setup tested.
+
+How long does it take to break even? Multiply daily inferences by energy per inference to get kWh per day. Divide the combined training and fine-tuning energy by that daily amount to get the number of days.
 
 ## 3. Reading the numbers
 
@@ -355,9 +357,9 @@ The data is from [Luccioni et al. 2024](https://arxiv.org/abs/2311.16863), Table
 
 ## 4. Work it out
 
-BLOOMz-560M used 10,505 kWh for training and 543 kWh for fine-tuning. One inference uses 0.000054 kWh. An app runs it 2 million times a day.
+Now try a smaller model. According to [Table 5 in Luccioni et al. 2024](https://arxiv.org/abs/2311.16863), BLOOMz-560M used 10,505 kWh for training, 543 kWh for fine-tuning and an average of 0.000054 kWh per inference. Suppose an app runs 2 million inferences a day at that same energy cost per inference.
 
-<Solve prompt="After how many days does use match training and fine-tuning?" unit="days" answer={102.3} traps={[{ value: 97.3, hint: "The 543 kWh of fine-tuning is missing." }, { value: 204.6, hint: "That is the number of inferences in millions. The app runs 2 million a day." }, { value: 204592592, hint: "That is the number of inferences. Divide it by 2 million a day." }]} success="(10,505 + 543) ÷ 0.000054 ≈ 204.6 million inferences. At 2 million a day, that takes about 102 days. After that, saving energy in use matters more than the training did." retry="Add the training and fine-tuning energy, divide by the energy of one inference, then divide by 2 million." />
+<Solve prompt="After how many days does use match training and fine-tuning?" unit="days" answer={102.3} traps={[{ value: 97.3, hint: "The 543 kWh of fine-tuning is missing." }, { value: 204.6, hint: "That is the number of inferences in millions. The app runs 2 million a day." }, { value: 204592592, hint: "That is the number of inferences. Divide it by 2 million a day." }]} success="Two million inferences use 108 kWh a day. Training and fine-tuning used 10,505 + 543 = 11,048 kWh. That gives 11,048 ÷ 108 ≈ 102.3 days. Doubling daily inferences would halve the time to break even." retry="Add the training and fine-tuning energy, divide by the energy of one inference, then divide by 2 million." />
 
 </Chapter>
 
@@ -367,9 +369,9 @@ Researchers asked a model for the birthday of one of their paper’s authors, an
 
 ## 1. Common is not the same as true
 
-A language model picks a continuation with a high probability. No step checks the facts. Mistakes have several causes:
+A language model predicts likely continuations. Checking a date requires comparing it with a source. What can lead a model to give the wrong answer?
 
-- **Rare facts.** An independence day appears thousands of times in the training data. A person’s birthday may appear once. There is no pattern to guess it from.
+- **Rare facts.** Someone’s birthday may rarely appear in the training data. Knowing the pattern of a date does not tell the model which date is correct.
 - **Old data.** The parameters stop changing after training. Without a search tool, the model knows nothing that happened later.
 - **Wrong training data.** Mistakes that people often write are learned too.
 - **A wrong question.** The model often goes along with an assumption in your question.
@@ -378,7 +380,7 @@ A language model picks a continuation with a high probability. No step checks th
 
 Many tests for models give 1 point for a right answer and 0 for anything else. Under that rule, guessing is never worse than admitting you do not know. A model trained to score well learns to guess.
 
-If a wrong answer costs *k* points and the chance of being right is *p*, the average score is:
+Suppose a correct answer earns 1 point and “I don’t know” earns 0. If the probability of being right is *p*, the probability of being wrong is 1 − *p*. With a penalty of *k* points per mistake, the average score per question when always answering is:
 
 <Formula label="Score equals p minus, one minus p, times k">
   <mtext>score</mtext><mo>=</mo><mi>p</mi><mo>−</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo><mo>×</mo><mi>k</mi>
@@ -386,7 +388,9 @@ If a wrong answer costs *k* points and the chance of being right is *p*, the ave
 
 <Guessing />
 
-With a penalty of 3 points, guessing only pays above 75% confidence. The authors suggest scoring like this so that models become more honest.
+At a 75% chance of being right, imagine 75 correct answers and 25 mistakes in 100 questions. Losing 3 points per mistake cancels all 75 points earned. That ties with answering “I don’t know” every time.
+
+To find the **threshold** where both choices score the same, set *p* − (1 − *p*) × *k* = 0. Collect the terms containing *p* to get (1 + *k*) × *p* = *k*. The threshold is *k* ÷ (1 + *k*). Answering earns a higher average score only above that threshold.
 
 <Video id="cfqtFvWOfg0" title="Why Large Language Models Hallucinate">
 
@@ -408,7 +412,7 @@ This confidence is a probability inside the model. A tone such as “certainly�
 
 ## 4. Check the answer
 
-The May 3 log lists **12 sightings**, including birds that came back. The AI wrote “12 species seen on May 3”. Build a headline that matches the log.
+Sample field notes. The May 3 log lists **12 sightings**, including birds that came back. The AI wrote “12 species seen on May 3”. Build a headline that matches the log.
 
 <Example name="editor" />
 
@@ -424,7 +428,7 @@ A test gives 1 point for a right answer, −2 for a wrong one and 0 for “I don
 
 <Chapter id="tantangan">
 
-You have studied the parts. Now follow one request from start to finish, find the fault, and estimate the energy.
+The school radio team is preparing a class discussion. The recording needs a transcript, then each student will request a summary. When does the server need to run the model again?
 
 ## 1. The path of one request
 
@@ -436,26 +440,30 @@ Each stage fails in its own way. Knowing the stage helps you find the cause.
 - **The passes repeat until the end.** A long answer takes more passes and more energy.
 - **The answer reaches you.** Nobody has checked whether it is true.
 
-For example, a chatbot fluently gives you last year’s library hours. Its attention and token choice worked normally. The problem is the data, so asking again does not help. Giving it the current schedule does.
+Suppose a chatbot gives last year’s library hours. Check the date on its source. If the chatbot only has the old schedule, include the current one before asking for a new summary.
 
 ## 2. Recover the school broadcast
 
-An app turns recordings of a broadcast into text. The first transcript has arrived, but the second upload was cut off. Recover the second clip, then mark every event that ran the model.
+In this simulation, the app uploads audio to a server. Once the entire clip arrives, the model converts it to text. The server saves the transcript and sends it to the school. Only transcription runs the model.
+
+The first transcript has arrived, but the second upload was interrupted. Recover the second clip and mark every event that ran the model.
 
 <Example name="pipeline" />
 
-The failed upload never reached the model. It cost time and network traffic but no extra inference. Asking again for an answer you already have always adds one.
+The network and the model do different jobs. Once a transcript is saved, the server can send a copy without processing the audio again.
 
-## 3. Estimate a whole class
+## 3. Estimate the energy for a class of summaries
 
-Combine two research results from the earlier lessons:
+In this example, 30 students each request one Indonesian summary of the broadcast. Each summary is equivalent to 200 English tokens. Count only GPU energy for generating text. Exclude transcription.
 
-- Indonesian text needs 1.55 times as many tokens as English.
-- GPU energy per answer: *E* = 1.72 × *n* − 6.48 joules, and 1 Wh = 3,600 J.
+Use two assumptions drawn from separate studies.
 
-An answer is worth 200 tokens in English. Thirty students each ask for one answer in Indonesian.
+- For this exercise, use 1.55 Indonesian tokens per English token, the ratio reported for the cl100k tokenizer by [Petrov et al. 2023](https://arxiv.org/abs/2305.15425).
+- For an answer of *n* tokens, use *E* = 1.72 × *n* − 6.48 joules. The [2025 A100 GPU study](https://arxiv.org/abs/2512.01644) used a 64-token input. One Wh equals 3,600 J.
 
-<Solve prompt="How much GPU energy is that in total?" unit="Wh" answer={4.39} traps={[{ value: 2.81, hint: "That is for English answers. Convert the 200 tokens to Indonesian tokens first." }, { value: 15802, hint: "That is the total in joules. Divide by 3,600." }, { value: 0.1463, hint: "That is one answer. The class has 30 students." }, { value: 526.72, hint: "That is one answer in joules. Multiply by 30, then divide by 3,600." }]} success="200 × 1.55 = 310 tokens. (1.72 × 310 − 6.48) × 30 = 15,802 J, or about 4.39 Wh. In English it would be 2.81 Wh." retry="In order: Indonesian tokens, energy of one answer, times 30, divided by 3,600." />
+Find the energy for one summary first. Each student receives a separate answer, so subtract 6.48 J for each answer.
+
+<Solve prompt="How much GPU energy is that in total?" unit="Wh" answer={4.39} traps={[{ value: 2.81, hint: "That is for English answers. Convert the 200 tokens to Indonesian tokens first." }, { value: 15802, hint: "That is the total in joules. Divide by 3,600." }, { value: 0.1463, hint: "That is one answer. The class has 30 students." }, { value: 526.72, hint: "That is one answer in joules. Multiply by 30, then divide by 3,600." }]} success="200 × 1.55 = 310 tokens. (1.72 × 310 − 6.48) × 30 ≈ 15,802 J, or about 4.39 Wh. In English it would be 2.81 Wh." retry="In order: Indonesian tokens, energy of one answer, times 30, divided by 3,600." />
 
 This is an exercise, not a measurement of any service. The two studies used different models, and the formula covers a single GPU. The next part, Machines and power, looks at the rest of the power a data center needs.
 

@@ -2,6 +2,7 @@ import {
   BrainCircuitIcon,
   CompassIcon,
   CpuIcon,
+  Dice5Icon,
   EarthIcon,
   FootprintsIcon,
   type LucideIcon,
@@ -11,6 +12,7 @@ import {
   ServerIcon,
   SproutIcon,
   SunIcon,
+  WorkflowIcon,
   ZapIcon,
 } from "lucide-react";
 import { useId } from "react";
@@ -30,6 +32,8 @@ const art: Record<string, Art> = {
   "claim-check": { icon: SearchCheckIcon, color: "clay" },
   "unit-reader": { icon: ZapIcon, color: "gold" },
   "precise-revision": { icon: PencilLineIcon, color: "plum" },
+  "blok-prompt": { icon: WorkflowIcon, color: "blue", lobes: 10, depth: 3 },
+  "jalur-bersih": { icon: Dice5Icon, color: "leaf", lobes: 9, depth: 3 },
   "ai-auditor": { icon: EarthIcon, color: "medal", lobes: 20, depth: 4 },
 };
 

@@ -1,15 +1,19 @@
 "use client";
 
-import { useMessages, useTranslations } from "next-intl";
+import { useLocale, useMessages, useTranslations } from "next-intl";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { FootprintLab } from "@/features/lab/footprint-lab";
 import { completeLesson } from "@/features/course/use-progress";
 import { estimate, type Length, type Scenario } from "@/lib/science/footprint";
 import { LessonEnd } from "../lesson-end";
 import { LessonShell } from "../lesson-shell";
-import { Question, useQuestion, toOptions } from "../question";
+import { Feedback, Question, useQuestion, toOptions } from "../question";
+import { assignment, checkAnswerWh } from "../token-answer";
 
-const total = 6;
+const total = 7;
+const ml = "https://arxiv.org/abs/2505.06371";
 const base: Scenario = { model: "gpt-4o", length: "short", count: 1, country: "IDN" };
 const pair = (length: Length): Scenario[] => [
   { ...base, length },
@@ -34,6 +38,10 @@ export function ModelSizeLesson() {
   const conclusion = useQuestion(conclusions);
   const [fix, setFix] = useState<Scenario>(post);
   const rewrite = useQuestion(rewrites);
+  const locale = useLocale();
+  const [answer, setAnswer] = useState("");
+  const [result, setResult] = useState<ReturnType<typeof checkAnswerWh>>();
+  const format = (value: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value);
 
   const go = (to: number) => () => setStep(to);
   const next = { label: t("next"), onClick: go(step + 1) };
@@ -131,6 +139,11 @@ export function ModelSizeLesson() {
             className="underline underline-offset-4"
           >{copy("source")}</a>
         </p>
+        <h2 className="text-lg font-semibold">{copy("factorsTitle")}</h2>
+        <p>{copy("parameters")}</p>
+        <p>{copy("tokens", { longAnswer: format(665.77), longPrompt: format(208.34) })}</p>
+        <p>{copy("batch", { small: format(26419.7), large: format(4520.6) })}</p>
+        <a className="text-sm underline underline-offset-4" href={ml} target="_blank" rel="noreferrer">Chung et al. 2025, The ML.ENERGY Benchmark</a>
       </LessonShell>
     );
   }
@@ -166,7 +179,6 @@ export function ModelSizeLesson() {
           disabled: !solved || rewrite.value === null,
           onClick: () => {
             if (!rewrite.passed) return rewrite.check();
-            completeLesson("jejak-lingkungan-ai", "prompt");
             setStep(6);
           },
         }}
@@ -175,6 +187,31 @@ export function ModelSizeLesson() {
           <p role="status" className="rounded-lg bg-notice p-4">{copy("wrongModel")}</p>
         )}
         {solved && <Question prompt={copy("rewriteQuestion")} {...rewrite.props} />}
+      </LessonShell>
+    );
+  }
+
+  if (step === 6) {
+    const passed = result === "correct";
+    return (
+      <LessonShell {...shell} title={copy("finalTitle")} action={passed ? next : undefined}>
+        <form className="space-y-4" onSubmit={(event) => {
+          event.preventDefault();
+          const feedback = checkAnswerWh(answer);
+          setResult(feedback);
+          if (feedback === "correct") completeLesson("jejak-lingkungan-ai", "prompt");
+        }}>
+          <label htmlFor="answer-wh" className="block">
+            {copy("finalPrompt", { joules: format(assignment.joulesPerToken), tokens: assignment.tokens })}
+          </label>
+          <div className="flex items-center gap-3">
+            <Input id="answer-wh" className="max-w-40" inputMode="decimal" value={answer}
+              onChange={(event) => { setAnswer(event.target.value); setResult(undefined); }} />
+            Wh
+          </div>
+          {!passed && <Button type="submit" size="lg">{t("check")}</Button>}
+          <div role="status">{result && <Feedback correct={passed}>{copy(result)}</Feedback>}</div>
+        </form>
       </LessonShell>
     );
   }

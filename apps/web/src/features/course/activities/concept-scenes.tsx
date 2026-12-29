@@ -7,11 +7,12 @@ import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { LabeledSlider } from "@/features/lesson/parts";
 import { Choice } from "./activity";
+import { DescentCharts } from "./descent-charts";
 import {
-  blend, correct, descend, expected, follows, gradient, loss, mergePair, noise, readings, score,
-  sightings, trainingEnergy, useEnergy, type Weights,
+  blend, correct, descend, examScore, follows, gradient, loss, mergePair, noise, score,
+  inferenceStops, parityUses, sightings, trainingEnergy, useEnergy, type Weights,
 } from "./concepts";
-import { draw } from "./language-model";
+import { sampleWord } from "./language-model";
 import { Scene } from "./scene";
 
 const percent = { style: "percent", maximumFractionDigits: 0 } as const;
@@ -80,12 +81,6 @@ export function Weigh() {
 
 const rates = [0.01, 0.05, 0.14];
 const begin = 0.2;
-const across = (weight: number) => ((weight + 1) / 6) * 100;
-const down = (value: number) => 95 - (Math.min(value, 72) / 72) * 88;
-const curve = Array.from({ length: 61 }, (_, index) => index / 10 - 1)
-  .map((weight) => `${across(weight).toFixed(2)},${down(loss(weight)).toFixed(2)}`)
-  .join(" ");
-
 /** Real gradient descent on one weight. */
 export function Descent() {
   const t = useTranslations("Activity.descent");
@@ -102,36 +97,7 @@ export function Descent() {
       label={t("title")}
       stage={
         <>
-          <div className="grid gap-5 sm:grid-cols-2">
-            <figure>
-              <svg viewBox="0 0 100 100" className="w-full rounded-lg bg-night-foreground/10" role="img" aria-label={t("fit")}>
-                <line x1="0" y1="95" x2="100" y2={95 - weight * 5 * 8} stroke="var(--highlight)" strokeWidth="2" />
-                {readings.map(([x, y]) => (
-                  <g key={x}>
-                    <line x1={x * 20} x2={x * 20} y1={95 - y * 8} y2={95 - weight * x * 8} stroke="var(--night-muted)" strokeDasharray="2" />
-                    <circle cx={x * 20} cy={95 - y * 8} r="3" fill="var(--night-foreground)" />
-                  </g>
-                ))}
-              </svg>
-              <figcaption className="mt-2 text-sm text-night-muted">{t("fit")}</figcaption>
-            </figure>
-            <figure>
-              <svg viewBox="0 0 100 100" className="w-full rounded-lg bg-night-foreground/10" role="img" aria-label={t("curve")}>
-                <polyline points={curve} fill="none" stroke="var(--night-muted)" strokeWidth="1.5" />
-                {path.slice(-6).map((item, index, shown) => (
-                  <circle
-                    key={path.length - shown.length + index}
-                    cx={Math.min(97, Math.max(3, across(item)))}
-                    cy={down(loss(item))}
-                    r={index === shown.length - 1 ? 4 : 2}
-                    fill="var(--highlight)"
-                    opacity={index === shown.length - 1 ? 1 : 0.45}
-                  />
-                ))}
-              </svg>
-              <figcaption className="mt-2 text-sm text-night-muted">{t("curve")}</figcaption>
-            </figure>
-          </div>
+          <DescentCharts weight={weight} path={path} fit={t("fit")} curve={t("curve")} />
           <p className="mt-4 font-semibold tabular-nums">
             {t("numbers", { step: path.length - 1, weight: number(weight), loss: number(error), gradient: number(gradient(weight)) })}
           </p>
@@ -170,7 +136,6 @@ export function Bigram() {
   const [words, setWords] = useState([starts[0]]);
   const next = follows(sentences, words.at(-1)!);
   const text = words.join(glue);
-  const write = () => setWords([...words, next[draw(next.map(({ share }) => share), Math.random())].next]);
   const known = sentences.some((line) => line.join(glue) === text);
 
   return (
@@ -203,7 +168,14 @@ export function Bigram() {
       }
     >
       {next.length > 0 && (
-        <Button onClick={write}>{t("write")}</Button>
+        <Button
+          onClick={() => {
+            const word = sampleWord(next);
+            if (word !== undefined) setWords([...words, word]);
+          }}
+        >
+          {t("write")}
+        </Button>
       )}
       {starts.map((word) => (
         <Choice key={word} action={word} onClick={() => setWords([word])}>
@@ -362,16 +334,20 @@ export function Passes() {
               <li
                 key={index}
                 className={cn(
-                  "grid min-h-24 place-items-center rounded-xl border-2 border-transparent bg-night-foreground/10 p-2 text-center transition-colors duration-200",
+                  "grid min-h-24 place-items-center rounded-xl border-2 border-transparent bg-night-foreground/10 p-2 text-center motion-safe:transition-colors motion-safe:duration-200",
                   index === lit && "bg-highlight text-night",
                   phase === "update" && "border-highlight",
                 )}
               >
-                {t("layer", { number: index + 1 })}
+                <span className="hidden sm:inline">{t("layer", { number: index + 1 })}</span>
+                <span className="text-title font-bold sm:hidden" aria-label={t("layer", { number: index + 1 })}>{index + 1}</span>
               </li>
             ))}
           </ol>
-          <p role="status" className="mt-4 min-h-14">{t(phase)}</p>
+          <p role="status" className="mt-4 min-h-14">
+            {lit >= 0 && <strong>{t("layer", { number: lit + 1 })} · </strong>}
+            {t(phase)}
+          </p>
         </>
       }
     >
@@ -397,9 +373,10 @@ export function Passes() {
 export function Breakeven() {
   const t = useTranslations("Activity.breakeven");
   const format = useFormatter();
-  const [power, setPower] = useState(7);
-  const uses = 10 ** power;
-  const used = uses * useEnergy;
+  const [index, setIndex] = useState(inferenceStops.indexOf(10_000_000));
+  const uses = inferenceStops[index];
+  const used = Math.round(uses * useEnergy);
+  const difference = used - trainingEnergy;
   const top = Math.max(used, trainingEnergy);
   const rows = [["training", trainingEnergy], ["using", used]] as const;
 
@@ -417,27 +394,32 @@ export function Breakeven() {
                 </p>
                 <span className="mt-1 block h-5 overflow-hidden rounded-md bg-night-foreground/10" aria-hidden>
                   <span
-                    className={cn("block h-full origin-left motion-safe:transition-transform motion-safe:duration-200", name === "using" ? "bg-highlight" : "bg-series-a")}
+                    className={cn("block h-full origin-left", name === "using" ? "bg-highlight" : "bg-series-a")}
                     style={{ transform: `scaleX(${energy / top})` }}
                   />
                 </span>
               </li>
             ))}
           </ol>
-          <p role="status" className="mt-4">{t(used < trainingEnergy ? "below" : "above")}</p>
+          <p role="status" className="mt-4 font-semibold tabular-nums">
+            {difference === 0 ? t("equal") : t(difference < 0 ? "below" : "above", {
+              gap: format.number(Math.abs(difference)),
+            })}
+          </p>
         </>
       }
     >
       <div className="w-full">
         <LabeledSlider
           label={t("uses")}
-          text={format.number(uses, { maximumSignificantDigits: 2 })}
-          value={power}
-          min={6}
-          max={10}
-          step={0.1}
-          onChange={setPower}
+          text={format.number(uses)}
+          value={index}
+          min={0}
+          max={inferenceStops.length - 1}
+          step={1}
+          onChange={setIndex}
         />
+        <Button onClick={() => setIndex(inferenceStops.indexOf(parityUses))}>{t("match")}</Button>
       </div>
     </Scene>
   );
@@ -447,39 +429,41 @@ export function Breakeven() {
 export function Guessing() {
   const t = useTranslations("Activity.guessing");
   const format = useFormatter();
-  const [confidence, setConfidence] = useState(0.3);
+  const [right, setRight] = useState(75);
   const [penalty, setPenalty] = useState(0);
-  const points = expected(confidence, penalty);
-  const guess = points > 1e-9;
+  const { wrong, lost, total } = examScore(right, penalty);
 
   return (
     <Scene
       label={t("title")}
       stage={
         <>
-          <dl className="grid gap-3 sm:grid-cols-2">
-            {([["answer", points, guess], ["abstain", 0, !guess]] as const).map(([name, value, best]) => (
-              <div key={name} className={cn("rounded-xl bg-night-foreground/10 p-4", best && "bg-highlight text-night")}>
-                <dt>{t(name)}</dt>
-                <dd className="text-title font-bold tabular-nums">
-                  {t("points", { value: format.number(value, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) })}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p role="status" className="mt-4">{t(penalty === 0 ? (guess ? "free" : "none") : guess ? "worth" : "stop")}</p>
+          <p className="font-semibold">{t("batch")}</p>
+          <div className="mt-4 flex justify-between gap-2 tabular-nums">
+            <span className="text-highlight">{t("right", { count: right })}</span>
+            <span>{t("wrong", { count: wrong })}</span>
+          </div>
+          <div className="mt-2 h-5 overflow-hidden rounded-md bg-night-foreground/30" aria-hidden>
+            <div className="h-full bg-highlight" style={{ width: `${right}%` }} />
+          </div>
+          <p className="mt-5 tabular-nums">{t("deduction", { wrong, penalty, lost })}</p>
+          <p className="text-title font-bold tabular-nums">{right} − {lost} = {t("points", { value: total })}</p>
+          <div role="status" className="mt-4">
+            <p>{t("average", { value: format.number(total / 100, { minimumFractionDigits: 2 }) })}</p>
+            <p className="font-semibold">{t(total === 0 ? "tie" : total > 0 ? "worth" : "stop")}</p>
+          </div>
         </>
       }
     >
       <div className="w-full">
         <LabeledSlider
           label={t("confidence")}
-          text={format.number(confidence, percent)}
-          value={confidence}
+          text={format.number(right / 100, percent)}
+          value={right}
           min={0}
-          max={1}
-          step={0.05}
-          onChange={setConfidence}
+          max={100}
+          step={5}
+          onChange={setRight}
         />
       </div>
       {[0, 3].map((value) => (

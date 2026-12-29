@@ -1,0 +1,44 @@
+{
+  "extName": {
+    "message": "TraCkO₂"
+  },
+  "extDescription": {
+    "message": "估算 ChatGPT、Claude 和 Gemini 回复的能耗与碳排放。"
+  },
+  "signedOut": {
+    "message": "登录 TraCkO₂ 账户后才会开始记录。未登录时不会记录任何内容。"
+  },
+  "signIn": {
+    "message": "登录 TraCkO₂"
+  },
+  "today": {
+    "message": "今天"
+  },
+  "replies": {
+    "message": "回复"
+  },
+  "energy": {
+    "message": "能耗"
+  },
+  "carbon": {
+    "message": "碳排放"
+  },
+  "approximated": {
+    "message": "$1 条使用估计模型"
+  },
+  "lowerBound": {
+    "message": "$1 条为下限值（推理过程不可见）"
+  },
+  "partial": {
+    "message": "$1 条回复被中断"
+  },
+  "failed": {
+    "message": "无法读取最后一条回复。请重新加载聊天标签页后再发送。"
+  },
+  "country": {
+    "message": "碳排放因子所用国家"
+  },
+  "basis": {
+    "message": "根据回复长度和 CarbsCulator V2 数据估算。不保存对话内容。"
+  }
+}

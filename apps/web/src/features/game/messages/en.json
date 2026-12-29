@@ -1,14 +1,13 @@
 {
-  "energy": "Higher or Lower?",
-  "energyText": "Pick the activity that uses more electricity.",
-  "water": "Fill the Bottle",
-  "waterText": "Guess how much water it takes to answer AI requests.",
-  "play": "Play",
-  "exit": "Leave the game",
   "round": "Round {round} of {total}",
   "energyQuestion": "Which uses more electricity?",
   "waterQuestion": "{count, plural, one {# request} other {# requests}} to GPT‑3, {place}. How much water is consumed?",
-  "places": { "us": "US average", "texas": "Texas", "indonesia": "Indonesia (projected)", "washington": "Washington" },
+  "places": {
+    "us": "US average",
+    "texas": "Texas",
+    "indonesia": "Indonesia (projected)",
+    "washington": "Washington"
+  },
   "right": "You guessed right.",
   "wrong": "Not quite. The answer: {answer}.",
   "energyTitle": "Electricity use",
@@ -18,10 +17,6 @@
   "waterTotal": "About {amount} in total, or {bottles} bottles of 500 mL.",
   "bottles": "{count} bottles",
   "next": "Next",
-  "finish": "See results",
-  "score": "{correct} of {total} guesses right",
-  "again": "Play again",
-  "other": "Play {name}",
   "measured": "Measured average",
   "estimated": "Estimated",
   "energySource": "Luccioni et al. 2024, Table 2",
@@ -29,10 +24,185 @@
   "energyLimits": "AI figures are averages of the models tested. The lamp, fan and laptop are assumed to draw constant power.",
   "waterLimits": "A GPT‑3 scenario at 0.004 kWh per request. The Indonesia figure is a 2023 facility projection, and current AI services may differ.",
   "rounds": {
-    "e1": { "a": "Creating 1 image with AI", "b": "Fully charging 1 phone (22 Wh)", "why": "One image uses about a seventh of the energy of one phone charge." },
-    "e2": { "a": "Creating 10 images with AI", "b": "A 9 W LED lamp for 1 hour", "why": "One image looks small, but ten images exceed a lamp left on for an hour." },
-    "e3": { "a": "Creating 2 images with AI", "b": "A 9 W LED lamp for 30 minutes", "why": "It is close. Two images slightly exceed a lamp left on for half an hour." },
-    "e4": { "a": "Creating 5 images with AI", "b": "A 30 W fan for 1 hour", "why": "The fan uses about twice the energy of five images." },
-    "e5": { "a": "Captioning 1,000 photos with AI", "b": "A 40 W laptop for 1 hour", "why": "One caption uses only about 0.06 Wh. The number of photos makes the total large." }
+    "e1": {
+      "a": "Creating 1 image with AI",
+      "b": "Fully charging 1 phone (22 Wh)",
+      "why": "One image uses about a seventh of the energy of one phone charge."
+    },
+    "e2": {
+      "a": "Creating 10 images with AI",
+      "b": "A 9 W LED lamp for 1 hour",
+      "why": "One image looks small, but ten images exceed a lamp left on for an hour."
+    },
+    "e3": {
+      "a": "Creating 2 images with AI",
+      "b": "A 9 W LED lamp for 30 minutes",
+      "why": "It is close. Two images slightly exceed a lamp left on for half an hour."
+    },
+    "e4": {
+      "a": "Creating 5 images with AI",
+      "b": "A 30 W fan for 1 hour",
+      "why": "The fan uses about twice the energy of five images."
+    },
+    "e5": {
+      "a": "Captioning 1,000 photos with AI",
+      "b": "A 40 W laptop for 1 hour",
+      "why": "One caption uses only about 0.06 Wh. The number of photos makes the total large."
+    }
+  },
+  "blok": {
+    "title": "Prompt Blocks",
+    "text": "Snap blocks, run the robot, save energy.",
+    "levels": "Level",
+    "level": "Level {level}",
+    "queue": "Request queue",
+    "repeat": "Repeat all",
+    "when": "If",
+    "run": "Run",
+    "stop": "Stop",
+    "clear": "Clear",
+    "energy": "Energy",
+    "tools": {
+      "calc": "Calculator",
+      "search": "Search",
+      "model": "Big model",
+      "memory": "Memory",
+      "mini": "Small model"
+    },
+    "kinds": {
+      "math": "Math",
+      "fact": "Fact",
+      "idea": "Idea",
+      "seen": "Asked before",
+      "hard": "Hard"
+    },
+    "goals": {
+      "1": "The queue alternates. Only 4 blocks.",
+      "2": "Three types. Nest an if inside else.",
+      "3": "Anything asked before comes free from memory.",
+      "4": "Shuffled and tricky. Only hard ideas need the big model."
+    },
+    "results": {
+      "win": "Queue cleared, right on budget!",
+      "wrongTool": "That tool can't do this request. Swap the block.",
+      "unfinished": "Some requests are still waiting. Add blocks.",
+      "overBudget": "All answered, but wasteful. Use lighter tools.",
+      "tooLong": "Too many blocks. Use repeat and if."
+    },
+    "examples": {
+      "math": {
+        "1": "17 × 24 = ?",
+        "2": "What is 15% of 80?",
+        "3": "Square root of 144?"
+      },
+      "fact": {
+        "1": "Capital of Japan?",
+        "2": "Year Indonesia became independent?",
+        "3": "Chemical formula of water?"
+      },
+      "idea": {
+        "1": "Suggest a theme for a school festival.",
+        "2": "Write a poem about rain."
+      }
+    },
+    "add": "Add a block",
+    "winTitle": "Nice!",
+    "else": "Else",
+    "blocks": "Blocks {used}/{max}"
+  },
+  "board": {
+    "title": "Clean Route",
+    "rules": "Roll, then type the answer within {seconds} seconds. A wrong answer keeps you in place. AI can answer for you but costs {cost} energy. First to square {size} wins.",
+    "solo": "Play a bot",
+    "players": "{count} players",
+    "bot": "Bot",
+    "player": "Player {number}",
+    "roll": "{name}, roll the die",
+    "rolled": "Rolled {roll}",
+    "wins": "{name} wins!",
+    "new": "New game",
+    "news": {
+      "right": "Correct!",
+      "wrong": "Not quite, it is {answer}. You stay put.",
+      "ladder": "Correct! Up the ladder.",
+      "snake": "Snake! Down you go.",
+      "blocked": "Your shield stops the snake.",
+      "battery": "Energy +25.",
+      "boost": "Bonus: 4 more squares.",
+      "shield": "You got a shield."
+    },
+    "legend": {
+      "ladder": "Ladder: climb",
+      "snake": "Snake: slide",
+      "battery": "Battery: +25 energy",
+      "boost": "Sprout: +4 squares",
+      "shield": "Shield: blocks a snake"
+    },
+    "turn": "{name}, answer to reach square {square}",
+    "answer": "Your answer",
+    "submit": "Answer",
+    "ai": "Use AI (−{cost} energy)",
+    "facts": [
+      [
+        "What year did Indonesia become independent?",
+        "1945"
+      ],
+      [
+        "Capital of Japan?",
+        "Tokyo"
+      ],
+      [
+        "Capital of Australia?",
+        "Canberra"
+      ],
+      [
+        "Chemical formula of water?",
+        "H2O"
+      ],
+      [
+        "Closest planet to the Sun?",
+        "Mercury"
+      ],
+      [
+        "How many sides has a hexagon?",
+        "6|six"
+      ],
+      [
+        "Gas plants absorb in photosynthesis?",
+        "carbon dioxide|CO2"
+      ],
+      [
+        "Highest mountain on Earth?",
+        "Everest|Mount Everest"
+      ],
+      [
+        "Largest ocean?",
+        "Pacific|Pacific Ocean"
+      ],
+      [
+        "Chemical symbol for gold?",
+        "Au"
+      ],
+      [
+        "How many continents are there?",
+        "7|seven"
+      ],
+      [
+        "Largest planet?",
+        "Jupiter"
+      ]
+    ],
+    "text": "Roll the die, answer the question, and reach square 50 first.",
+    "together": "Play together",
+    "how": "How to play"
+  },
+  "menu": {
+    "back": "All games",
+    "play": "Play",
+    "continue": "Continue",
+    "again": "Play again",
+    "level": "Level {level} of {total}",
+    "done": "{total} levels complete",
+    "modes": "1–4 players"
   }
 }

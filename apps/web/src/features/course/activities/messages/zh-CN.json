@@ -1,4 +1,16 @@
 {
+  "boundary": {
+    "label": "能耗测量范围",
+    "chip": "AI 芯片",
+    "host": "运行中的服务器",
+    "idle": "全部服务器",
+    "facility": "整个设施",
+    "chipPart": "运行中的 AI 芯片",
+    "hostPart": "CPU 和内存",
+    "idlePart": "空闲备用服务器",
+    "facilityPart": "设施额外开销",
+    "note": "论文正文中的百分比经四舍五入后合计为 101%。条形长度按 Wh 绘制。"
+  },
   "shared": {
     "reset": "重置",
     "undo": "撤销",
@@ -54,49 +66,20 @@
     "needReturn": "转录还在服务器上，请发送结果。",
     "markedFailed": "上传失败时模型收到数据了吗？",
     "missed": "从两份转录追溯到各自的音频。",
-    "done": "每段新音频都需要处理。上传失败时模型未运行。"
+    "done": "每段新音频都需要处理。上传失败时模型未运行。",
+    "request": "老师需要第 2 段录音的文字稿。服务器还保留着原稿。比较下面两种做法。",
+    "original": "两段录音的推理次数",
+    "extra": "新增推理次数",
+    "total": "推理总次数",
+    "resend": "发送副本",
+    "redo": "重新转写",
+    "reused": "服务器发送已保存的文字稿。传输需要网络，但无需再次运行模型。",
+    "processed": "模型再次处理第 2 段录音。如果只需要相同的副本，发送已保存的文字稿就够了。"
   },
   "experiment": {
     "energy": {
       "title": "时长（分钟）",
       "server": "服务器能耗"
-    },
-    "heat": {
-      "title": "散热功率（kW）",
-      "in": "进入的热量",
-      "out": "排出的热量",
-      "rising": "储存的能量增加。",
-      "falling": "储存的能量减少。",
-      "balanced": "平衡。"
-    },
-    "parallel": {
-      "title": "并行通道",
-      "rounds": "处理 {clips} 段录音需要 {rounds} 轮"
-    },
-    "lifetime": {
-      "title": "使用年数",
-      "production": "生产排放",
-      "avoided": "避免的运行排放"
-    },
-    "load": {
-      "title": "负载",
-      "compute": "计算",
-      "cooling": "冷却",
-      "other": "其他",
-      "total": "总计"
-    },
-    "intensity": {
-      "title": "电网碳强度",
-      "emissions": "用电排放"
-    },
-    "schedule": {
-      "title": "开始时间",
-      "emissions": "用电排放"
-    },
-    "requests": {
-      "title": "A 的请求数",
-      "a": "A",
-      "b": "B · 1 次请求"
     },
     "retries": {
       "title": "A 的修改次数",
@@ -227,6 +210,14 @@
     }
   },
   "incident": {
+    "labCase": "测试文字稿可以在实验室服务器上打开。发送到教室时连接中断，文件没有送达。温度和供电正常。",
+    "labClues": {
+      "link": "文字稿已生成，连接中断",
+      "capacity": "服务器容量不足",
+      "temperature": "机架温度升高"
+    },
+    "labDone": "模型已生成文字稿。恢复与教室的网络连接后，发送已保存的文件。",
+    "labRetry": "先确认服务器上是否已有文字稿。传送在哪一步中断？",
     "systems": {
       "server": "服务器机架",
       "power": "供电",
@@ -374,23 +365,273 @@
   },
   "breakeven": {
     "title": "BLOOMz-7B 的平衡点",
-    "training": "训练与微调，一次",
-    "using": "使用，总计",
+    "training": "训练与微调",
+    "using": "累计推理",
     "uses": "推理次数",
-    "below": "训练仍然更多。",
-    "above": "使用能耗已超过训练，并继续增加。"
+    "below": "累计推理能耗比训练与微调的总能耗还少 {gap} kWh。",
+    "above": "累计推理能耗已超过训练与微调的总能耗，多用了 {gap} kWh。",
+    "equal": "达到平衡点。两个阶段的能耗相同。",
+    "match": "显示平衡点"
   },
   "guessing": {
     "title": "猜测还是承认不知道",
-    "answer": "作答",
-    "abstain": "“不知道”",
+    "batch": "模拟测试（100 道题）",
+    "right": "答对 {count} 题",
+    "wrong": "答错 {count} 题",
+    "deduction": "错题扣分 · {wrong} × {penalty} = {lost}",
     "points": "{value} 分",
+    "average": "每题平均得分 · {value}",
     "confidence": "答对的概率",
-    "exam": "答错：0 分",
-    "penalty": "答错：−3 分",
-    "free": "无论多没把握，猜测都划算。诚实得不到分。",
-    "none": "概率为零，两者得分相同。",
-    "worth": "把握足够高，可以作答。",
-    "stop": "承认不知道更好。"
+    "exam": "答错得 0 分",
+    "penalty": "答错扣 3 分",
+    "tie": "作答和回答“不知道”都得零分。",
+    "worth": "作答的平均得分更高。",
+    "stop": "回答“不知道”得分更高。"
+  },
+  "journey": {
+    "title": "提示词模拟",
+    "elapsed": "累计时间",
+    "device": "手机",
+    "network": "网络",
+    "router": "负载均衡器",
+    "queue": "结束排队",
+    "prefill": "首个 token",
+    "decode": "完整回答",
+    "deviceInfo": "手机把文字稿和生成摘要的请求一起发出。",
+    "networkInfo": "数据包到达 AI 服务。网络负责把文字传到服务器。",
+    "routerInfo": "负载均衡器选定一台服务器。你的请求排在最后。",
+    "queueInfo": "前面每有一批请求，就要多等 300 毫秒。空位表示最后一批没有占满。",
+    "prefillInfo": "预填充结束。模型选出首个 token，服务器开始逐步发送回答。",
+    "decodeInfo": "服务器以每秒 50 个 token 的速度发送剩下的 200 个 token，共需 4 秒。",
+    "slots": "最后一批占用 {occupied}/{batch} 个位置。排队 {wait} 毫秒，首个 token 在第 {first} 毫秒出现。",
+    "users": "同时请求的用户数",
+    "batch": "每批最多处理的请求数"
+  },
+  "pue": {
+    "title": "数据中心的电力流向",
+    "total": "整个设施",
+    "it": "IT 设备",
+    "support": "辅助系统"
+  },
+  "processor": {
+    "matrix": "矩阵乘法",
+    "round": "第 {round}/{rounds} 轮",
+    "filled": "已填 {end}/64 格",
+    "first": "本轮第一个结果 · 第 {row} 行，第 {column} 列",
+    "results": "第 {round} 轮，共 {rounds} 轮。结果为 {values}。",
+    "units": "计算单元数",
+    "again": "重新开始",
+    "next": "下一轮",
+    "previous": "上一轮",
+    "last": "最后一轮",
+    "curve": "加速比曲线",
+    "factor": "使用 {units} 个单元的加速比",
+    "limit": "虚线表示 5 倍的上限。串行步骤仍需要原来总时间的 20%。"
+  },
+  "infrastructure": {
+    "day": "服务器全天功率",
+    "hours": "运行时长",
+    "active": "运行",
+    "idle": "空闲",
+    "daily": "全天用电量",
+    "heat": "服务器机架冷却水",
+    "power": "发热功率",
+    "flow": "流量",
+    "min": "分钟",
+    "inlet": "入口",
+    "outlet": "出口",
+    "rise": "温升",
+    "under": "出口温度未超过示例上限 35 °C。",
+    "over": "出口温度超过示例上限 35 °C。请增大流量。",
+    "cooling": "冷却用水平衡",
+    "weather": "天气",
+    "mild": "凉爽",
+    "hot": "炎热",
+    "system": "冷却系统",
+    "dry": "干式风冷",
+    "closed": "闭式水循环",
+    "tower": "蒸发冷却塔",
+    "intake": "取水",
+    "returned": "回流至水源",
+    "evaporated": "蒸发",
+    "electricity": "冷却用电",
+    "dryNote": "空气带走热量，风扇需要用电。",
+    "closedNote": "水循环使用，热量传给空气，水不蒸发。",
+    "towerNote": "此例中只将蒸发的水计为耗水量。",
+    "replacement": "服务器累计排放",
+    "keep": "保留旧机",
+    "replace": "更换新机",
+    "country": "运行地点",
+    "IDN": "印度尼西亚",
+    "SWE": "瑞典",
+    "saved": "每年节电量",
+    "production": "新服务器生产排放",
+    "parity": "排放持平时间",
+    "years": "年",
+    "avoided": "每年减少的排放",
+    "lab": "24 段音频的排程",
+    "lanes": "并行通道",
+    "rounds": "轮次",
+    "few": "超过四轮。请增加通道。",
+    "many": "已在时限内完成。试着减少通道。",
+    "fit": "六个通道正好用四轮处理完 24 段音频，没有空位。",
+    "water": "本次耗水量（L）",
+    "check": "核对耗水量",
+    "correct": "0.6 kWh × 1.9 L/kWh = 1.14 L。",
+    "retry": "先把 600 Wh 换算成 kWh，再乘以 WUE。只使用 IT 设备的能耗。"
+  },
+  "figures": {
+    "bloom": "A100 集群能耗分布 · 200 kWh",
+    "dynamic": "运行计算",
+    "idle": "空闲",
+    "facility": "基础设施",
+    "water": "每次 GPT-3 请求的估算耗水量（mL）",
+    "indonesia": "印度尼西亚",
+    "sweden": "瑞典",
+    "india": "印度",
+    "onsite": "现场",
+    "power": "发电"
+  },
+  "powerMix": {
+    "label": "电力结构",
+    "intensity": "整体碳强度",
+    "coal": "煤电",
+    "gas": "燃气",
+    "hydro": "水电",
+    "solar": "太阳能"
+  },
+  "shift": {
+    "label": "24 小时任务安排",
+    "start": "开始时间",
+    "duration": "时长",
+    "hours": "{n} 小时",
+    "deadline": "截止时间",
+    "now": "若在 07:00 立即运行：{grams} g CO₂e",
+    "onTime": "能在 {deadline} 截止前完成。",
+    "late": "超过了 {deadline} 的截止时间。",
+    "note": "绿色柱表示任务时段，黄线表示截止时间。曲线仅为示例。"
+  },
+  "embodied": {
+    "label": "一台服务器的制造排放",
+    "chips": "芯片和内存",
+    "hardware": "电路板、机箱和电源",
+    "transport": "运输",
+    "building": "建筑分摊",
+    "lifetime": "服务器寿命",
+    "years": "{n} 年",
+    "share": "你在一年中的份额",
+    "yours": "你的份额：{kg} kg CO₂e",
+    "note": "各部分拆分仅为示例。"
+  },
+  "lifecycle": {
+    "label": "BLOOM 训练排放",
+    "embodied": "硬件制造",
+    "dynamic": "动态电力",
+    "idle": "空闲电力",
+    "counted": "已计入：{tonnes} t CO₂e · {share}%",
+    "note": "占最终训练总量 50.5 t CO₂e 的百分比。"
+  },
+  "sensitivity": {
+    "label": "各选择的影响",
+    "length": "提示词长度",
+    "model": "模型",
+    "country": "国家",
+    "short": "短",
+    "medium": "中等",
+    "long": "长",
+    "ratio": "最大值是最小值的 {ratio} 倍",
+    "start": "起点",
+    "note": "一次请求。估算值来自 CarbsCulator 数据。",
+    "ownServer": "DeepSeek 服务器"
+  },
+  "audit": {
+    "label": "两份实验室报告的审查",
+    "server": "服务器边界",
+    "facility": "设施边界",
+    "include": "按整个设施计算实验室 A（PUE {pue}）",
+    "note": "数字为示例。"
+  },
+  "capacity": {
+    "label": "五天的垃圾体积",
+    "day": "第{n}天",
+    "overflow": "溢出天数：{n}",
+    "capacity": "垃圾桶容量",
+    "note": "示例数据，单位 kg。虚线表示容量。"
+  },
+  "chain": {
+    "label": "步骤链",
+    "result": "全部步骤正确：{percent}",
+    "accuracy": "每步正确率",
+    "steps": "步骤数",
+    "note": "示例数字。每根柱表示到该步为止全部正确的概率。"
+  },
+  "cascade": {
+    "label": "从小模型到大模型的级联",
+    "quality": "合格任务",
+    "energy": "每项任务能耗",
+    "share": "转给大模型的比例",
+    "saving": "比一直用大模型节省 {n}%",
+    "extra": "比一直用大模型多耗 {n}%",
+    "note": "示例：小模型 {small} Wh，大模型 {large} Wh。"
+  },
+  "retriever": {
+    "label": "文档检索",
+    "context": "进入上下文",
+    "queries": {
+      "pickup": "什么时候收运？",
+      "poster": "海报多大尺寸？"
+    },
+    "count": "检索文档数",
+    "docs": {
+      "monday": "周一通知：周五 08:00 收运。",
+      "wednesday": "周三通知：改为周六 09:00。",
+      "poster": "展览规则：海报为 A2 尺寸。"
+    },
+    "note": "模拟。排序只依据主题相似度，不看日期。"
+  },
+  "redact": {
+    "prompt": "委员会文件（虚构）：",
+    "mask": "遮盖部分",
+    "parts": {
+      "event": "回收展览",
+      "place": "学校礼堂",
+      "time": "周六 09:00",
+      "name": "志愿者：Sari",
+      "role": "小组长",
+      "class": "7B 班",
+      "phone": "电话 0800-0000-0000",
+      "code": "准备室密码 4821"
+    },
+    "labels": {
+      "event": "活动",
+      "place": "地点",
+      "time": "时间",
+      "name": "姓名",
+      "role": "职务",
+      "class": "班级",
+      "phone": "电话",
+      "code": "门禁密码"
+    },
+    "guess": {
+      "direct": "看姓名就能直接认出此人。",
+      "combination": "仍可推测：7B 班只有一位小组长。",
+      "none": "从剩下的信息猜不出志愿者是谁。"
+    },
+    "hints": {
+      "needed": "海报仍需要活动、地点和时间。请恢复这些部分。",
+      "excess": "仍有海报不需要的数据：检查姓名、职务、班级、电话和密码。",
+      "ok": "草稿只含活动、地点和时间。"
+    }
+  },
+  "pareto": {
+    "label": "按质量与能耗比较方案",
+    "axes": "横轴：每个合格结果的能耗。纵轴：合格概率。",
+    "row": "{id}：每个结果 {wh} Wh，合格率 {accept}%，{minutes} 分钟",
+    "best": "合格且最节能：{id}",
+    "none": "没有合格的方案。",
+    "deadline": "截止时间",
+    "minutes": "{n} 分钟",
+    "quality": "最低合格概率",
+    "note": "模拟数据。虚线：最低质量。"
   }
 }

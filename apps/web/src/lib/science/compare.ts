@@ -6,10 +6,29 @@ import { calculate, countries, lengthsOf, models, type Input } from "./calculato
  */
 export const phoneChargeWh = 19;
 export const lampWatts = 10;
+/** Wh per hour of streamed video, device and network included: 0.077 kWh for Netflix in 2019 (IEA, 2020). */
+export const streamWhPerHour = 77;
+/** g CO₂e per km. Motorbike: UK average, 2025 factors. Car: US average, 3.93 × 10⁻⁴ t per mile. Fuel burned while riding only. */
+export const motorbikeGramsPerKm = 113.67;
+export const carGramsPerKm = 393 / 1.609344;
+
+export const equivalentSources = {
+  defra: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2025",
+  epaCar: "https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references",
+  iea: "https://www.iea.org/commentaries/the-carbon-footprint-of-streaming-video-fact-checking-the-headlines",
+  epaPhone: "https://www.epa.gov/energy/greenhouse-gas-equivalencies-calculator-calculations-and-references",
+} as const;
 
 export const equivalents = (energy: number) => ({
   phoneCharges: energy / phoneChargeWh,
   lampMinutes: (energy / lampWatts) * 60,
+  streamMinutes: (energy / streamWhPerHour) * 60,
+});
+
+/** Kilometres that emit the same amount, from grams of CO₂e. */
+export const carbonDistances = (carbon: number) => ({
+  motorbikeKm: carbon / motorbikeGramsPerKm,
+  carKm: carbon / carGramsPerKm,
 });
 
 /** 1, 2, 5, 10, 20 … 1,000,000. The stops of the request slider. */

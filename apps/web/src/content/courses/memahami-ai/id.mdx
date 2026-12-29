@@ -204,9 +204,9 @@ Peneliti menerjemahkan kalimat yang sama ke 200 bahasa dan menghitung tokennya. 
 
 ## 5. Hitung sendiri
 
-Satu halaman teks Inggris berisi 500 token. Kamu memasukkan terjemahan Indonesianya ke model dengan jendela 8.000 token. Pakai rasio 1,55.
+Dalam contoh ini, satu halaman bahasa Inggris berisi 500 token. Anggap terjemahan Indonesianya memakai 1,55 kali jumlah token tersebut. Seluruh jendela 8.000 token tersedia untuk dokumen. Abaikan ruang untuk pertanyaan dan jawaban.
 
-<Solve prompt="Berapa halaman utuh yang muat?" unit="halaman" answer={10} traps={[{ value: 16, hint: "Itu untuk halaman Inggris. Kalikan token per halaman dengan 1,55 dahulu." }, { value: 24.8, hint: "Teks Indonesia memakai lebih banyak token, jadi halaman yang muat lebih sedikit." }, { value: 11, hint: "11 halaman memerlukan 8.525 token, melebihi jendelanya." }]} success="500 × 1,55 = 775 token per halaman. 8.000 ÷ 775 = 10,3, jadi 10 halaman utuh. Versi Inggrisnya muat 16 halaman. Ruang untuk jawaban pun belum dihitung." retry="Cari token per halaman Indonesia, lalu bagi 8.000 dengan angka itu dan bulatkan ke bawah." />
+<Solve prompt="Berapa halaman utuh yang muat?" unit="halaman" answer={10} relativeTolerance={0} traps={[{ value: 16, hint: "Itu untuk halaman Inggris. Kalikan token per halaman dengan 1,55 dahulu." }, { value: 24.8, hint: "Teks Indonesia memakai lebih banyak token, jadi halaman yang muat lebih sedikit." }, { value: 11, hint: "11 halaman memerlukan 8.525 token, melebihi jendelanya." }]} success="500 × 1,55 = 775 token per halaman. 8.000 ÷ 775 = 10,3, jadi 10 halaman utuh. Versi Inggrisnya muat 16 halaman. Sepuluh halaman Indonesia menyisakan 250 token." retry="Cari token per halaman Indonesia, lalu bagi 8.000 dengan angka itu dan bulatkan ke bawah." />
 
 </Chapter>
 
@@ -343,7 +343,9 @@ Titik saat total pemakaian menyamai pelatihan disebut **titik impas**: *n* = *E*
 
 <Breakeven />
 
-Data berasal dari [Luccioni dkk. 2024](https://arxiv.org/abs/2311.16863), Tabel 5. Energi latihnya mencakup pelatihan awal dan penyesuaian. Titik impasnya sekitar 593 juta inferensi. Untuk layanan dengan ratusan juta permintaan per hari, jumlah sebesar itu bisa tercapai dalam hitungan hari.
+Dalam pengujian [Luccioni dkk. 2024](https://arxiv.org/abs/2311.16863), Tabel 5, pelatihan awal BLOOMz-7B memakai 51.686 kWh dan penyesuaian memakai 7.571 kWh. Satu inferensi rata-rata memakai 0,0001 kWh. Angka ini berlaku untuk konfigurasi yang diuji.
+
+Berapa lama sampai titik impas? Kalikan jumlah inferensi per hari dengan energi per inferensi. Hasilnya dalam kWh per hari. Bagi energi pelatihan dan penyesuaian dengan angka itu untuk mendapatkan jumlah hari.
 
 ## 3. Membaca angka dengan benar
 
@@ -355,9 +357,9 @@ Judul “melatih AI memakai listrik sekian rumah” dan “satu prompt memakai s
 
 ## 4. Hitung sendiri
 
-BLOOMz-560M memakai 10.505 kWh untuk pelatihan dan 543 kWh untuk penyesuaian. Satu inferensinya 0,000054 kWh. Sebuah aplikasi menjalankannya 2 juta kali per hari.
+Sekarang gunakan model yang lebih kecil. Menurut [Tabel 5 Luccioni dkk. 2024](https://arxiv.org/abs/2311.16863), BLOOMz-560M memakai 10.505 kWh untuk pelatihan, 543 kWh untuk penyesuaian, dan rata-rata 0,000054 kWh per inferensi. Misalkan sebuah aplikasi menjalankan 2 juta inferensi setiap hari dengan biaya energi yang sama per inferensi.
 
-<Solve prompt="Setelah berapa hari pemakaian menyamai pelatihan dan penyesuaian?" unit="hari" answer={102.3} traps={[{ value: 97.3, hint: "Energi penyesuaian 543 kWh belum dihitung." }, { value: 204.6, hint: "Itu jumlah inferensi dalam juta. Aplikasinya menjalankan 2 juta per hari." }, { value: 204592592, hint: "Itu jumlah inferensinya. Bagi dengan 2 juta per hari." }]} success="(10.505 + 543) ÷ 0,000054 ≈ 204,6 juta inferensi. Dibagi 2 juta per hari, hasilnya sekitar 102 hari. Setelah itu, setiap penghematan saat pemakaian lebih menentukan daripada pelatihannya." retry="Jumlahkan energi pelatihan dan penyesuaian, bagi dengan energi satu inferensi, lalu bagi dengan 2 juta." />
+<Solve prompt="Setelah berapa hari pemakaian menyamai pelatihan dan penyesuaian?" unit="hari" answer={102.3} traps={[{ value: 97.3, hint: "Energi penyesuaian 543 kWh belum dihitung." }, { value: 204.6, hint: "Itu jumlah inferensi dalam juta. Aplikasinya menjalankan 2 juta per hari." }, { value: 204592592, hint: "Itu jumlah inferensinya. Bagi dengan 2 juta per hari." }]} success="Setiap hari, 2 juta inferensi memakai 108 kWh. Energi awalnya 10.505 + 543 = 11.048 kWh. Jadi, 11.048 ÷ 108 ≈ 102,3 hari. Jika jumlah inferensi per hari naik dua kali lipat, waktu menuju titik impas tinggal separuh." retry="Jumlahkan energi pelatihan dan penyesuaian, bagi dengan energi satu inferensi, lalu bagi dengan 2 juta." />
 
 </Chapter>
 
@@ -367,9 +369,9 @@ Peneliti pernah menanyakan tanggal lahir salah satu penulis makalah kepada sebua
 
 ## 1. Lazim tidak sama dengan benar
 
-Model bahasa memilih kelanjutan yang berpeluang tinggi. Tidak ada langkah yang memeriksa fakta. Kesalahan muncul dari beberapa sebab:
+Model bahasa menghitung kelanjutan teks yang mungkin. Untuk memastikan sebuah tanggal benar, kita perlu mencocokkannya dengan sumber. Apa yang bisa membuat jawaban model keliru?
 
-- **Fakta langka.** Hari kemerdekaan muncul ribuan kali di data latih. Tanggal lahir seseorang mungkin hanya sekali. Tidak ada pola untuk menebaknya.
+- **Fakta langka.** Tanggal lahir seseorang mungkin jarang muncul dalam data latih. Pola penulisan tanggal tidak memberi tahu model tanggal yang benar.
 - **Data usang.** Parameter berhenti berubah setelah pelatihan. Tanpa pencarian, model tidak mengetahui kejadian sesudahnya.
 - **Data latih keliru.** Kesalahan yang sering ditulis orang ikut dipelajari.
 - **Pertanyaan yang salah.** Model sering mengikuti anggapan di dalam pertanyaanmu.
@@ -378,7 +380,7 @@ Model bahasa memilih kelanjutan yang berpeluang tinggi. Tidak ada langkah yang m
 
 Banyak ujian untuk model memberi 1 poin untuk jawaban benar dan 0 untuk yang lain. Dengan aturan itu, menebak selalu sama baik atau lebih baik daripada mengaku tidak tahu. Model yang dilatih mengejar nilai pun belajar menebak.
 
-Jika jawaban salah mengurangi *k* poin dan peluang benarnya *p*, nilai rata-ratanya:
+Misalkan jawaban benar bernilai 1 poin dan “tidak tahu” bernilai 0. Jika peluang benar adalah *p*, peluang salah adalah 1 − *p*. Dengan potongan *k* poin untuk setiap kesalahan, nilai rata-rata per soal bila selalu menjawab adalah:
 
 <Formula label="Nilai sama dengan p dikurangi, satu dikurangi p, kali k">
   <mtext>nilai</mtext><mo>=</mo><mi>p</mi><mo>−</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo><mo>×</mo><mi>k</mi>
@@ -386,7 +388,9 @@ Jika jawaban salah mengurangi *k* poin dan peluang benarnya *p*, nilai rata-rata
 
 <Guessing />
 
-Dengan penalti 3 poin, menebak baru menguntungkan jika keyakinannya di atas 75%. Penulis makalah itu mengusulkan penilaian seperti ini agar model lebih jujur.
+Pada peluang benar 75%, bayangkan 75 jawaban benar dan 25 salah dari 100 soal. Jika setiap kesalahan mengurangi 3 poin, seluruh 75 poin yang terkumpul habis. Nilainya sama dengan menjawab “tidak tahu” untuk semua soal.
+
+Untuk mencari **ambang** saat kedua pilihan sama nilainya, tulis *p* − (1 − *p*) × *k* = 0. Kumpulkan suku yang memuat *p* sehingga (1 + *k*) × *p* = *k*. Jadi, ambangnya *k* ÷ (1 + *k*). Menjawab memberi nilai rata-rata lebih tinggi hanya jika peluang benar melewati ambang itu.
 
 <Video id="cfqtFvWOfg0" title="Why Large Language Models Hallucinate">
 
@@ -408,7 +412,7 @@ Keyakinan ini adalah peluang di dalam model. Nada tulisan seperti “tentu saja�
 
 ## 4. Periksa jawabannya
 
-Catatan 3 Mei berisi **12 pengamatan**, termasuk burung yang sama yang datang lagi. AI menulis “12 spesies terlihat pada 3 Mei”. Susun judul yang sesuai dengan catatan.
+Contoh catatan lapangan. Catatan 3 Mei berisi **12 pengamatan**, termasuk burung yang sama yang datang lagi. AI menulis “12 spesies terlihat pada 3 Mei”. Susun judul yang sesuai dengan catatan.
 
 <Example name="editor" />
 
@@ -424,7 +428,7 @@ Sebuah ujian memberi 1 poin untuk jawaban benar, −2 untuk jawaban salah, dan 0
 
 <Chapter id="tantangan">
 
-Kamu sudah mempelajari bagian-bagiannya. Sekarang telusuri satu permintaan dari awal sampai akhir, cari gangguannya, lalu perkirakan energinya.
+Tim radio sekolah menyiapkan bahan diskusi kelas. Rekaman perlu ditranskripsikan, lalu setiap siswa akan meminta ringkasan. Kapan server perlu menjalankan model lagi?
 
 ## 1. Perjalanan satu permintaan
 
@@ -436,26 +440,30 @@ Setiap tahap punya cara gagal sendiri. Mengetahui tahapnya membantu mencari peny
 - **Putaran berulang sampai selesai.** Jawaban panjang memerlukan lebih banyak putaran dan energi.
 - **Jawaban sampai kepadamu.** Belum ada yang memeriksa kebenarannya.
 
-Contohnya, chatbot memberi jam buka perpustakaan tahun lalu dengan bahasa yang lancar. Attention dan pemilihan tokennya bekerja normal. Masalahnya ada pada data, jadi mengirim ulang pertanyaan tidak membantu. Memberikan jadwal terbaru akan membantu.
+Contohnya, chatbot menampilkan jam buka perpustakaan tahun lalu. Periksa tanggal pada sumbernya. Jika chatbot hanya menerima jadwal lama, sertakan jadwal terbaru sebelum meminta ringkasan baru.
 
 ## 2. Pulihkan siaran sekolah
 
-Sebuah aplikasi mengubah rekaman siaran menjadi teks. Transkrip pertama sudah tiba, tetapi unggahan kedua terputus. Pulihkan klip kedua, lalu tandai setiap peristiwa yang menjalankan model.
+Dalam simulasi ini, aplikasi mengunggah audio ke server. Setelah seluruh klip tiba, model mengubah audio menjadi teks. Server menyimpan transkrip dan mengirimnya ke sekolah. Hanya tahap transkripsi yang menjalankan model.
+
+Transkrip pertama sudah tiba, tetapi unggahan klip kedua terputus. Pulihkan klip itu, lalu tandai setiap peristiwa yang menjalankan model.
 
 <Example name="pipeline" />
 
-Klip yang gagal diunggah tidak pernah sampai ke model. Kegagalannya memakan waktu dan jaringan, tetapi tidak menambah inferensi. Sebaliknya, meminta ulang jawaban yang sudah jadi selalu menambah inferensi.
+Jaringan dan model melakukan pekerjaan berbeda. Jika transkrip sudah tersimpan, server bisa mengirim salinannya tanpa memproses audio lagi.
 
-## 3. Perkirakan energi satu kelas
+## 3. Perkirakan energi ringkasan satu kelas
 
-Gabungkan dua hasil penelitian dari pelajaran sebelumnya:
+Dalam contoh ini, 30 siswa masing-masing meminta satu ringkasan siaran dalam bahasa Indonesia. Panjang setiap ringkasan setara dengan 200 token bahasa Inggris. Hitung hanya energi GPU untuk menghasilkan teks. Biaya transkripsi tidak ikut dihitung.
 
-- Teks Indonesia memerlukan 1,55 kali token teks Inggris.
-- Energi GPU per jawaban: *E* = 1,72 × *n* − 6,48 joule, dan 1 Wh = 3.600 J.
+Gunakan dua asumsi dari penelitian yang berbeda.
 
-Sebuah jawaban setara 200 token bahasa Inggris. Tiga puluh siswa masing-masing meminta satu jawaban dalam bahasa Indonesia.
+- Untuk latihan ini, gunakan rasio 1,55 token Indonesia per token Inggris yang dilaporkan untuk tokenizer cl100k dalam [Petrov dkk. 2023](https://arxiv.org/abs/2305.15425).
+- Untuk setiap jawaban sepanjang *n* token, gunakan *E* = 1,72 × *n* − 6,48 joule. [Studi GPU A100 tahun 2025](https://arxiv.org/abs/2512.01644) memakai masukan 64 token. Satu Wh sama dengan 3.600 J.
 
-<Solve prompt="Berapa total energi GPU-nya?" unit="Wh" answer={4.39} traps={[{ value: 2.81, hint: "Itu untuk jawaban bahasa Inggris. Ubah 200 token menjadi token Indonesia dahulu." }, { value: 15802, hint: "Itu total dalam joule. Bagi dengan 3.600." }, { value: 0.1463, hint: "Itu satu jawaban. Kelasnya berisi 30 siswa." }, { value: 526.72, hint: "Itu satu jawaban dalam joule. Kalikan 30, lalu bagi dengan 3.600." }]} success="200 × 1,55 = 310 token. (1,72 × 310 − 6,48) × 30 = 15.802 J, atau sekitar 4,39 Wh. Dalam bahasa Inggris hasilnya 2,81 Wh." retry="Urutannya: token Indonesia, energi satu jawaban, dikali 30, dibagi 3.600." />
+Hitung energi satu ringkasan dahulu. Setiap siswa mendapat jawaban terpisah, jadi pengurangan 6,48 J berlaku untuk tiap jawaban.
+
+<Solve prompt="Berapa total energi GPU-nya?" unit="Wh" answer={4.39} traps={[{ value: 2.81, hint: "Itu untuk jawaban bahasa Inggris. Ubah 200 token menjadi token Indonesia dahulu." }, { value: 15802, hint: "Itu total dalam joule. Bagi dengan 3.600." }, { value: 0.1463, hint: "Itu satu jawaban. Kelasnya berisi 30 siswa." }, { value: 526.72, hint: "Itu satu jawaban dalam joule. Kalikan 30, lalu bagi dengan 3.600." }]} success="200 × 1,55 = 310 token. (1,72 × 310 − 6,48) × 30 ≈ 15.802 J, atau sekitar 4,39 Wh. Dalam bahasa Inggris hasilnya 2,81 Wh." retry="Urutannya: token Indonesia, energi satu jawaban, dikali 30, dibagi 3.600." />
 
 Hasil ini latihan, bukan pengukuran layanan tertentu. Kedua penelitian memakai model yang berbeda, dan rumusnya hanya menghitung satu GPU. Bagian berikutnya, Mesin dan listriknya, membahas sisa kebutuhan daya di pusat data.
 

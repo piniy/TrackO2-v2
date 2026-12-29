@@ -1,8 +1,100 @@
 <Chapter id="perjalanan">
 
-The school radio team sends a bird call to a cloud AI service. The device uploads audio through the network. A server runs a model to predict the species and sends the result back.
+You send the school radio transcript from your phone and ask for a summary. The screen stays blank for a moment, then text appears in chunks. Where does your prompt go while you wait?
 
-<Check prompt="The clip reached the server. Where does inference happen in this example?" options={["Microphone","AI service server","Network cable"]} correct={1} success="The server runs the model. Other apps can run models on the device itself." retry="Separate recording, transport and computation." />
+## 1. From phone to queue
+
+In this example, the model runs in a data center. Your phone sends a request over the network. A **load balancer** chooses a server to handle it. That server may still be busy.
+
+Imagine five students sending prompts at once. A server can group requests so the chip can work on them together. Each group is a **batch**. If a batch holds four requests, the fifth student waits for the next turn. Each student still gets a separate answer.
+
+## 2. Why does the text appear in chunks?
+
+When your turn comes, the model processes the input tokens together and computes what it needs to select the first token. This stage is called **prefill**.
+
+The model then uses the context and tokens generated so far to select the next token. This is **decoding**. The server can send each chunk of text as soon as it is ready. This is called **streaming**.
+
+## 3. Follow the last prompt
+
+In this simulation each user sends one prompt. Yours arrives last. Prefill takes 300 ms per batch. Decoding runs separately, so a new batch can start before the previous answers finish. All times are illustrative.
+
+Select a stage on the timeline. With five users, change the batch size from four to eight. What changes when your prompt fits in the first batch?
+
+<Journey />
+
+With four slots, one full batch goes ahead of you. With eight, all five prompts start together. The bar shows occupied slots in the last batch. Slot occupancy measures neither power draw nor overall chip utilization.
+
+## 4. Two ways to read the clock
+
+**Time to first token** runs from sending the prompt until the first token appears. **Generation speed** tells you how many more tokens appear each second. A long queue can delay the start even when the rest of the text arrives quickly.
+
+To find the total time, divide milliseconds by 1,000 to get seconds. Add the time for the remaining tokens. For example, if the first token appears after 0.6 seconds and another 100 tokens arrive at 50 tokens per second, the total is 0.6 + 100 ÷ 50 = **2.6 seconds**.
+
+Time alone cannot tell you energy use. Find the part of the chart that accounts for electricity used by idle machines.
+
+<Figure src="/images/papers/google-2025-fig3.webp" width={894} height={378} alt="Bar of energy per prompt: AI accelerators 58 percent, CPU and memory 24 percent, idle machines 10 percent, facility overhead 8 percent.">
+
+Energy breakdown for the median Gemini Apps text prompt in May 2025, 0.24 Wh in total. The AI chips account for only 58%. Figure 3, [Google 2025](https://arxiv.org/abs/2508.15734), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+</Figure>
+
+## 5. When will the summary be ready?
+
+In this new example, network travel takes 40 ms, queuing takes 100 ms and processing up to the first token takes 300 ms. Then **200 more tokens** arrive at a constant 50 tokens per second. Ignore other delays.
+
+<Solve prompt="How many seconds pass from sending the prompt to seeing the complete summary?" unit="seconds" answer={4.44} traps={[{ value: 0.44, hint: "The first token has just appeared. Add the time for the next 200 tokens." }, { value: 4, hint: "That covers the last 200 tokens. Add the network, queue and initial processing times in seconds." }]} success="The first token appears after (40 + 100 + 300) ÷ 1,000 = 0.44 seconds. The rest takes 200 ÷ 50 = 4 seconds. Total time is 4.44 seconds." retry="Add the three times in milliseconds and divide by 1,000. Then add the remaining token count divided by the generation speed." />
+
+</Chapter>
+
+<Chapter id="pusat-data">
+
+The school broadcast summary is on your phone. Back at the data center, the chip that generated it used only part of the electricity entering the building. Where did the rest go?
+
+## 1. Follow the data and electricity
+
+The **network** carries the request to a server rack. A **server** runs the model with the help of accelerator chips. **Storage** holds files such as the model weights loaded into memory. All three count as information technology (IT) equipment.
+
+The **power supply** delivers electricity at the voltages the equipment needs. Some energy is lost as heat during conversion. **Cooling** uses electricity to move heat out of the server room. Fans and pumps may keep running after your summary is ready.
+
+Trace the data flow in the diagram, then the heat flow. Where do their paths meet?
+
+<Example name="dataCenter" />
+
+<Video id="9IZ4qPAL-vA" title="How does Google design its data centers?" start={116}>
+
+Google Cloud Tech · Starts at 01:56, in English. Watch how hot air leaves the server racks.
+
+</Video>
+
+## 2. Find the fault
+
+If local computing still works but users outside the building cannot connect, check the network link. If the link is fine but some servers are down, fewer tasks can run at once. Temperature readings help distinguish these cases from a cooling problem.
+
+Match each system to its job. Then identify the fault affecting the school lab and the evidence that supports your diagnosis.
+
+<Example name="incident" />
+
+## 3. Read two electricity meters
+
+Imagine one meter recording all electricity entering the facility. A second records only the electricity used by IT equipment. Compare the readings over **the same period**. Their ratio is called **Power Usage Effectiveness** (PUE).
+
+<Formula label="PUE equals total facility energy divided by IT equipment energy">
+  <mi>PUE</mi><mo>=</mo><mfrac><mtext>Facility energy</mtext><mtext>IT energy</mtext></mfrac>
+</Formula>
+
+For example, if IT uses 100 kWh and the facility uses 125 kWh, PUE = 125 ÷ 100 = 1.25. The extra 25 kWh covers cooling, power conversion losses and other support needs. The kWh units cancel out, so PUE has no unit.
+
+In this simulation IT use stays at 600 kWh. Move PUE from 1.00 to 2.00. Each branch grows wider as more energy flows through it.
+
+<PueFlow />
+
+At a PUE of 1.00, all electricity goes to IT equipment. This is the ideal limit. At 2.00, support systems use as much as IT. A facility with lower PUE can still use more electricity if its IT load is much larger.
+
+## 4. From one building to the world
+
+[Google](https://datacenters.google/efficiency/) reported an annual average PUE of 1.09 across its data center fleet in 2025. Individual facilities can have different values.
+
+[The IEA’s Energy and AI report (2025)](https://www.iea.org/reports/energy-and-ai/executive-summary) estimates that data centers worldwide used about 415 TWh of electricity in 2024. This includes file storage, video, AI and other digital services. The total alone cannot tell us how much went to AI.
 
 <Reading title="Read article · The electricity behind the screen">
 
@@ -28,77 +120,219 @@ Data center figures include a range of digital services, not only AI. Projection
 
 </Reading>
 
-</Chapter>
+## 5. Compare two facilities
 
-<Chapter id="pusat-data">
+In this example, the IT equipment at each facility uses 600 kWh in one day. Facility A has a PUE of 1.50 and facility B has a PUE of 1.09. For each building, use **facility energy = IT energy × PUE**.
 
-A sound recognition service needs power, servers, a network and cooling to work together. Explore the parts and flows of this facility.
+<Solve part="pue" prompt="How many more kWh does facility A use than facility B that day?" unit="kWh" answer={246} traps={[{ value: 900, hint: "That is the total for A. Subtract the total for B." }, { value: 654, hint: "That is the total for B. Find the total for A and subtract this amount." }, { value: 0.41, hint: "That is the difference in PUE. Multiply by 600 kWh to get the energy difference." }]} success="A uses 900 kWh and B uses 654 kWh. The difference is 246 kWh. Both have the same IT load, so the entire difference comes from support systems." retry="Multiply 600 kWh by each facility’s PUE. Subtract B’s total from A’s." />
 
-<Example name="dataCenter" />
-
-At 25% load the example facility draws 56 kW. Raise it to 75%. Why does total demand rise more than computing power alone? The figures are illustrative. Computing power = 20 + 0.8 × load (%). Cooling adds 20% of computing power and other equipment adds 8 kW.
-
-<Experiment name="load" />
-
-[Google Cloud Tech · Cooling in a data center, from 01:51](https://www.youtube.com/watch?v=9IZ4qPAL-vA&t=111s)
-
-Your school needs a remote AI lab. Match each system to its job, then diagnose an incident using the evidence.
-
-<Example name="incident" />
+Next, look inside a server to see how a GPU splits work across many parallel paths.
 
 </Chapter>
 
 <Chapter id="prosesor">
 
-Imagine 12 independent audio clips. A general-purpose CPU handles diverse instructions. A GPU is designed for many similar operations in parallel. Both can work in parallel.
+When a server summarizes the school broadcast, the model processes many numbers to select a single token. Why do servers often give this work to a GPU?
 
-In this toy model each lane handles one clip per round. Each row is one round. Transfer time and differences in clip length are ignored.
+## 1. Sharing work inside a server
 
-<Experiment name="parallel" />
+The **CPU** handles varied instructions, including checking requests and deciding what to run next. Each CPU core can handle complex sequences of instructions. A multicore CPU can also work in parallel.
 
-<Check prompt="Why do five lanes still need three rounds?" options={["All clips must be repeated.","GPUs only have five cores.","Two rounds finish only ten clips."]} correct={2} success="Two clips remain. Round count alone cannot determine energy use." retry="Set five lanes and count the first two rows." />
+A **GPU** has many compute units that can perform similar operations on different data at the same time. This suits the repeated matrix multiplications in a model. A GPU core and a CPU core have different capabilities, so core counts alone cannot tell you which will be faster.
+
+<Video id="h9Z4oGN89MU" title="How do graphics cards work?" start={135}>
+
+Branch Education · Starts at 02:15, in English. Watch how CPUs and GPUs divide up work.
+
+</Video>
+
+## 2. Computing 64 cells
+
+A matrix arranges numbers in rows and columns. To compute one cell of a matrix product, take a row from the first matrix and a column from the second. Multiply matching entries and add the products.
+
+Here the first row contains **1 and 2**. The first column contains **3 and 1**. The top left cell is 1 × 3 + 2 × 1 = **5**. The second column contains 3 and 2, giving 7 in the next cell. Both cells can be computed at once because neither depends on the other’s result.
+
+The grid uses eight rows of the form (*i*, 2) and eight columns of the form (3, *j*). The row number *i* and column number *j* start at 1. Each unit computes one cell per round. Bright cells show the latest results.
+
+<MatrixGrid />
+
+Try six units. Ten rounds fill 60 cells. The remaining four take one more round, leaving two units idle in the final round. This illustrates how work is divided. The units do not represent a particular GPU’s core count.
+
+## 3. Waiting for data
+
+Before multiplying numbers, compute units need to fetch them from memory. **Memory bandwidth** is the amount of data that can move each second. If every unit is waiting for data, adding units may not help. Reusing one row across several columns can reduce data movement.
+
+There is another limit. When writing a summary, the model must select the current token before using it to compute the next one. Many operations within each step can run in parallel, but the order of the tokens still matters.
+
+## 4. How much faster is the whole task?
+
+Imagine a task that takes 100 seconds. Steps taking 20 seconds must run in sequence. The other 80 seconds can be split evenly. With four units, the new time is 20 + 80 ÷ 4 = 40 seconds. **Speedup** is the original time divided by the new time, or 100 ÷ 40 = **2.5 times**.
+
+[Amdahl’s law](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#strong-scaling-and-amdahls-law) gives a limit on speedup for a fixed amount of work. Let *p* be the fraction of the original time that can be parallelized and *N* the number of units. The sequential fraction stays at 1 − *p*. With perfectly balanced work and no overhead, the parallel part takes *p* ÷ *N* of the original time.
+
+<Formula label="Speedup is one divided by the sum of the sequential fraction and p over N">
+  <mi>S</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo><mo>+</mo><mfrac><mi>p</mi><mi>N</mi></mfrac></mrow></mfrac>
+</Formula>
+
+The graph holds *p* at 0.8. Compare the gain from one to four units with the gain from 32 to 64.
+
+<SpeedCurve />
+
+Even if the parallel part finished instantly, 20 seconds would remain. That sets the limit at 100 ÷ 20 = 5 times. Speedup alone cannot tell us electricity use. The next lesson connects power and time.
+
+## 5. Calculate the speedup with eight units
+
+In a new simulation, 90% of the original time can be split evenly across eight units. The rest runs in sequence. Ignore data transfer and coordination time.
+
+<Solve prompt="How many times faster does the whole task run?" unit="×" answer={4.71} traps={[{ value: 8, hint: "Only the parallel part benefits from all eight units. Keep 10% of the time for sequential steps." }, { value: 7.2, hint: "You multiplied 0.9 by 8. Divide the parallel time by 8, then add the sequential time." }, { value: 10, hint: "That limit assumes the parallel work finishes instantly. Eight units still need 0.9 ÷ 8 of the original time for it." }]} success="The task takes 0.1 + 0.9 ÷ 8 = 0.2125 of the original time. The speedup is 1 ÷ 0.2125 ≈ 4.71 times." retry="Start with 100 seconds. Add 10 seconds to 90 ÷ 8 seconds, then divide 100 by the new time." />
 
 </Chapter>
 
 <Chapter id="daya">
 
-Our example server draws 500 watts on average. Watts describe the rate of energy use. Multiply average power by hours to get watt-hours.
+The audio lab’s server finishes processing the clips before lunch. If it stays on until tomorrow, how much electricity will the meter record in 24 hours?
 
-<Experiment name="energy" />
+## 1. Power now, energy over time
 
-<Check prompt="Another server averages 300 W for 30 minutes. How much energy does it use?" options={["150 Wh","300 Wh","9 000 Wh"]} correct={0} success="Half an hour × 300 W = 150 Wh or 0.15 kWh. This covers the server alone." retry="Divide minutes by 60 first." />
+**Power** is the rate at which a device uses energy. One watt (W) means one joule per second. **Energy** is the amount used over a period of time. If power varies, use the average power over that period.
+
+<Formula label="Energy equals average power times time">
+  <mi>E</mi><mo>=</mo><mi>P</mi><mo>×</mo><mi>t</mi>
+</Formula>
+
+Multiply watts by hours to get watt-hours (Wh). For example, a 600 W server running for 30 minutes uses 600 × 0.5 = **300 Wh**, or 0.3 kWh.
+
+One kilowatt equals 1,000 watts. An hour contains 3,600 seconds, so 1 kWh equals 1,000 × 3,600 joules, or **3.6 megajoules** (MJ).
+
+<Video id="SMPhh8gT_1E" title="What is a kWh?" start={27}>
+
+The Engineering Mindset · Starts at 00:27 in English. Find kWh on the bill. Why does the bill record energy over a period of time?
+
+</Video>
+
+## 2. Read the area under the curve
+
+A server’s **workload** is the set of tasks it needs to process. Once those tasks finish, memory, fans and other components still need power. The power a server draws while switched on with no tasks to process is its **idle power**.
+
+In this simulation, the server draws 5 kW while active and 1 kW while idle. The horizontal axis shows time. The height of the curve shows power. The area under each section equals power times duration. Add the areas to find the day’s energy use.
+
+<PowerDay />
+
+In this two-state example, **utilization** is the share of time the server is active. Six active hours out of 24 give 25% utilization. The server uses 5 × 6 + 1 × 18 = 48 kWh. Even at 0% utilization, this server uses 24 kWh a day. On real servers, processor usage can also vary during active periods.
+
+## 3. What stays on when computation stops?
+
+Researchers studying the training of BLOOM compared operating conditions on the part of the Jean Zay cluster equipped with A100 GPUs. Look at the electricity used by idle servers and by infrastructure such as networking and cooling.
+
+<BloomEnergy />
+
+Of the 200 kWh in [Table 2 of Luccioni et al. (2022)](https://arxiv.org/abs/2211.02001), computation accounted for 109 kWh (54.5%), idle servers for 64 kWh (32%) and infrastructure for 27 kWh (13.5%). This chart uses the data from that experiment. The 200 kWh covers only this comparison. Training the full BLOOM model took much longer.
+
+## 4. Calculate one day of electricity use in the lab
+
+On recording day, the lab server draws 5 kW for 2 hours and stays on at 1 kW for the remaining 22 hours. Count only the server’s electricity use. The building’s cooling system is metered separately.
+
+<Solve prompt="How much electricity does the server use in 24 hours?" unit="kWh" answer={32} traps={[{ value: 10, hint: "That covers the two busy hours. Add the energy used during the 22 idle hours." }, { value: 120, hint: "That assumes the server draws 5 kW all day. It draws only 1 kW for 22 hours." }]} success="The server uses 5 × 2 = 10 kWh while busy and 1 × 22 = 22 kWh while idle. Together that is 32 kWh. The server uses more energy while idle because it spends so much longer in that state." retry="Multiply each power level by the hours spent at that level. Then add the two amounts of energy." />
+
+The electricity entering the chips eventually warms the server rack. Where does that heat go?
 
 </Chapter>
 
 <Chapter id="panas">
 
-As chips operate, most electrical energy eventually becomes heat. Imagine a server room receiving heat at a steady 4 kW. Change the removal rate. This model ignores other transfers and does not predict temperature.
+While servers process audio, fans blow warm air out of the back of the rack. If we replaced that airflow with water in pipes, how many liters would need to flow each minute?
 
-<Experiment name="heat" />
+## 1. Follow the energy from the chip
 
-<Check prompt="If 3 kW is removed for one hour, how much energy accumulates?" options={["7 kWh","1 kWh","3 kWh"]} correct={1} success="The 1 kW imbalance adds 1 kWh over an hour." retry="Subtract outgoing power from incoming power." />
+As current flows and transistors switch states, the chip releases heat. Almost all the electricity entering the chip eventually becomes heat. According to **conservation of energy**, energy entering a system must either leave or remain stored inside.
+
+Imagine a rack producing 4 kW of heat while cooling removes only 3 kW. Since 1 kW equals 1 kJ each second, 1 kJ stays in the rack every second. If this continues, the rack warms up. To keep the temperature steady, cooling must remove heat as fast as the rack produces it.
+
+<Video id="vZkA0z9JRgw" title="Data Center Cooling" start={120}>
+
+The Engineering Mindset · Starts at 02:00 in English. Find the server rack in the diagram. Where must its heat go?
+
+</Video>
+
+## 2. How much heat can water carry?
+
+**Specific heat capacity** (*c*) tells us how much energy it takes to warm one kilogram of a material by one degree. For liquid water near room temperature, we use **4.2 kJ per kg per °C**, rounded from the [USGS Water Science School (2026)](https://www.usgs.gov/special-topics/water-science-school/science/specific-heat-capacity-and-water). A rise of 1 °C equals a rise of one kelvin.
+
+<Formula label="Heat equals mass times specific heat capacity times temperature rise">
+  <mi>Q</mi><mo>=</mo><mi>m</mi><mo>×</mo><mi>c</mi><mo>×</mo><mi>ΔT</mi>
+</Formula>
+
+Measure the mass of water (*m*) in kilograms. The temperature rise (*ΔT*) is the outlet temperature minus the inlet temperature. If 2 kg of water enters at 20 °C and leaves at 25 °C, the heat (*Q*) it carries away is 2 × 4.2 × 5 = **42 kJ**.
+
+A liter of liquid water has far more mass than a liter of air. Water also has a higher specific heat capacity per kilogram. To carry the same amount of heat with the same temperature rise, a much larger volume of air must pass through the system.
+
+## 3. Adjust the flow through the rack
+
+**Mass flow rate** is the mass passing through a pipe each second. To find the heat transfer rate, replace mass in the formula with mass per second. If 2 kg of water flows through each second and warms by 5 °C, it carries away 42 kJ each second, or 42 kW.
+
+This simulation assumes the water absorbs all the rack’s heat, enters at 20 °C and weighs about 1 kg per liter. The 35 °C outlet limit is an illustrative reference for the graph. Try doubling the flow while keeping power constant.
+
+<HeatRack />
+
+Doubling the flow halves the heat each kilogram of water must carry, so the temperature rise also halves. The liters per minute tell you how much water **flows** through the pipe. The same water can pass through many times.
+
+## 4. Calculate the required flow
+
+In this example, water carries away 42 kW of heat. Its temperature rises by 10 °C as it passes through the rack. Use 4.2 kJ per kg per °C for the specific heat capacity of water. Divide the heat transfer rate by *c* × *ΔT* to find the mass of water needed each second. Convert kg/s to L/min using 1 kg per liter and 60 seconds per minute.
+
+<Solve prompt="How many liters of water must flow through the rack each minute?" unit="L/min" answer={60} traps={[{ value: 1, hint: "That is the flow per second. How many seconds are in one minute?" }, { value: 600, hint: "Each kilogram warms by 10 °C. Multiply 4.2 by 10 to find how much heat it carries." }]} success="Each kilogram carries 4.2 × 10 = 42 kJ. Removing 42 kJ each second takes 1 kg/s, or about 1 L/s. That is 60 L/min." retry="Divide the heat transferred each second by the heat carried per kilogram. Then convert the flow to liters per minute." />
+
+To find out how much water is consumed, follow it after it leaves the rack.
 
 </Chapter>
 
 <Chapter id="pendingin">
 
-Warm air from racks passes a heat exchanger. In one Google design, heat moves to water in pipes and leaves through a cooling tower. Some water evaporates. Other water recirculates. Facilities vary.
+Water can flow past the same server rack many times. Why does a data center still need fresh water?
 
-<Check prompt="Choose two conclusions supported by this example." options={["Heat moves from air to water.","All water in the pipes is consumed in one pass.","Circulating volume alone cannot tell us evaporation."]} correct={[0,2]} success="To estimate water consumption, investigate losses from the system." retry="Trace returning and evaporating water separately." />
+## 1. Three ways to release heat
 
-[Google · How does Google design its data centers? (EN)](https://datacenters.google/discovering-data-centers/how-does-google-design-its-data-centers/)
+Inside the rack, air or liquid absorbs heat from the equipment. That heat then needs to escape into the environment. The way it escapes determines how much water the facility must replace.
 
-<Reading title="Read article · Why is AI connected to water?">
+- **Dry cooling.** Fans move outside air across a heat exchanger. The air carries heat away without evaporating water.
+- **Closed water loop.** Water carries heat from the rack to a heat exchanger, then returns to the rack. If the outside of the exchanger uses dry cooling, the same water can circulate without routine evaporation.
+- **Evaporative cooling tower.** Some water turns into vapor. The energy needed for evaporation comes from the remaining water, cooling it down. The facility has to replace the water that evaporates.
 
-AI also has a water footprint. Research by Li and colleagues discusses water use in AI infrastructure, including cooling and its connection to electricity generation.
+One facility can combine several methods. In this example from Google, follow the heat from the air in the rack to the water in the pipes and then to the tower.
 
-Distinguish water withdrawal from water consumption. Not all water taken from a source is consumed; some may be returned. Treating these measures as the same can be misleading.
+<Video id="9IZ4qPAL-vA" title="How does Google design its data centers?" start={116}>
 
-Water efficiency can vary with location, time, and operating conditions. Coefficients in a study apply only within its own scenario, with its defined model, request length, and accounting boundaries. They are not a fixed conversion for all prompts.
+Google Cloud Tech · Starts at 01:56, in English. [Transcript and design notes](https://datacenters.google/discovering-data-centers/how-does-google-design-its-data-centers/).
 
-**Water footprints depend on context, not just prompt counts.**
+</Video>
 
-</Reading>
+## 2. Distinguish withdrawal from consumption
+
+**Withdrawal** is the volume of water taken from a source. **Consumption** is the share that does not return to the local water source during the period being studied. Water recirculating in pipes is still inside the facility.
+
+In this simulation, the amount of water stored on site stays constant and evaporation accounts for all losses. So **consumption = withdrawal − water returned to the source**. The example figures assume the same IT energy use of 2,000 kWh.
+
+<CoolingTower />
+
+Compare the cooling methods in hot weather. Dry cooling can reduce direct water consumption, but fans or chillers may have to work harder. Check electricity use too. The outcome depends on the weather and the design of the facility.
+
+## 3. Find water consumption per kWh
+
+In this lesson, we calculate on-site **Water Usage Effectiveness** (WUE) by dividing the water consumed at the facility by the electricity used by IT equipment over the same period. As with PUE, the denominator is IT energy in kWh.
+
+<Formula label="WUE equals liters of water consumed on site divided by IT energy in kilowatt-hours">
+  <mi>WUE</mi><mo>=</mo><mfrac><mtext>Water consumed (L)</mtext><mtext>IT energy (kWh)</mtext></mfrac>
+</Formula>
+
+For example, consuming 800 L of water for 1,000 kWh of IT energy gives a WUE of 0.8 L/kWh. To work backward, multiply WUE by IT energy. At the same WUE, 100 kWh corresponds to 80 L of water.
+
+## 4. Water used at power plants
+
+Power plants supplying the data center can consume water too. Compare on-site and power generation figures for each country. Does the site that uses the least water for cooling also have the lowest total?
+
+<WaterSites />
+
+This chart uses data from [Li et al., Table 1 (2025 revision)](https://arxiv.org/abs/2304.03271v5). The figures estimate milliliters of water per medium-sized GPT-3 request, assuming 0.004 kWh of server energy. The PUE and on-site WUE values for Indonesia and India are projections. These estimates apply to this scenario and exclude hardware manufacturing.
 
 <Reading title="Research paper · A Water Efficiency Dataset for African Data Centers">
 
@@ -112,22 +346,94 @@ Inference assumptions date from 2024; the 2026 revision corrects WUE processing.
 
 </Reading>
 
+## 5. Read the cooling tower log
+
+In an example day, a cooling tower withdraws 5,000 L of water and returns 1,200 L to the source. The amount stored on site stays constant. The IT equipment uses 2,000 kWh of electricity.
+
+<Solve prompt="What is the site’s WUE based on water consumption?" unit="L/kWh" answer={1.9} traps={[{ value: 2.5, hint: "You used all the water withdrawn. Subtract the 1,200 L returned to the source first." }, { value: 0.6, hint: "That is the water returned per kWh. Find how much water did not return." }]} success="The tower consumes 5,000 − 1,200 = 3,800 L. Dividing by 2,000 kWh gives 1.9 L/kWh. This excludes water consumed by power plants." retry="Subtract the water returned from the water withdrawn. Divide the result by the electricity used by IT equipment." />
+
+So far, we have tracked water and electricity used to run servers. What about the impact of building a replacement server?
+
 </Chapter>
 
 <Chapter id="perangkat">
 
-Making a new server requires materials and energy. In this fictional case production adds 200 kg CO₂e, while operation avoids 50 kg CO₂e per year for equal work. Compare replacing now with keeping the old server. Exclude transport and disposal.
+The school lab’s server still works. A newer server could process the same recordings using less electricity, but manufacturing it would produce emissions. How long would the savings have to last before replacing the server reduced total emissions?
 
-<Experiment name="lifetime" />
+## 1. Compare two choices from today onward
 
-<Check prompt="At the end of year four, what is the result?" options={["The new server has no emissions.","The old server must fail.","Cumulative emissions are equal."]} correct={2} success="Four years of savings offset production. Real decisions also involve repairs and electronic waste." retry="Compare 4 × 50 with 200." />
+**Manufacturing emissions** come from extracting materials, making chips and assembling equipment. **Operating emissions** include those from generating electricity for the server. We can express both in kilograms of carbon dioxide equivalent (kg CO₂e), a unit that brings the effects of different greenhouse gases onto the same scale.
+
+The old server’s manufacturing emissions have already occurred. They are the same whichever option we choose. In a comparison starting today, only the replacement option adds new manufacturing emissions.
+
+[A 2025 life cycle study of TPU hardware](https://arxiv.org/abs/2502.01671) tracked the impact of computing equipment from manufacturing through the end of its life. Our classroom calculation is simpler. We count the new server’s manufacturing emissions and compare electricity use for the same amount of work. We leave out transport, repairs and waste processing.
+
+## 2. Convert electricity savings to emissions avoided
+
+The **emissions intensity of electricity** tells us how much is emitted per kWh generated. If the factor is in grams of CO₂e per kWh, multiply by the kWh saved each year and divide by 1,000 to get kg CO₂e avoided per year.
+
+In this example, the old server uses 6,000 kWh a year. The new server needs 3,000 kWh for the same work. Manufacturing it adds 1,500 kg CO₂e.
+
+We use [Ember’s 2025 national averages for electricity generation](https://ember-energy.org/data/yearly-electricity-data/), rounded to **705.3 g CO₂e/kWh** for Indonesia and **35.6 g CO₂e/kWh** for Sweden. Annual averages cannot tell us which sources supply a particular lab at a given hour.
+
+## 3. Find the break-even point
+
+In Indonesia, the annual emissions avoided would be 3,000 × 705.3 ÷ 1,000 = **2,115.9 kg CO₂e**. The two options break even when the savings to date equal the extra manufacturing emissions.
+
+<Formula label="Years to break even equal extra manufacturing emissions divided by annual emissions avoided">
+  <mi>t</mi><mo>=</mo><mfrac><mtext>Extra manufacturing emissions</mtext><mtext>Annual emissions avoided</mtext></mfrac>
+</Formula>
+
+If electricity use and emissions intensity stay constant, the time to break even is 1,500 ÷ 2,115.9 ≈ **0.71 years**. On the graph, the new server’s line starts higher because of manufacturing. Once the lines cross, the lower line shows which choice has produced fewer cumulative emissions.
+
+<Replacement />
+
+Switch countries without changing the servers. The kWh saved stay the same. With lower-carbon electricity, each kWh saved avoids fewer emissions, so the lines meet later.
+
+## 4. Check the equipment’s remaining life
+
+If the lab closes before the lines cross, the savings during its lifetime will not have offset the new server’s manufacturing emissions. Check whether adding memory or fixing a faulty component would be enough. Keeping equipment in use longer can delay electronic waste. If the old server goes to work elsewhere, include that use when assessing the overall impact.
+
+## 5. Calculate the result for Sweden
+
+Use the same example. Manufacturing adds 1,500 kg CO₂e, electricity savings are 3,000 kWh each year, and Sweden’s emissions intensity is 35.6 g CO₂e/kWh. Assume these values stay constant throughout the comparison.
+
+<Solve prompt="How many years would it take to break even in Sweden? Round to the nearest year." unit="years" answer={14} traps={[{ value: 0.5, hint: "You divided kilograms by kWh. Convert annual electricity savings to kilograms of CO₂e avoided per year." }, { value: 0.71, hint: "That is the result for Indonesia. Use Sweden’s factor of 35.6 g CO₂e/kWh." }]} success="Each year the new server avoids 3,000 × 35.6 ÷ 1,000 = 106.8 kg CO₂e. Dividing 1,500 by 106.8 gives about 14 years. Before deciding, check whether the lab expects to use the new server for that long." retry="Multiply the electricity saved each year by the Swedish factor and convert grams to kilograms. Divide manufacturing emissions by the annual emissions avoided." />
+
+In the next challenge, you will plan a lab session using the servers already available.
 
 </Chapter>
 
 <Chapter id="tantangan">
 
-A school sound lab processes 24 independent clips in six lanes, one clip per lane per round. The server averages 600 W for 20 minutes. Local work finishes but the internet link fails. Cooling power is unknown.
+The school radio team has 24 clips to transcribe before going on air. How will you plan a lab session that finishes on time and accounts for both electricity and water? All figures in this case are illustrative.
 
-<Check prompt="Select all accurate technical notes." options={["Processing needs four rounds.","The entire facility used exactly 200 Wh.","The server used 200 Wh.","Check connectivity before repeating computation."]} correct={[0,2,3]} success="24 ÷ 6 = 4 rounds. 600 W × ⅓ hour = 200 Wh. Account separately for servers, cooling and networking." retry="Check capacity per round, hours and measurement boundaries. What failed?" />
+## 1. Restore delivery of the transcript
+
+Before the session, the team tests one clip. Check two things separately. Did the server create a local file? Did the recipient receive it?
+
+If you can open the file on the server but delivery failed, check the connection first. Running the model again would simply create a second transcript. Conversely, if some servers go offline, a working network cannot restore the lost computing capacity.
+
+<Example name="incident" />
+
+## 2. Distribute the clips and calculate water consumption
+
+Each clip can be processed independently. One lane processes one clip per round. Even a partly filled round counts. For example, 10 clips on three lanes take four rounds because there is still one clip left after the third round.
+
+Choose the **fewest lanes** that can process 24 clips in at most four rounds. Each row in the grid represents one round. Columns show processing lanes, which need not correspond to individual physical servers.
+
+During the planned session, three servers each draw an average of 600 W for 20 minutes. Assume these servers account for the entire IT load. The session length and average power stay fixed as you try different lane counts.
+
+Find IT energy by multiplying the number of servers by the power per server and the duration in hours. Divide Wh by 1,000 to get kWh. Multiply the result by the on-site WUE of **1.9 L/kWh** to estimate water consumption.
+
+<AudioLab />
+
+## 3. Complete the facility’s electricity record
+
+The main meter also records electricity for cooling and other support systems. Multiply IT energy by PUE to find the total. Use a PUE of **1.4** for this session. PUE is a ratio, so you can multiply it directly by IT energy in Wh.
+
+<Solve part="labEnergy" prompt="How much electricity does the whole facility use during the 20-minute session with three servers?" unit="Wh" answer={840} traps={[{ value: 200, hint: "That covers one server. Include all three servers, then apply PUE." }, { value: 280, hint: "You applied PUE to one server. All three run for the full session." }, { value: 600, hint: "That covers the three servers. Multiply by PUE to include support systems." }]} success="Twenty minutes is one third of an hour. The three servers use 3 × 600 × ⅓ = 600 Wh. The facility uses 600 × 1.4 = 840 Wh, including 240 Wh for cooling and other support systems. For on-site water, use the 0.6 kWh of IT energy to avoid counting overhead twice." retry="Convert minutes to hours. Multiply by the average power of all three servers, then multiply by PUE." />
+
+Keep these measurement boundaries in mind when comparing two services. In the next course, you will see how changing what you count affects estimates of AI’s environmental footprint.
 
 </Chapter>

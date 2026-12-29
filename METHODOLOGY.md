@@ -39,3 +39,9 @@ Modul pembanding dapat menghitung selisih air untuk skenario dengan metode yang 
 - Sánchez-Mompó et al. (2025). [Green MLOps to Green GenOps](https://doi.org/10.3390/info16040281). Information · jurnal. Studi konsumsi energi operasi ML.
 - Elsworth et al. (2025). [Measuring the Environmental Impact of Delivering AI at Google Scale](https://arxiv.org/html/2508.15734v1). arXiv · preprint v1. Median permintaan teks Gemini Apps.
 - EcoLogits. [LLM Inference Methodology](https://ecologits.ai/latest/methodology/llm_inference/). Dokumentasi teknis. Model benchmark GPU, host, batas operasional.
+
+## Dashboard pemakaian
+
+- **Intensitas per balasan** (metrik TraCkO₂) = energi rata-rata per balasan ÷ 0,423 Wh, yaitu satu balasan pendek GPT-4o di data CarbsCulator V2. Perubahannya dibandingkan dengan periode sebelumnya yang sama panjang.
+- **Perbandingan.** Motor dan mobil memakai emisi. Streaming, lampu, dan ponsel memakai energi. Faktornya ada di [Sumber materi](docs/education/SOURCES.md).
+- **Saran** muncul mulai 5 balasan, paling banyak dua. Batasnya aturan praktis TraCkO₂, bukan hasil penelitian: balasan panjang ≥ 1/3 energi, model penalaran ≥ 1/3 energi, jeda di bawah 2 menit pada ≥ 1/2 balasan, balasan dihentikan ≥ 1/5.

@@ -1,0 +1,5 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "exclude": ["test", "scripts", "**/*.test.ts", "src/capture/adapter-contract.ts", ".output"],
+  "compilerOptions": { "allowImportingTsExtensions": true, "resolveJsonModule": true, "strict": true, "noEmit": true, "types": ["node"] }
+}
